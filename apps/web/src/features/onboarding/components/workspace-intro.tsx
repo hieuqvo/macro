@@ -1,4 +1,5 @@
 import { WorkspaceTexture } from '@app/components/WorkspaceTexture';
+import { t } from '@app/lib/i18n';
 import CheckIcon from '@icon/system/regular/check.svg';
 import {
   createEffect,
@@ -86,24 +87,28 @@ export function WorkspaceIntro(props: {
         tabindex="-1"
         class="w-full font-[Roboto_Slab_Variable] text-[30px] font-[315] leading-[1.2] tracking-[-.025em] outline-none wrap-anywhere [text-wrap:balance] sm:text-[36px]"
       >
-        <Switch fallback="Create your workspace">
+        <Switch fallback={t('signup.createWorkspace')}>
           <Match when={teamName(props.welcome)}>
-            {(name) => `Welcome to ${name()}`}
+            {(name) => t('signup.welcomeToTeam', { name: name() })}
           </Match>
-          <Match when={props.welcome?.t === 'unknown'}>Welcome to Macro</Match>
+          <Match when={props.welcome?.t === 'unknown'}>
+            {t('signup.welcome')}
+          </Match>
         </Switch>
       </h1>
       <p class="mt-6 max-w-[460px] font-[Inter_Variable] text-sm leading-6 text-ink-muted sm:text-[15px] [text-wrap:balance]">
         <Show
           when={props.welcome && props.welcome.t !== 'workspace'}
-          fallback="Choose your workspace color. You’ll connect accounts and invite teammates next."
+          fallback={t('signup.chooseWorkspaceColor')}
         >
-          Choose your accent color. You’ll connect your accounts and tools next.
+          {t('signup.chooseAccentColor')}
         </Show>
       </p>
       <div
         class="relative mt-6 flex h-32 w-full max-w-[400px] items-center justify-center sm:mt-8 sm:h-44"
-        aria-label={`${accent().name} workspace preview`}
+        aria-label={t('signup.accentPreview', {
+          accent: accentLabel(accent().name),
+        })}
       >
         <div
           aria-hidden="true"
@@ -147,7 +152,7 @@ export function WorkspaceIntro(props: {
         </div>
         <button
           type="button"
-          aria-label="Play accent burst"
+          aria-label={t('signup.playAccentBurst')}
           onClick={celebrateAccent}
           class="workspace-intro-icon base-header-logo relative flex size-20 items-center justify-center rounded-[22px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           style={{
@@ -163,8 +168,10 @@ export function WorkspaceIntro(props: {
       </div>
       <fieldset class="mt-6 w-full max-w-[270px]">
         <legend class="mb-3 w-full text-xs text-ink-muted">
-          Your accent{' '}
-          <span class="text-ink-extra-muted">· {accent().name}</span>
+          {t('signup.yourAccent')}{' '}
+          <span class="text-ink-extra-muted">
+            · {accentLabel(accent().name)}
+          </span>
         </legend>
         <div class="flex justify-center gap-2">
           <For each={WORKSPACE_ACCENTS}>
@@ -176,7 +183,7 @@ export function WorkspaceIntro(props: {
                 <input
                   type="radio"
                   name="workspace-accent"
-                  aria-label={item.name}
+                  aria-label={accentLabel(item.name)}
                   class="sr-only"
                   checked={accent().name === item.name}
                   onChange={() => changeAccent(item.name)}
@@ -208,7 +215,7 @@ export function WorkspaceIntro(props: {
       <div class="mt-5">
         {props.action ?? (
           <ContinueButton
-            label="Get started"
+            label={t('signup.getStarted')}
             onClick={() => props.onContinue(accent().color)}
           />
         )}
@@ -216,6 +223,9 @@ export function WorkspaceIntro(props: {
     </div>
   );
 }
+
+const accentLabel = (name: WorkspaceAccent['name']) =>
+  t(`signup.accent${name}`);
 
 const teamName = (welcome: Welcome | undefined) =>
   welcome?.t === 'team' ? welcome.name : undefined;

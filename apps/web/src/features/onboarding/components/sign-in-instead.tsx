@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /** The other ways in, pinned below the first slide. */
 export function SignInInstead(props: {
   onSignIn: () => void;
@@ -6,23 +8,23 @@ export function SignInInstead(props: {
   return (
     <div class="absolute bottom-[30px] left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 whitespace-nowrap text-xs leading-5 text-ink-extra-muted">
       <p>
-        Already have an account?{' '}
+        {t('signup.haveAccount')}{' '}
         <button
           type="button"
           class="rounded-sm text-ink-muted underline underline-offset-2 transition-colors hover:text-ink focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink-muted"
           onClick={() => props.onSignIn()}
         >
-          Sign in instead
+          {t('signup.signInInstead')}
         </button>
       </p>
       <p>
-        Are you an AI agent?{' '}
+        {t('signup.isAgent')}{' '}
         <button
           type="button"
           class="rounded-sm text-ink-muted underline underline-offset-2 transition-colors hover:text-ink focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink-muted"
           onClick={() => props.onAgentSignup()}
         >
-          Sign up as agent
+          {t('signup.signUpAsAgent')}
         </button>
       </p>
     </div>

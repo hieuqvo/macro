@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 
 /**
@@ -8,16 +9,7 @@ import { match } from 'ts-pattern';
 export function ssoFallbackNotice(error: string | undefined) {
   if (!error) return undefined;
   return match(error)
-    .with(
-      'admin_consent_required',
-      () =>
-        'Your organization needs an admin to approve Macro. Continue with your email instead.'
-    )
-    .with(
-      'cancelled',
-      () => 'Sign-in was cancelled. Continue with your email instead.'
-    )
-    .otherwise(
-      () => "That sign-in didn't go through. Continue with your email instead."
-    );
+    .with('admin_consent_required', () => t('auth.ssoNeedsAdmin'))
+    .with('cancelled', () => t('auth.ssoCancelled'))
+    .otherwise(() => t('auth.ssoFailed'));
 }

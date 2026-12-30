@@ -10426,4 +10426,221 @@ export default {
     voiceMemoUploadFailed: 'Không thể đính kèm bản ghi âm.',
     voiceMemoInterrupted: 'Việc ghi âm đã chuyển sang ô tin nhắn khác.',
   },
+  auth: {
+    welcome: 'Chào mừng đến với Macro',
+    tagline: 'Không gian làm việc mã nguồn mở',
+    agentTitle: 'Đăng ký với tư cách tác nhân',
+    agentIntro:
+      'Dùng tài khoản Google hoặc địa chỉ email của riêng bạn. Tiếp theo, bạn sẽ nhận được mã truy cập SDK.',
+    agentPlan:
+      'Tài khoản tác nhân được miễn phí trong nhóm và không bao gồm Macro AI. Hãy dùng khóa mô hình của riêng bạn.',
+    legal:
+      'Khi tiếp tục, bạn đồng ý với <terms>điều khoản</terms> và <privacy>chính sách quyền riêng tư</privacy> của chúng tôi.',
+    continueWithGoogle: 'Tiếp tục với Google',
+    continueWithMicrosoft: 'Tiếp tục với Microsoft',
+    continueWithApple: 'Tiếp tục với Apple',
+    continueWithEmail: 'Tiếp tục với email',
+    emailIntro: 'Chúng tôi sẽ gửi mã dùng một lần để xác minh.',
+    emailPlaceholder: 'ban@congty.com',
+    password: 'Mật khẩu',
+    continue: 'Tiếp tục',
+    backToSignIn: 'Quay lại đăng nhập',
+    codeSentTo:
+      'Nhập mã xác minh chúng tôi đã gửi đến <email>{{email}}</email>.',
+    code: 'Mã dùng một lần',
+    noCode: 'Không nhận được mã?',
+    resend: 'Gửi lại',
+    resendIn: 'Gửi lại ({{seconds}})',
+    verify: 'Xác minh',
+    changeEmail: 'Đổi email',
+    invalidCode: 'Mã không hợp lệ.',
+    rateLimited: 'Bạn đã thử quá nhiều lần. Hãy đợi một phút rồi thử lại.',
+    verifyFailed: 'Không thể xác minh.',
+    passwordLoginFailed:
+      'Không thể đăng nhập. Hãy kiểm tra email và mật khẩu rồi thử lại.',
+    unreachable: 'Không thể kết nối với Macro.',
+    ssoStartFailed: 'Không thể bắt đầu đăng nhập SSO cho email này.',
+    signInFailed: 'Không thể đăng nhập. Vui lòng thử lại.',
+    ssoNeedsAdmin:
+      'Tổ chức của bạn cần quản trị viên phê duyệt Macro. Hãy tiếp tục bằng email.',
+    ssoCancelled: 'Đã hủy đăng nhập. Hãy tiếp tục bằng email.',
+    ssoFailed: 'Không thể hoàn tất đăng nhập. Hãy tiếp tục bằng email.',
+  },
+  signup: {
+    back: 'Quay lại bước trước',
+    readMore: 'Tìm hiểu thêm',
+    continue: 'Tiếp tục',
+    skip: 'Bỏ qua lúc này',
+    loading: 'Đang tải phần thiết lập',
+    haveAccount: 'Đã có tài khoản?',
+    signInInstead: 'Đăng nhập',
+    isAgent: 'Bạn là tác nhân AI?',
+    signUpAsAgent: 'Đăng ký tài khoản tác nhân',
+    createWorkspace: 'Tạo không gian làm việc của bạn',
+    welcomeToTeam: 'Chào mừng đến với {{name}}',
+    welcome: 'Chào mừng đến với Macro',
+    chooseWorkspaceColor:
+      'Chọn màu cho không gian làm việc. Tiếp theo, bạn sẽ kết nối tài khoản và mời đồng đội.',
+    chooseAccentColor:
+      'Chọn màu nhấn của bạn. Tiếp theo, bạn sẽ kết nối tài khoản và công cụ.',
+    accentPreview: 'Xem trước không gian làm việc màu {{accent}}',
+    playAccentBurst: 'Phát hiệu ứng màu nhấn',
+    yourAccent: 'Màu nhấn của bạn',
+    getStarted: 'Bắt đầu',
+    accentPearl: 'Ngọc trai',
+    accentLilac: 'Tử đinh hương',
+    accentCoral: 'San hô',
+    accentAmber: 'Hổ phách',
+    accentMint: 'Bạc hà',
+    accentSky: 'Xanh da trời',
+    featuresTitle: 'Bạn muốn thử tính năng nào trước?',
+    featuresHint:
+      'Chọn bao nhiêu tùy thích. Bạn có thể thử các tính năng còn lại bất cứ lúc nào.',
+    featuresToTry: 'Tính năng muốn thử trước',
+    featuresConnected: '{{features}}, được kết nối trong Macro',
+    featureEmail: 'Email',
+    featureChat: 'Trò chuyện',
+    featureSheets: 'Bảng tính',
+    featureDocs: 'Tài liệu',
+    featureTasks: 'Công việc',
+    featureCrm: 'CRM',
+    featureAgents: 'Tác nhân',
+    featureCalls: 'Cuộc gọi',
+    featureCalendar: 'Lịch',
+    featureBookingLinks: 'Liên kết đặt lịch',
+    featureRecordings: 'Bản ghi',
+    featureFileStorage: 'Lưu trữ tệp',
+    featureDatabases: 'Cơ sở dữ liệu',
+    featureDiagrams: 'Sơ đồ',
+    featureCodingAgents: 'Tác nhân lập trình',
+    trustLabel: 'Xây dựng trên sự tin cậy',
+    githubStars: 'sao trên GitHub',
+    openSource: 'Mã nguồn mở',
+    raised: 'Đã huy động hơn 30 triệu USD',
+    certifications: 'Chứng nhận bảo mật',
+    auditedSecurity: 'Bảo mật đã kiểm toán',
+    trustTitle: 'Không gian làm việc xứng đáng với niềm tin của bạn.',
+    trustBody:
+      'Chúng tôi không bán dữ liệu của bạn hay dùng dữ liệu đó để huấn luyện AI. Thỏa thuận của chúng tôi với OpenAI và Anthropic đảm bảo không lưu giữ dữ liệu. Bạn có thể xem lại quyền và ngắt kết nối bất cứ lúc nào.',
+    legal:
+      'Email công việc sẽ là tài khoản đăng nhập Macro của bạn. Khi tiếp tục, bạn đồng ý với <terms>điều khoản</terms> và <privacy>chính sách quyền riêng tư</privacy> của chúng tôi.',
+    emailTitle: 'Đăng ký bằng email của bạn.',
+    openGoogleFailed: 'Không thể mở Google. Vui lòng thử lại.',
+    openMicrosoftFailed: 'Không thể mở Microsoft. Vui lòng thử lại.',
+    openingGoogle: 'Đang mở Google…',
+    openingMicrosoft: 'Đang mở Microsoft…',
+    continueWithGoogle: 'Tiếp tục với Google',
+    continueWithMicrosoft: 'Tiếp tục với Microsoft',
+    connectPersonal: 'Kết nối email cá nhân',
+    reconnectWork: 'Kết nối lại email công việc',
+    connectWork: 'Kết nối email công việc',
+    connectAddress: 'Kết nối {{address}}',
+    useDifferentAccount: 'Dùng tài khoản khác',
+    workConnected: 'Đã kết nối email công việc',
+    chooseIntegrations: 'Chọn tích hợp',
+    accountsFailed: 'Không thể tải các tài khoản đã kết nối.',
+    tryAgain: 'Thử lại',
+    imapTitle: 'Kết nối email công việc của bạn.',
+    accountTitle: 'Tiếp tục với email\nvà lịch công việc của bạn.',
+    personalTitle: 'Thêm email và lịch Google\ncá nhân của bạn.',
+    workTitle: 'Kết nối email và lịch Google\ncông việc của bạn.',
+    googleBody:
+      'Kết nối qua Google để đọc, gửi, sắp xếp email và quản lý lịch trong Macro. Tác nhân sẽ xin bạn phê duyệt trước khi gửi email. Mật khẩu của bạn vẫn do Google giữ và bạn có thể ngắt kết nối bất cứ lúc nào.',
+    imapBody:
+      'Đọc và trả lời thư trong Macro bằng cách kết nối địa chỉ đăng nhập của bạn qua IMAP. Bạn có thể ngắt kết nối bất cứ lúc nào.',
+    accountBodyShort: 'Đồng bộ hộp thư và lịch.\nNgắt kết nối bất cứ lúc nào.',
+    accountBody:
+      'Đồng bộ hộp thư và lịch của bạn một cách an toàn.\nBạn có thể ngắt kết nối bất cứ lúc nào.',
+    personalBody:
+      'Thêm tài khoản cá nhân để dùng email và lịch trong Macro. Bước này không bắt buộc; tài khoản đăng nhập Macro của bạn vẫn giữ nguyên. Tác nhân sẽ xin phê duyệt trước khi gửi email và bạn có thể ngắt kết nối bất cứ lúc nào.',
+    privacyAssurances: 'Cam kết về quyền riêng tư',
+    zeroRetention: 'Không lưu giữ',
+    zeroRetentionBody: 'Thỏa thuận với\nOpenAI & Anthropic',
+    neverSold: 'Không bao giờ bán',
+    neverSoldBody: 'Không huấn luyện\nmô hình AI tổng quát.',
+    createNewAccount: 'Tạo tài khoản mới',
+    logIntoExisting: 'Đăng nhập vào tài khoản hiện có',
+    gmailIntro:
+      'Kết nối tài khoản Gmail để bắt đầu đồng bộ email, danh bạ và tệp đính kèm.',
+    gmailPrimary:
+      'Đây sẽ là tài khoản email chính bạn dùng để đăng nhập vào Macro.',
+    connectGmail: 'Kết nối Gmail',
+    createWithoutEmail: 'Tạo tài khoản mà không kết nối email',
+  },
+  signupTrust: {
+    kickerSecurity: 'Bảo mật & quyền riêng tư',
+    kickerGoogle: 'Kết nối tài khoản Google',
+    titleGoogle: 'Quyền truy cập email và lịch',
+    titleSecurity: 'Bảo vệ dữ liệu',
+    kickerImap: 'Kết nối tài khoản email',
+    kickerMicrosoft: 'Kết nối tài khoản Google hoặc Microsoft',
+    imapHeading: 'Kết nối bằng IMAP',
+    imapMailOnly:
+      'IMAP kết nối hộp thư của bạn để đọc, gửi và sắp xếp email trong Macro. IMAP không kết nối lịch; bạn có thể bỏ qua lúc này hoặc ngắt kết nối bất cứ lúc nào trong Cài đặt.',
+    imapServers:
+      'Macro tra cứu cài đặt máy chủ IMAP và SMTP của nhà cung cấp email để bạn xác nhận trước khi kết nối. Mật khẩu hoặc mật khẩu ứng dụng của bạn được mã hóa khi lưu trữ và bị xóa khi bạn ngắt kết nối.',
+    securityStorage:
+      'Macro lưu trữ nội dung không gian làm việc của bạn để cung cấp dịch vụ. Chúng tôi không bán dữ liệu của bạn.',
+    securityEncryption:
+      'Dữ liệu của bạn được mã hóa khi truyền và khi lưu trữ. Chỉ nhân viên kỹ thuật được ủy quyền mới có quyền truy cập môi trường vận hành. Việc phát triển diễn ra trong một môi trường riêng.',
+    securityAudits:
+      'Macro là phần mềm mã nguồn mở. Chương trình bảo mật của chúng tôi bao gồm kiểm toán độc lập và kiểm thử xâm nhập. Phần câu hỏi thường gặp bên dưới có liên kết đến mã nguồn, thông tin bảo mật và chính sách dữ liệu của chúng tôi.',
+    googleAccess:
+      'Macro yêu cầu quyền truy cập tài khoản Google để đọc, gửi, sắp xếp email và quản lý các lịch đã kết nối. Google liệt kê các quyền trước khi bạn phê duyệt kết nối.',
+    googleApproval:
+      'Tác nhân email của Macro cho bạn xem bản nháp và xin bạn phê duyệt trước khi gửi.',
+    googleSignIn:
+      'Bạn đăng nhập qua Google. Macro không nhận mật khẩu Google của bạn. Tài khoản đăng nhập Macro của bạn vẫn giữ nguyên; việc thêm tài khoản cá nhân là không bắt buộc. Bạn có thể ngắt kết nối trong Cài đặt của Macro hoặc thu hồi quyền truy cập từ tài khoản Google.',
+    microsoftHeading: 'Tiếp tục với Microsoft',
+    microsoftIdentity:
+      'Đăng nhập bằng Microsoft chỉ yêu cầu thông tin nhận dạng của bạn: tên, địa chỉ email và ID tài khoản Microsoft. Việc này không cho Macro truy cập thư hay lịch của bạn.',
+    microsoftConsent:
+      'Quyền truy cập thư và lịch Outlook là một bước chấp thuận riêng của Microsoft, diễn ra sau khi đăng nhập. Microsoft liệt kê các quyền đó trước khi bạn phê duyệt; bạn có thể bỏ qua và kết nối sau.',
+    microsoftPassword:
+      'Macro không nhận mật khẩu Microsoft của bạn. Bạn có thể ngắt kết nối Outlook trong Cài đặt của Macro hoặc gỡ quyền truy cập của Macro khỏi tài khoản Microsoft.',
+    faq: 'Câu hỏi thường gặp',
+    moreDetail:
+      'Xem thêm chi tiết trong <privacy>Chính sách quyền riêng tư</privacy> và <trust>Trung tâm tin cậy</trust> của chúng tôi.',
+    backToSetup: 'Quay lại phần thiết lập',
+    googlePermissionsQ: 'Vì sao Google yêu cầu các quyền này?',
+    googlePermissionsA:
+      'Quyền truy cập Gmail cho phép Macro đọc, gửi, sắp xếp thư và chuyển thư vào thùng rác. Danh bạ giúp gợi ý người nhận; cài đặt thư hỗ trợ chữ ký và bộ lọc của bạn. Khi bạn kết nối Lịch, các quyền tương ứng cho phép Macro hiển thị lịch và tạo hoặc cập nhật sự kiện. Google hiển thị chính xác các quyền trước khi bạn phê duyệt.',
+    googlePasswordQ: 'Macro có nhận được mật khẩu Google của tôi không?',
+    googlePasswordA:
+      'Không. Bạn đăng nhập và phê duyệt quyền truy cập trên Google. Google cấp cho Macro những quyền bạn phê duyệt; mật khẩu Google của bạn vẫn do Google giữ.',
+    googleTrainingQ: 'Email của tôi có được dùng để huấn luyện AI không?',
+    googleTrainingA:
+      'Dữ liệu nhận được qua API Google Workspace không được dùng để phát triển hay huấn luyện các mô hình AI tổng quát. Macro cũng duy trì thỏa thuận không lưu giữ dữ liệu với OpenAI và Anthropic đối với việc xử lý bằng mô hình.',
+    googleRevokeQ: 'Làm cách nào để thu hồi quyền truy cập?',
+    googleRevokeA:
+      'Bạn có thể ngắt kết nối trong Cài đặt của Macro hoặc thu hồi quyền truy cập từ tài khoản Google. Thu hồi quyền truy cập và xóa dữ liệu đã lưu trong Macro là hai thao tác riêng. Bạn có thể yêu cầu xóa tài khoản và dữ liệu theo mô tả trong <privacy>Chính sách quyền riêng tư</privacy> của chúng tôi.',
+    microsoftSharesQ: 'Đăng nhập bằng Microsoft chia sẻ những gì với Macro?',
+    microsoftSharesA:
+      'Chỉ thông tin nhận dạng của bạn: tên, địa chỉ email và ID tài khoản Microsoft. Microsoft có thể mô tả việc này là đăng nhập cho bạn, xem hồ sơ cơ bản và duy trì quyền truy cập đó. Chỉ riêng việc đăng nhập không cho Macro truy cập thư hay lịch của bạn.',
+    outlookPermissionsQ: 'Vì sao Outlook yêu cầu thêm quyền?',
+    outlookPermissionsA:
+      'Sau khi bạn đăng nhập, Macro xin Microsoft quyền truy cập Outlook trong một bước riêng. Quyền truy cập thư cho phép Macro đọc, gửi và sắp xếp thư; danh bạ giúp gợi ý người nhận; cài đặt hộp thư hỗ trợ quy tắc hộp thư đến và múi giờ của bạn; quyền truy cập lịch cho phép Macro hiển thị lịch và tạo hoặc cập nhật sự kiện. Microsoft hiển thị chính xác các quyền trước khi bạn phê duyệt; bạn có thể bỏ qua bước này và kết nối sau trong Cài đặt.',
+    microsoftAdminQ:
+      'Nếu tổ chức của tôi cần quản trị viên phê duyệt Macro thì sao?',
+    microsoftAdminA:
+      'Một số tài khoản cơ quan và trường học chỉ cho phép quản trị viên phê duyệt ứng dụng. Nếu điều đó khiến bạn không đăng nhập được bằng Microsoft, hãy tiếp tục bằng email. Nếu điều đó chặn kết nối Outlook, hãy bỏ qua lúc này; tài khoản Macro của bạn vẫn hoạt động và bạn có thể kết nối sau khi quản trị viên phê duyệt.',
+    imapAccessQ: 'Kết nối qua IMAP truy cập những gì?',
+    imapAccessA:
+      'IMAP chỉ kết nối email của bạn. Macro dùng IMAP để đọc, gửi và sắp xếp thư trong hộp thư, không truy cập lịch. Tác nhân sẽ xin bạn phê duyệt trước khi gửi email.',
+    imapPasswordQ: 'Mật khẩu IMAP của tôi được lưu trữ như thế nào?',
+    imapPasswordA:
+      'Nếu nhà cung cấp email của bạn hỗ trợ mật khẩu ứng dụng, hãy dùng mật khẩu đó thay cho mật khẩu chính. Macro mã hóa thông tin đăng nhập IMAP và SMTP khi lưu trữ bằng các khóa riêng và xóa ngay khi bạn ngắt kết nối trong Cài đặt.',
+    retentionQ: 'Không lưu giữ dữ liệu nghĩa là gì?',
+    retentionA:
+      'Khi bạn dùng tác nhân, thông tin cần cho yêu cầu của bạn được nhà cung cấp mô hình xử lý. Thỏa thuận của chúng tôi với OpenAI và Anthropic đảm bảo không lưu giữ dữ liệu và không dùng dữ liệu đó để huấn luyện. Điều này chỉ áp dụng cho việc xử lý bằng mô hình: Macro vẫn lưu trữ nội dung không gian làm việc cần thiết để cung cấp dịch vụ.',
+    productionAccessQ: 'Ai có thể truy cập dữ liệu vận hành?',
+    productionAccessA:
+      'Chỉ nhân viên kỹ thuật được ủy quyền mới có quyền truy cập môi trường vận hành, còn việc phát triển diễn ra trong một môi trường riêng. Nhân viên xử lý dữ liệu khách hàng phải tuân thủ nghĩa vụ bảo mật.',
+    evidenceQ: 'Nhóm của tôi có thể xem bằng chứng bảo mật không?',
+    evidenceA:
+      'Có. Chương trình bảo mật của chúng tôi bao gồm SOC 2, ISO 27001 và Google CASA Tier 2, cùng với kiểm toán bên ngoài và kiểm thử xâm nhập. Truy cập <trust>Trung tâm tin cậy</trust> của chúng tôi để xem thông tin bảo mật. <dpa>Thỏa thuận xử lý dữ liệu</dpa> của chúng tôi mô tả nghĩa vụ bảo mật, biện pháp bảo vệ, bên xử lý phụ, cũng như việc trả lại hoặc xóa dữ liệu.',
+    openSourceQ: 'Macro có phải mã nguồn mở không?',
+    openSourceA:
+      'Macro là phần mềm mã nguồn mở: bạn có thể xem <code>mã nguồn trên GitHub</code> của chúng tôi.',
+  },
 } satisfies PartialDictionary;

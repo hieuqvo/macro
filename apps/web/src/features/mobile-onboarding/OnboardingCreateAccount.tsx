@@ -1,4 +1,5 @@
 import { useSsoLogin } from '@app/features/auth/useSsoLogin';
+import { t } from '@app/lib/i18n';
 import { GOOGLE_GMAIL_IDP } from '@core/auth/email';
 import IconGoogle from '@icon/macro-google.svg';
 import { useNavigate } from '@solidjs/router';
@@ -18,16 +19,10 @@ export function OnboardingCreateAccount() {
     <div class="flex flex-col gap-6">
       <div class="flex flex-col gap-4">
         <h1 class="text-2xl font-semibold tracking-tight text-ink">
-          Welcome to Macro
+          {t('signup.welcome')}
         </h1>
-        <p class="text-sm/relaxed text-ink-muted">
-          Connect a Gmail account to start syncing your emails, contacts, and
-          attachments.
-        </p>
-        <p class="text-sm/relaxed text-ink-muted">
-          This will be your primary email account that you will use to sign in
-          to Macro.
-        </p>
+        <p class="text-sm/relaxed text-ink-muted">{t('signup.gmailIntro')}</p>
+        <p class="text-sm/relaxed text-ink-muted">{t('signup.gmailPrimary')}</p>
       </div>
 
       <div class="flex flex-col gap-2 pt-2">
@@ -37,14 +32,14 @@ export function OnboardingCreateAccount() {
           onClick={() => startSsoLogin(GOOGLE_GMAIL_IDP)}
         >
           <IconGoogle class="size-5" />
-          Connect Gmail
+          {t('signup.connectGmail')}
         </Button>
         <button
           type="button"
           class="self-start pt-4 text-xs text-ink-muted/70 underline hover:text-ink/70"
           onClick={() => navigate('/signup')}
         >
-          Create account without connecting email
+          {t('signup.createWithoutEmail')}
         </button>
       </div>
     </div>

@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { LOCAL_ONLY } from '@core/constant/featureFlags';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { type JSX, onCleanup, Show } from 'solid-js';
@@ -83,18 +85,21 @@ export function SignupJourneyView(props: {
             microsoft={journey.step() === 'work' && !!props.onMicrosoft}
             legal={
               journey.step() === 'work' ? (
-                <>
-                  Your work email becomes your Macro sign-in. By continuing, you
-                  agree to our{' '}
-                  <a href="/terms" class="underline underline-offset-2">
-                    terms
-                  </a>{' '}
-                  and{' '}
-                  <a href="/privacy" class="underline underline-offset-2">
-                    privacy policy
-                  </a>
-                  .
-                </>
+                <RichMessage
+                  message={t('signup.legal')}
+                  tags={{
+                    terms: (text) => (
+                      <a href="/terms" class="underline underline-offset-2">
+                        {text}
+                      </a>
+                    ),
+                    privacy: (text) => (
+                      <a href="/privacy" class="underline underline-offset-2">
+                        {text}
+                      </a>
+                    ),
+                  }}
+                />
               ) : undefined
             }
           />
@@ -151,7 +156,7 @@ export function SignupJourneyView(props: {
                 tabindex="-1"
                 class="text-center font-[Roboto_Slab_Variable] text-[clamp(24px,7.6vw,30px)] font-[315] leading-tight tracking-tight"
               >
-                Sign up with your email.
+                {t('signup.emailTitle')}
               </h1>
               {props.emailForm}
             </div>

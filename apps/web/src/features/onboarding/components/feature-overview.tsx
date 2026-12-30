@@ -1,4 +1,5 @@
 import { WorkspaceTexture } from '@app/components/WorkspaceTexture';
+import { t } from '@app/lib/i18n';
 import Logo from '@icon/macro-logo.svg';
 import CRM from '@icon/system/regular/buildings.svg';
 import Calendar from '@icon/system/regular/calendar-blank.svg';
@@ -25,7 +26,8 @@ import './feature-overview.css';
 // Matching connector names let StoryStage carry the actual welcome icons here.
 const features = [
   {
-    label: 'Email',
+    id: 'Email',
+    label: 'signup.featureEmail',
     color: 'var(--color-write)',
     source: 'Google',
     icon: Mail,
@@ -33,7 +35,8 @@ const features = [
     y: 45,
   },
   {
-    label: 'Chat',
+    id: 'Chat',
+    label: 'signup.featureChat',
     color: 'var(--color-chat)',
     source: 'Slack',
     icon: Chat,
@@ -41,7 +44,8 @@ const features = [
     y: 19,
   },
   {
-    label: 'Sheets',
+    id: 'Sheets',
+    label: 'signup.featureSheets',
     color: 'var(--color-success)',
     source: 'Sheets',
     icon: Sheet,
@@ -49,7 +53,8 @@ const features = [
     y: 6,
   },
   {
-    label: 'Docs',
+    id: 'Docs',
+    label: 'signup.featureDocs',
     color: 'var(--color-note)',
     source: 'Notion',
     icon: Doc,
@@ -57,7 +62,8 @@ const features = [
     y: 19,
   },
   {
-    label: 'Tasks',
+    id: 'Tasks',
+    label: 'signup.featureTasks',
     color: 'var(--color-task)',
     source: 'Linear',
     icon: Task,
@@ -65,7 +71,8 @@ const features = [
     y: 46,
   },
   {
-    label: 'CRM',
+    id: 'CRM',
+    label: 'signup.featureCrm',
     color: 'var(--color-contact)',
     source: 'HubSpot',
     icon: CRM,
@@ -73,7 +80,8 @@ const features = [
     y: 78,
   },
   {
-    label: 'Agents',
+    id: 'Agents',
+    label: 'signup.featureAgents',
     color: 'var(--color-snippet)',
     source: 'GitHub',
     icon: Sparkle,
@@ -81,14 +89,15 @@ const features = [
     y: 88,
   },
   {
-    label: 'Calls',
+    id: 'Calls',
+    label: 'signup.featureCalls',
     color: 'var(--color-note)',
     source: 'Zoom',
     icon: Call,
     x: 22,
     y: 78,
   },
-];
+] as const;
 
 // The public overview has room for the full workspace; onboarding stays compact.
 const expandedPositions = [
@@ -108,7 +117,8 @@ const expandedFeatures = [
     y: expandedPositions[index][1],
   })),
   {
-    label: 'Calendar',
+    id: 'Calendar',
+    label: 'signup.featureCalendar',
     source: 'Calendar',
     icon: Calendar,
     color: 'var(--color-note)',
@@ -116,7 +126,8 @@ const expandedFeatures = [
     y: 5,
   },
   {
-    label: 'Booking links',
+    id: 'Booking links',
+    label: 'signup.featureBookingLinks',
     source: 'Booking',
     icon: Booking,
     color: 'var(--color-chat)',
@@ -124,7 +135,8 @@ const expandedFeatures = [
     y: 5,
   },
   {
-    label: 'Recordings',
+    id: 'Recordings',
+    label: 'signup.featureRecordings',
     source: 'Recordings',
     icon: Recording,
     color: 'var(--color-write)',
@@ -132,7 +144,8 @@ const expandedFeatures = [
     y: 5,
   },
   {
-    label: 'File storage',
+    id: 'File storage',
+    label: 'signup.featureFileStorage',
     source: 'Storage',
     icon: Folder,
     color: 'var(--color-note)',
@@ -140,7 +153,8 @@ const expandedFeatures = [
     y: 71,
   },
   {
-    label: 'Databases',
+    id: 'Databases',
+    label: 'signup.featureDatabases',
     source: 'Databases',
     icon: Database,
     color: 'var(--color-success)',
@@ -148,7 +162,8 @@ const expandedFeatures = [
     y: 71,
   },
   {
-    label: 'Diagrams',
+    id: 'Diagrams',
+    label: 'signup.featureDiagrams',
     source: 'Diagrams',
     icon: Diagram,
     color: 'var(--color-contact)',
@@ -156,14 +171,15 @@ const expandedFeatures = [
     y: 49,
   },
   {
-    label: 'Coding agents',
+    id: 'Coding agents',
+    label: 'signup.featureCodingAgents',
     source: 'Coding',
     icon: Coding,
     color: 'var(--color-task)',
     x: 71,
     y: 49,
   },
-];
+] as const;
 
 /** The workspace constellation shared by onboarding and the public homepage. */
 function FeatureConstellation(
@@ -172,7 +188,7 @@ function FeatureConstellation(
     textured?: boolean;
     accent?: string;
     selected?: readonly string[];
-    onSelect?: (label: string) => void;
+    onSelect?: (id: string) => void;
   } = {}
 ) {
   const noiseId = createUniqueId();
@@ -184,10 +200,12 @@ function FeatureConstellation(
       role={props.onSelect ? 'group' : 'img'}
       aria-label={
         props.onSelect
-          ? 'Features to try first'
-          : `${items()
-              .map((feature) => feature.label)
-              .join(', ')}, connected in Macro`
+          ? t('signup.featuresToTry')
+          : t('signup.featuresConnected', {
+              features: items()
+                .map((feature) => t(feature.label))
+                .join(', '),
+            })
       }
     >
       <div class="feature-flow-light" aria-hidden="true">
@@ -220,13 +238,13 @@ function FeatureConstellation(
           <Dynamic
             component={props.onSelect ? 'button' : 'div'}
             type={props.onSelect ? 'button' : undefined}
-            aria-label={props.onSelect ? feature.label : undefined}
+            aria-label={props.onSelect ? t(feature.label) : undefined}
             aria-pressed={
               props.onSelect
-                ? (props.selected?.includes(feature.label) ?? false)
+                ? (props.selected?.includes(feature.id) ?? false)
                 : undefined
             }
-            onClick={() => props.onSelect?.(feature.label)}
+            onClick={() => props.onSelect?.(feature.id)}
             class="feature-flow-node"
             data-tool-tile={feature.source}
             style={{
@@ -238,14 +256,14 @@ function FeatureConstellation(
             <div class="feature-flow-icon glass" data-tool-surface>
               <Dynamic component={feature.icon} />
               <Show
-                when={props.onSelect && props.selected?.includes(feature.label)}
+                when={props.onSelect && props.selected?.includes(feature.id)}
               >
                 <span class="feature-flow-check" aria-hidden="true">
                   <Check />
                 </span>
               </Show>
             </div>
-            <span>{feature.label}</span>
+            <span>{t(feature.label)}</span>
           </Dynamic>
         )}
       </For>
@@ -267,8 +285,8 @@ export function FeatureOverview(props: {
         const saved: unknown = JSON.parse(value);
         return Array.isArray(saved)
           ? expandedFeatures
-              .filter((feature) => saved.includes(feature.label))
-              .map((feature) => feature.label)
+              .filter((feature) => saved.includes(feature.id))
+              .map((feature) => feature.id)
           : [];
       } catch {
         return [];
@@ -285,11 +303,11 @@ export function FeatureOverview(props: {
         expanded
         accent={props.accent}
         selected={selected()}
-        onSelect={(label) =>
+        onSelect={(id) =>
           setSelected((current) =>
-            current.includes(label)
-              ? current.filter((item) => item !== label)
-              : [...current, label]
+            current.includes(id)
+              ? current.filter((item) => item !== id)
+              : [...current, id]
           )
         }
       />
@@ -298,14 +316,14 @@ export function FeatureOverview(props: {
           tabindex="-1"
           class="font-[Roboto_Slab_Variable] text-[30px] font-[315] leading-[1.2] tracking-[-.025em] outline-none [text-wrap:balance] sm:text-[36px]"
         >
-          Which features do you want to try first?
+          {t('signup.featuresTitle')}
         </h1>
         <div class="feature-overview-description mx-auto mt-5 max-w-lg text-sm leading-6 text-ink-muted sm:text-[15px]">
-          <p>Choose as many as you like. You can try the rest anytime.</p>
+          <p>{t('signup.featuresHint')}</p>
         </div>
       </header>
       <ContinueButton
-        label="Continue"
+        label={t('signup.continue')}
         onClick={() => props.onContinue([...selected()])}
       />
     </section>

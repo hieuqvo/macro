@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import IconGithub from '@icon/mcp-github.svg';
 import { Show } from 'solid-js';
 import LogoA16z from '../assets/a16z.svg';
@@ -21,16 +22,17 @@ export function SecurityStep(props: {
   onContinue: () => void;
 }) {
   const starCount = () => props.githubStars;
-  const formatStars = new Intl.NumberFormat('en-US', {
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  });
+  const formatStars = () =>
+    new Intl.NumberFormat(formatLocale(), {
+      notation: 'compact',
+      maximumFractionDigits: 1,
+    });
   return (
     <div class="mx-auto flex w-full max-w-lg flex-col items-center py-2 text-center sm:py-4">
       <section
         data-security-scene
         data-security-proof
-        aria-label="Built on trust"
+        aria-label={t('signup.trustLabel')}
         class="grid w-full grid-cols-1 gap-6 border-b border-edge-muted pb-8 min-[360px]:grid-cols-3 min-[360px]:gap-3 sm:gap-6"
       >
         <a
@@ -52,13 +54,15 @@ export function SecurityStep(props: {
                 <path d="M239.2,97.29a16,16,0,0,0-13.81-11L166,81.17,142.72,25.81h0a15.95,15.95,0,0,0-29.44,0L90.07,81.17,30.61,86.32a16,16,0,0,0-9.11,28.06L66.61,153.8,53.09,212.34a16,16,0,0,0,23.84,17.34l51-31,51.11,31a16,16,0,0,0,23.84-17.34l-13.51-58.6,45.1-39.36A16,16,0,0,0,239.2,97.29Z" />
               </svg>
               <span class="text-lg font-semibold leading-none tabular-nums">
-                {formatStars.format(starCount() ?? 0).toLowerCase()}
-                <span class="sr-only"> GitHub stars</span>
+                {formatStars()
+                  .format(starCount() ?? 0)
+                  .replace('K', 'k')}
+                <span class="sr-only"> {t('signup.githubStars')}</span>
               </span>
             </Show>
           </span>
           <span class="mt-3 text-sm font-normal leading-6 text-ink-extra-muted">
-            Open source
+            {t('signup.openSource')}
           </span>
         </a>
         <div data-security-item class="flex min-w-0 flex-col items-center">
@@ -70,32 +74,30 @@ export function SecurityStep(props: {
             />
           </span>
           <span class="mt-3 text-sm font-normal leading-6 text-ink-extra-muted">
-            $30M+ raised
+            {t('signup.raised')}
           </span>
         </div>
         <div data-security-item class="flex min-w-0 flex-col items-center">
           <div
             class="flex h-10 items-center justify-center gap-1.5 text-ink-muted"
-            aria-label="Security certifications"
+            aria-label={t('signup.certifications')}
           >
             <IconIso class="size-6 sm:size-7" aria-label="ISO 27001" />
             <IconSoc2 class="size-6 sm:size-7" aria-label="SOC 2" />
             <IconCasa class="size-6 sm:size-7" aria-label="CASA Tier 2" />
           </div>
           <span class="mt-3 text-sm font-normal leading-6 text-ink-extra-muted">
-            Audited security
+            {t('signup.auditedSecurity')}
           </span>
         </div>
       </section>
       <h1 tabindex="-1" class="sr-only">
-        A workspace built to earn your trust.
+        {t('signup.trustTitle')}
       </h1>
       <p class="mb-6 mt-9 max-w-[440px] font-[Inter_Variable] text-sm font-normal leading-6 text-ink-muted sm:text-[15px] [text-wrap:balance]">
-        We don’t sell your data or train AI on it. Our agreements with OpenAI
-        and Anthropic ensure zero data retention. Review permissions and
-        disconnect anytime.
+        {t('signup.trustBody')}
       </p>
-      <ContinueButton label="Continue" onClick={props.onContinue} />
+      <ContinueButton label={t('signup.continue')} onClick={props.onContinue} />
     </div>
   );
 }

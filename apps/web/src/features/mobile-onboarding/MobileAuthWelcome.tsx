@@ -1,4 +1,5 @@
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
+import { t } from '@app/lib/i18n';
 import LogoIcon from '@icon/macro-logo.svg';
 import { useNavigate } from '@solidjs/router';
 import { Button, Surface } from '@ui';
@@ -23,7 +24,7 @@ export function MobileAuthWelcome() {
         <Surface depth={1}>
           <div class="flex flex-col items-center gap-2 py-10">
             <LogoIcon class="size-20 text-ink" />
-            <div class="text-lg font-medium">Welcome to Macro</div>
+            <div class="text-lg font-medium">{t('signup.welcome')}</div>
           </div>
           <div class="flex flex-col gap-3 px-8 pb-8">
             <Button
@@ -31,7 +32,7 @@ export function MobileAuthWelcome() {
               size="xl"
               onClick={() => navigate('/onboarding')}
             >
-              Create new account
+              {t('signup.createNewAccount')}
             </Button>
             <Button
               variant="secondary"
@@ -39,7 +40,7 @@ export function MobileAuthWelcome() {
               class="border border-edge-muted"
               onClick={() => navigate('/login')}
             >
-              Log into existing account
+              {t('signup.logIntoExisting')}
             </Button>
           </div>
         </Surface>

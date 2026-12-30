@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowLeft from '@icon/system/regular/arrow-left.svg';
 import ArrowRight from '@icon/system/regular/arrow-right.svg';
 import { Show } from 'solid-js';
@@ -22,13 +23,11 @@ export function EmailForm(props: {
         props.onSubmit();
       }}
     >
-      <p class="text-xs text-ink-muted leading-snug">
-        We’ll send a one-time code to verify.
-      </p>
+      <p class="text-xs text-ink-muted leading-snug">{t('auth.emailIntro')}</p>
       <FormInput
         id="email"
         type="email"
-        placeholder="you@company.com"
+        placeholder={t('auth.emailPlaceholder')}
         value={props.email}
         onInput={props.onEmailInput}
       />
@@ -36,19 +35,19 @@ export function EmailForm(props: {
         <FormInput
           id="password"
           type="password"
-          placeholder="Password"
+          placeholder={t('auth.password')}
           value={props.password}
           onInput={props.onPasswordInput}
         />
       </Show>
       <FormError message={props.error} />
       <AuthButton type="submit" disabled={props.sending}>
-        Continue
+        {t('auth.continue')}
         <ArrowRight class="size-5 shrink-0" />
       </AuthButton>
       <AuthButton variant="secondary" onClick={props.onBack}>
         <ArrowLeft class="size-5 shrink-0" />
-        Back to sign in
+        {t('auth.backToSignIn')}
       </AuthButton>
     </form>
   );

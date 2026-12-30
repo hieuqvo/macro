@@ -1,3 +1,4 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { createSignal, onCleanup } from 'solid-js';
 import type {
@@ -9,11 +10,13 @@ import { isCompleteCode, RESEND_AFTER_SECONDS } from '../core/email-code';
 
 export type LoginStep = 'choose' | 'email' | 'verify';
 
+type VerifyFailure = Exclude<VerifyCodeResult['t'], 'verified'>;
+
 const VERIFY_ERRORS = {
-  'invalid-code': 'Invalid code.',
-  'rate-limited': 'Too many attempts. Wait a minute, then try again.',
-  failed: 'Unable to perform verification.',
-} satisfies Record<Exclude<VerifyCodeResult['t'], 'verified'>, string>;
+  'invalid-code': 'auth.invalidCode',
+  'rate-limited': 'auth.rateLimited',
+  failed: 'auth.verifyFailed',
+} as const satisfies Record<VerifyFailure, TranslationKey>;
 
 type EmailLoginCapabilities = Pick<
   AuthContext,
@@ -59,7 +62,11 @@ export function createEmailLogin(
   );
   const [code, setCode] = createSignal('');
   const [verifying, setVerifying] = createSignal(false);
-  const [verifyError, setVerifyError] = createSignal<string>();
+  const [verifyFailure, setVerifyFailure] = createSignal<VerifyFailure>();
+  const verifyError = () => {
+    const failure = verifyFailure();
+    return failure && t(VERIFY_ERRORS[failure]);
+  };
   const [resendIn, setResendIn] = createSignal(0);
 
   let attempt = 0;
@@ -94,7 +101,7 @@ export function createEmailLogin(
     const address = email();
     if (verifying() || !isCompleteCode(value) || !address) return;
     setVerifying(true);
-    setVerifyError();
+    setVerifyFailure();
     const currentAttempt = attempt;
     if (verifiedAttempt !== currentAttempt) {
       const result = await context.verifyEmailCode({
@@ -109,7 +116,7 @@ export function createEmailLogin(
         setVerifying(false);
         // A rejected code must not spend another attempt on Verify.
         if (result.t === 'invalid-code') setCode('');
-        setVerifyError(VERIFY_ERRORS[result.t]);
+        setVerifyFailure(result.t);
         return;
       }
       // The one-time code is consumed even if local session cleanup fails.
@@ -197,7 +204,7 @@ export function createEmailLogin(
     submitEmail: () => fireAndForget(send(), 'email-login'),
     verify: (value?: string) => fireAndForget(verify(value), 'email-login'),
     resend: async () => {
-      setVerifyError();
+      setVerifyFailure();
       // A failed resend may be retried at once; a sent one restarts the wait.
       if (!(await send())) setResendIn(0);
     },
@@ -205,7 +212,7 @@ export function createEmailLogin(
       resetAttempt();
       if (step() === 'verify') {
         setCode('');
-        setVerifyError();
+        setVerifyFailure();
         setStep('email');
       } else {
         setSendError();

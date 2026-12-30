@@ -1,9 +1,15 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import { createSignal } from 'solid-js';
-import { match } from 'ts-pattern';
+
 import type { SignupProvider, SignupStep } from '../core/signup-draft';
 import { readSignupDraft, saveSignupDraft } from './flow-storage';
 
 type OAuthSignupProvider = Exclude<SignupProvider, 'email_code'>;
+
+const OPEN_FAILED = {
+  google: 'signup.openGoogleFailed',
+  microsoft: 'signup.openMicrosoftFailed',
+} as const satisfies Record<OAuthSignupProvider, TranslationKey>;
 
 /**
  * The signed-out slides. Only the step and accent cross the Google or
@@ -21,7 +27,11 @@ export function createSignupJourney(options: { showingEmail: boolean }) {
   );
   const [accent, setAccent] = createSignal(draft?.accent);
   const [connecting, setConnecting] = createSignal<OAuthSignupProvider>();
-  const [error, setError] = createSignal<string>();
+  const [failed, setFailed] = createSignal<OAuthSignupProvider>();
+  const error = () => {
+    const provider = failed();
+    return provider && t(OPEN_FAILED[provider]);
+  };
 
   /** Show `next`; moving between slides drops any pending sign-up. */
   const commit = (next: SignupStep) => {
@@ -41,15 +51,11 @@ export function createSignupJourney(options: { showingEmail: boolean }) {
       provider,
     });
     setConnecting(provider);
-    setError();
+    setFailed();
     try {
       await startSignup();
     } catch {
-      const name = match(provider)
-        .with('google', () => 'Google')
-        .with('microsoft', () => 'Microsoft')
-        .exhaustive();
-      setError(`Couldn't open ${name}. Please try again.`);
+      setFailed(provider);
     } finally {
       setConnecting();
     }

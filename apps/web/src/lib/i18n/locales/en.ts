@@ -18,6 +18,7 @@ import aiToolRows from './en/ai-tool-rows';
 import aiUsage from './en/ai-usage';
 import appearance from './en/appearance';
 import artifacts from './en/artifacts';
+import auth from './en/auth';
 import bookingPage from './en/booking-page';
 import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
@@ -81,6 +82,8 @@ import settingsLanguage from './en/settings-language';
 import settingsNativeApp from './en/settings-native-app';
 import settingsNav from './en/settings-nav';
 import settingsTasks from './en/settings-tasks';
+import signup from './en/signup';
+import signupTrust from './en/signup-trust';
 import slashMenu from './en/slash-menu';
 import splitMenu from './en/split-menu';
 import subRoutines from './en/sub-routines';
@@ -104,6 +107,9 @@ import viewMenus from './en/view-menus';
  * `./en`; translations in `./<language>.ts` mirror these keys.
  */
 export default {
+  auth,
+  signup,
+  signupTrust,
   agentCreator,
   agentAssignee,
   agentAutoArchive,

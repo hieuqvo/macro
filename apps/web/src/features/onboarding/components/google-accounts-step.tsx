@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import GoogleIcon from '@icon/macro-google.svg';
 import MicrosoftIcon from '@icon/microsoft-color.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
@@ -75,11 +76,11 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
     props.googleConnecting ??
     (!!props.connecting && !props.microsoftConnecting && !props.imapConnecting);
   const googleLabel = () => {
-    if (googleConnecting()) return 'Opening Google…';
-    if (withMicrosoft() || withImap()) return 'Continue with Google';
-    if (personal()) return 'Connect personal email';
-    if (props.workNeedsReconnect) return 'Reconnect work email';
-    return 'Connect work email';
+    if (googleConnecting()) return t('signup.openingGoogle');
+    if (withMicrosoft() || withImap()) return t('signup.continueWithGoogle');
+    if (personal()) return t('signup.connectPersonal');
+    if (props.workNeedsReconnect) return t('signup.reconnectWork');
+    return t('signup.connectWork');
   };
   return (
     <div
@@ -89,50 +90,31 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
       <header class="flex w-full flex-col items-center">
         <h1
           tabindex="-1"
-          class="font-[Roboto_Slab_Variable] text-[clamp(22px,6.6vw,30px)] font-[315] leading-[1.2] tracking-[-.025em] [text-wrap:balance] sm:text-[36px]"
+          class="font-[Roboto_Slab_Variable] text-[clamp(22px,6.6vw,30px)] font-[315] leading-[1.2] tracking-[-.025em] whitespace-pre-line [text-wrap:balance] sm:text-[36px]"
         >
-          {withImap() ? (
-            'Connect your work email.'
-          ) : withMicrosoft() ? (
-            <>
-              Continue with your work <br />
-              email and calendar.
-            </>
-          ) : (
-            <>
-              {personal() ? 'Add your personal' : 'Connect your work'} <br />
-              Google email and calendar.
-            </>
-          )}
+          {withImap()
+            ? t('signup.imapTitle')
+            : withMicrosoft()
+              ? t('signup.accountTitle')
+              : personal()
+                ? t('signup.personalTitle')
+                : t('signup.workTitle')}
         </h1>
         <p class="mt-7 max-w-[440px] font-[Inter_Variable] text-sm font-normal leading-6 text-ink-muted max-[359px]:text-[13px] sm:text-[15px] [text-wrap:balance]">
-          <Switch
-            fallback={
-              'Connect through Google to read, send, and organize email and manage your calendars in Macro. Agents ask for your approval before sending email. Your password stays with Google, and you can disconnect anytime.'
-            }
-          >
-            <Match when={withImap()}>
-              Read and reply to messages in Macro by connecting your sign-in
-              address over IMAP. You can disconnect anytime.
-            </Match>
+          <Switch fallback={t('signup.googleBody')}>
+            <Match when={withImap()}>{t('signup.imapBody')}</Match>
             <Match when={withMicrosoft()}>
               {/* Fixed breaks: line 2 is 60–80% of line 1, and line 1 is no
                   wider than the heading's last line. Phones only fit the
                   short version. */}
-              <span class="sm:hidden">
-                Sync your inbox and calendar.
-                <br /> Disconnect anytime.
+              <span class="whitespace-pre-line sm:hidden">
+                {t('signup.accountBodyShort')}
               </span>
-              <span class="hidden sm:inline">
-                Sync your inbox and calendar securely.
-                <br /> You can disconnect anytime.
+              <span class="hidden whitespace-pre-line sm:inline">
+                {t('signup.accountBody')}
               </span>
             </Match>
-            <Match when={personal()}>
-              Add a personal account for email and calendar in Macro. This is
-              optional; your Macro sign-in stays the same. Agents ask for
-              approval before sending email, and you can disconnect anytime.
-            </Match>
+            <Match when={personal()}>{t('signup.personalBody')}</Match>
           </Switch>
         </p>
       </header>
@@ -146,7 +128,7 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
               onClick={props.onRetry}
               class="rounded-sm text-ink underline underline-offset-4"
             >
-              Try again
+              {t('signup.tryAgain')}
             </button>
           </Show>
         </p>
@@ -202,7 +184,9 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
                   <Spinner decorative />
                 </Show>
                 <span class="min-w-0 truncate">
-                  Connect {props.imapAddress}
+                  {t('signup.connectAddress', {
+                    address: props.imapAddress ?? '',
+                  })}
                 </span>
               </button>
               <SecondaryProviderButton
@@ -233,11 +217,15 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
             class="flex max-w-full items-center gap-2 text-sm leading-6 text-ink-muted [overflow-wrap:anywhere]"
           >
             <CheckIcon class="size-4 shrink-0 text-ink" />
-            {personal() ? props.personalEmail : 'Work email connected'}
+            {personal() ? props.personalEmail : t('signup.workConnected')}
           </p>
           <Show when={props.onContinue}>
             <ContinueButton
-              label={personal() ? 'Choose integrations' : 'Continue'}
+              label={
+                personal()
+                  ? t('signup.chooseIntegrations')
+                  : t('signup.continue')
+              }
               disabled={blocked()}
               onClick={() => props.onContinue?.()}
             />
@@ -260,8 +248,8 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
               <Spinner decorative />
             </Show>
             {props.microsoftConnecting
-              ? 'Opening Microsoft…'
-              : 'Continue with Microsoft'}
+              ? t('signup.openingMicrosoft')
+              : t('signup.continueWithMicrosoft')}
           </SecondaryProviderButton>
         </Show>
         <Show when={withImap() && props.onChooseAccount}>
@@ -269,7 +257,7 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
             disabled={blocked()}
             onClick={() => props.onChooseAccount?.()}
           >
-            Use a different account
+            {t('signup.useDifferentAccount')}
           </SecondaryProviderButton>
         </Show>
         <Show when={!connected() && props.onSkip}>
@@ -279,7 +267,7 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
             onClick={props.onSkip}
             class="rounded-lg px-4 py-2 text-sm text-ink-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-ink disabled:opacity-40"
           >
-            Skip for now
+            {t('signup.skip')}
           </button>
         </Show>
       </div>
@@ -291,24 +279,22 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
       </Show>
 
       <section
-        aria-label="Privacy assurances"
+        aria-label={t('signup.privacyAssurances')}
         class="mt-9 grid w-full grid-cols-1 gap-6 border-t border-edge-muted pt-6 min-[360px]:grid-cols-3 min-[360px]:gap-3 sm:gap-6"
       >
         <div data-privacy-item class="flex min-w-0 flex-col items-center">
           <LockIcon class="size-5 text-ink-muted" aria-hidden="true" />
           <h2 class="mt-3 text-xs font-medium leading-5 text-ink">
-            Zero retention
+            {t('signup.zeroRetention')}
           </h2>
-          <p class="mt-1 text-[11px] leading-[1.6] text-ink-extra-muted sm:text-xs">
-            Agreements with
-            <br />
-            OpenAI &amp; Anthropic
+          <p class="mt-1 text-[11px] leading-[1.6] text-ink-extra-muted whitespace-pre-line sm:text-xs">
+            {t('signup.zeroRetentionBody')}
           </p>
         </div>
         <div data-privacy-item class="flex min-w-0 flex-col items-center">
           <ShieldIcon class="size-5 text-ink-muted" aria-hidden="true" />
           <h2 class="mt-3 text-xs font-medium leading-5 text-ink">
-            Audited security
+            {t('signup.auditedSecurity')}
           </h2>
           <p class="mt-1 text-[11px] leading-[1.6] text-ink-extra-muted sm:text-xs">
             SOC 2 · ISO 27001
@@ -319,12 +305,10 @@ export function GoogleAccountsStep(props: GoogleAccountsStepProps) {
         <div data-privacy-item class="flex min-w-0 flex-col items-center">
           <HandIcon class="size-5 text-ink-muted" aria-hidden="true" />
           <h2 class="mt-3 text-xs font-medium leading-5 text-ink">
-            Never sold
+            {t('signup.neverSold')}
           </h2>
-          <p class="mt-1 text-[11px] leading-[1.6] text-ink-extra-muted sm:text-xs">
-            No generalized
-            <br />
-            AI model training.
+          <p class="mt-1 text-[11px] leading-[1.6] text-ink-extra-muted whitespace-pre-line sm:text-xs">
+            {t('signup.neverSoldBody')}
           </p>
         </div>
       </section>

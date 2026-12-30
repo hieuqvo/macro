@@ -2,6 +2,7 @@ import {
   appendMetaClickIds,
   metaClickHeaders,
 } from '@app/lib/analytics/metaClickIds';
+import { t } from '@app/lib/i18n';
 import { SERVER_HOSTS } from '@core/constant/servers';
 import { platformFetch } from '@core/util/platformFetch';
 import { authServiceClient } from '@service-auth/client';
@@ -41,8 +42,7 @@ export async function sendEmailCode(input: {
     return tokens.isErr()
       ? {
           t: 'failed',
-          message:
-            'Failed to login. Check your email and password then try again.',
+          message: t('auth.passwordLoginFailed'),
         }
       : { t: 'signed-in' };
   }
@@ -64,7 +64,7 @@ export async function sendEmailCode(input: {
       }),
     }
   ).catch(() => undefined);
-  if (!response) return { t: 'failed', message: 'Unable to reach Macro.' };
+  if (!response) return { t: 'failed', message: t('auth.unreachable') };
   if (!response.ok) return { t: 'failed', message: await response.text() };
 
   // 202: the address must sign in through its organization's identity provider.
@@ -79,7 +79,7 @@ export async function sendEmailCode(input: {
     )
       return {
         t: 'failed',
-        message: 'Unable to start SSO login for this email.',
+        message: t('auth.ssoStartFailed'),
       };
     const sso = new URL(`${SERVER_HOSTS['auth-service']}/login/sso`);
     sso.searchParams.set('idp_id', body.idp_id);
