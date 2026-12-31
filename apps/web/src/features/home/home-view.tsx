@@ -3,6 +3,7 @@ import { SidebarCreateHeader } from '@app/components/view-shell/SidebarCreateBut
 import { useInlinePreviewLayout } from '@app/components/view-shell/use-inline-preview-layout';
 import { calendarSearch } from '@app/features/calendar-view/calendar-url';
 import { ViewTour } from '@app/features/tours/ViewTour';
+import { t } from '@app/lib/i18n';
 import { createSearchParams, SplitRouter } from '@app/lib/split-router';
 import { TraceFlow } from '@app/observability/flow';
 import { homeCalendarRoute } from '@app/routes/routes';
@@ -16,7 +17,7 @@ import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { lazyNamed } from '@core/util/lazyNamed';
 import { ListEntityMetadataQueryProvider } from '@entity';
 import { Skeleton } from '@ui';
-import { onMount, Show, Suspense } from 'solid-js';
+import { createEffect, Show, Suspense } from 'solid-js';
 import { HomeChatStart } from './components/HomeChatStart';
 import { HomeList } from './components/HomeList';
 import { HomeListLayout } from './components/HomeListLayout';
@@ -122,8 +123,10 @@ function HomeViewRoot() {
   };
 
   // The touch nav item calls this "Notifications".
-  onMount(() =>
-    panel.handle.setDisplayName(isTouchDevice() ? 'Notifications' : 'Home')
+  createEffect(() =>
+    panel.handle.setDisplayName(
+      isTouchDevice() ? t('nav.notifications') : t('nav.home')
+    )
   );
 
   return (
@@ -148,7 +151,7 @@ function HomeViewRoot() {
                   fallback={() => (
                     <Show when={isTouchDevice()} fallback={<HomeChatStart />}>
                       <div class="flex min-h-0 flex-1 items-center justify-center px-6 text-center text-ink-muted">
-                        Select a notification to open it here.
+                        {t('home.selectNotification')}
                       </div>
                     </Show>
                   )}
@@ -165,7 +168,7 @@ function HomeViewRoot() {
 function HomeTabsSkeleton() {
   return (
     <Skeleton.Root
-      label="Loading Home tabs"
+      label={t('home.loadingTabs')}
       class="flex h-10 min-w-0 flex-1 items-center gap-2"
     >
       <Skeleton.Box radius="full" class="h-8 w-16" />
@@ -181,8 +184,8 @@ function HomeListPaneSkeleton() {
     <div class="flex size-full min-h-0 flex-col">
       <Show when={!isTouchDevice()}>
         <SidebarCreateHeader
-          title="Home"
-          label="New chat"
+          title={t('nav.home')}
+          label={t('home.newChat')}
           onCreate={() => {}}
         />
       </Show>
@@ -194,7 +197,7 @@ function HomeListPaneSkeleton() {
 }
 
 function HomePreviewSkeleton() {
-  return <Skeleton.DocPage label="Loading preview" />;
+  return <Skeleton.DocPage label={t('home.loadingPreview')} />;
 }
 
 /**
@@ -251,7 +254,7 @@ export function HomeCalendarRouteView() {
     <Suspense
       fallback={
         <Skeleton.CalendarGrid
-          label="Loading calendar"
+          label={t('home.loadingCalendar')}
           dayCount={isTouchDevice() ? 1 : 7}
         />
       }

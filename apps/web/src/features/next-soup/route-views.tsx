@@ -3,6 +3,7 @@ import { MobileSearchResults } from '@app/features/command/mobile/MobileSearchRe
 import type { SearchOperatorBinding } from '@app/features/next-soup/core/search-operators';
 import { ViewTour } from '@app/features/tours/ViewTour';
 import { usePosthog } from '@app/lib/analytics/posthog';
+import { t } from '@app/lib/i18n';
 import { useSplitPanelOrThrow } from '@components/app/split-layout/layoutUtils';
 import {
   RedirectSplit,
@@ -27,7 +28,7 @@ function TrackedRecentView() {
   const preset = getViewPreset('recent');
   return (
     <SoupView
-      viewName="Recent"
+      viewName={t('nav.recent')}
       initialFilters={preset?.filters}
       initialClientFilters={preset?.clientFilters}
       initialClientSort={['touched_at']}
@@ -47,7 +48,9 @@ export const RecentRouteView = withAuth(() => {
           when={posthog.flagsLoaded()}
           fallback={
             <div class="flex size-full min-h-0 flex-col pt-12">
-              <SoupListSkeleton label="Loading Recent" />
+              <SoupListSkeleton
+                label={t('searchView.loadingView', { view: t('nav.recent') })}
+              />
             </div>
           }
         >
@@ -76,7 +79,7 @@ export const FoldersRouteView = withAuth(() => {
   });
   return (
     <SoupView
-      viewName="Folders"
+      viewName={t('viewMenus.folders')}
       initialFilters={preset?.filters}
       initialClientFilters={preset?.clientFilters}
       initialGroupBy={preset?.groupBy}
@@ -107,7 +110,7 @@ export const SearchRouteView = withAuth(() => {
       when={isTouchDevice()}
       fallback={
         <SoupView
-          viewName="Search"
+          viewName={t('nav.search')}
           initialFilters={params().initialFilters ?? preset?.filters}
           initialClientFilters={
             params().initialClientFilters ?? preset?.clientFilters

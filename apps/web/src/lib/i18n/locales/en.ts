@@ -49,8 +49,10 @@ import emailViews from './en/email-views';
 import entityActions from './en/entity-actions';
 import entityIcons from './en/entity-icons';
 import githubConnect from './en/github-connect';
+import home from './en/home';
 import imap from './en/imap';
 import importJobs from './en/import-jobs';
+import listEmpty from './en/list-empty';
 import localRuntime from './en/local-runtime';
 import markdownEditor from './en/markdown-editor';
 import markdownImage from './en/markdown-image';
@@ -73,6 +75,7 @@ import runtimeSharing from './en/runtime-sharing';
 import savedViews from './en/saved-views';
 import searchOperators from './en/search-operators';
 import searchResults from './en/search-results';
+import searchView from './en/search-view';
 import settingsAgents from './en/settings-agents';
 import settingsBilling from './en/settings-billing';
 import settingsDownloads from './en/settings-downloads';
@@ -100,6 +103,7 @@ import teamMembers from './en/team-members';
 import teammatePeople from './en/teammate-people';
 import teammateSidebar from './en/teammate-sidebar';
 import timeTracking from './en/time-tracking';
+import tours from './en/tours';
 import tutorials from './en/tutorials';
 import video from './en/video';
 import viewMenus from './en/view-menus';
@@ -112,6 +116,10 @@ export default {
   auth,
   signup,
   signupTrust,
+  home,
+  listEmpty,
+  searchView,
+  tours,
   setup,
   setupPlan,
   agentCreator,

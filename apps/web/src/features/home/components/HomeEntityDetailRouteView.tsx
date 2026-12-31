@@ -15,6 +15,7 @@ import type { EntityAppearance } from '@app/features/entity-appearance/core/appe
 import { EntityAppearanceTrigger } from '@app/features/entity-appearance/entity-appearance';
 import { useDocumentAppearance } from '@app/features/entity-appearance/queries/document-appearance';
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { createSearchParams, useParams } from '@app/lib/split-router';
 import { URL_PARAMS as CHANNEL_URL_PARAMS } from '@block-channel/constants';
 import { useMarkdownName } from '@block-md/component/MarkdownNameProvider';
@@ -369,7 +370,7 @@ function HomeEntityDetailBody(props: {
           <Show when={props.target.type !== 'channel'}>
             <ViewShell.TopBar class="touch:flex">
               <ViewShell.TopBarTitle>
-                <ViewBreadcrumbs.Outlet aria-label="Home location" />
+                <ViewBreadcrumbs.Outlet aria-label={t('home.location')} />
               </ViewShell.TopBarTitle>
               <ViewShell.TopBarActions>
                 <SidePanel.HeaderActionsOutlet />
@@ -477,7 +478,9 @@ function HomeEntityDetailBody(props: {
                       <ChannelDetailTopBar
                         channelId={current().channelId}
                         leading={
-                          <ViewBreadcrumbs.Outlet aria-label="Channel location" />
+                          <ViewBreadcrumbs.Outlet
+                            aria-label={t('home.channelLocation')}
+                          />
                         }
                       />
                     )}
@@ -509,7 +512,7 @@ function HomeDirectDetail(props: {
       <ViewBreadcrumbs.Item value="home" metadata={null} order={0}>
         {(item) => (
           <ViewBreadcrumbs.ReturnButton onClick={item.onSelect}>
-            Home
+            {t('nav.home')}
           </ViewBreadcrumbs.ReturnButton>
         )}
       </ViewBreadcrumbs.Item>

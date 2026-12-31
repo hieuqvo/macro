@@ -487,9 +487,9 @@ export function NewChatPage(props: {
     selected()?.kind === 'coder' &&
     (selected()?.harness === 'cursor' || localRuntime());
   const blocked = () => {
-    if (choosingMode()) return 'Choosing Chat or Code…';
+    if (choosingMode()) return t('agentsView.sendChoosingMode');
     const agent = selected();
-    if (!agent) return 'Choose an agent to start';
+    if (!agent) return t('agentsView.sendChooseAgent');
     if (agent.unavailableReason) return agent.unavailableReason;
     // A channel resolves against the live catalog; sending before it loads
     // would silently run the server default instead.
@@ -510,8 +510,8 @@ export function NewChatPage(props: {
       return t('agentControls.loadingTiers');
     }
     if (canSelectRepository() && repoUrl()) {
-      if (reachable.loading()) return 'Loading repositories';
-      if (reachable.error()) return 'Retry loading repositories before sending';
+      if (reachable.loading()) return t('agentsView.sendLoadingRepositories');
+      if (reachable.error()) return t('agentsView.sendRetryRepositories');
     }
     return undefined;
   };
@@ -1202,8 +1202,8 @@ export function NewChatPage(props: {
                 {(currentMode) => (
                   <span class="greeting-text">
                     {currentMode === 'code'
-                      ? 'What should we build?'
-                      : 'What should we work on?'}
+                      ? t('agentsView.greetingCode')
+                      : t('agentsView.greetingChat')}
                   </span>
                 )}
               </Show>

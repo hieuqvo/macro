@@ -126,7 +126,7 @@ it.each([
       },
     ]);
     render(() => (
-      <div aria-label="Search filters">
+      <div data-search-filters>
         <For each={facets()}>
           {(facet) => <SearchFacetChip facet={facet} />}
         </For>
@@ -165,7 +165,7 @@ it('after clearing Type from the keyboard, which rebuilds the row, focus is on T
   const [facets, setFacets] = createSignal<SearchFacetVM[]>([]);
   setFacets([type(false, () => setFacets([type(true, vi.fn()), tags()]))]);
   render(() => (
-    <div aria-label="Search filters">
+    <div data-search-filters>
       <For each={facets()}>{(facet) => <SearchFacetChip facet={facet} />}</For>
     </div>
   ));
@@ -198,7 +198,7 @@ it('after picking a type from the keyboard, which rebuilds the row, focus is on 
     }) satisfies SearchFacetVM;
   const [facets, setFacets] = createSignal<SearchFacetVM[]>([type('all')]);
   render(() => (
-    <div aria-label="Search filters">
+    <div data-search-filters>
       <For each={facets()}>{(facet) => <SearchFacetChip facet={facet} />}</For>
     </div>
   ));

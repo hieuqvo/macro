@@ -1,4 +1,5 @@
 import type { TagFilterMode } from '@app/features/next-soup/filters/filter-store/types';
+import { t } from '@app/lib/i18n';
 import { useSplitPanel } from '@components/app/split-layout/layoutUtils';
 import XIcon from '@icon/system/regular/x.svg';
 import { Combobox, useComboboxContext } from '@kobalte/core/combobox';
@@ -70,7 +71,7 @@ const focusChipValue = (row: Element | null | undefined, label: string) =>
   );
 
 const filterRowOf = (element: Element | null | undefined) =>
-  element?.closest('[aria-label="Search filters"]');
+  element?.closest('[data-search-filters]');
 
 const SingleValueSegment = (props: {
   facet: Extract<SearchFacetVM, { kind: 'single' }>;
@@ -131,8 +132,18 @@ const SingleValueSegment = (props: {
 };
 
 const MODE_OPTIONS: { id: TagFilterMode; label: string }[] = [
-  { id: 'any', label: 'any of' },
-  { id: 'all', label: 'all of' },
+  {
+    id: 'any',
+    get label() {
+      return t('searchView.anyOf');
+    },
+  },
+  {
+    id: 'all',
+    get label() {
+      return t('searchView.allOf');
+    },
+  },
 ];
 
 const ModeSegment = (props: { mode: FacetModeVM }) => (
@@ -192,7 +203,7 @@ const MultiValueTrigger = (props: {
       variant="ghost"
       class={CHIP_BUTTON_FOCUS}
       size="xs"
-      aria-label={`Change ${props.label} filter`}
+      aria-label={t('searchView.changeFilter', { label: props.label })}
       tabIndex={0}
       data-owns-enter
       data-chip-value
@@ -325,7 +336,7 @@ export const SearchFacetChip = (props: SearchFacetChipProps) => (
         <ButtonGroup.Button
           variant="ghost"
           class={CHIP_BUTTON_FOCUS}
-          aria-label={`Clear ${props.facet.label} filter`}
+          aria-label={t('searchView.clearFilter', { label: props.facet.label })}
           data-owns-enter
           size="icon-xs"
           onClick={(e) => {

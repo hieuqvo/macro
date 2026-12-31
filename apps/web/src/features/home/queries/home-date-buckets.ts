@@ -1,4 +1,6 @@
 import { dateBucket } from '@app/features/soup/collection/date-buckets';
+import { t } from '@app/lib/i18n';
+import { match } from 'ts-pattern';
 
 /** Section order is independent of which source/page supplied the first row. */
 const HOME_DATE_BUCKETS = [
@@ -14,6 +16,26 @@ const HOME_DATE_BUCKETS = [
   { key: 'last-month', label: 'Last month' },
   { key: 'older', label: 'Older' },
 ] as const;
+
+/** A date section's heading in the interface language. */
+export const homeDateBucketLabel = (bucket: { key: string; label: string }) =>
+  match(bucket.key)
+    .with('last-few-minutes', () => t('notificationsInbox.dateLastFewMinutes'))
+    .with('last-hour', () => t('notificationsInbox.dateLastHour'))
+    .with('this-evening', () => t('notificationsInbox.dateThisEvening'))
+    .with('this-afternoon', () => t('notificationsInbox.dateThisAfternoon'))
+    .with('this-morning', () => t('notificationsInbox.dateThisMorning'))
+    .with('earlier-today', () => t('notificationsInbox.dateEarlierToday'))
+    .with('today', () => t('common.today'))
+    .with('yesterday', () => t('notificationsInbox.dateYesterday'))
+    .with('last-7-days', () => t('notificationsInbox.dateLast7Days'))
+    .with('earlier-this-month', () =>
+      t('notificationsInbox.dateEarlierThisMonth')
+    )
+    .with('last-month', () => t('notificationsInbox.dateLastMonth'))
+    .with('older', () => t('notificationsInbox.dateOlder'))
+    // A section added later keeps its own name until it's translated here.
+    .otherwise(() => bucket.label);
 
 export function homeTimestamp(value: unknown): number | undefined {
   const timestamp =

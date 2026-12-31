@@ -124,4 +124,14 @@ export default {
   branchesFailed: "Couldn't load this repository's branches.",
   noBranches: 'No branches yet. Type a starting branch to use.',
   noBranchesMatch: 'No branches match “{{query}}”.',
+  // The new conversation page, also Home's start screen
+  greetingChat: 'What should we work on?',
+  greetingCode: 'What should we build?',
+  modeAuto: 'Auto',
+  modeChat: 'Chat',
+  modeCode: 'Code',
+  sendChoosingMode: 'Choosing Chat or Code…',
+  sendChooseAgent: 'Choose an agent to start',
+  sendLoadingRepositories: 'Loading repositories',
+  sendRetryRepositories: 'Retry loading repositories before sending',
 };

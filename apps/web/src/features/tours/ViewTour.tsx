@@ -1,5 +1,6 @@
 import { VIEW_SHELL_TOUR } from '@app/components/view-shell/tour';
 import { useFeatureFlag } from '@app/lib/analytics/posthog';
+import { t } from '@app/lib/i18n';
 import { enableInAppTours } from '@core/constant/featureFlags';
 import { useSettingsState } from '@core/constant/SettingsState';
 import { useUserId } from '@core/context/user';
@@ -131,11 +132,12 @@ function ViewTourHint(props: { tour: ViewTourDefinition }) {
         <Tour.Progress />
       </div>
       <p class="mt-1.5 text-sm leading-5">
-        {tour.current().entryLabel ?? `Continue with ${props.tour.title}`}
+        {tour.current().entryLabel ??
+          t('tours.continueWith', { title: props.tour.title })}
       </p>
       <div class="mt-3">
-        <Tour.Next variant="outline" size="md" doneLabel="Done">
-          Skip
+        <Tour.Next variant="outline" size="md" doneLabel={t('tours.done')}>
+          {t('tours.skip')}
         </Tour.Next>
       </div>
     </>
@@ -176,10 +178,10 @@ function ViewTourCard(props: ViewTourProps) {
       </div>
       <div class="mt-5 flex items-center justify-end gap-2">
         <Tour.Close variant="ghost" size="md">
-          Dismiss
+          {t('tours.dismiss')}
         </Tour.Close>
-        <Tour.Next variant="primary" size="md" doneLabel="Got it">
-          Next
+        <Tour.Next variant="primary" size="md" doneLabel={t('tours.gotIt')}>
+          {t('tours.next')}
         </Tour.Next>
       </div>
       <Show when={props.tour.video} keyed>

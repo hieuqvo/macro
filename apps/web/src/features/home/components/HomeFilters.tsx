@@ -4,6 +4,7 @@ import {
   MobileFilterDrawer,
   useViewControlHotkeys,
 } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import { useSplitPanelOrThrow } from '@components/app/split-layout/layoutUtils';
 import { EntityIcon } from '@core/component/EntityIcon';
 import FilterIcon from '@icon/system/regular/funnel-simple.svg';
@@ -118,14 +119,7 @@ const FILTER_ICONS = new Map<string, () => JSX.Element>([
   ],
 ]);
 
-const FILTER_GROUPS = HOME_TYPE_FILTER_GROUPS.map((group) => ({
-  ...group,
-  options: group.options.map((option) => ({
-    ...option,
-    icon: FILTER_ICONS.get(option.id),
-  })),
-}));
-const TYPE_IDS = FILTER_GROUPS.flatMap((group) =>
+const TYPE_IDS = HOME_TYPE_FILTER_GROUPS.flatMap((group) =>
   group.id === 'type' ? group.options.map((option) => option.id) : []
 );
 
@@ -183,30 +177,40 @@ function useHomeFilters() {
   };
 }
 
-const HOME_FILTER_GROUPS: ListFilterGroup<string, string>[] = [
+/** Built where it renders, so its labels follow the interface language. */
+const homeFilterGroups = (): ListFilterGroup<string, string>[] => [
   {
     id: 'read',
-    label: 'Status',
+    label: t('viewMenus.status'),
     selectionMode: 'single',
     defaultOptionId: 'all',
     options: [
-      { id: 'unread', label: 'Unread' },
-      { id: 'read', label: 'Read' },
-      { id: 'all', label: 'All' },
+      { id: 'unread', label: t('viewMenus.unread') },
+      { id: 'read', label: t('viewMenus.read') },
+      { id: 'all', label: t('viewMenus.all') },
     ],
   },
-  ...FILTER_GROUPS.map((group) => ({ ...group, label: 'Type' })),
+  ...HOME_TYPE_FILTER_GROUPS.map((group) => ({
+    id: group.id,
+    label: group.label,
+    options: group.options.map((option) => ({
+      id: option.id,
+      label: option.label,
+      icon: FILTER_ICONS.get(option.id),
+    })),
+  })),
 ];
 
 export function HomeFilterDropdown() {
   const filters = useHomeFilters();
+  const groups = createMemo(homeFilterGroups);
   const panel = useSplitPanelOrThrow();
   const [open, setOpen] = createSignal(false);
   useViewControlHotkeys({
     scopeId: panel.splitHotkeyScope,
     enabled: panel.isPanelActive,
     filter: {
-      description: 'Filter Home',
+      description: () => t('home.filterLabel'),
       run: () => {
         setOpen(true);
       },
@@ -215,11 +219,11 @@ export function HomeFilterDropdown() {
 
   return (
     <ListFilterDropdown
-      label="Filter Home"
+      label={t('home.filterLabel')}
       customTrigger={
         <Dropdown.Trigger
-          aria-label="Filter Home"
-          tooltip="Filter Home"
+          aria-label={t('home.filterLabel')}
+          tooltip={t('home.filterLabel')}
           ref={tourTarget(HOME_TOUR.filter)}
           variant="ghost"
           size={filters.activeCount() ? 'xs' : 'icon-xs'}
@@ -228,7 +232,7 @@ export function HomeFilterDropdown() {
           <CountBadge count={filters.activeCount()} />
         </Dropdown.Trigger>
       }
-      groups={HOME_FILTER_GROUPS}
+      groups={groups()}
       open={open()}
       onOpenChange={setOpen}
       isSelected={filters.isSelected}
@@ -236,24 +240,25 @@ export function HomeFilterDropdown() {
       isGroupActive={filters.isGroupActive}
       onSelectionChange={filters.setSelected}
       onClear={filters.clear}
-      clearLabel="Reset filters"
+      clearLabel={t('home.resetFilters')}
     />
   );
 }
 
 export function HomeFilterDrawer() {
   const filters = useHomeFilters();
+  const groups = createMemo(homeFilterGroups);
 
   return (
     <MobileFilterDrawer
-      triggerLabel="Filter Home"
-      label="Home filters"
+      triggerLabel={t('home.filterLabel')}
+      label={t('home.filtersTitle')}
       activeCount={filters.activeCount()}
       onClear={filters.clear}
     >
       <Accordion multiple collapsible defaultValue={['read', 'type']}>
         <div class="flex flex-col">
-          <For each={HOME_FILTER_GROUPS}>
+          <For each={groups()}>
             {(group) => {
               const activeCount = createMemo(
                 () =>

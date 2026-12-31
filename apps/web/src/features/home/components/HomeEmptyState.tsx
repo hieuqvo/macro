@@ -1,4 +1,5 @@
 import { DOCS_BASE } from '@app/constants/docs-links';
+import { t } from '@app/lib/i18n';
 import { type useAddInboxFlow, useEmailLinksStatus } from '@core/email-link';
 import { fireAndForget } from '@core/util/fireAndForget';
 import EmptyStateInboxTrayGraphic from '@design/empty-state-inbox-tray.svg';
@@ -24,8 +25,8 @@ export function HomeEmptyState(props: {
           <EmptyStatePanel
             centered
             graphic={EmptyStateNoSearchMatchGraphic}
-            title={`No results for "${search()}"`}
-            description="Search across messages, documents, tasks, and more. Try a different query or broaden your filters."
+            title={t('searchResults.noResultsFor', { query: search() })}
+            description={t('searchResults.noResultsHint')}
             documentationUrl={`${DOCS_BASE}/product/search`}
           />
         )}
@@ -35,8 +36,8 @@ export function HomeEmptyState(props: {
         <EmptyStatePanel
           centered
           graphic={EmptyStateNoFilterMatchGraphic}
-          title="No items matching the filters"
-          description="Try adjusting or clearing your filters to see more results."
+          title={t('listEmpty.filteredTitle')}
+          description={t('listEmpty.filteredDescription')}
         >
           <FilteredHiddenBanner
             hasHiddenItems={false}
@@ -48,10 +49,10 @@ export function HomeEmptyState(props: {
       <Match when={!emailActive()}>
         <EmptyStatePanel
           graphic={EmptyStateInboxTrayGraphic}
-          title="Welcome home"
-          description="Your recent work and notifications will appear here. Connect email to include your inbox, too."
+          title={t('home.emptyWelcomeTitle')}
+          description={t('home.emptyWelcomeDescription')}
           primaryAction={{
-            label: 'Connect email',
+            label: t('listEmpty.connectEmail'),
             onClick: () => fireAndForget(props.onConnect(), 'add-inbox'),
           }}
           documentationUrl={`${DOCS_BASE}/product/home`}
@@ -61,15 +62,9 @@ export function HomeEmptyState(props: {
       <Match when={state.tab === 'noise'}>
         <EmptyStatePanel
           graphic={EmptyStateInboxTrayGraphic}
-          title="No noise"
-          description={
-            <>
-              Low-priority items like newsletters and notifications collect
-              here.
-              <br />
-              Nothing to clear right now.
-            </>
-          }
+          title={t('listEmpty.noNoiseTitle')}
+          descriptionClass="whitespace-pre-line"
+          description={t('listEmpty.noNoiseDescription')}
           documentationUrl={`${DOCS_BASE}/product/home`}
         />
       </Match>
@@ -77,8 +72,8 @@ export function HomeEmptyState(props: {
       <Match when={true}>
         <EmptyStatePanel
           graphic={EmptyStateInboxTrayGraphic}
-          title="No activity yet"
-          description="Your recent documents, sent emails, AI chats, and notifications will appear here."
+          title={t('home.emptyActivityTitle')}
+          description={t('home.emptyActivityDescription')}
           documentationUrl={`${DOCS_BASE}/product/home`}
         />
       </Match>

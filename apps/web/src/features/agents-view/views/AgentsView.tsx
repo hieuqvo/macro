@@ -896,7 +896,7 @@ function AgentsWorkspace(props: AgentsViewProps) {
                                   value={() => (
                                     <div class="px-4 py-16 text-center">
                                       <ComposerGreeting>
-                                        What should we work on?
+                                        {t('agentsView.greetingChat')}
                                       </ComposerGreeting>
                                     </div>
                                   )}

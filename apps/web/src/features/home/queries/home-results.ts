@@ -9,6 +9,7 @@ import type { DateValue } from '@core/util/date';
 import type { EntityData } from '@entity';
 import {
   homeDateBucket,
+  homeDateBucketLabel,
   homeDateBucketRank,
   homeTimestamp,
 } from './home-date-buckets';
@@ -46,7 +47,7 @@ export function groupHomeEntitiesByTabDate<T extends EntityData>(
   return groupSoupEntities(entities, {
     getGroupId: (entity) => dateBucket(getTimestamp(entity), now).key,
     getGroupLabel: (_groupId, firstEntity) =>
-      dateBucket(getTimestamp(firstEntity), now).label,
+      homeDateBucketLabel(dateBucket(getTimestamp(firstEntity), now)),
   });
 }
 
@@ -119,7 +120,7 @@ export function groupHomeEntitiesByDate<T extends EntityData>(
   return groupSoupEntities([...entities].sort(compareHomeEntities), {
     getGroupId: (entity) => homeDateBucket(entity.sortTs, now).key,
     getGroupLabel: (_groupId, firstEntity) =>
-      homeDateBucket(firstEntity.sortTs, now).label,
+      homeDateBucketLabel(homeDateBucket(firstEntity.sortTs, now)),
     compareGroups: (a, b) =>
       homeDateBucketRank(a.id) - homeDateBucketRank(b.id),
   });

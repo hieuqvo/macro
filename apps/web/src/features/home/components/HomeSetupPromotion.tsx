@@ -4,6 +4,7 @@ import {
   allOf,
   SidebarPromotion,
 } from '@app/features/sidebar-promotion/sidebar-promotion';
+import { t } from '@app/lib/i18n';
 import { useSettingsState } from '@core/constant/SettingsState';
 import { useUserId } from '@core/context/user';
 import { useCurrentTeamQuery, useIsTeamAdmin } from '@queries/team/teams';
@@ -37,7 +38,7 @@ export function HomeSetupPromotion(props: { class?: string }) {
       headline={COPY.headline}
       pitch={COPY.pitch}
       class={props.class}
-      dismissLabel="Dismiss workspace setup"
+      dismissLabel={t('home.dismissSetup')}
       action={{
         label: COPY.action,
         onClick: () => openSettings('Connected'),
