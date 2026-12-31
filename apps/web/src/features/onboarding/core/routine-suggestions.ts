@@ -1,3 +1,4 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import type {
   GenerationStatus,
   RoutineSuggestion,
@@ -61,8 +62,10 @@ export function suggestionByline(
 
 /** The line under a suggestion's name that says who suggests it. */
 export function bylineText(byline: SuggestionByline): string {
-  if (byline.from === 'macro') return 'Template from Macro';
-  return byline.reason ? `For you · ${byline.reason}` : 'For you';
+  if (byline.from === 'macro') return t('setup.fromMacro');
+  return byline.reason
+    ? t('setup.forYouBecause', { reason: byline.reason })
+    : t('setup.forYou');
 }
 
 /**
@@ -142,22 +145,22 @@ export function suggestionsView(input: {
 }
 
 /** The order groups show in, and what heads each. */
-export const SURFACE_GROUPS: readonly { surface: Surface; label: string }[] = [
-  { surface: 'email', label: 'Email automations' },
-  { surface: 'calendar', label: 'Calendar automations' },
-  { surface: 'tasks', label: 'Task automations' },
-  { surface: 'files', label: 'Document automations' },
-  { surface: 'crm', label: 'CRM automations' },
-  { surface: 'chat', label: 'Chat automations' },
-  { surface: 'calls', label: 'Call automations' },
-  { surface: 'reviews', label: 'Code review automations' },
-  { surface: 'agents', label: 'Workspace automations' },
-];
+export const SURFACE_GROUPS = [
+  { surface: 'email', label: 'setup.groupEmail' },
+  { surface: 'calendar', label: 'setup.groupCalendar' },
+  { surface: 'tasks', label: 'setup.groupTasks' },
+  { surface: 'files', label: 'setup.groupFiles' },
+  { surface: 'crm', label: 'setup.groupCrm' },
+  { surface: 'chat', label: 'setup.groupChat' },
+  { surface: 'calls', label: 'setup.groupCalls' },
+  { surface: 'reviews', label: 'setup.groupReviews' },
+  { surface: 'agents', label: 'setup.groupAgents' },
+] as const satisfies readonly { surface: Surface; label: TranslationKey }[];
 
 /** Rows grouped by the sidebar each belongs to most, in the groups' order. */
 export function groupBySurface<T extends { row: SuggestionRow }>(
   items: readonly T[]
-): { surface: Surface; label: string; items: T[] }[] {
+) {
   return SURFACE_GROUPS.flatMap((group) => {
     const members = items.filter((item) => item.row.surface === group.surface);
     return members.length ? [{ ...group, items: members }] : [];

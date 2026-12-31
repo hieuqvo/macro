@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { LOCAL_ONLY } from '@core/constant/featureFlags';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
@@ -268,7 +269,7 @@ export function OnboardingFlowView(props: {
           )}
         </Show>
       }
-      explainerLabel={showPlanOffer() ? 'See more' : undefined}
+      explainerLabel={showPlanOffer() ? t('setupPlan.seeMore') : undefined}
       explainer={
         showPlanOffer() ? (
           <PlanComparisonView

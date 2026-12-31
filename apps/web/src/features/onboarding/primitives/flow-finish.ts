@@ -3,6 +3,7 @@ import {
   type PaidPlanTier,
   type PlanTier,
 } from '@app/features/paywall/plans';
+import { t } from '@app/lib/i18n';
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
 import { type Accessor, createSignal } from 'solid-js';
 import type {
@@ -77,7 +78,7 @@ export function createFlowFinish(
       .completeOnboarding({ skipped: input.skipped })
       .catch((): CompletionResult => ({ t: 'failed' }));
     if (result.t === 'failed') {
-      context.notifyFailure("Couldn't finish setup — please try again");
+      context.notifyFailure(t('setup.finishFailed'));
       setFinishing(false);
       return;
     }
@@ -118,7 +119,7 @@ export function createFlowFinish(
       context.notifyFailure(
         error instanceof Error
           ? billingMessage(error.message)
-          : "Couldn't start checkout — please try again"
+          : t('setupPlan.checkoutFailed')
       );
       setFinishing(false);
     }

@@ -3,6 +3,7 @@ import {
   type PaidPlanTier,
   PLAN_BY_TIER,
 } from '@app/features/paywall/plans';
+import { t } from '@app/lib/i18n';
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
 import { ActionDialogShell, Button, Dialog, RadioGroup } from '@ui';
 import { createSignal, For, Show } from 'solid-js';
@@ -65,7 +66,10 @@ function BillingCycleDialogBody(props: {
     (planInfo().annualPrice ?? planInfo().price) * 100;
   const annualSavingsCents = () =>
     Math.max(0, (monthlyCents() - annualPerMonthCents()) * 12);
-  const unit = () => (props.perSeat ? 'seat / month' : 'month');
+  const perMonth = (cents: number) =>
+    t(props.perSeat ? 'setupPlan.priceSeatMonth' : 'setupPlan.priceMonth', {
+      price: formatPlanPrice(cents) ?? '—',
+    });
 
   const options = () => {
     const annual = annualPerMonthCents();
@@ -74,17 +78,24 @@ function BillingCycleDialogBody(props: {
     return [
       {
         value: 'year' as const,
-        label: 'Billed annually',
-        price: `${formatPlanPrice(annual) ?? '—'} / ${unit()}`,
-        detail: `${formatPlanPrice(annual * 12) ?? '—'} per ${props.perSeat ? 'seat / year' : 'year'}`,
+        label: t('setupPlan.annually'),
+        price: perMonth(annual),
+        detail: t(
+          props.perSeat ? 'setupPlan.totalSeatYear' : 'setupPlan.totalYear',
+          { price: formatPlanPrice(annual * 12) ?? '—' }
+        ),
         badge:
-          savings > 0 ? `Save ${formatPlanPrice(savings) ?? ''}/yr` : undefined,
+          savings > 0
+            ? t('setupPlan.savePerYear', {
+                price: formatPlanPrice(savings) ?? '',
+              })
+            : undefined,
       },
       {
         value: 'month' as const,
-        label: 'Billed monthly',
-        price: `${formatPlanPrice(monthly) ?? '—'} / ${unit()}`,
-        detail: 'Pay month to month',
+        label: t('setupPlan.monthly'),
+        price: perMonth(monthly),
+        detail: t('setupPlan.payMonthly'),
         badge: undefined,
       },
     ];
@@ -95,16 +106,16 @@ function BillingCycleDialogBody(props: {
       <ActionDialogShell.Body>
         <ActionDialogShell.Header>
           <ActionDialogShell.Title>
-            Choose billing cycle for {planInfo().name}
+            {t('setupPlan.cycleTitle', { plan: planInfo().name })}
           </ActionDialogShell.Title>
           <ActionDialogShell.Description>
-            Select annual or monthly billing before continuing to checkout.
+            {t('setupPlan.cycleBody')}
           </ActionDialogShell.Description>
         </ActionDialogShell.Header>
 
         <RadioGroup
           variant="cards"
-          aria-label="Billing cycle"
+          aria-label={t('setupPlan.cycle')}
           value={interval()}
           onChange={(value) => {
             if (value === 'year' || value === 'month') {
@@ -153,7 +164,7 @@ function BillingCycleDialogBody(props: {
           disabled={props.pending}
           onClick={props.onClose}
         >
-          Cancel
+          {t('setupPlan.cancel')}
         </Button>
         <Button
           size="sm"
@@ -161,7 +172,7 @@ function BillingCycleDialogBody(props: {
           disabled={props.pending}
           onClick={() => props.onConfirm(props.plan, interval())}
         >
-          Continue to checkout
+          {t('setupPlan.continueToCheckout')}
         </Button>
       </ActionDialogShell.Footer>
     </ActionDialogShell>

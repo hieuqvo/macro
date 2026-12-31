@@ -1,6 +1,7 @@
 import { teamInviteLinkUrl } from '@app/features/settings/TeamInviteLinkSection';
 import { confirmJoiningTeam } from '@app/features/team-invitations/confirm-join-team';
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
+import { t } from '@app/lib/i18n';
 import { defaultPage } from '@components/app/sidebar-next/default-page';
 import { toast } from '@core/component/Toast/Toast';
 import { SERVER_HOSTS } from '@core/constant/servers';
@@ -358,11 +359,11 @@ export function createAppOnboardingContext(): OnboardingContext {
         await url;
       } catch (error) {
         if (!createInviteLink.isError)
-          toast.failure("Couldn't get your team's invite link");
+          toast.failure(t('setup.inviteLinkFailed'));
         throw error;
       }
       if (await copied) return;
-      toast.failure('Could not copy invite link');
+      toast.failure(t('setup.inviteLinkCopyFailed'));
       throw new Error('Could not copy invite link');
     },
     sendReferralInvites: async (emails) => {
@@ -374,12 +375,12 @@ export function createAppOnboardingContext(): OnboardingContext {
         ? userInfo.data.referralCode
         : undefined;
       if (!code) {
-        toast.failure("Your referral link isn't ready yet");
+        toast.failure(t('setup.referralNotReady'));
         throw new Error('No referral code');
       }
       await copyLink(
         `${getWebOrigin()}/app/signup?referral_code=${code}`,
-        'Failed to copy link'
+        t('setup.copyLinkFailed')
       );
     },
 
@@ -404,9 +405,7 @@ export function createAppOnboardingContext(): OnboardingContext {
             });
             window.location.href = result;
           } catch {
-            toast.failure(
-              "Couldn't open billing management. Please try again."
-            );
+            toast.failure(t('setupPlan.manageFailed'));
           }
         },
         retry: () => {

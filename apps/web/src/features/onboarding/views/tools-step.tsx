@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import SearchIcon from '@icon/system/regular/magnifying-glass.svg';
 import { Skeleton } from '@ui/components/Skeleton';
@@ -54,14 +55,18 @@ export function ToolsStep(props: { onContinue: () => void }) {
         <SearchIcon aria-hidden="true" class="size-5 shrink-0 text-ink/35" />
         <input
           type="search"
-          aria-label="Search integrations and MCPs"
-          placeholder="Search integrations and MCPs"
+          aria-label={t('setup.searchTools')}
+          placeholder={t('setup.searchTools')}
           value={catalog.search()}
           onInput={(event) => catalog.setSearch(event.currentTarget.value)}
           class="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-ink-placeholder"
         />
       </label>
-      <div role="region" aria-label="Available integrations" class="px-1 py-1">
+      <div
+        role="region"
+        aria-label={t('setup.availableTools')}
+        class="px-1 py-1"
+      >
         <div class="grid grid-cols-3 gap-x-2 gap-y-5 sm:grid-cols-4">
           <For each={entries()}>
             {(tool) => (
@@ -84,9 +89,9 @@ export function ToolsStep(props: { onContinue: () => void }) {
           )}
         >
           <p role="alert" class="py-4 text-center text-sm text-ink-muted">
-            Couldn't check some connections.{' '}
+            {t('setup.checkFailed')}{' '}
             <button type="button" class="underline" onClick={connected.retry}>
-              Retry connection status
+              {t('setup.retryCheck')}
             </button>
           </p>
         </Show>
@@ -97,27 +102,27 @@ export function ToolsStep(props: { onContinue: () => void }) {
           }
         >
           <p class="py-4 text-center text-sm text-ink-muted">
-            GitHub connected. Choose repositories to sync with Macro.{' '}
+            {t('setup.githubConnected')}{' '}
             <button
               type="button"
               class="underline"
               onClick={context.configureGithubRepositories}
             >
-              Configure GitHub repositories
+              {t('setup.configureGithub')}
             </button>
           </p>
         </Show>
         <Show when={catalog.failed()}>
           <p role="alert" class="py-6 text-center text-sm text-ink-muted">
-            Couldn't load integrations.{' '}
+            {t('setup.toolsFailed')}{' '}
             <button type="button" class="underline" onClick={catalog.retry}>
-              Try again
+              {t('setup.tryAgain')}
             </button>
           </p>
         </Show>
         <Show when={catalog.fetching()}>
           <Skeleton.Root
-            label="Loading integrations"
+            label={t('setup.toolsLoading')}
             class="grid grid-cols-3 gap-x-2 gap-y-5 sm:grid-cols-4"
           >
             <For each={[0, 1, 2, 3, 4, 5, 6, 7]}>
@@ -139,7 +144,7 @@ export function ToolsStep(props: { onContinue: () => void }) {
           }
         >
           <p class="py-6 text-center text-sm text-ink-muted">
-            No integrations match “{catalog.search()}”. Try another name.
+            {t('setup.noTools', { search: catalog.search() })}
           </p>
         </Show>
         <Show when={catalog.hasMore()}>
@@ -149,7 +154,7 @@ export function ToolsStep(props: { onContinue: () => void }) {
             onClick={catalog.loadMore}
             class="mx-auto block rounded-full border border-edge px-4 py-2 text-sm text-ink-muted disabled:opacity-40"
           >
-            Load more
+            {t('setup.loadMore')}
           </button>
         </Show>
       </div>

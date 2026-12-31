@@ -82,6 +82,8 @@ import settingsLanguage from './en/settings-language';
 import settingsNativeApp from './en/settings-native-app';
 import settingsNav from './en/settings-nav';
 import settingsTasks from './en/settings-tasks';
+import setup from './en/setup';
+import setupPlan from './en/setup-plan';
 import signup from './en/signup';
 import signupTrust from './en/signup-trust';
 import slashMenu from './en/slash-menu';
@@ -110,6 +112,8 @@ export default {
   auth,
   signup,
   signupTrust,
+  setup,
+  setupPlan,
   agentCreator,
   agentAssignee,
   agentAutoArchive,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
   createEffect,
@@ -277,7 +278,7 @@ export function StoryStage(props: {
               tabindex="-1"
               class="mx-auto max-w-lg text-center font-[Roboto_Slab_Variable] text-4xl font-[315] leading-[1.12] tracking-tight outline-none sm:text-5xl"
             >
-              Connect your tools.
+              {t('setup.toolsTitle')}
             </h1>
             <div>{props.children}</div>
           </div>

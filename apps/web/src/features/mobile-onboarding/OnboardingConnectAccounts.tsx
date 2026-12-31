@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { authorizeGithub } from '@core/auth/authorize-github';
 import { toast } from '@core/component/Toast/Toast';
 import { useIsAuthenticated } from '@core/context/user';
@@ -60,19 +61,19 @@ export function OnboardingConnectAccounts() {
     try {
       const linked = await authorizeGithub(
         (callbackUrl) => initGithubLink.mutateAsync(callbackUrl),
-        'Failed to connect GitHub'
+        t('setup.connectGithubFailed')
       );
-      if (linked) toast.success('GitHub connected');
+      if (linked) toast.success(t('setup.connectGithubSuccess'));
     } catch (error) {
       console.error('connect github failed', error);
-      toast.failure('Failed to connect GitHub');
+      toast.failure(t('setup.connectGithubFailed'));
     }
   };
 
   return (
     <div class="h-full flex flex-col gap-6 justify-between">
       <h1 class="text-2xl font-semibold tracking-tight text-ink">
-        Connect More Accounts
+        {t('setup.moreAccountsTitle')}
       </h1>
       <div>
         <div class="flex flex-col gap-2">
@@ -84,10 +85,10 @@ export function OnboardingConnectAccounts() {
             onClick={() => fireAndForget(addInbox(), 'add-inbox')}
           >
             <IconGoogle class="size-5" />
-            Connect Another Gmail
+            {t('setup.connectAnotherGmail')}
           </Button>
           <p class="text-sm/relaxed text-ink-muted">
-            Connect multiple accounts to see all your emails in one inbox.
+            {t('setup.connectAnotherGmailBody')}
           </p>
         </div>
 
@@ -104,24 +105,28 @@ export function OnboardingConnectAccounts() {
             onClick={() => fireAndForget(connectGithub(), 'mobile-onboarding')}
           >
             <GithubIcon class="size-5" />
-            {githubLinked() ? 'GitHub Connected' : 'Connect GitHub'}
+            {githubLinked()
+              ? t('setup.connectGithubDone')
+              : t('setup.connectGithub')}
           </Button>
           <p class="text-sm/relaxed text-ink-muted">
-            Connect GitHub account to see pull requests in your inbox.
+            {t('setup.connectGithubBody')}
           </p>
         </div>
       </div>
 
       <Show when={hasConnectedAccounts()}>
         <div>
-          <h1 class="pb-2">Connected Accounts</h1>
+          <h1 class="pb-2">{t('setup.connectedAccounts')}</h1>
           <div class="flex flex-col overflow-hidden rounded-lg border border-edge-muted">
             <For each={linksQuery.data?.links ?? []}>
               {(link) => (
                 <AccountRow
                   icon={<IconGoogle />}
                   label={link.email_address}
-                  badge={link.is_primary ? 'Primary' : undefined}
+                  badge={
+                    link.is_primary ? t('setup.primaryAccount') : undefined
+                  }
                 />
               )}
             </For>

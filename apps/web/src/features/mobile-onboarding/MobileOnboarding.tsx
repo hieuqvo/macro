@@ -1,4 +1,5 @@
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
+import { t } from '@app/lib/i18n';
 import { useIsAuthenticated } from '@core/context/user';
 import LogoIcon from '@icon/macro-logo.svg';
 import { useNavigate } from '@solidjs/router';
@@ -96,7 +97,9 @@ export function MobileOnboarding() {
               class="w-full"
               onClick={onContinue}
             >
-              {step() >= LAST_STEP ? 'Get started' : 'Continue'}
+              {step() >= LAST_STEP
+                ? t('signup.getStarted')
+                : t('signup.continue')}
             </Button>
           </div>
         </Show>

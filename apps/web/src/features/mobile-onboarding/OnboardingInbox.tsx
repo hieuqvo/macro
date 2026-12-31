@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import { SwipableRowProvider } from '@components/app/mobile/SwipableRow';
 import { touchHandler } from '@core/directive/touchHandler';
@@ -44,30 +45,30 @@ const mockEmail = (
 /** A believable inbox for the onboarding preview — a mix of a colleague ask, an
  *  automated notification, a personal note, and a receipt. Purely local mock
  *  data; senders are other people so they render as the row identity. */
-const MOCK_EMAILS: EmailEntity[] = [
+const mockEmails = (): EmailEntity[] => [
   mockEmail(
     'onboarding_email_1',
     9,
     'Sarah Kim',
     'sarah.kim@figma.com',
-    'Can you gut-check the launch headline before 3?',
-    'Both options are at the top of the doc — I keep flip-flopping. Marketing wants to schedule the post this afternoon, so a quick yes/no would unblock them.'
+    t('setup.sampleColleagueSubject'),
+    t('setup.sampleColleagueBody')
   ),
   mockEmail(
     'onboarding_email_3',
     3 * 60,
-    'Dad',
+    t('setup.sampleFamilyName'),
     'robert.harlow@gmail.com',
-    'thanksgiving flights',
-    "Found a decent fare out on the 26th, back the 30th. Want me to just book two? The price already jumped $80 since yesterday so don't sit on it."
+    t('setup.sampleFamilySubject'),
+    t('setup.sampleFamilyBody')
   ),
   mockEmail(
     'onboarding_email_4',
     22 * 60,
     'Streep',
     'receipts@streep.com',
-    'Receipt from Acme, Inc. — $2,400.00',
-    'Payment of $2,400.00 succeeded. Invoice A1B2-0042, Visa ending 4242. Thanks for your business.'
+    t('setup.sampleReceiptSubject'),
+    t('setup.sampleReceiptBody')
   ),
 ];
 
@@ -86,7 +87,7 @@ type DrawerActionGroup = { label?: string; items: DrawerAction[] };
  * network.
  */
 export function OnboardingInbox() {
-  const [emails, setEmails] = createSignal<EmailEntity[]>(MOCK_EMAILS);
+  const [emails, setEmails] = createSignal<EmailEntity[]>(mockEmails());
   const [drawerEmail, setDrawerEmail] = createSignal<EmailEntity | null>(null);
   const [listRef, setListRef] = createSignal<HTMLElement>();
 
@@ -103,32 +104,34 @@ export function OnboardingInbox() {
       if (email) markDone(email.id);
     };
     return [
-      { items: [{ label: 'Mark done', onClick: removeEmail }] },
+      { items: [{ label: t('setup.markDone'), onClick: removeEmail }] },
       {
         items: [
-          { label: 'Move to folder', onClick: () => {} },
-          { label: 'Copy link', onClick: () => {} },
+          { label: t('setup.moveToFolder'), onClick: () => {} },
+          { label: t('setup.copyLink'), onClick: () => {} },
         ],
       },
       {
-        label: 'Sender',
+        label: t('setup.sender'),
         items: [
-          { label: 'Signal', onClick: () => {} },
-          { label: 'Block sender', onClick: () => {} },
+          { label: t('setup.signal'), onClick: () => {} },
+          { label: t('setup.blockSender'), onClick: () => {} },
         ],
       },
       {
-        items: [{ label: 'Delete', destructive: true, onClick: removeEmail }],
+        items: [
+          { label: t('setup.delete'), destructive: true, onClick: removeEmail },
+        ],
       },
     ];
   };
 
   return (
     <div class="flex flex-col gap-4">
-      <h1 class="text-2xl font-semibold tracking-tight text-ink">The Inbox</h1>
-      <p class="text-sm/relaxed text-ink/60">
-        Swipe an email left to mark it done, or press and hold for more actions.
-      </p>
+      <h1 class="text-2xl font-semibold tracking-tight text-ink">
+        {t('setup.inboxTitle')}
+      </h1>
+      <p class="text-sm/relaxed text-ink/60">{t('setup.inboxBody')}</p>
 
       <ListEntityNoopMetadataProvider>
         <ListLayoutProvider ref={listRef}>
@@ -142,9 +145,11 @@ export function OnboardingInbox() {
                 each={emails()}
                 fallback={
                   <div class="flex flex-col items-center justify-center gap-1 py-12 text-center">
-                    <p class="text-sm font-medium text-ink">Inbox zero 🎉</p>
+                    <p class="text-sm font-medium text-ink">
+                      {t('setup.inboxZero')}
+                    </p>
                     <p class="text-sm text-ink/60">
-                      You've cleared every email.
+                      {t('setup.inboxZeroBody')}
                     </p>
                   </div>
                 }
@@ -191,7 +196,7 @@ export function OnboardingInbox() {
       >
         <MobileDrawer.Portal>
           <MobileDrawer.Overlay />
-          <MobileDrawer.Content aria-label="Entity actions">
+          <MobileDrawer.Content aria-label={t('setup.emailActions')}>
             <MobileDrawer.Handle />
 
             <Show when={drawerEmail()}>

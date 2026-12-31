@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { fireAndForget } from '@core/util/fireAndForget';
 import InfoIcon from '@icon/system/regular/info.svg';
@@ -88,19 +89,15 @@ export function TeamStep(props: {
 
   return (
     <TeamSetup
-      title={referring() ? 'Invite friends.' : undefined}
-      subtitle={
-        referring()
-          ? 'Get $10 of AI credit for each person who signs up.'
-          : undefined
-      }
+      title={referring() ? t('setup.friendsTitle') : undefined}
+      subtitle={referring() ? t('setup.friendsSubtitle') : undefined}
     >
       <Switch>
         <Match when={team.state().t === 'error'}>
           <TeamLoadError onRetry={team.retry} />
         </Match>
         <Match when={team.state().t === 'loading'}>
-          <TeamStatus message="Loading your team" />
+          <TeamStatus message={t('setup.teamLoading')} />
         </Match>
         <Match when={onTeam(team.state())} keyed>
           {(name) => (
@@ -128,7 +125,7 @@ export function TeamStep(props: {
         <Match when={team.state().t === 'create'}>
           <Show
             when={seed()}
-            fallback={<TeamStatus message="Finding your teammates…" />}
+            fallback={<TeamStatus message={t('setup.teammatesLoading')} />}
           >
             {(ready) => (
               <Show
@@ -191,7 +188,7 @@ function RecommendedSwitch(props: {
           <span class="text-xs text-ink sm:text-sm">
             {props.children}
             <span class="ml-1 whitespace-nowrap rounded bg-ink/5 px-1 py-0.5 align-middle text-[9px] text-ink-muted opacity-60 sm:ml-2 sm:px-1.5 sm:text-[10px]">
-              recommended
+              {t('setup.recommended')}
             </span>
           </span>
         }
@@ -276,7 +273,7 @@ function TeamForm(props: {
         name={form.name()}
         emails={form.slots()}
         disabled={form.pending() || props.finishing}
-        hint="Invite teammates now for $10 AI credit each"
+        hint={t('setup.inviteReward')}
         onNameChange={form.setName}
         onEmailChange={form.setSlot}
         onRemoveEmail={form.removeSlot}
@@ -288,10 +285,10 @@ function TeamForm(props: {
               <RecommendedSwitch
                 checked={form.allowDomainJoin()}
                 onChange={form.setAllowDomainJoin}
-                infoLabel="About domain join"
-                info={`Anyone who signs up with an @${domain()} email joins this team automatically. You can turn this off later in Settings.`}
+                infoLabel={t('setup.domainJoinLabel')}
+                info={t('setup.domainJoinInfo', { domain: domain() })}
               >
-                Allow @{domain()} emails to join
+                {t('setup.domainJoin', { domain: domain() })}
               </RecommendedSwitch>
               {/* The notice invites colleagues to join by domain, so it
                   reads as off and can't be turned on without domain join. */}
@@ -299,10 +296,10 @@ function TeamForm(props: {
                 checked={form.notifyDomain()}
                 disabled={!form.allowDomainJoin()}
                 onChange={form.setNotifyDomain}
-                infoLabel="About the team email"
-                info={`We'll email your @${domain()} contacts who aren't on Macro yet to let them know the team exists. Needs domain join on.`}
+                infoLabel={t('setup.notifyTeamLabel')}
+                info={t('setup.notifyTeamInfo', { domain: domain() })}
               >
-                Notify your team via email
+                {t('setup.notifyTeam')}
               </RecommendedSwitch>
             </div>
           )}
@@ -311,12 +308,14 @@ function TeamForm(props: {
       <ContinueButton
         label={
           props.finishing
-            ? 'Opening your workspace…'
+            ? t('setup.openingWorkspace')
             : form.pending()
-              ? 'Creating workspace…'
+              ? t('setup.creatingWorkspace')
               : form.invites().length > 0
-                ? `Create team & invite ${form.invites().length}`
-                : 'Create team'
+                ? t('setup.createTeamAndInvite', {
+                    count: form.invites().length,
+                  })
+                : t('setup.createTeam')
         }
         disabled={!form.canCreate() || props.finishing}
         onClick={() => fireAndForget(form.create(), 'onboarding')}
@@ -346,8 +345,8 @@ function ReferralForm(props: {
         <InviteEmailList
           id="referral"
           emails={form.slots()}
-          person="Friend"
-          placeholder="friend@example.com"
+          person="friend"
+          placeholder={t('setup.friendPlaceholder')}
           onEmailChange={form.setSlot}
           onRemoveEmail={form.removeSlot}
           onAddEmail={form.addSlot}
@@ -356,18 +355,18 @@ function ReferralForm(props: {
       <ContinueButton
         label={
           props.finishing
-            ? 'Opening your workspace…'
+            ? t('setup.openingWorkspace')
             : form.sending()
-              ? 'Sending invites…'
+              ? t('setup.sendingInvites')
               : count() === 0
-                ? 'Send invites'
-                : `Send ${count()} ${count() === 1 ? 'invite' : 'invites'}`
+                ? t('setup.sendInvites')
+                : t('setup.sendInviteCount', { count: count() })
         }
         disabled={count() === 0 || form.sending() || props.finishing}
         onClick={() => fireAndForget(form.send(), 'onboarding')}
         secondary={
           <SecondaryButton
-            label="Copy referral link"
+            label={t('setup.copyReferralLink')}
             icon={<LinkIcon class="size-5 shrink-0" aria-hidden="true" />}
             copied={form.copied()}
             disabled={form.copying() || props.finishing}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ConnectorIcon } from '@core/connectors/ConnectorIcon';
 import CheckIcon from '@icon/system/regular/check.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
@@ -14,18 +15,26 @@ export function ToolTile(props: {
   onConnect: () => void;
 }) {
   const connected = () => props.state === 'connected';
+  const actionKey = () =>
+    connected()
+      ? 'setup.connectedToTool'
+      : props.busy
+        ? 'setup.connectingTool'
+        : props.state === 'disabled'
+          ? 'setup.enableTool'
+          : 'setup.connectTool';
   const label = () =>
     props.state === 'connected'
-      ? 'Connected'
+      ? t('setup.toolConnected')
       : props.state === 'disabled'
-        ? 'Enable'
+        ? t('setup.toolEnable')
         : props.state === 'error'
-          ? 'Status unavailable'
-          : 'Integration';
+          ? t('setup.toolUnavailable')
+          : t('setup.toolIntegration');
   return (
     <button
       type="button"
-      aria-label={`${connected() ? 'Connected to' : props.busy ? 'Connecting' : props.state === 'disabled' ? 'Enable' : 'Connect'} ${props.tool.name}`}
+      aria-label={t(actionKey(), { name: props.tool.name })}
       aria-busy={props.busy}
       disabled={props.disabled || props.busy || connected()}
       onClick={() => props.onConnect()}
@@ -68,7 +77,7 @@ export function ToolTile(props: {
         <Show
           when={props.state !== 'loading'}
           fallback={
-            <Skeleton.Root label="Checking connection" class="self-center">
+            <Skeleton.Root label={t('setup.toolChecking')} class="self-center">
               <Skeleton.Line size="xs" width={56} class="text-[11px]" />
             </Skeleton.Root>
           }

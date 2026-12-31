@@ -1,4 +1,5 @@
 import type { PaidPlanTier } from '@app/features/paywall/plans';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Button } from '@ui';
 import { type Accessor, type JSX, Show } from 'solid-js';
@@ -61,20 +62,20 @@ export function PlanStep(props: {
         >
           {plan.state().t === 'offer'
             ? trial.existingSubscription()
-              ? 'Manage your subscription.'
+              ? t('setupPlan.manageTitle')
               : trialEligible()
-                ? 'Free Claude & GPT for 30 days.'
-                : 'Get more with Pro.'
-            : 'Your workspace is ready.'}
+                ? t('setupPlan.trialTitle')
+                : t('setupPlan.proTitle')
+            : t('setupPlan.readyTitle')}
         </h1>
         <p class="mx-auto mt-6 max-w-[400px] text-sm leading-6 text-ink-muted text-balance sm:text-[15px]">
           {plan.state().t === 'offer'
             ? trial.existingSubscription()
-              ? 'You have an existing subscription. Review your subscription and payment details to restore access.'
+              ? t('setupPlan.manageBody')
               : trialEligible()
-                ? 'Every feature, every AI model and 100 GB of storage. Your first 30 days are on us, then $40/user/month.'
-                : 'Every feature, every AI model and 100 GB of storage. $40/user/month.'
-            : "We're confirming your access so you can continue to your workspace."}
+                ? t('setupPlan.trialBody')
+                : t('setupPlan.proBody')
+            : t('setupPlan.readyBody')}
         </p>
       </header>
       <Show
@@ -84,26 +85,25 @@ export function PlanStep(props: {
         })()}
       >
         <p role="alert" class="mt-8 text-center text-sm text-ink-muted">
-          We're still waiting for payment confirmation. Please try again in a
-          moment.
+          {t('setupPlan.stillWaiting')}
         </p>
       </Show>
       <div class="mt-9">
         <ContinueButton
           label={match(plan.state())
-            .with({ t: 'confirming' }, () => 'Confirming your subscription…')
+            .with({ t: 'confirming' }, () => t('setupPlan.confirming'))
             .otherwise((state) =>
               props.finishing
-                ? 'Opening your workspace…'
+                ? t('setup.openingWorkspace')
                 : state.t === 'continue'
-                  ? 'Continue to workspace'
+                  ? t('setup.continueToWorkspace')
                   : trial.existingSubscription()
-                    ? 'Manage subscription'
+                    ? t('setupPlan.manage')
                     : trial.eligibility().t === 'loading'
-                      ? 'Loading your Pro offer…'
+                      ? t('setupPlan.loadingOffer')
                       : trialEligible()
-                        ? 'Start 30 day trial'
-                        : 'Get Pro'
+                        ? t('setupPlan.startTrial')
+                        : t('setupPlan.getPro')
             )}
           // Until the invite lookup settles, starting a trial could skip it.
           disabled={
@@ -130,11 +130,11 @@ export function PlanStep(props: {
       </div>
       <Show when={plan.state().t === 'offer' && !trial.existingSubscription()}>
         <p class="mx-auto mt-3 max-w-52 text-center text-xs leading-5 text-ink-extra-muted">
-          <span class="block">$40/user/month, billed monthly</span>
+          <span class="block">{t('setupPlan.price')}</span>
           <span class="block">
             {trialEligible()
-              ? 'after the trial. Cancel anytime.'
-              : 'Cancel anytime.'}
+              ? t('setupPlan.afterTrial')
+              : t('setupPlan.cancelAnytime')}
           </span>
         </p>
       </Show>
@@ -146,9 +146,9 @@ export function PlanStep(props: {
         }
       >
         <div role="alert" class="mt-4 text-center text-sm text-ink-muted">
-          <p>Couldn't confirm your Pro offer.</p>
+          <p>{t('setupPlan.offerFailed')}</p>
           <Button variant="ghost" size="sm" onClick={trial.retry}>
-            Try again
+            {t('setup.tryAgain')}
           </Button>
         </div>
       </Show>

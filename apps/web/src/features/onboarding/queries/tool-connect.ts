@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { connectFailureMessage } from '@core/connectors/connect-failure';
 import {
@@ -29,7 +30,7 @@ export function createOnboardingToolConnect() {
       toast.failure(
         connectFailureMessage(
           { error, key, name: tool.name },
-          `Failed to connect ${tool.name}`
+          t('setup.connectToolFailed', { name: tool.name })
         )
       );
     }

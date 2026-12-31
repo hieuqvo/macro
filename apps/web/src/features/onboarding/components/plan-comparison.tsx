@@ -1,9 +1,11 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { BillingCycleDialog } from '@app/features/paywall/components/billing-cycle-dialog';
 import {
   formatPlanPrice,
   type PaidPlanTier,
   PLANS,
 } from '@app/features/paywall/plans';
+import { t } from '@app/lib/i18n';
 import type {
   AiPlanCatalog,
   AiPlanCatalogEntry,
@@ -11,7 +13,7 @@ import type {
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
 import { createSignal, For, Show } from 'solid-js';
 import type { Loadable } from '../context/onboarding-context';
-import { PLAN_COMPARISON } from '../core/plan-comparison';
+import { planComparison } from '../core/plan-comparison';
 
 export function PlanComparison(props: {
   catalog: Loadable<AiPlanCatalog>;
@@ -39,40 +41,39 @@ export function PlanComparison(props: {
   return (
     <section class="mx-auto w-full max-w-5xl px-6 pb-20 pt-20 font-[Inter_Variable] text-sm leading-7 text-ink-muted sm:pb-28 sm:pt-24 sm:text-[15px]">
       <div class="mb-10 h-px w-12 bg-edge" aria-hidden="true" />
-      <p class="mb-4 text-xs text-ink-extra-muted">Free, Pro, Business & Max</p>
+      <p class="mb-4 text-xs text-ink-extra-muted">{t('setupPlan.plans')}</p>
       <h2
         tabindex="-1"
         class="mb-7 text-2xl font-medium leading-8 tracking-tight text-ink outline-none sm:text-[28px] sm:leading-9"
       >
-        Choose what works for you.
+        {t('setupPlan.chooseTitle')}
       </h2>
-      <p class="max-w-[45rem]">
-        Start with Free, with no credit card needed. Pro unlocks every AI model
-        and gives you more storage and team features. Business and Max add more
-        AI, SSO, a signed DPA, and white-glove onboarding for larger teams.
-      </p>
+      <p class="max-w-[45rem]">{t('setupPlan.chooseBody')}</p>
       <Show when={props.catalog.t === 'error'}>
         <p role="alert" class="mt-5">
-          We couldn't load plan prices. You can continue with Free or{' '}
-          <button type="button" class="underline" onClick={props.onRetry}>
-            try again
-          </button>
-          .
+          <RichMessage
+            message={t('setupPlan.pricesFailed')}
+            tags={{
+              retry: (text) => (
+                <button type="button" class="underline" onClick={props.onRetry}>
+                  {text}
+                </button>
+              ),
+            }}
+          />
         </p>
       </Show>
       {/* Phones scroll the whole table sideways instead of squeezing four plans into the screen. */}
       <div class="-mx-6 mt-10 overflow-x-auto overscroll-x-contain sm:mx-0 sm:overflow-visible">
         <table class="w-full min-w-[45.5rem] table-fixed border-collapse text-left text-xs leading-5 sm:min-w-0 sm:text-sm sm:leading-6">
-          <caption class="sr-only">
-            Compare Free, Pro, Business, and Max plans
-          </caption>
+          <caption class="sr-only">{t('setupPlan.compareCaption')}</caption>
           <thead>
             <tr class="border-b border-edge">
               <th
                 scope="col"
                 class="w-[9.5rem] pb-5 pl-6 pr-2 align-top font-medium text-ink sm:w-[24%] sm:pl-0 sm:pr-4"
               >
-                What’s included
+                {t('setupPlan.whatsIncluded')}
               </th>
               <For each={PLANS}>
                 {(plan) => {
@@ -94,14 +95,18 @@ export function PlanComparison(props: {
                                 plan.tier === 'premium' && props.trialEligible
                               }
                             >
-                              30 days free, then{' '}
+                              {t('setupPlan.trialThen')}{' '}
                             </Show>
                             <span class="block whitespace-nowrap">
                               {formatPlanPrice(price(entry())) ?? '—'}
-                              <span title="per user per month">/usr/mo</span>
+                              <span title={t('setupPlan.perUserMonthLabel')}>
+                                {t('setupPlan.perUserMonth')}
+                              </span>
                             </span>
                             <Show when={typeof annual(entry()) === 'number'}>
-                              <span class="block">billed annually</span>
+                              <span class="block">
+                                {t('setupPlan.billedAnnually')}
+                              </span>
                               <Show
                                 when={
                                   typeof entry()?.monthly_price_cents ===
@@ -109,10 +114,12 @@ export function PlanComparison(props: {
                                 }
                               >
                                 <span class="block text-ink-extra-muted">
-                                  {formatPlanPrice(
-                                    entry()?.monthly_price_cents
-                                  )}{' '}
-                                  monthly
+                                  {t('setupPlan.monthlyPrice', {
+                                    price:
+                                      formatPlanPrice(
+                                        entry()?.monthly_price_cents
+                                      ) ?? '',
+                                  })}
                                 </span>
                               </Show>
                             </Show>
@@ -126,7 +133,7 @@ export function PlanComparison(props: {
             </tr>
           </thead>
           <tbody>
-            <For each={PLAN_COMPARISON}>
+            <For each={planComparison()}>
               {(row) => (
                 <tr class="border-b border-edge-muted last:border-b-0">
                   <th
@@ -177,7 +184,7 @@ export function PlanComparison(props: {
                     >
                       {/* One inline box: as separate flex items the label lost its space and wrapped apart. */}
                       <span class="max-sm:whitespace-nowrap lg:whitespace-nowrap">
-                        Continue with {plan.name}
+                        {t('setupPlan.continueWithPlan', { plan: plan.name })}
                       </span>
                     </button>
                   </td>
