@@ -1109,6 +1109,7 @@ async fn run_server() -> anyhow::Result<()> {
         event_broker: macro_event_broker.clone(),
         email_connection_flags: Some(feature_flags),
         calendar_scope_enabled: config.calendar_scope_enabled,
+        signup_pro_features_enabled: config.signup_pro_features_enabled,
         google_authorization_url,
         account_link_state_key,
         jwt_args,

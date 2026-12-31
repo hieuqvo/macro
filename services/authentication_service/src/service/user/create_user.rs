@@ -1,7 +1,10 @@
+use std::collections::HashSet;
+
 use macro_db_client::user::organization::{
     get_organization_roles_for_user, match_user_to_organization,
 };
 use macro_env_var::optional_read_env_var;
+use roles_and_permissions_core::model::RoleId;
 
 #[cfg(test)]
 mod test;
@@ -25,11 +28,39 @@ fn local_stripe_customer_id(email: &str) -> String {
     format!("local-stripe-customer-{email}")
 }
 
+/// The roles a new profile starts with.
+///
+/// `pro_features` adds [`RoleId::Corporate`], the existing role for paid access
+/// that isn't sold through Stripe. Subscription and team changes never remove it.
+async fn signup_roles(
+    db: &sqlx::Pool<sqlx::Postgres>,
+    organization_id: Option<i32>,
+    email: &str,
+    pro_features: bool,
+) -> anyhow::Result<HashSet<String>> {
+    let mut roles = match organization_id {
+        Some(organization_id) => {
+            get_organization_roles_for_user(db, organization_id, email).await?
+        }
+        None => HashSet::from([RoleId::SelfServe.to_string()]),
+    };
+
+    if pro_features {
+        roles.insert(RoleId::Corporate.to_string());
+    }
+
+    Ok(roles)
+}
+
 /// Creates a new user
 /// This is a fairly involved process and as such will be well documented and broken up into
 /// multiple easy-to-follow functions
 ///
 /// Returns the (user_id, Option<organization_id>)
+#[expect(
+    clippy::too_many_arguments,
+    reason = "mirrors the macro_db_client insert it wraps"
+)]
 #[tracing::instrument(skip(username, email, db, stripe_client), err)]
 pub async fn create_user(
     fusionauth_user_id: &str,
@@ -39,6 +70,7 @@ pub async fn create_user(
     db: &sqlx::Pool<sqlx::Postgres>,
     stripe_client: &stripe::Client,
     is_agent: bool,
+    pro_features: bool,
 ) -> anyhow::Result<(String, Option<i32>)> {
     let stripe_customer_id = if is_local_stripe_stub() {
         // Local mode uses a stub key; don't call Stripe (it would 401 and
@@ -65,12 +97,7 @@ pub async fn create_user(
 
     let organization_id = match_user_to_organization(db, email).await?;
 
-    let roles = match organization_id {
-        Some(organization_id) => {
-            get_organization_roles_for_user(db, organization_id, email).await?
-        }
-        None => ["self_serve".to_string()].into_iter().collect(),
-    };
+    let roles = signup_roles(db, organization_id, email, pro_features).await?;
 
     tracing::info!(organization_id=?organization_id, roles=?roles, "resolved organization and roles for new user");
 
@@ -140,16 +167,12 @@ pub async fn create_user_profile(
     fusionauth_user_id: &str,
     email: &str,
     db: &sqlx::Pool<sqlx::Postgres>,
+    pro_features: bool,
 ) -> anyhow::Result<()> {
     let organization_id = match_user_to_organization(db, email).await?;
     tracing::trace!(organization_id=?organization_id, "matched user to organization");
 
-    let roles = match organization_id {
-        Some(organization_id) => {
-            get_organization_roles_for_user(db, organization_id, email).await?
-        }
-        None => ["self_serve".to_string()].into_iter().collect(),
-    };
+    let roles = signup_roles(db, organization_id, email, pro_features).await?;
 
     tracing::trace!(roles=?roles, "got roles for user");
 

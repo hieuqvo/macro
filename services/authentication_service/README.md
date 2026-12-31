@@ -171,6 +171,26 @@ turn the bypass off. Accounts created while the bypass is on remain afterward.
   bypass ignore `DEVELOPMENT_BYPASS_SIGNUP_ALLOWLIST` and enforce the allowlist,
   so keep a valid Develop allowlist configured even while the bypass is on.
 
+## Pro features without a subscription
+
+`SIGNUP_PRO_FEATURES_ENABLED` (exactly `true` or `false`, `false` when absent)
+is for self-hosted servers that don't sell plans. While it is on, every new
+account, and every profile added by verifying another email, also gets the
+`corporate` role. That role unlocks the Pro features and the Pro limits with no
+Stripe subscription, and setup skips the plan step. Leave it off wherever plans
+are sold.
+
+Accounts created while it was off keep their plan. Upgrade them once in MacroDB:
+
+```sql
+INSERT INTO "RolesOnUsers" ("userId", "roleId")
+SELECT id, 'corporate' FROM "User"
+ON CONFLICT DO NOTHING;
+```
+
+Turning the setting off affects only later signups; delete the `corporate` rows
+to take the features back.
+
 ## Focused verification
 
 Useful checks after editing signup configuration behavior:
