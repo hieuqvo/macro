@@ -174,22 +174,31 @@ turn the bypass off. Accounts created while the bypass is on remain afterward.
 ## Pro features without a subscription
 
 `SIGNUP_PRO_FEATURES_ENABLED` (exactly `true` or `false`, `false` when absent)
-is for self-hosted servers that don't sell plans. While it is on, every new
-account, and every profile added by verifying another email, also gets the
-`corporate` role. That role unlocks the Pro features and the Pro limits with no
-Stripe subscription, and setup skips the plan step. Leave it off wherever plans
-are sold.
+is for self-hosted servers that don't sell plans. While it is on, every account
+created by signing up, and every profile added by verifying another email, also
+gets the `corporate` role. That role grants Pro access and limits with no Stripe
+subscription, and setup skips the plan step. Leave it off wherever plans are sold.
 
-Accounts created while it was off keep their plan. Upgrade them once in MacroDB:
+It does not cover AI teammates, which are created without signing up, or buying a
+Macro computer, which needs a team that pays or is marked enterprise. Sign-up still
+creates a Stripe customer unless `STRIPE_SECRET_KEY` is the local stub,
+`local-stripe-secret`.
+
+Accounts created while it was off keep their plan. Upgrade people's accounts once
+in MacroDB:
 
 ```sql
 INSERT INTO "RolesOnUsers" ("userId", "roleId")
-SELECT id, 'corporate' FROM "User"
+SELECT u.id, 'corporate' FROM "User" u
+WHERE NOT u."isAgent"
+  AND NOT EXISTS (
+    SELECT 1 FROM promoted_shared_mailboxes m WHERE m.macro_id = u.id
+  )
 ON CONFLICT DO NOTHING;
 ```
 
-Turning the setting off affects only later signups; delete the `corporate` rows
-to take the features back.
+Turning the setting off affects only later signups. To take the access back,
+delete the `corporate` rows of the accounts that got it.
 
 ## Focused verification
 
