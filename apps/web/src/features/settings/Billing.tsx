@@ -44,7 +44,9 @@ const BillingPreview =
 export function Billing() {
   if (BillingPreview) {
     return (
-      <Suspense fallback={<SettingsPageSkeleton label="Loading billing" />}>
+      <Suspense
+        fallback={<SettingsPageSkeleton label={t('billing.loading')} />}
+      >
         <BillingPreview
           renderLive={(controls) => <LiveBilling controls={controls} />}
         />
@@ -161,7 +163,7 @@ function LiveBilling(props: { controls?: JSX.Element }) {
       toast.failure(
         error instanceof Error
           ? error.message.replace(/Premium/g, 'Pro')
-          : "Couldn't start checkout. Please try again."
+          : t('billing.checkoutFailed')
       );
     }
   };
@@ -174,7 +176,7 @@ function LiveBilling(props: { controls?: JSX.Element }) {
       toast.success(planChangeMessage(previousTier, plan));
     } catch (error) {
       console.error(error);
-      toast.failure("Couldn't change your plan. Please try again.");
+      toast.failure(t('billing.changeFailed'));
     }
   };
 
@@ -186,7 +188,7 @@ function LiveBilling(props: { controls?: JSX.Element }) {
       window.location.href = url;
     } catch (error) {
       console.error(error);
-      toast.failure("Couldn't open billing management. Please try again.");
+      toast.failure(t('billing.manageFailed'));
     }
   };
 

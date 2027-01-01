@@ -3,10 +3,12 @@ import {
   type PaidPlanTier,
   PLAN_BY_TIER,
   PLAN_USAGE_LABELS,
+  type PlanService,
   type PlanTier,
   planBenefits,
   planPriceAt,
 } from '@app/features/paywall/plans';
+import { t } from '@app/lib/i18n';
 import CheckIcon from '@phosphor-fill/check-fat-fill.svg';
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
 import { Button } from '@ui';
@@ -41,14 +43,27 @@ const PlanPrice = (props: {
     !props.hasPaid &&
     props.interval === 'year' &&
     PLAN_BY_TIER[props.tier].annualPrice !== undefined;
+  const price = () => {
+    const price = `$${planPriceAt(props.tier, props.interval)}`;
+    if (props.perSeat)
+      return props.interval === 'year'
+        ? t('planRaise.priceAnnual', { price })
+        : t('planRaise.priceMonthly', { price });
+    return props.interval === 'year'
+      ? t('planRaise.soloPriceAnnual', { price })
+      : t('planRaise.soloPriceMonthly', { price });
+  };
   return (
     <p class="text-ink-extra-muted text-xs">
-      ${planPriceAt(props.tier, props.interval)}{' '}
-      {props.perSeat ? 'per seat / month' : '/ month'}
-      {props.interval === 'year' ? ', billed annually' : ''}
+      {' '}
+      {price()}
       <Show when={showMonthlyNote()}>
         {' '}
-        (${PLAN_BY_TIER[props.tier].price} monthly)
+        (
+        {t('setupPlan.monthlyPrice', {
+          price: `$${PLAN_BY_TIER[props.tier].price}`,
+        })}
+        )
       </Show>
       <Show when={props.aiUsageEnabled && props.tier !== 'premium'}>
         {' '}
@@ -58,10 +73,8 @@ const PlanPrice = (props: {
   );
 };
 
-const SERVICE_LABEL = {
-  'self-serve': 'Self-serve',
-  'white-glove': 'White-glove onboarding',
-} as const;
+const serviceLabel = (service: PlanService) =>
+  service === 'self-serve' ? t('billing.selfServe') : t('billing.whiteGlove');
 
 /** Plan cards shared by Billing settings and the upgrade paywall. */
 export function BillingPlanCard(props: {
@@ -106,7 +119,7 @@ export function BillingPlanCard(props: {
                 }
               >
                 <span class="text-sm font-medium text-accent">
-                  Free for one month!
+                  {t('billing.freeMonth')}
                 </span>
               </Show>
             </div>
@@ -120,7 +133,7 @@ export function BillingPlanCard(props: {
             <Show when={PLAN_BY_TIER[props.plan].service}>
               {(service) => (
                 <p class="text-ink-extra-muted text-xs">
-                  {SERVICE_LABEL[service()]}
+                  {serviceLabel(service())}
                 </p>
               )}
             </Show>
@@ -139,9 +152,9 @@ export function BillingPlanCard(props: {
             >
               {props.state.hasPaid
                 ? upgrade()
-                  ? `Upgrade to ${name()}`
-                  : `Switch to ${name()}`
-                : `Get ${name()}`}
+                  ? t('billing.upgradeTo', { plan: name() })
+                  : t('billing.switchTo', { plan: name() })
+                : t('billing.getPlan', { plan: name() })}
             </Button>
           </Show>
         </header>
@@ -159,7 +172,7 @@ export function BillingPlanCard(props: {
           }
         >
           <p class="text-xs text-ink-extra-muted">
-            Upgrades your whole team: one seat for each member.
+            {t('billing.upgradesTeam')}
           </p>
         </Show>
         <Show
@@ -171,22 +184,18 @@ export function BillingPlanCard(props: {
         >
           <p class="text-xs text-ink-extra-muted">
             <Show when={upgrade()}>
-              <Switch fallback="Prorated for the rest of this period.">
+              <Switch fallback={t('billing.prorated')}>
                 <Match
                   when={props.endsTrial && props.state.teamRole === 'owner'}
                 >
-                  Ends the team's free trial: every seat is charged today at
-                  full price.
+                  {t('billing.endsTeamTrial')}
                 </Match>
-                <Match when={props.endsTrial}>
-                  Ends your free trial: charged today at full price.
-                </Match>
+                <Match when={props.endsTrial}>{t('billing.endsTrial')}</Match>
               </Switch>
             </Show>
             <Show when={props.state.teamRole === 'owner'}>
               {' '}
-              This moves only your seat; teammates' plans are set per seat in
-              Team settings.
+              {t('billing.onlyYourSeat')}
             </Show>
           </p>
         </Show>

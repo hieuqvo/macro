@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { usePending } from '@app/observability/flow';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -42,8 +44,8 @@ export function TeamInviteLinkAcceptance(props: { token: string }) {
     onSuccess: (result) => {
       toast.success(
         result.already_member
-          ? `You're already on ${teamName()}`
-          : `Joined ${teamName()}`
+          ? t('teamInvite.alreadyOn', { team: teamName() })
+          : t('teamInvite.joined', { team: teamName() })
       );
       navigate('/', { replace: true });
     },
@@ -83,20 +85,20 @@ export function TeamInviteLinkAcceptance(props: { token: string }) {
       </Match>
       <Match when={linkGone()}>
         <Outcome
-          title="Invite Link Not Valid"
-          body="This invite link was reset or turned off. Ask someone on the team for a new one."
+          title={t('teamInvite.linkNotValid')}
+          body={t('teamInvite.linkNotValidBody')}
         />
       </Match>
       <Match when={joinConflict()}>
         <Outcome
-          title="Already on Another Team"
-          body="You can be on one team at a time. Leave your current team in Settings to join this one."
+          title={t('teamInvite.otherTeam')}
+          body={t('teamInvite.otherTeamBody')}
         />
       </Match>
       <Match when={!team()}>
         <Outcome
-          title="Couldn't Load Invite"
-          body="Check your connection and open the link again."
+          title={t('teamInvite.loadFailed')}
+          body={t('teamInvite.loadFailedBody')}
         />
       </Match>
       <Match when={waitingOnMembership()}>
@@ -104,29 +106,29 @@ export function TeamInviteLinkAcceptance(props: { token: string }) {
       </Match>
       <Match when={alreadyMember()}>
         <Outcome
-          title={`Already on Team ${teamName()}`}
-          body={`You're already a member of ${teamName()}, so there's nothing more to do here.`}
+          title={t('teamInvite.alreadyOnTeam', { team: teamName() })}
+          body={t('teamInvite.alreadyMemberText', { team: teamName() })}
         />
       </Match>
       <Match when={team()}>
         <InviteMessage
-          title={`Join ${teamName()}`}
+          title={t('teamInvite.joinNamed', { team: teamName() })}
           body={
-            <>
-              You've been invited to join{' '}
-              <span class="text-ink">{teamName()}</span> on Macro.
-            </>
+            <RichMessage
+              message={t('teamInvite.invitedOnMacro', { team: teamName() })}
+              tags={{ team: (text) => <span class="text-ink">{text}</span> }}
+            />
           }
         >
           <InviteAction
-            label="Join Team"
+            label={t('teamInvite.joinTeam')}
             pending={joining()}
             disabled={joining()}
             onClick={() => fireAndForget(join(), 'team-invite')}
           />
           <Show when={joinMutation.isError}>
             <p class="text-sm text-failure-ink" role="alert">
-              Couldn't join the team. Try again.
+              {t('teamInvite.joinFailed')}
             </p>
           </Show>
         </InviteMessage>
@@ -139,7 +141,10 @@ function Outcome(props: { title: string; body: string }) {
   const navigate = useNavigate();
   return (
     <InviteMessage title={props.title} body={props.body}>
-      <InviteAction label="Go to Home" onClick={() => navigate('/')} />
+      <InviteAction
+        label={t('teamInvite.goHome')}
+        onClick={() => navigate('/')}
+      />
     </InviteMessage>
   );
 }

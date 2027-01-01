@@ -1,11 +1,11 @@
 import { PLANS, planFeatures } from '@app/features/paywall/plans';
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
+import { t } from '@app/lib/i18n';
 import ArrowRight from '@icon/system/regular/arrow-right.svg';
 import Check from '@icon/system/regular/check.svg';
 import type { GtmInviteOffer } from '@service-auth/generated/schemas/gtmInviteOffer';
 import { Button } from '@ui';
 import { Index, onMount } from 'solid-js';
-import { formatFreeMonths } from './core/invite-link';
 
 const PREMIUM = PLANS[1];
 
@@ -30,8 +30,6 @@ export function InviteOfferPanel(props: {
   });
 
   const freeMonths = () => props.offer.freeMonths;
-  const freePeriod = () =>
-    freeMonths() === 1 ? 'first month' : `first ${freeMonths()} months`;
 
   return (
     <div class="flex flex-col gap-6">
@@ -39,7 +37,7 @@ export function InviteOfferPanel(props: {
         <div class="flex items-center justify-between gap-3">
           <span class="text-sm font-semibold text-ink">{PREMIUM.name}</span>
           <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-contrast">
-            {formatFreeMonths(freeMonths())}
+            {t('inviteOffer.monthsFree', { count: freeMonths() })}
           </span>
         </div>
         <div class="flex flex-col gap-1">
@@ -47,10 +45,12 @@ export function InviteOfferPanel(props: {
             <span class="text-3xl font-semibold tracking-tight text-ink">
               $0
             </span>
-            <span class="text-sm text-ink-muted">for your {freePeriod()}</span>
+            <span class="text-sm text-ink-muted">
+              {t('inviteOffer.forFirstMonths', { count: freeMonths() })}
+            </span>
           </div>
           <span class="text-xs text-ink-muted">
-            then ${PREMIUM.price} per user / month
+            {t('inviteOffer.afterwards', { price: `$${PREMIUM.price}` })}
           </span>
         </div>
         <ul class="flex flex-col gap-2">
@@ -71,9 +71,7 @@ export function InviteOfferPanel(props: {
       </div>
 
       <p class="text-xs leading-relaxed text-ink-muted">
-        You'll add a card at checkout so Pro keeps going after your{' '}
-        {freePeriod()}. Nothing is charged until then, and you can cancel
-        anytime before.
+        {t('inviteOffer.cardNote', { count: freeMonths() })}
       </p>
 
       <div class="flex flex-col gap-3">
@@ -83,7 +81,7 @@ export function InviteOfferPanel(props: {
           disabled={props.finishing}
           onClick={() => props.onStartCheckout()}
         >
-          {props.finishing ? 'Heading to checkout…' : 'Claim your free month'}
+          {props.finishing ? t('inviteOffer.heading') : t('inviteOffer.claim')}
           <ArrowRight class="size-5" />
         </Button>
         <Button
@@ -93,7 +91,7 @@ export function InviteOfferPanel(props: {
           disabled={props.finishing}
           onClick={() => props.onContinueFree()}
         >
-          Continue with Free instead
+          {t('inviteOffer.continueFree')}
         </Button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { createSignal } from 'solid-js';
 import {
   type AutoReloadSettings,
@@ -38,9 +39,7 @@ export function createAutoReloadForm(initial: AutoReloadSettings) {
   };
   const error = () => {
     const value = settings();
-    return value
-      ? validateAutoReload(value)
-      : 'Enter dollar amounts greater than $0, using at most two decimal places.';
+    return value ? validateAutoReload(value) : t('usage.invalidDollars');
   };
   return {
     minimum,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Button, cn } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
 import { createSignal, Show } from 'solid-js';
@@ -57,17 +58,21 @@ export function UsageSettingsView(props: { context: UsageContext }) {
       )}
     </Show>
   );
+  const reloadStatus = () => {
+    const on = props.context.autoReload.settings().enabled;
+    if (props.context.autoReload.suspended())
+      return on ? t('usage.pausedOn') : t('usage.pausedOff');
+    if (reloadLimit())
+      return on ? t('usage.limitReachedOn') : t('usage.limitReachedOff');
+    return on ? t('usage.currentlyOn') : t('usage.currentlyOff');
+  };
   return (
-    <SettingsPage title="Usage">
+    <SettingsPage title={t('usage.title')}>
       <Show when={!props.context.available()}>
         <SettingsCard>
           <div class="flex flex-col gap-2 p-6" role="status">
-            <p class="font-medium text-ink">
-              AI billing changes take effect on October 8, 2026.
-            </p>
-            <p class="text-sm text-ink-muted">
-              Usage is not metered until these changes take effect.
-            </p>
+            <p class="font-medium text-ink">{t('usage.changesDate')}</p>
+            <p class="text-sm text-ink-muted">{t('usage.notMetered')}</p>
           </div>
         </SettingsCard>
       </Show>
@@ -82,16 +87,14 @@ export function UsageSettingsView(props: { context: UsageContext }) {
             <Show when={props.context.failed()} fallback={<UsageSkeleton />}>
               <SettingsCard>
                 <div class="flex flex-col gap-3 p-6" role="alert">
-                  <p class="text-sm text-ink-muted">
-                    Couldn't load usage. Please try again.
-                  </p>
+                  <p class="text-sm text-ink-muted">{t('usage.loadFailed')}</p>
                   <Show when={props.context.failed()}>
                     <Button
                       class="self-start"
                       variant="secondary"
                       onClick={props.context.refresh}
                     >
-                      Try again
+                      {t('usage.tryAgain')}
                     </Button>
                   </Show>
                 </div>
@@ -109,11 +112,10 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                     data-testid="usage-agent-account"
                   >
                     <p class="font-medium text-ink">
-                      Agent account — no Macro AI included
+                      {t('usage.agentAccount')}
                     </p>
                     <p class="text-sm text-ink-muted">
-                      Agent accounts are free on a team and use your own model
-                      key instead.
+                      {t('usage.agentAccountHint')}
                     </p>
                   </div>
                 </SettingsCard>
@@ -138,7 +140,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                     }
                   >
                     <p class="mt-3 text-xs text-ink-muted">
-                      This is your personal monthly usage limit.
+                      {t('usage.personalLimit')}
                     </p>
                   </Show>
                 </div>
@@ -151,15 +153,16 @@ export function UsageSettingsView(props: { context: UsageContext }) {
               >
                 <SettingsCard>
                   <SettingsRow
-                    label="Need more AI usage?"
-                    description="Subscribe to a paid plan to keep going."
+                    label={t('usage.needMoreAi')}
+                    target="Need more AI usage?"
+                    description={t('usage.subscribe')}
                   >
                     <Button
                       variant="primary"
                       size="sm"
                       onClick={props.context.openPlans}
                     >
-                      View plans
+                      {t('usage.viewPlans')}
                     </Button>
                   </SettingsRow>
                 </SettingsCard>
@@ -175,15 +178,15 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                   title={
                     summary().creditScope === 'team' &&
                     summary().billingAccess === 'payer'
-                      ? 'Team Usage Credits'
-                      : 'Usage Credits'
+                      ? t('usage.teamCreditsTitle')
+                      : t('usage.creditsTitle')
                   }
                   description={
                     summary().billingAccess === 'team-member'
                       ? undefined
                       : summary().creditScope === 'team'
-                        ? 'Credits are shared by your entire team.'
-                        : 'Buy credits or turn on automatic reload to continue using Macro AI when you reach usage limits'
+                        ? t('usage.creditsShared')
+                        : t('usage.creditsHint')
                   }
                 >
                   <Show
@@ -195,16 +198,17 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                           <SettingsRow
                             label={
                               <span class="font-medium">
-                                {formatCreditBalance(
-                                  summary().creditBalanceCents
-                                )}{' '}
-                                credits remaining
+                                {t('usage.creditsRemaining', {
+                                  amount: formatCreditBalance(
+                                    summary().creditBalanceCents
+                                  ),
+                                })}
                               </span>
                             }
                             description={
                               summary().creditScope === 'team'
-                                ? 'Shared team balance'
-                                : 'Current balance'
+                                ? t('usage.sharedBalance')
+                                : t('usage.currentBalance')
                             }
                           >
                             <Show when={summary().billingAccess === 'payer'}>
@@ -217,20 +221,20 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                                 class="rounded-full px-4"
                                 onClick={() => setPurchaseOpen(true)}
                               >
-                                Add more
+                                {t('usage.addMore')}
                               </Button>
                             </Show>
                           </SettingsRow>
                           <SettingsRow
-                            label="Automatic reload"
+                            label={t('usage.automaticReload')}
+                            target="Automatic reload"
                             description={
                               props.context.autoReload.suspended() ? (
                                 <span role="status" class="text-failure">
-                                  Paused — payment failed. Update your payment
-                                  method, then save to retry.
+                                  {t('usage.pausedPayment')}
                                 </span>
                               ) : summary().creditScope === 'team' ? (
-                                'Reloads credits for your entire team.'
+                                t('usage.reloadsTeam')
                               ) : undefined
                             }
                           >
@@ -239,7 +243,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                                 autoReloadTrigger = button;
                               }}
                               type="button"
-                              aria-label="Configure Automatic reload"
+                              aria-label={t('usage.configureReload')}
                               aria-haspopup="dialog"
                               aria-expanded={autoReloadOpen()}
                               class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-50"
@@ -259,16 +263,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                                     'translate-x-4'
                                 )}
                               />
-                              <span class="sr-only">
-                                {props.context.autoReload.suspended()
-                                  ? 'Paused after a failed payment. Setting currently '
-                                  : reloadLimit()
-                                    ? 'Monthly limit reached. Setting currently '
-                                    : 'Currently '}
-                                {props.context.autoReload.settings().enabled
-                                  ? 'on'
-                                  : 'off'}
-                              </span>
+                              <span class="sr-only">{reloadStatus()}</span>
                             </button>
                           </SettingsRow>
                         </SettingsCard>
@@ -279,17 +274,25 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                       <SettingsRow
                         label={
                           <span class="font-medium">
-                            {formatCreditBalance(summary().creditBalanceCents)}{' '}
-                            credits remaining
+                            {t('usage.creditsRemaining', {
+                              amount: formatCreditBalance(
+                                summary().creditBalanceCents
+                              ),
+                            })}
                           </span>
                         }
                         description={
                           <Show
                             when={summary().purchaseLimit}
-                            fallback="Shared team balance"
+                            fallback={t('usage.sharedBalance')}
                           >
                             {(limit) =>
-                              `Shared team balance. You can add ${formatCreditBalance(limit().remainingCents)} more this month, within your team's ${formatCreditBalance(limit().limitCents)} limit.`
+                              t('usage.sharedBalanceLimit', {
+                                remaining: formatCreditBalance(
+                                  limit().remainingCents
+                                ),
+                                limit: formatCreditBalance(limit().limitCents),
+                              })
                             }
                           </Show>
                         }
@@ -311,7 +314,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                             )}
                           onClick={() => setPurchaseOpen(true)}
                         >
-                          Add more
+                          {t('usage.addMore')}
                         </Button>
                       </SettingsRow>
                     </SettingsCard>
@@ -437,7 +440,7 @@ export function UsageSettingsView(props: { context: UsageContext }) {
 /** The usage card before its summary arrives: the monthly figure, its meter, and rows. */
 export function UsageSkeleton() {
   return (
-    <Skeleton.Root label="Loading usage" class="flex flex-col gap-6">
+    <Skeleton.Root label={t('usage.loading')} class="flex flex-col gap-6">
       <span class="flex flex-col gap-3 rounded-xl border border-edge-muted p-6">
         <Skeleton.Line size="title" width={120} />
         <Skeleton.Box radius="full" class="h-2 w-full" />

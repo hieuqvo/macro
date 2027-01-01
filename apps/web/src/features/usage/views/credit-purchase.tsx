@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { ThrownResultError, thrownResultErrorHasCode } from '@core/util/result';
@@ -13,7 +14,7 @@ function purchaseRejection(error: unknown) {
     error.errors.find((e) => e.code === 'CREDIT_PURCHASE_REJECTED')?.message;
   return message
     ? `${message.charAt(0).toUpperCase()}${message.slice(1)}.`
-    : "Couldn't buy credits. Please try again.";
+    : t('usage.buyFailed');
 }
 
 export function CreditPurchaseView(props: {
@@ -36,21 +37,25 @@ export function CreditPurchaseView(props: {
   const teamCard = () =>
     props.context.summary()?.billingAccess === 'team-member';
   const notice = () => {
-    if (previewing())
-      return 'Credit purchases are disabled during the developer preview.';
+    if (previewing()) return t('usage.previewPurchase');
     const summary = props.context.summary();
-    if (summary?.unlimited)
-      return 'Your plan includes unlimited AI usage. No additional credits are needed.';
+    if (summary?.unlimited) return t('usage.unlimitedPlan');
     if (summary?.billingAccess === 'free')
-      return 'Subscribe to a paid plan to buy additional usage credits.';
+      return t('usage.subscribeForCredits');
     const amount = amountCents();
-    if (amount === undefined)
-      return 'Enter an amount greater than $0, using at most two decimal places.';
+    if (amount === undefined) return t('usage.invalidAmount');
     if (!props.context.creditPurchase.supportedAmounts().includes(amount))
-      return 'Custom credit amounts are not available yet. Choose $25, $50, or $100.';
+      return t('usage.customUnavailable');
     const limit = summary?.purchaseLimit;
-    if (limit && amount > limit.remainingCents)
-      return `${formatCreditBalance(limit.remainingCents)} of ${teamCard() ? "your team's" : 'your'} ${formatCreditBalance(limit.limitCents)} monthly credit limit is left. ${teamCard() ? 'Ask your team owner to raise it.' : 'Raise it in Automatic reload settings.'}`;
+    if (limit && amount > limit.remainingCents) {
+      const amounts = {
+        remaining: formatCreditBalance(limit.remainingCents),
+        limit: formatCreditBalance(limit.limitCents),
+      };
+      return teamCard()
+        ? t('usage.teamLimitLeft', amounts)
+        : t('usage.limitLeft', amounts);
+    }
   };
   /** The card on file can't be charged off-session (none on file, or it
    * needs 3-D Secure): the payer pays this pack through Stripe Checkout. */
@@ -61,8 +66,8 @@ export function CreditPurchaseView(props: {
     if (teamCard()) {
       setError(
         reason === 'payment_method_required'
-          ? "Your team doesn't have a card on file. Ask your team owner to add one."
-          : "Your team's card needs verification. Ask your team owner to buy credits or update the card."
+          ? t('usage.teamNoCard')
+          : t('usage.teamVerify')
       );
       return;
     }
@@ -71,7 +76,7 @@ export function CreditPurchaseView(props: {
         await props.context.creditPurchase.checkout(amount)
       );
     } catch {
-      setError("Couldn't open checkout. Please try again.");
+      setError(t('usage.checkoutFailed'));
     }
   };
   const buy = async () => {
@@ -94,22 +99,16 @@ export function CreditPurchaseView(props: {
         return;
       }
       if (status === 'declined') {
-        setError(
-          teamCard()
-            ? "Your team's card was declined. Ask your team owner to update it."
-            : 'Your card was declined. Update your payment method, then try again.'
-        );
+        setError(teamCard() ? t('usage.teamDeclined') : t('usage.declined'));
         return;
       }
       props.onClose();
-      toast.success(`Added ${formatCreditBalance(charged)} in credits.`);
+      toast.success(t('usage.added', { amount: formatCreditBalance(charged) }));
     } catch (error) {
       const needsPlan = thrownResultErrorHasCode(error, 'PAID_PLAN_REQUIRED');
       setSubscriptionRequired(needsPlan);
       setError(
-        needsPlan
-          ? 'Subscribe to a paid plan to buy additional usage credits.'
-          : purchaseRejection(error)
+        needsPlan ? t('usage.subscribeForCredits') : purchaseRejection(error)
       );
     }
   };

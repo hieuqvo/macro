@@ -1,4 +1,4 @@
-import { formatLocale } from '@app/lib/i18n';
+import { formatLocale, t } from '@app/lib/i18n';
 import type { DateValue } from '@core/util/date';
 import {
   differenceInDays,
@@ -69,6 +69,14 @@ function timestampKind(value: Date): TimestampKind {
   return 'date';
 }
 
+const clockTime = (date: DateValue) =>
+  formatLocale().startsWith('en')
+    ? format(date, 'h:mma')
+    : new Intl.DateTimeFormat(formatLocale(), {
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date(date));
+
 /**
  * Formats a timestamp into a relative human-readable string.
  * - Under 60 minutes: "X minutes ago"
@@ -86,30 +94,41 @@ export function formatRelativeTimestamp(
   const minutesAgo = differenceInMinutes(now, date);
 
   if (minutesAgo < 1) {
-    return 'just now';
+    return t('relativeTime.justNow');
   }
 
   if (minutesAgo < 60) {
-    const unit = condensed ? 'min' : minutesAgo === 1 ? 'minute' : 'minutes';
-    return `${minutesAgo} ${unit} ago`;
+    return condensed
+      ? t('relativeTime.minutesShort', { count: minutesAgo })
+      : t('relativeTime.minutes', { count: minutesAgo });
   }
 
   const hoursAgo = differenceInHours(now, date);
 
   if (hoursAgo < 24) {
-    const unit = condensed ? 'hr' : hoursAgo === 1 ? 'hour' : 'hours';
-    return `${hoursAgo} ${unit} ago`;
+    return condensed
+      ? t('relativeTime.hoursShort', { count: hoursAgo })
+      : t('relativeTime.hours', { count: hoursAgo });
   }
 
   if (isYesterday(date)) {
-    return condensed ? 'yest' : `${format(date, 'h:mma')} yesterday`;
+    return condensed
+      ? t('relativeTime.yesterdayShort')
+      : t('relativeTime.yesterday', { time: clockTime(date) });
   }
 
   if (isSameYear(date, now)) {
-    return format(date, 'MMM d');
+    return new Intl.DateTimeFormat(formatLocale(), {
+      month: 'short',
+      day: 'numeric',
+    }).format(new Date(date));
   }
 
-  return format(date, 'M/d/yy');
+  return new Intl.DateTimeFormat(formatLocale(), {
+    month: 'numeric',
+    day: 'numeric',
+    year: '2-digit',
+  }).format(new Date(date));
 }
 
 /**

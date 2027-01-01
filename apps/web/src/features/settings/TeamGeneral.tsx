@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import {
   getLinkShareScope,
@@ -18,6 +20,7 @@ import type { Team as TeamSummary } from '@service-auth/generated/schemas/team';
 import { Button, CopyButton, Dialog, Panel, Tabs, Tooltip } from '@ui';
 import { Spinner } from '@ui/components/Spinner';
 import { createSignal, Show } from 'solid-js';
+import { match } from 'ts-pattern';
 import { SettingsSelect } from './components/settings-select';
 import {
   SettingsCard,
@@ -57,7 +60,7 @@ function SaveCancelButtons(props: {
 }) {
   return (
     <div class="flex items-center gap-1 shrink-0">
-      <Tooltip label="Save">
+      <Tooltip label={t('settingsTeam.save')}>
         <Button
           variant="primary"
           size="icon-sm"
@@ -69,7 +72,7 @@ function SaveCancelButtons(props: {
           </Show>
         </Button>
       </Tooltip>
-      <Tooltip label="Cancel">
+      <Tooltip label={t('settingsTeam.cancel')}>
         <Button
           variant="ghost"
           size="icon-sm"
@@ -82,6 +85,13 @@ function SaveCancelButtons(props: {
     </div>
   );
 }
+
+const linkShareScopeLabel = (scope: LinkShareScope): string =>
+  match(scope)
+    .with('NONE', () => t('settingsTeam.linkNone'))
+    .with('PUBLIC', () => t('settingsTeam.linkPublic'))
+    .with('TEAM', () => t('settingsTeam.linkTeam'))
+    .exhaustive();
 
 /** Team › General: name, slug, link sharing, and deletion. */
 export function TeamGeneral(props: { team: TeamSummary }) {
@@ -104,7 +114,8 @@ export function TeamGeneral(props: { team: TeamSummary }) {
     undefined
   );
 
-  const deleteConfirmationPhrase = () => `Delete ${props.team.name}`;
+  const deleteConfirmationPhrase = () =>
+    t('settingsTeam.deletePhrase', { team: props.team.name });
   const canDeleteTeam = () =>
     deleteConfirmation() === deleteConfirmationPhrase();
 
@@ -232,7 +243,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
       return true;
     } catch (error) {
       console.error('Failed to copy GitHub autolink URL', error);
-      toast.failure('Failed to copy GitHub autolink URL');
+      toast.failure(t('settingsTeam.autolinkCopyFailed'));
       return false;
     }
   };
@@ -261,7 +272,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
   return (
     <>
       <SettingsPage
-        title="Team"
+        title={t('settingsTeam.team')}
         actions={
           <Show when={isOwner()}>
             <Button
@@ -270,16 +281,17 @@ export function TeamGeneral(props: { team: TeamSummary }) {
               onClick={() => setShowDeleteTeamModal(true)}
             >
               <TrashIcon class="size-4" />
-              Delete Team
+              {t('settingsTeam.deleteTeam')}
             </Button>
           </Show>
         }
       >
-        <SettingsSection title="General">
+        <SettingsSection title={t('settingsTeam.general')} target="General">
           <SettingsCard>
             <SettingsRow
-              label="Name"
-              description="What your team is called — shown in invitations and billing."
+              label={t('settingsTeam.name')}
+              target="Name"
+              description={t('settingsTeam.nameDescription')}
               hideDescriptionOnMobile
             >
               <Show
@@ -287,7 +299,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                 fallback={
                   <ReadOnlyField
                     value={props.team.name}
-                    tooltip="Only the team owner can change the team name."
+                    tooltip={t('settingsTeam.nameOwnerOnly')}
                   />
                 }
               >
@@ -306,7 +318,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                         e.currentTarget.blur();
                       }
                     }}
-                    placeholder="Enter team name"
+                    placeholder={t('settingsTeam.enterTeamName')}
                     class="settings-input w-56 mobile:w-32"
                   />
                   <Show when={hasTeamNameChanged()}>
@@ -325,8 +337,9 @@ export function TeamGeneral(props: { team: TeamSummary }) {
             </SettingsRow>
 
             <SettingsRow
-              label="Slug"
-              description="Short code in task references like ENG-42 (GitHub, branch names)."
+              label={t('settingsTeam.slug')}
+              target="Slug"
+              description={t('settingsTeam.slugDescription')}
               hideDescriptionOnMobile
             >
               <Show
@@ -334,7 +347,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                 fallback={
                   <ReadOnlyField
                     value={props.team.slug}
-                    tooltip="Only the team owner can change the team slug."
+                    tooltip={t('settingsTeam.slugOwnerOnly')}
                   />
                 }
               >
@@ -354,7 +367,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                           e.currentTarget.blur();
                         }
                       }}
-                      placeholder="Enter team slug"
+                      placeholder={t('settingsTeam.enterSlug')}
                       class="settings-input w-56 mobile:w-32"
                       aria-invalid={!!teamSlugError()}
                     />
@@ -365,7 +378,9 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                     </Show>
                     <Show when={normalizedTeamSlugPreview()}>
                       <p class="text-xs text-ink-muted text-right">
-                        Will save as {normalizedTeamSlugPreview()}
+                        {t('settingsTeam.willSaveAs', {
+                          slug: normalizedTeamSlugPreview() ?? '',
+                        })}
                       </p>
                     </Show>
                   </div>
@@ -382,12 +397,15 @@ export function TeamGeneral(props: { team: TeamSummary }) {
             </SettingsRow>
 
             <SettingsRow
-              label="GitHub autolink"
+              label={t('settingsTeam.autolink')}
+              target="GitHub autolink"
               description={
-                <>
-                  Use <code>{props.team.slug}-</code> as the reference prefix in
-                  GitHub, then paste this target URL.
-                </>
+                <RichMessage
+                  message={t('settingsTeam.autolinkDescription', {
+                    prefix: `${props.team.slug}-`,
+                  })}
+                  tags={{ code: (text) => <code>{text}</code> }}
+                />
               }
               hideDescriptionOnMobile
             >
@@ -397,14 +415,15 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                 onClick={handleCopyGithubAutolinkUrl}
                 icon={<CopyIcon class="size-4" />}
               >
-                Copy target URL
+                {t('settingsTeam.copyTarget')}
               </CopyButton>
             </SettingsRow>
 
             <Show when={isAdminOrOwner()}>
               <SettingsRow
-                label="Default link sharing"
-                description="The link-sharing scope newly shared items start with. None means link sharing starts off."
+                label={t('settingsTeam.defaultLinkSharing')}
+                target="Default link sharing"
+                description={t('settingsTeam.defaultLinkDescription')}
                 hideDescriptionOnMobile
               >
                 {/* The three options need about 550px side by side, which a
@@ -412,22 +431,23 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                     narrower page picks the same scope from a dropdown. */}
                 <Tabs
                   touch="segmented"
-                  aria-label="Default link sharing scope"
+                  aria-label={t('settingsTeam.defaultLinkScope')}
                   size="sm"
                   class="@max-[720px]/settings-page:hidden"
                   value={defaultLinkShare()}
                   options={LINK_SHARE_SCOPE_OPTIONS.map((option) => ({
-                    ...option,
+                    value: option.value,
+                    label: linkShareScopeLabel(option.value),
                     disabled: linkShareDisabled(),
                   }))}
                   onChange={handleChangeDefaultLinkShare}
                 />
                 <SettingsSelect
-                  label="Default link sharing scope"
+                  label={t('settingsTeam.defaultLinkScope')}
                   class="w-60 @[720px]/settings-page:hidden"
                   options={LINK_SHARE_SCOPE_OPTIONS.map((option) => ({
                     id: option.value,
-                    name: option.label,
+                    name: linkShareScopeLabel(option.value),
                   }))}
                   value={defaultLinkShare()}
                   onChange={handleSelectDefaultLinkShare}
@@ -453,21 +473,31 @@ export function TeamGeneral(props: { team: TeamSummary }) {
               <XIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
             </Dialog.CloseButton>
             <Dialog.Title as="span" class="text-sm font-medium p-0 m-0">
-              Delete Team
+              {t('settingsTeam.deleteTeam')}
             </Dialog.Title>
           </Panel.Header>
           <Panel.Body class="p-3 flex flex-col gap-3">
             <p>
-              Are you sure you want to delete{' '}
-              <span class="font-medium">{props.team.name}</span>? This action
-              cannot be undone and all team members will lose access.
+              <RichMessage
+                message={t('settingsTeam.deleteBody', {
+                  team: props.team.name,
+                })}
+                tags={{
+                  team: (text) => <span class="font-medium">{text}</span>,
+                }}
+              />
             </p>
             <p class="text-sm text-ink-muted">
-              Type{' '}
-              <span class="font-medium text-ink">
-                {deleteConfirmationPhrase()}
-              </span>{' '}
-              to confirm.
+              <RichMessage
+                message={t('settingsTeam.typeToConfirm', {
+                  phrase: deleteConfirmationPhrase(),
+                })}
+                tags={{
+                  phrase: (text) => (
+                    <span class="font-medium text-ink">{text}</span>
+                  ),
+                }}
+              />
             </p>
             <input
               type="text"
@@ -482,7 +512,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
                 disabled={deleteTeamMutation.isPending}
                 onClick={() => handleDeleteTeamModalClose(false)}
               >
-                Cancel
+                {t('settingsTeam.cancel')}
               </Button>
               <Button
                 variant="secondary"
@@ -491,7 +521,7 @@ export function TeamGeneral(props: { team: TeamSummary }) {
               >
                 <Show
                   when={deleteTeamMutation.isPending}
-                  fallback="Delete Team"
+                  fallback={t('settingsTeam.deleteTeam')}
                 >
                   <Spinner size="sm" decorative />
                 </Show>

@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { confirmJoiningTeam } from '@app/features/team-invitations/confirm-join-team';
 import { t } from '@app/lib/i18n';
 import { usePending } from '@app/observability/flow';
@@ -44,6 +45,7 @@ import {
   TeamInviteLinkSection,
 } from './TeamInviteLinkSection';
 import { isTeamAdminOrOwner } from './teamMemberPermissions';
+import { roleName } from './views/shared/team-member-menu';
 
 const emailSchema = z.string().email();
 
@@ -67,12 +69,12 @@ function InviteEntryRow(props: {
           value={props.entry.email}
           onInput={(e) => props.onEmailChange(e.currentTarget.value)}
           onBlur={() => props.onBlur()}
-          placeholder="Enter email address"
+          placeholder={t('settingsTeam.enterEmail')}
           class="settings-input flex-1 min-w-0"
           aria-invalid={!!props.error}
         />
         <Show when={props.showRemove}>
-          <Tooltip label="Remove">
+          <Tooltip label={t('settingsTeam.remove')}>
             <Button
               variant="secondary"
               size="icon-sm"
@@ -99,12 +101,13 @@ function getEmailError(
 ): string | undefined {
   const trimmed = email.trim();
   if (trimmed === '') return undefined;
-  if (!emailSchema.safeParse(trimmed).success) return 'Invalid email address';
+  if (!emailSchema.safeParse(trimmed).success)
+    return t('settingsTeam.invalidEmail');
   const isDuplicate = existingEmails.some(
     (existing, i) =>
       i !== excludeIndex && existing.toLowerCase() === trimmed.toLowerCase()
   );
-  if (isDuplicate) return 'Email already added';
+  if (isDuplicate) return t('settingsTeam.emailAdded');
   return undefined;
 }
 
@@ -199,7 +202,7 @@ function InviteEmailsInput(props: {
         onClick={addRow}
       >
         <PlusIcon class="size-4" />
-        Add another
+        {t('settingsTeam.addAnother')}
       </Button>
     </div>
   );
@@ -225,10 +228,18 @@ function UserInviteRow(props: {
         </div>
         <div class="min-w-0 flex-1">
           <div class="text-sm text-ink">
-            <InviterName inviterId={props.invite.invited_by} /> invited you to
-            join a team
+            <RichMessage
+              message={t('settingsTeam.invitedYou')}
+              tags={{
+                name: () => <InviterName inviterId={props.invite.invited_by} />,
+              }}
+            />
           </div>
-          <div class="text-xs text-ink-muted">as {props.invite.team_role}</div>
+          <div class="text-xs text-ink-muted">
+            {t('settingsTeam.asRole', {
+              role: roleName(props.invite.team_role),
+            })}
+          </div>
         </div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
@@ -238,7 +249,7 @@ function UserInviteRow(props: {
           disabled={props.isAccepting || props.isDeclining}
           onClick={props.onDecline}
         >
-          <Show when={props.isDeclining} fallback="Decline">
+          <Show when={props.isDeclining} fallback={t('settingsTeam.decline')}>
             <Spinner size="sm" decorative />
           </Show>
         </Button>
@@ -248,7 +259,7 @@ function UserInviteRow(props: {
           disabled={props.isAccepting || props.isDeclining}
           onClick={props.onAccept}
         >
-          <Show when={props.isAccepting} fallback="Join">
+          <Show when={props.isAccepting} fallback={t('settingsTeam.join')}>
             <Spinner size="sm" decorative />
           </Show>
         </Button>
@@ -287,11 +298,12 @@ function TeamInvites() {
     rejectMutation.variables?.teamInviteId === inviteId;
 
   return (
-    <SettingsPage title="Team">
+    <SettingsPage title={t('settingsTeam.team')}>
       <Show when={invites().length > 0}>
         <SettingsSection
-          title="Invitations"
-          description="You've been invited to join a team."
+          title={t('settingsTeam.invitations')}
+          target="Invitations"
+          description={t('settingsTeam.invitedToTeam')}
         >
           <SettingsCard>
             <For each={invites()}>
@@ -322,8 +334,8 @@ export const teamNameSchema = z
   .pipe(
     z
       .string()
-      .min(1, 'Team name is required')
-      .max(TEAM_NAME_MAX_LENGTH, 'Team name is too long')
+      .min(1, { error: () => t('settingsTeam.nameRequired') })
+      .max(TEAM_NAME_MAX_LENGTH, { error: () => t('settingsTeam.nameTooLong') })
   );
 
 export function CreateTeamDialog(props: {
@@ -408,13 +420,15 @@ export function CreateTeamDialog(props: {
             <XIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
           </Dialog.CloseButton>
           <Dialog.Title as="span" class="text-sm font-medium p-0 m-0">
-            Create Team
+            {t('settingsTeam.createTeam')}
           </Dialog.Title>
         </Panel.Header>
         <Panel.Body class="p-3 flex flex-col gap-3">
           <div class="flex flex-col gap-1">
             <div class="flex items-center justify-between">
-              <label class="text-sm text-ink-muted">Team name</label>
+              <label class="text-sm text-ink-muted">
+                {t('settingsTeam.teamName')}
+              </label>
               <span class={cn('text-xs', charCountColor())}>
                 {teamName().length}/{TEAM_NAME_MAX_LENGTH}
               </span>
@@ -425,7 +439,7 @@ export function CreateTeamDialog(props: {
               value={teamName()}
               onInput={(e) => handleTeamNameChange(e.currentTarget.value)}
               onBlur={() => validateTeamName()}
-              placeholder="My Team"
+              placeholder={t('settingsTeam.myTeam')}
               class="settings-input w-full"
               aria-invalid={!!teamNameError()}
             />
@@ -435,7 +449,7 @@ export function CreateTeamDialog(props: {
           </div>
           <div class="flex flex-col gap-1">
             <label class="text-sm text-ink-muted">
-              Invite members (optional)
+              {t('settingsTeam.inviteMembersOptional')}
             </label>
             <InviteEmailsInput
               invites={invites()}
@@ -450,7 +464,7 @@ export function CreateTeamDialog(props: {
               disabled={createTeamMutation.isPending}
               onClick={props.onClose}
             >
-              Cancel
+              {t('settingsTeam.cancel')}
             </Button>
             <Button
               variant="secondary"
@@ -461,7 +475,10 @@ export function CreateTeamDialog(props: {
               }
               onClick={handleCreate}
             >
-              <Show when={createTeamMutation.isPending} fallback="Create Team">
+              <Show
+                when={createTeamMutation.isPending}
+                fallback={t('settingsTeam.createTeam')}
+              >
                 <Spinner size="sm" decorative />
               </Show>
             </Button>
@@ -550,8 +567,8 @@ export function InviteToTeamDialog(props: {
             <XIcon class="size-4 touch:size-6 shrink-0 pointer-events-none" />
           </Dialog.CloseButton>
           <Dialog.Title as="span" class="text-base font-medium p-0 m-0">
-            <Show when={sent()} fallback="Invite to Team">
-              Let them know it's coming
+            <Show when={sent()} fallback={t('settingsTeam.inviteToTeam')}>
+              {t('settingsTeam.letThemKnow')}
             </Show>
           </Dialog.Title>
         </Panel.Header>
@@ -574,7 +591,9 @@ export function InviteToTeamDialog(props: {
               />
               <div class="h-px shrink-0 bg-edge-muted" />
               <div class="flex flex-col gap-3">
-                <div class="text-sm font-medium text-ink">Invite by email</div>
+                <div class="text-sm font-medium text-ink">
+                  {t('settingsTeam.inviteByEmail')}
+                </div>
                 <InviteEmailsInput
                   invites={invites()}
                   onChange={setInvites}
@@ -590,7 +609,7 @@ export function InviteToTeamDialog(props: {
               disabled={inviteToTeamMutation.isPending}
               onClick={close}
             >
-              Cancel
+              {t('settingsTeam.cancel')}
             </Button>
             <Button
               variant="primary"
@@ -599,11 +618,9 @@ export function InviteToTeamDialog(props: {
             >
               <Show
                 when={inviteToTeamMutation.isPending}
-                fallback={
-                  invites().length > 1
-                    ? `Send ${invites().length} invites`
-                    : 'Send invite'
-                }
+                fallback={t('settingsTeam.sendInvites', {
+                  count: Math.max(1, invites().length),
+                })}
               >
                 <Spinner size="sm" decorative />
               </Show>
@@ -633,15 +650,22 @@ function InviteHeadsUpStep(props: {
             <div class="text-sm text-ink">
               <Show
                 when={props.emails.length === 1}
-                fallback={`Invites sent to ${props.emails.length} people`}
+                fallback={t('settingsTeam.invitesSentTo', {
+                  count: props.emails.length,
+                })}
               >
-                Invite sent to{' '}
-                <span class="font-medium">{props.emails[0]}</span>
+                <RichMessage
+                  message={t('settingsTeam.inviteSentTo', {
+                    email: props.emails[0],
+                  })}
+                  tags={{
+                    email: (text) => <span class="font-medium">{text}</span>,
+                  }}
+                />
               </Show>
             </div>
             <div class="text-sm text-ink-muted">
-              Invite emails from Macro are easy to miss. Send the invite link in
-              Slack, a text, or your own email so they know to look for it.
+              {t('settingsTeam.easyToMiss')}
             </div>
           </div>
           <Show when={props.emails.length > 1}>
@@ -656,7 +680,7 @@ function InviteHeadsUpStep(props: {
       <Panel.Footer class="justify-end gap-2 px-4 py-3">
         <CopyTeamInviteLinkButton teamId={props.teamId} />
         <Button variant="primary" onClick={() => props.onDone()}>
-          Done
+          {t('settingsTeam.done')}
         </Button>
       </Panel.Footer>
     </>
@@ -667,21 +691,22 @@ function EmptyTeamState() {
   const [showCreateModal, setShowCreateModal] = createSignal(false);
 
   return (
-    <SettingsPage title="Team">
+    <SettingsPage title={t('settingsTeam.team')}>
       <SettingsSection>
         <SettingsCard>
           <div class="flex flex-col items-center justify-center py-12 text-center px-6">
             <div class="size-12 rounded-full bg-accent/10 flex items-center justify-center mb-4">
               <UsersIcon class="size-6 text-accent" />
             </div>
-            <h3 class="text-sm font-medium text-ink mb-1">No team yet</h3>
+            <h3 class="text-sm font-medium text-ink mb-1">
+              {t('settingsTeam.noTeam')}
+            </h3>
             <p class="text-xs text-ink-muted max-w-xs mb-4">
-              Create a team to collaborate with others and manage access
-              together.
+              {t('settingsTeam.noTeamBody')}
             </p>
             <Button variant="primary" onClick={() => setShowCreateModal(true)}>
               <PlusIcon class="size-4" />
-              Create Team
+              {t('settingsTeam.createTeam')}
             </Button>
           </div>
         </SettingsCard>
@@ -778,7 +803,9 @@ export function TeamPage(props: {
   return (
     // Each state renders its own SettingsPage (scrolling, centered column) so
     // Team matches the Account/Appearance layout.
-    <Suspense fallback={<SettingsPageSkeleton label="Loading team" />}>
+    <Suspense
+      fallback={<SettingsPageSkeleton label={t('settingsTeam.loadingTeam')} />}
+    >
       <TeamContent teamId={props.teamId}>{props.children}</TeamContent>
     </Suspense>
   );
