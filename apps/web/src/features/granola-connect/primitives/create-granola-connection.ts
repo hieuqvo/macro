@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { connectFailureMessage } from '@core/connectors/connect-failure';
 import {
@@ -50,7 +51,7 @@ export function createGranolaConnection() {
       toast.failure(
         connectFailureMessage(
           { error, key: GRANOLA_KEY, name: 'Granola' },
-          'Failed to connect Granola'
+          t('callsView.connectGranolaFailed')
         )
       );
     } finally {
@@ -62,7 +63,7 @@ export function createGranolaConnection() {
     try {
       await remove.mutateAsync({ key: GRANOLA_KEY });
     } catch {
-      toast.failure('Failed to disconnect Granola');
+      toast.failure(t('callsView.disconnectGranolaFailed'));
     }
   };
 

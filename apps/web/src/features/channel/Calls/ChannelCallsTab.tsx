@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import '@entity/composed/ListEntity.css';
 import {
   createListController,
@@ -204,7 +205,7 @@ function ChannelCallsList(props: { channelId: string }) {
     },
     activation: {
       createMetadata: (intent) => ({ newSplit: intent === 'alternate' }),
-      alternateDescription: 'Open in new split',
+      alternateDescription: t('nav.openInNewSplit'),
     },
   });
 
