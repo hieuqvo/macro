@@ -2,6 +2,7 @@ import {
   ViewSidebar,
   CollapsibleSection as WorkspaceSection,
 } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import { ScrollArea } from '@core/component/ScrollArea';
 import { createScrollTopFade } from '@core/util/createScrollTopFade';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -60,7 +61,7 @@ function SectionScrollArea(props: {
                 fallback={
                   <RailListSkeleton
                     variant="channel"
-                    label="Loading conversations"
+                    label={t('channelsView.loadingConversations')}
                     count={4}
                   />
                 }
@@ -75,7 +76,7 @@ function SectionScrollArea(props: {
       <Show when={activity.direction()}>
         {(direction) => (
           <Tooltip
-            label={props.activityLabel ?? 'New activity'}
+            label={props.activityLabel ?? t('channelsView.newActivity')}
             placement={direction() === 'start' ? 'bottom' : 'top'}
             disabled={!props.activityTooltip}
             class={cn(
@@ -86,9 +87,14 @@ function SectionScrollArea(props: {
             <button
               type="button"
               class="flex h-7 max-w-full items-center gap-1 rounded-full border border-edge bg-surface px-2 text-xxs font-medium text-ink-muted shadow-sm transition-colors hover:text-ink focus-visible:ring-2 focus-visible:ring-accent"
-              aria-label={`${props.activityLabel ?? 'New activity'} ${
-                direction() === 'start' ? 'above' : 'below'
-              }; scroll to it`}
+              aria-label={t(
+                direction() === 'start'
+                  ? 'channelsView.scrollAbove'
+                  : 'channelsView.scrollBelow',
+                {
+                  label: props.activityLabel ?? t('channelsView.newActivity'),
+                }
+              )}
               onClick={activity.scrollToTarget}
             >
               <Switch>
@@ -230,7 +236,7 @@ export function RailListSkeleton(props: {
   const rows = () =>
     Array.from({ length: props.count ?? 3 }, (_, index) => index);
   return (
-    <Skeleton.Root label={props.label ?? 'Loading more conversations'}>
+    <Skeleton.Root label={props.label ?? t('channelsView.loadingMore')}>
       <For each={rows()}>
         {(row) => (
           <div
@@ -266,13 +272,13 @@ export function RailListError(props: {
         props.compact ? 'py-2' : 'min-h-20 flex-col'
       )}
     >
-      <span>Couldn’t load conversations.</span>
+      <span>{t('channelsView.loadFailedShort')}</span>
       <Button
         variant="secondary"
         size="xs"
         onClick={() => fireAndForget(props.retry(), 'channels-view')}
       >
-        Try again
+        {t('common.tryAgain')}
       </Button>
     </div>
   );

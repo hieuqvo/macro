@@ -1,4 +1,5 @@
 import { createListController } from '@app/components/list';
+import { RichMessage } from '@app/components/RichMessage';
 import { toEntityActionListState } from '@app/features/next-soup/actions';
 import { openEntityInSplitFromUnifiedList } from '@app/features/next-soup/utils';
 import { SoupEntityContextMenu } from '@app/features/soup';
@@ -256,7 +257,7 @@ export function ChannelsMobileView(props: {
     } catch (error) {
       if (request !== opening) return;
       console.error('Failed to open conversation', error);
-      toast.failure('Unable to open conversation. Please try again.');
+      toast.failure(t('channelsView.openFailed'));
     } finally {
       releaseRowPress?.();
     }
@@ -286,7 +287,7 @@ export function ChannelsMobileView(props: {
       >
         <RailListSkeleton
           variant="channel"
-          label="Loading conversations"
+          label={t('channelsView.loadingConversations')}
           count={8}
         />
       </Match>
@@ -298,7 +299,7 @@ export function ChannelsMobileView(props: {
         }
       >
         <div class="flex min-h-32 flex-col items-center justify-center gap-3 px-(--mobile-chrome-gutter) text-sm text-ink-muted">
-          <span>Conversations couldn’t be loaded.</span>
+          <span>{t('channelsView.loadFailed')}</span>
           <Button
             variant="secondary"
             size="sm"
@@ -306,7 +307,7 @@ export function ChannelsMobileView(props: {
               fireAndForget(props.source.refresh(), 'channels-view')
             }
           >
-            Try again
+            {t('common.tryAgain')}
           </Button>
         </div>
       </Match>
@@ -324,15 +325,21 @@ export function ChannelsMobileView(props: {
             <EmptyStatePanel
               centered
               graphic={EmptyStateNoSearchMatchGraphic}
-              title="No results"
+              title={t('channelsView.noResults')}
               description={
                 <span>
-                  No conversations match{' '}
-                  <span class="[overflow-wrap:anywhere]">“{query()}”</span>
+                  <RichMessage
+                    message={t('channelsView.noMatches', { query: query() })}
+                    tags={{
+                      query: (text) => (
+                        <span class="[overflow-wrap:anywhere]">{text}</span>
+                      ),
+                    }}
+                  />
                 </span>
               }
               primaryAction={{
-                label: 'Clear search',
+                label: t('reviewsView.clearSearch'),
                 icon: XIcon,
                 onClick: props.onClearSearch,
               }}
@@ -433,7 +440,7 @@ export function ChannelsMobileView(props: {
           }
         >
           <div class="flex items-center justify-center gap-2 py-3 text-xs text-ink-muted">
-            <span>Couldn’t load more conversations.</span>
+            <span>{t('channelsView.moreLoadFailed')}</span>
             <Button
               variant="secondary"
               size="xs"
@@ -441,7 +448,7 @@ export function ChannelsMobileView(props: {
                 fireAndForget(props.source.refresh(), 'channels-view')
               }
             >
-              Try again
+              {t('common.tryAgain')}
             </Button>
           </div>
         </Show>
@@ -452,7 +459,7 @@ export function ChannelsMobileView(props: {
   return (
     <div
       role="tree"
-      aria-label="Recent conversations"
+      aria-label={t('channelsView.recentConversations')}
       aria-busy={props.source.isLoadingMore()}
       class="relative size-full min-h-0 overflow-hidden"
     >

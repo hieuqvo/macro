@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useChannelDirectory } from '@core/context/channels';
 import type { ChannelEntity } from '@entity';
 import { toChannelListItem } from '@queries/channel/directory-core';
@@ -26,7 +27,9 @@ export function useChannelListSearchPool() {
           viewed_at: channel.viewed_at,
           interacted_at: channel.interacted_at,
         }),
-        name: record.agentDm?.name ?? (record.name || 'Unknown Channel'),
+        name:
+          record.agentDm?.name ??
+          (record.name || t('channelsView.unknownChannel')),
       };
     })
   );
