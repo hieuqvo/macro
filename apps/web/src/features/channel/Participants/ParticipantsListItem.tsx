@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { UserIcon } from '@core/component/UserIcon';
 import { getDisplayName, getShownEmailFor, tryMacroId } from '@core/user';
 import { useSplitNavigationHandler } from '@core/util/useSplitNavigationHandler';
@@ -38,7 +39,7 @@ export function ParticipantsListItem(props: {
         {...navigationHandlers}
         role="link"
         tabIndex={0}
-        aria-label={`Message ${displayName()}`}
+        aria-label={t('channel.messagePerson', { name: displayName() })}
         class="block rounded-xl hover:bg-hover focus-visible:outline-2 focus-visible:outline-edge"
         onKeyDown={(event) => {
           if (event.key !== 'Enter') return;
@@ -65,9 +66,11 @@ export function ParticipantsListItem(props: {
           <Item.Actions>
             <Badge variant="outline" size="sm">
               {
-                { owner: 'Owner', admin: 'Admin', member: 'Member' }[
-                  props.participant.role
-                ]
+                {
+                  owner: t('calls.detailOwner'),
+                  admin: t('teamMembers.admin'),
+                  member: t('teamMembers.member'),
+                }[props.participant.role]
               }
             </Badge>
           </Item.Actions>
@@ -78,10 +81,14 @@ export function ParticipantsListItem(props: {
           <Button
             variant="danger"
             aria-label={
-              canRemove() ? 'Remove participant' : 'Cannot remove participant'
+              canRemove()
+                ? t('channel.removeParticipant')
+                : t('channel.cannotRemoveParticipant')
             }
             tooltip={
-              canRemove() ? 'Remove participant' : 'Cannot remove participant'
+              canRemove()
+                ? t('channel.removeParticipant')
+                : t('channel.cannotRemoveParticipant')
             }
             size="icon-sm"
             disabled={!canRemove()}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useUserId } from '@core/context/user';
 import { useMessageViewerOverride } from '@core/messages/message-transport';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -340,7 +341,7 @@ export function ChannelThread(props: ThreadProps) {
             onClick={(event) =>
               replyAction()?.({ message: props.data(), event })
             }
-            aria-label="Reply"
+            aria-label={t('messageActions.reply')}
           />
         </Show>
       </Thread.ActionsFooter>
@@ -390,7 +391,7 @@ export function ChannelThread(props: ThreadProps) {
               <Suspense
                 fallback={
                   <Skeleton.List
-                    label="Loading message"
+                    label={t('channel.loadingMessage')}
                     variant="channel-message"
                     count={1}
                   />
@@ -450,7 +451,7 @@ export function ChannelThread(props: ThreadProps) {
                     flat={props.monorail || props.repliesAsRoots}
                   >
                     <Skeleton.List
-                      label="Loading replies"
+                      label={t('channel.loadingReplies')}
                       variant="channel-message"
                       count={2}
                     />
@@ -463,7 +464,7 @@ export function ChannelThread(props: ThreadProps) {
                   <Suspense
                     fallback={
                       <Skeleton.List
-                        label="Loading replies"
+                        label={t('channel.loadingReplies')}
                         variant="channel-message"
                         count={2}
                       />
@@ -569,7 +570,7 @@ function ThreadReadBoundary(props: ParentProps<{ available: boolean }>) {
         fallback={
           <span class="flex w-full justify-center">
             <Skeleton.List
-              label="Loading message"
+              label={t('channel.loadingMessage')}
               variant="channel-message"
               count={1}
               class="macro-message-width"

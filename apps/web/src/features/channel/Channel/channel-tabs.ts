@@ -1,9 +1,36 @@
+import { t } from '@app/lib/i18n';
+
 export const CHANNEL_TABS = [
-  { value: 'messages', label: 'Messages' },
-  { value: 'attachments', label: 'Attachments' },
-  { value: 'calls', label: 'Calls' },
-  { value: 'participants', label: 'Participants' },
-  { value: 'call', label: 'Call' },
+  {
+    value: 'messages',
+    get label() {
+      return t('notificationSounds.messages');
+    },
+  },
+  {
+    value: 'attachments',
+    get label() {
+      return t('viewMenus.attachments');
+    },
+  },
+  {
+    value: 'calls',
+    get label() {
+      return t('nav.calls');
+    },
+  },
+  {
+    value: 'participants',
+    get label() {
+      return t('calls.participants');
+    },
+  },
+  {
+    value: 'call',
+    get label() {
+      return t('channel.callTab');
+    },
+  },
 ] as const;
 
 export type ChannelTabId = (typeof CHANNEL_TABS)[number]['value'];

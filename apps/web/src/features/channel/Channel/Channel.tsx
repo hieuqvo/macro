@@ -339,8 +339,8 @@ export function Channel(props: ChannelProps) {
         if (loadAroundMessageId === restoreAroundMessageId) {
           setRestoreLost(true);
         } else {
-          toast.alert('Message no longer available', {
-            subtext: 'Showing the latest messages instead.',
+          toast.alert(t('channel.messageGone'), {
+            subtext: t('channel.showingLatest'),
           });
         }
         clearStaleRestoredChannelData(props.channelId);
@@ -600,8 +600,13 @@ export function Channel(props: ChannelProps) {
 
   const inputPlaceholder = () => {
     const name = inputPlaceholderName();
-    if (channel()?.agentDm) return `Message ${name ?? 'agent'}`;
-    return name ? `Type @ to share with ${name}` : 'Type @ to share';
+    if (channel()?.agentDm)
+      return name
+        ? t('channel.messagePerson', { name })
+        : t('channel.messageAgent');
+    return name
+      ? t('channel.typeToShareWith', { name })
+      : t('channel.typeToShare');
   };
 
   const buildChannelMessageMention = (message: {
@@ -992,7 +997,7 @@ export function Channel(props: ChannelProps) {
       <EntityLoadGate
         result={messagesLoadResult}
         loadingFallback={<ChannelLoading composerClass={composerClass} />}
-        loadErrorTitle="Unable to load this channel"
+        loadErrorTitle={t('channel.loadFailed')}
         onRetry={() => fireAndForget(messagesQuery.refetch(), 'channel')}
         unauthorized={
           <ChannelAccessDenied

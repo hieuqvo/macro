@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { FloatRegion } from '@components/app/mobile/float-regions/FloatRegion';
 import UserPlusIcon from '@icon/system/regular/user-plus.svg';
 import { Button, Tabs } from '@ui';
@@ -30,13 +31,15 @@ export function ParticipantsMobileLayout(props: {
       <FloatRegion region="accessory" />
       <div class="shrink-0 overflow-x-auto scrollbar-hidden">
         <Tabs
-          aria-label="Channel participants"
+          aria-label={t('channel.channelParticipants')}
           size="lg"
           options={[
-            { value: 'people', label: 'People' },
-            ...(props.bots ? [{ value: 'bots', label: 'Bots' }] : []),
+            { value: 'people', label: t('calls.people') },
+            ...(props.bots
+              ? [{ value: 'bots', label: t('settingsBots.title') }]
+              : []),
             ...(props.settings
-              ? [{ value: 'settings', label: 'Settings' }]
+              ? [{ value: 'settings', label: t('common.settings') }]
               : []),
           ]}
           value={tab()}
@@ -52,8 +55,8 @@ export function ParticipantsMobileLayout(props: {
             {props.inviteLink?.()}
             <Show when={props.addParticipants}>
               <Button
-                aria-label="Add participants"
-                tooltip="Add participants"
+                aria-label={t('channel.addParticipants')}
+                tooltip={t('channel.addParticipants')}
                 variant="secondary"
                 size="icon-md"
                 onClick={() => setAdding(true)}
@@ -78,7 +81,7 @@ export function ParticipantsMobileLayout(props: {
       <Show when={props.addParticipants}>
         {(add) => (
           <ParticipantsActionSheet
-            title="Add participants"
+            title={t('channel.addParticipants')}
             open={adding()}
             onOpenChange={setAdding}
           >

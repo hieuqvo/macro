@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Card, ToggleSwitch } from '@ui';
 import { Show } from 'solid-js';
 
@@ -14,7 +15,7 @@ export function ChannelTeamSettingsPanel(props: {
     <section>
       <Card>
         <Card.Header>
-          <Card.Title>Team access</Card.Title>
+          <Card.Title>{t('channel.teamAccess')}</Card.Title>
         </Card.Header>
         <Card.Body>
           <div class="flex flex-col gap-4">
@@ -27,13 +28,13 @@ export function ChannelTeamSettingsPanel(props: {
                   !props.canConvertToTeam
                 }
                 onChange={(checked) => checked && props.onConvertToTeam()}
-                label="Team channel"
+                label={t('channel.teamChannel')}
               />
               <Card.Description>
                 {props.isTeamChannel
-                  ? 'This channel belongs to your team.'
+                  ? t('channel.teamChannelOn')
                   : (props.conversionUnavailableReason ??
-                    'Convert this channel into a team channel. This cannot be undone.')}
+                    t('channel.teamChannelConvert'))}
               </Card.Description>
             </div>
             <Show when={props.isTeamChannel}>
@@ -42,11 +43,10 @@ export function ChannelTeamSettingsPanel(props: {
                   checked={props.autoJoinTeam}
                   disabled={props.disabled}
                   onChange={props.onAutoJoinTeamChange}
-                  label="Team auto-join"
+                  label={t('channel.teamAutoJoin')}
                 />
                 <Card.Description>
-                  Add current and future team members to this channel
-                  automatically.
+                  {t('channel.teamAutoJoinHint')}
                 </Card.Description>
               </div>
             </Show>

@@ -1,5 +1,6 @@
 import { ScreenLinkChips } from '@app/features/agent-screen/screen-chip';
 import { useTranslation } from '@app/features/message-translation/message-translation';
+import { t } from '@app/lib/i18n';
 import { AgentReplyLinks } from '@components/app/split-layout/split-router/agent-reply-links';
 import { StaticMarkdown } from '@core/component/LexicalMarkdown/component/core/StaticMarkdown';
 
@@ -263,7 +264,7 @@ function CollapsibleBody(props: { children: JSX.Element }) {
             class="transition-transform size-3 touch:size-6 shrink-0 pointer-events-none"
             classList={{ 'rotate-90': expanded() }}
           />
-          {expanded() ? 'Show less' : 'Show more'}
+          {expanded() ? t('common.showLess') : t('common.showMore')}
         </Button>
       </Show>
     </>

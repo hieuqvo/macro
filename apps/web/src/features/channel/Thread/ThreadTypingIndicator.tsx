@@ -1,4 +1,5 @@
 import { AgentTyping } from '@app/features/agent-activity/agent-typing';
+import { t } from '@app/lib/i18n';
 import { idToDisplayName } from '@core/user';
 import { getTypingAgents, getTypingUsers } from '@queries/messages/typing';
 import type { MessageParent } from '@service-storage/messages';
@@ -64,11 +65,12 @@ function ThreadTypingIndicatorDots() {
 function getThreadTypingIndicatorText(userIds: string[]): string {
   return match(userIds.length)
     .with(0, () => '')
-    .with(1, () => `${idToDisplayName(userIds[0])} is typing`)
-    .with(
-      2,
-      () =>
-        `${idToDisplayName(userIds[0])} and ${idToDisplayName(userIds[1])} are typing`
+    .with(1, () => t('channel.isTyping', { name: idToDisplayName(userIds[0]) }))
+    .with(2, () =>
+      t('channel.areTyping', {
+        first: idToDisplayName(userIds[0]),
+        second: idToDisplayName(userIds[1]),
+      })
     )
-    .otherwise(() => 'Multiple people are typing');
+    .otherwise(() => t('channel.manyTyping'));
 }

@@ -55,7 +55,7 @@ function RemoveButton(props: {
         event.stopPropagation();
         props.onRemove(props.attachment);
       }}
-      aria-label={`Remove ${props.attachment.name}`}
+      aria-label={t('channel.removeNamed', { name: props.attachment.name })}
     >
       <XIcon class="text-ink-muted group-hover:text-failure size-3 [@media(hover:none)]:size-4" />
     </button>
@@ -84,7 +84,7 @@ function MediaAttachmentItem(props: {
   const pendingOverlay = () => (
     <Show when={isPending()}>
       <div class="absolute inset-0 flex items-center justify-center rounded-2xl">
-        <Spinner size="sm" label="Uploading" />
+        <Spinner size="sm" label={t('channel.uploading')} />
       </div>
     </Show>
   );
@@ -171,7 +171,7 @@ function DocumentAttachmentItem(props: {
     <div class="ph-no-capture group flex items-center px-2 py-1.5 space-x-1.5 hover:bg-hover hover-transition-bg cursor-default text-sm border border-edge-muted rounded-xs">
       <Show
         when={!props.attachment.pending}
-        fallback={<Spinner size="sm" label="Uploading" />}
+        fallback={<Spinner size="sm" label={t('channel.uploading')} />}
       >
         <EntityIcon
           targetType={props.attachment.iconType ?? 'unknown'}

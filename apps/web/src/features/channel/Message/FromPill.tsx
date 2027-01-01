@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { UserCardTrigger } from '@core/component/UserCardTrigger';
 import { getDisplayName, getShownEmailFor, tryMacroId } from '@core/user';
 import { cn } from '@ui';
@@ -32,20 +34,26 @@ export function FromPill(props: FromPillProps) {
           props.class
         )}
       >
-        from
-        <UserCardTrigger
-          placement="top"
-          triggerAs="span"
-          user={{
-            displayName: label(),
-            email: email(),
-            id: triggeredBy(),
+        <RichMessage
+          message={t('channel.fromUser')}
+          tags={{
+            name: () => (
+              <UserCardTrigger
+                placement="top"
+                triggerAs="span"
+                user={{
+                  displayName: label(),
+                  email: email(),
+                  id: triggeredBy(),
+                }}
+                trigger={
+                  <span class="cursor-default rounded-md p-0.5 font-medium text-accent hover:bg-accent/20 focus:bg-accent/20">
+                    {label()}
+                  </span>
+                }
+              />
+            ),
           }}
-          trigger={
-            <span class="cursor-default rounded-md p-0.5 font-medium text-accent hover:bg-accent/20 focus:bg-accent/20">
-              {label()}
-            </span>
-          }
         />
       </span>
     </Show>

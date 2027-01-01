@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import UserPlusIcon from '@icon/system/regular/user-plus.svg';
 import { Button, Tooltip } from '@ui';
 import { Match, Show, Switch } from 'solid-js';
@@ -52,7 +54,7 @@ export function AccessRequestActivityRow(props: {
           <p class="min-w-0 flex-1 wrap-break-word">
             <span class="font-medium text-ink">{props.requesterName}</span>{' '}
             <Show when={email()}>{(email) => <span>({email()}) </span>}</Show>
-            asked to join the channel
+            {t('channel.askedToJoin')}
           </p>
           <MessageTime at={props.occurredAt} class="shrink-0 text-xs/6" />
         </div>
@@ -67,7 +69,7 @@ export function AccessRequestActivityRow(props: {
                 disabled={props.busy}
                 onClick={props.onApprove}
               >
-                Approve
+                {t('channel.approve')}
               </Button>
               <Button
                 size="sm"
@@ -75,13 +77,11 @@ export function AccessRequestActivityRow(props: {
                 disabled={props.busy}
                 onClick={props.onDeny}
               >
-                Deny
+                {t('channel.deny')}
               </Button>
             </Match>
             <Match when={props.outcome.kind === 'pending'}>
-              <span class="truncate">
-                Waiting for a channel member to answer
-              </span>
+              <span class="truncate">{t('channel.waitingForMember')}</span>
             </Match>
             <Match
               when={props.outcome.kind === 'denied' ? props.outcome : undefined}
@@ -90,21 +90,29 @@ export function AccessRequestActivityRow(props: {
                 let line!: HTMLSpanElement;
                 return (
                   <Tooltip
-                    label={`Denied by ${outcome().by}`}
+                    label={t('channel.deniedBy', { name: outcome().by })}
                     measureTarget={() => line}
                     class="min-w-0 max-w-max truncate"
                     as="span"
                   >
                     <span ref={line} class="truncate">
-                      Denied by{' '}
-                      <span class="font-medium text-ink">{outcome().by}</span>
+                      <RichMessage
+                        message={t('channel.deniedByRich', {
+                          name: outcome().by,
+                        })}
+                        tags={{
+                          b: (text) => (
+                            <span class="font-medium text-ink">{text}</span>
+                          ),
+                        }}
+                      />
                     </span>
                   </Tooltip>
                 );
               }}
             </Match>
             <Match when={props.outcome.kind === 'withdrawn'}>
-              <span class="truncate">Request withdrawn</span>
+              <span class="truncate">{t('channel.requestWithdrawn')}</span>
             </Match>
           </Switch>
         </div>
