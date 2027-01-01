@@ -61,9 +61,9 @@ Joining an existing team or accepting an invitation keeps its existing behavior.
 
 A member of someone else's team skips the plan step: only a team's owner buys a
 plan, for the whole team (checkout answers 409 for anyone else on a team).
-An account that already has Pro access skips it too, which is every new account
+An account that already has Pro access skips it too, which is every account
 on a server with
-[`SIGNUP_PRO_FEATURES_ENABLED`](../../services/authentication_service/README.md#pro-features-without-a-subscription).
+[`PRO_FEATURE_ENABLED`](../../services/authentication_service/README.md#pro-features-without-a-subscription).
 The plan step offers Pro with a 30-day trial only after the server confirms
 first-subscription eligibility. Returning customers see `Get more with Pro.`
 and `Get Pro` at the paid monthly price, without trial copy. A loading or failed

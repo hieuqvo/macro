@@ -173,32 +173,22 @@ turn the bypass off. Accounts created while the bypass is on remain afterward.
 
 ## Pro features without a subscription
 
-`SIGNUP_PRO_FEATURES_ENABLED` (exactly `true` or `false`, `false` when absent)
-is for self-hosted servers that don't sell plans. While it is on, every account
-created by signing up, and every profile added by verifying another email, also
-gets the `corporate` role. That role grants Pro access and limits with no Stripe
+`PRO_FEATURE_ENABLED` (exactly `true` or `false`, `false` when absent) is for
+self-hosted servers that don't sell plans. While it is on, every account holds
+the `corporate` role, which grants Pro access and limits with no Stripe
 subscription, and setup skips the plan step. Leave it off wherever plans are sold.
 
-It does not cover AI teammates, which are created without signing up, or buying a
-Macro computer, which needs a team that pays or is marked enterprise. Sign-up still
-creates a Stripe customer unless `STRIPE_SECRET_KEY` is the local stub,
-`local-stripe-secret`.
+- Existing accounts, people and AI teammates, get the role when the service starts.
+- New sign-ups, extra verified emails and new AI teammates get it when they are
+  created.
+- Shared mailboxes are skipped: nobody signs in to them.
 
-Accounts created while it was off keep their plan. Upgrade people's accounts once
-in MacroDB:
+It does not cover buying a Macro computer, which needs a team that pays or is
+marked enterprise. Sign-up still creates a Stripe customer unless
+`STRIPE_SECRET_KEY` is the local stub, `local-stripe-secret`.
 
-```sql
-INSERT INTO "RolesOnUsers" ("userId", "roleId")
-SELECT u.id, 'corporate' FROM "User" u
-WHERE NOT u."isAgent"
-  AND NOT EXISTS (
-    SELECT 1 FROM promoted_shared_mailboxes m WHERE m.macro_id = u.id
-  )
-ON CONFLICT DO NOTHING;
-```
-
-Turning the setting off affects only later signups. To take the access back,
-delete the `corporate` rows of the accounts that got it.
+Turning the setting off takes nothing back. To do that, delete the `corporate`
+rows from `"RolesOnUsers"`, except any granted by hand.
 
 ## Focused verification
 

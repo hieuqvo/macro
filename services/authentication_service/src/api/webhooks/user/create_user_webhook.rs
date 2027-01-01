@@ -428,7 +428,7 @@ async fn create_user_webhook(
         &ctx.db,
         &ctx.stripe_client,
         is_agent,
-        ctx.signup_pro_features_enabled,
+        ctx.pro_feature_enabled,
     )
     .await?;
 

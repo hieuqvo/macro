@@ -79,6 +79,7 @@ use {
     native_app_service_outbound::DefaultBundleFetcher,
 };
 use {
+    roles_and_permissions_core::model::RoleId,
     roles_and_permissions_core::service::UserRolesAndPermissionsServiceImpl,
     roles_and_permissions_outbound::pgpool::MacroDB,
 };
@@ -203,6 +204,18 @@ async fn run_server() -> anyhow::Result<()> {
         max_connections,
         "initialized db connection"
     );
+
+    // Accounts from before the setting was on; later ones get the role when
+    // they are created.
+    if config.pro_feature_enabled {
+        let granted = macro_db_client::user::patch::add_user_role::add_role_to_all_users(
+            &db,
+            &RoleId::Corporate.to_string(),
+        )
+        .await
+        .context("could not give existing accounts the Pro features")?;
+        tracing::info!(granted, "gave existing accounts the Pro features");
+    }
 
     // Macro API token
     let macro_api_token_private_key = secretsmanager_client
@@ -796,7 +809,8 @@ async fn run_server() -> anyhow::Result<()> {
     // Agent teammates: off for every admin unless `enable-agent-teammates`
     // is on for them in PostHog.
     let team_agents_service = Arc::new(team_agents_core::service::TeamAgentServiceImpl::new(
-        team_agents_outbound::pg_team_agents_repo::PgTeamAgentsRepo::new(db.clone()),
+        team_agents_outbound::pg_team_agents_repo::PgTeamAgentsRepo::new(db.clone())
+            .with_pro_features(config.pro_feature_enabled),
         team_agents_outbound::team_membership::TeamsMembership::new(teams_service.clone()),
         team_agents_outbound::agent_api_keys::UserApiKeys::new(Arc::new(
             user_api_key_core::service::UserApiKeyServiceImpl::new(
@@ -1109,7 +1123,7 @@ async fn run_server() -> anyhow::Result<()> {
         event_broker: macro_event_broker.clone(),
         email_connection_flags: Some(feature_flags),
         calendar_scope_enabled: config.calendar_scope_enabled,
-        signup_pro_features_enabled: config.signup_pro_features_enabled,
+        pro_feature_enabled: config.pro_feature_enabled,
         google_authorization_url,
         account_link_state_key,
         jwt_args,

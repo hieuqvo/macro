@@ -113,7 +113,7 @@ pub async fn handler(
         &link.macro_user_id.to_string(),
         &link.email,
         &ctx.db,
-        ctx.signup_pro_features_enabled,
+        ctx.pro_feature_enabled,
     )
     .await
     .map_err(|e| {
