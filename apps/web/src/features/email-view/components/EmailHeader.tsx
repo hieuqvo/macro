@@ -100,7 +100,7 @@ export function EmailViewBreadcrumbItem() {
               {tabTitle()}
             </span>
             <span class="hidden @max-[720px]/view-shell:inline">
-              {inboxSelected() ? 'Inbox' : 'Email'}
+              {inboxSelected() ? t('viewMenus.inbox') : t('nav.email')}
             </span>
           </>
         );
@@ -192,7 +192,7 @@ export function EmailHeader(props: EmailHeaderProps) {
     scopeId: panel.splitHotkeyScope,
     enabled: panel.isPanelActive,
     filter: {
-      description: 'Filter email',
+      description: () => t('emailList.filterEmail'),
       condition: () => state.tab !== 'scheduled',
       run: () => {
         setFilterOpen(true);
@@ -223,7 +223,9 @@ export function EmailHeader(props: EmailHeaderProps) {
           >
             <Show
               when={props.tabOnly}
-              fallback={<ViewBreadcrumbs.Outlet aria-label="Email location" />}
+              fallback={
+                <ViewBreadcrumbs.Outlet aria-label={t('emailList.location')} />
+              }
             >
               <h2 class="flex min-w-0 items-center gap-2 px-1 text-sm font-medium text-ink">
                 <Show when={savedViewActive()}>
@@ -249,7 +251,7 @@ export function EmailHeader(props: EmailHeaderProps) {
                 setInboxTabsElement(element);
                 tourTarget(EMAIL_TOUR.signalNoise)(element);
               }}
-              aria-label="Inbox view"
+              aria-label={t('emailList.inboxView')}
               size="md"
               class="shrink-0"
               iconOnly={collapsed('tabs')}
@@ -273,7 +275,7 @@ export function EmailHeader(props: EmailHeaderProps) {
         </Show>
         <div class="contents @max-[640px]/split-header:hidden">
           <ViewCreateButton
-            aria-label="New email"
+            aria-label={t('emailList.newEmail')}
             onClick={() => composeEmail(openWithSplit, state.inboxIds)}
           />
         </div>
@@ -281,7 +283,7 @@ export function EmailHeader(props: EmailHeaderProps) {
       <Show when={canSearch()}>
         <ListHeaderSearch
           ref={searchTarget}
-          label="Search email"
+          label={t('emailViews.searchEmail')}
           placeholder={t('emailViews.searchAllMail')}
           value={state.search}
           onValueChange={(search) => setState('search', search)}

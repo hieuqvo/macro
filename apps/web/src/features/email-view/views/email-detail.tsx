@@ -1,4 +1,5 @@
 import { ViewShell } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import {
   type EmailThreadToolsOptions,
   useEmailThreadTools,
@@ -122,8 +123,8 @@ export function EmailDetail(
           <Button
             variant="ghost"
             size="icon-md"
-            tooltip="Back"
-            aria-label="Back"
+            tooltip={t('common.back')}
+            aria-label={t('common.back')}
             onClick={() => props.onBack()}
           >
             <ArrowLeftIcon class="size-4" />

@@ -12,6 +12,7 @@ import {
   type TagFacetContext,
   tagFacetOption,
 } from '@app/features/soup';
+import { t } from '@app/lib/i18n';
 import type { EntityIconSelector } from '@core/component/EntityIcon';
 import type { EmailEntity, EmailFocus, EntityData } from '@entity';
 import type { EmailFilterGroupId, EmailFilterOptionId } from '../types';
@@ -31,12 +32,14 @@ type EmailFacetOption = FacetOption<EmailEntity, EmailFacetContext> &
 
 function readOption(
   id: EmailFilterOptionId,
-  label: string,
+  label: () => string,
   seen: boolean
 ): EmailFacetOption {
   return {
     id,
-    label,
+    get label() {
+      return label();
+    },
     clause: { ef: clause.eq('emailSeen', seen) },
     predicate: (email) => email.isRead === seen,
   };
@@ -44,12 +47,14 @@ function readOption(
 
 function doneOption(
   id: EmailFilterOptionId,
-  label: string,
+  label: () => string,
   done: boolean
 ): EmailFacetOption {
   return {
     id,
-    label,
+    get label() {
+      return label();
+    },
     clause: { ef: clause.eq('emailDone', done) },
     predicate: (email) => email.done === done,
   };
@@ -68,34 +73,46 @@ export const EMAIL_ATTACHMENT_KINDS = {
 // do not send them (Focus, Reminders, a CRM record's emails).
 function attachmentOption(
   id: keyof typeof EMAIL_ATTACHMENT_KINDS,
-  label: string,
+  label: () => string,
   iconType: EntityIconSelector,
   predicate: (entity: EntityData) => boolean
 ): EmailFacetOption {
-  return { id, label, iconType, predicate };
+  return {
+    id,
+    get label() {
+      return label();
+    },
+    iconType,
+    predicate,
+  };
 }
 
 const EMAIL_READ_OPTIONS: EmailFacetOption[] = [
-  readOption('unread', 'Unread', false),
-  readOption('read', 'Read', true),
+  readOption('unread', () => t('emailViews.unread'), false),
+  readOption('read', () => t('emailViews.read'), true),
 ];
 
 const EMAIL_DONE_OPTIONS: EmailFacetOption[] = [
-  doneOption('not-done', 'Not done', false),
-  doneOption('done', 'Done', true),
+  doneOption('not-done', () => t('emailViews.notDone'), false),
+  doneOption('done', () => t('emailViews.done'), true),
 ];
 
 const EMAIL_ATTACHMENT_OPTIONS: EmailFacetOption[] = [
-  attachmentOption('attachment-pdf', 'PDFs', 'pdf', hasPdfAttachmentFilter),
+  attachmentOption(
+    'attachment-pdf',
+    () => t('emailViews.pdfs'),
+    'pdf',
+    hasPdfAttachmentFilter
+  ),
   attachmentOption(
     'attachment-image',
-    'Images',
+    () => t('emailViews.images'),
     'image',
     hasImageAttachmentFilter
   ),
   attachmentOption(
     'attachment-document',
-    'Documents',
+    () => t('emailViews.documents'),
     'files',
     hasDocumentAttachmentFilter
   ),
@@ -104,7 +121,9 @@ const EMAIL_ATTACHMENT_OPTIONS: EmailFacetOption[] = [
 const EMAIL_CALENDAR_OPTIONS: EmailFacetOption[] = [
   {
     id: 'has-calendar-invite',
-    label: 'Calendar invite',
+    get label() {
+      return t('emailViews.calendarInvite');
+    },
     iconType: 'calendar',
     clause: { ef: clause.eq('emailCalendarOnly', true) },
     predicate: hasCalendarInviteFilter,
@@ -114,12 +133,14 @@ const EMAIL_CALENDAR_OPTIONS: EmailFacetOption[] = [
 // Focus rows carry their classification; other rows never match these.
 function focusOption(
   id: EmailFilterOptionId,
-  label: string,
+  label: () => string,
   predicate: (focus: EmailFocus) => boolean
 ): EmailFacetOption {
   return {
     id,
-    label,
+    get label() {
+      return label();
+    },
     predicate: (email) => email.focus !== undefined && predicate(email.focus),
   };
 }
@@ -127,10 +148,14 @@ function focusOption(
 const EMAIL_FOCUS_OPTIONS: EmailFacetOption[] = [
   focusOption(
     'focus-reply-needed',
-    'Reply needed',
+    () => t('emailList.replyNeeded'),
     (focus) => focus.needsReply
   ),
-  focusOption('focus-follow-up', 'Follow up', (focus) => focus.needsFollowUp),
+  focusOption(
+    'focus-follow-up',
+    () => t('emailList.followUp'),
+    (focus) => focus.needsFollowUp
+  ),
 ];
 
 export const EMAIL_FACETS: Facet<EmailEntity, EmailFacetContext>[] = [
@@ -162,17 +187,30 @@ type EmailFilterGroup = {
 };
 
 const toGroupOptions = (options: EmailFacetOption[]) =>
-  options.map(({ id, label, iconType }) => ({ id, label, iconType }));
+  options.map((option) => ({
+    id: option.id,
+    get label() {
+      return option.label;
+    },
+    iconType: option.iconType,
+  }));
 
 /** The Focus tab's flag menu; shown only there, first. */
 export const EMAIL_FOCUS_FILTER_GROUP: EmailFilterGroup = {
   id: 'focus',
-  label: 'Focus',
+  get label() {
+    return t('emailList.focus');
+  },
   selectionMode: 'single',
   defaultOptionId: 'all',
   options: [
     ...toGroupOptions(EMAIL_FOCUS_OPTIONS),
-    { id: 'all', label: 'All' },
+    {
+      id: 'all',
+      get label() {
+        return t('viewMenus.all');
+      },
+    },
   ],
 };
 
@@ -180,33 +218,51 @@ export const EMAIL_FOCUS_FILTER_GROUP: EmailFilterGroup = {
 export const EMAIL_FILTER_GROUPS: EmailFilterGroup[] = [
   {
     id: 'read',
-    label: 'Read status',
+    get label() {
+      return t('emailViews.status');
+    },
     selectionMode: 'single',
     defaultOptionId: 'all',
     options: [
       ...toGroupOptions(EMAIL_READ_OPTIONS),
-      { id: 'all', label: 'All' },
+      {
+        id: 'all',
+        get label() {
+          return t('viewMenus.all');
+        },
+      },
     ],
   },
   {
     id: 'done',
-    label: 'Done',
+    get label() {
+      return t('emailViews.done');
+    },
     selectionMode: 'single',
     defaultOptionId: 'all',
     options: [
       ...toGroupOptions(EMAIL_DONE_OPTIONS),
-      { id: 'all', label: 'All' },
+      {
+        id: 'all',
+        get label() {
+          return t('viewMenus.all');
+        },
+      },
     ],
   },
   // Ticked items must all hold; a view's Starred joins them where it applies.
   {
     id: 'has',
-    label: 'Has',
+    get label() {
+      return t('emailViews.has');
+    },
     options: toGroupOptions(EMAIL_CALENDAR_OPTIONS),
   },
   {
     id: 'attachments',
-    label: 'Attachments',
+    get label() {
+      return t('emailViews.attachments');
+    },
     options: toGroupOptions(EMAIL_ATTACHMENT_OPTIONS),
   },
 ];

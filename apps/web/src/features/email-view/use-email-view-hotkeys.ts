@@ -4,7 +4,11 @@ import { createHotkeyGroup, registerHotkey } from '@core/hotkey/hotkeys';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { useMutationUndoContext } from '@queries/undo';
 import { onCleanup } from 'solid-js';
-import { DEFAULT_EMAIL_TAB, EMAIL_TABS, type EmailTab } from './constants';
+import {
+  DEFAULT_EMAIL_TAB,
+  EMAIL_TAB_LABELS,
+  type EmailTab,
+} from './constants';
 
 export type UseEmailViewHotkeysOptions = {
   scopeId: string;
@@ -48,9 +52,8 @@ export function useEmailViewHotkeys(options: UseEmailViewHotkeysOptions) {
   registerHotkey({
     hotkey: 'escape',
     scopeId: options.scopeId,
-    description: `Back to ${
-      EMAIL_TABS.find((item) => item.id === DEFAULT_EMAIL_TAB)?.label
-    }`,
+    description: () =>
+      t('emailList.backTo', { view: EMAIL_TAB_LABELS[DEFAULT_EMAIL_TAB] }),
     condition: () =>
       options.enabled() &&
       options.listHasKeyboard() &&
@@ -67,13 +70,13 @@ export function useEmailViewHotkeys(options: UseEmailViewHotkeysOptions) {
   registerHotkey({
     hotkey: 'z',
     scopeId: options.scopeId,
-    description: 'Undo',
+    description: () => t('emailList.undo'),
     condition: () => options.enabled() && undo.canUndo(),
     keyDownHandler: (e) => {
       // A held key would undo one action per repeat.
       if (e?.repeat) return true;
       fireAndForget(
-        undo.undo({ onError: () => toast.failure('Failed to undo') }),
+        undo.undo({ onError: () => toast.failure(t('emailList.undoFailed')) }),
         'email-view-hotkeys'
       );
       return true;
