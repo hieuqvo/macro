@@ -1220,7 +1220,8 @@ export function EmailList(props: EmailListProps) {
                                     class="bg-surface"
                                   >
                                     <CaretDownIcon class="size-2.5" />
-                                    {loadMore().label ?? 'Load More'}
+                                    {loadMore().label ??
+                                      t('emailList.loadMore')}
                                   </Button>
                                 </div>
                               </div>

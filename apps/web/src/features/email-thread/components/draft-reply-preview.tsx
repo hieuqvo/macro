@@ -24,7 +24,7 @@ export function DraftReplyPreview(props: {
           {t('emailReading.draft')}
         </span>
         <span class="ph-no-capture min-w-0 flex-1 truncate text-ink-muted">
-          {props.text || 'No text yet'}
+          {props.text || t('emailReading.noDraftText')}
         </span>
       </button>
       <Button

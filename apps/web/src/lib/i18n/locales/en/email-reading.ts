@@ -175,4 +175,8 @@ export default {
     'A draft or attachment write could not be confirmed. Your local copy is preserved; check again before making further changes.',
   issueCancelled: 'This operation was cancelled. Your local copy is preserved.',
   issueFailed: 'This operation needs attention. Your local copy is preserved.',
+  collapseHeader: 'Collapse Message Header',
+  expandHeader: 'Expand Message Header',
+  copySubjectFailed: 'Unable to copy subject',
+  noDraftText: 'No text yet',
 };

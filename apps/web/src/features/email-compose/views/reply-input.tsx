@@ -1,4 +1,5 @@
 import { EmailAttachmentPill } from '@app/features/email-message/components/attachment-pill';
+import { t } from '@app/lib/i18n';
 import { reloadApp } from '@app/observability/reload';
 import { useMacroMentionLinkResolver } from '@components/app/split-layout/split-router/mention-links';
 import { FileDropOverlay } from '@core/component/FileDropOverlay';
@@ -289,9 +290,17 @@ function LoadedReplyInputView(
     !state.hasBodyText() &&
     state.replyType() !== 'forward';
   const quotedContent = () =>
-    state.replyType() === 'forward' ? 'forwarded message' : 'quoted text';
-  const quoteToggleLabel = () =>
-    `${form.replyAppended() ? 'Hide' : 'Show'} ${quotedContent()}`;
+    state.replyType() === 'forward'
+      ? t('emailCompose.forwardedMessage')
+      : t('emailCompose.quotedText');
+  const quoteToggleLabel = () => {
+    const shown = form.replyAppended();
+    if (state.replyType() === 'forward')
+      return shown
+        ? t('emailCompose.hideForwarded')
+        : t('emailCompose.showForwarded');
+    return shown ? t('emailCompose.hideQuoted') : t('emailReading.showQuoted');
+  };
   const signatureHtml = () => state.signatureHtml();
   const writtenText = createWrittenText(editor);
   const createEvent = () => {
@@ -451,7 +460,7 @@ function LoadedReplyInputView(
       registerHotkey({
         hotkey: 'cmd+enter',
         scopeId: composeHotkeyScope,
-        description: 'Send email',
+        description: () => t('emailCompose.sendEmail'),
         keyDownHandler: () => {
           sendEmail().catch(composeContext.notices.reportError);
           return true;
@@ -464,7 +473,7 @@ function LoadedReplyInputView(
       registerHotkey({
         hotkey: 'shift+cmd+enter',
         scopeId: composeHotkeyScope,
-        description: 'Send and mark done',
+        description: () => t('emailCompose.sendMarkDone'),
         keyDownHandler: () => {
           sendEmail(true).catch(composeContext.notices.reportError);
           return true;
@@ -504,7 +513,7 @@ function LoadedReplyInputView(
       registerHotkey({
         hotkey: 'arrowup',
         scopeId: composeHotkeyScope,
-        description: 'Select last message',
+        description: () => t('emailCompose.selectLast'),
         runWithInputFocused: true,
         condition: () => {
           const ed = editor();
@@ -525,7 +534,7 @@ function LoadedReplyInputView(
       registerHotkey({
         hotkey: 'escape',
         scopeId: composeHotkeyScope,
-        description: 'Close reply',
+        description: () => t('emailCompose.closeReply'),
         keyDownHandler: leaveReply,
         // Let editable fields handle Escape before closing the reply.
         runWithInputFocused: false,
@@ -648,7 +657,8 @@ function LoadedReplyInputView(
     </>
   );
 
-  const discardLabel = () => (savedDraftId() ? 'Delete draft' : 'Discard');
+  const discardLabel = () =>
+    savedDraftId() ? t('emailThread.deleteDraft') : t('common.discard');
 
   const AttachButton = () => (
     <Button
@@ -661,8 +671,8 @@ function LoadedReplyInputView(
         }))
       }
       size="icon-md"
-      aria-label="Attach"
-      tooltip="Attach"
+      aria-label={t('emailCompose.attach')}
+      tooltip={t('emailCompose.attach')}
       disabled={editingDisabled()}
     >
       <Paperclip class="size-4 touch:size-6 shrink-0 pointer-events-none" />
@@ -723,9 +733,7 @@ function LoadedReplyInputView(
           }
         >
           <p class="px-3 py-2 text-sm text-ink-muted" role="status">
-            Linked cloud attachments are available in the original Outlook
-            message. Share their links from Outlook to include them in this
-            forward.{' '}
+            {t('emailCompose.outlookLinks')}{' '}
             <a
               href={
                 props
@@ -737,7 +745,7 @@ function LoadedReplyInputView(
               rel="noopener noreferrer"
               class="underline"
             >
-              Open in Outlook
+              {t('emailCompose.openInOutlook')}
             </a>
           </p>
         </Show>
@@ -878,7 +886,7 @@ function LoadedReplyInputView(
                 !isDragging() && 'hidden'
               )}
             >
-              <FileDropOverlay>Drop file(s) to attach</FileDropOverlay>
+              <FileDropOverlay>{t('emailCompose.dropFiles')}</FileDropOverlay>
             </div>
             <MarkdownShell
               config={editorConfig}
@@ -896,8 +904,10 @@ function LoadedReplyInputView(
               disabled={editingDisabled()}
               placeholder={
                 isMobileCompose()
-                  ? 'Use `@` to reference files'
-                  : `${state.replyType() === 'forward' ? 'Forward' : 'Reply'} — @mention to share or cc people`
+                  ? t('emailCompose.bodyPlaceholder')
+                  : state.replyType() === 'forward'
+                    ? t('emailCompose.forwardPlaceholder')
+                    : t('emailCompose.replyPlaceholder')
               }
               portalScope={isMobileCompose() ? 'local' : 'split'}
               refFn={(el) => props.markdownDomRef?.(el)}

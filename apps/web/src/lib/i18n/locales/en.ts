@@ -42,6 +42,7 @@ import dictation from './en/dictation';
 import documentLoading from './en/document-loading';
 import drive from './en/drive';
 import emailAccounts from './en/email-accounts';
+import emailCompose from './en/email-compose';
 import emailConnect from './en/email-connect';
 import emailEmpty from './en/email-empty';
 import emailList from './en/email-list';
@@ -124,6 +125,7 @@ export default {
   tours,
   emailList,
   emailReading,
+  emailCompose,
   setup,
   setupPlan,
   agentCreator,

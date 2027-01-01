@@ -220,8 +220,8 @@ function HeaderTopRow(props: {
           <Tooltip
             label={
               props.isExpanded
-                ? 'Collapse Message Header'
-                : 'Expand Message Header'
+                ? t('emailReading.collapseHeader')
+                : t('emailReading.expandHeader')
             }
           >
             <Button

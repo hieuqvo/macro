@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { type Span, Telemetry } from '@macro-inc/observability';
 import { queryClient } from '@queries/client';
@@ -78,7 +79,9 @@ function announceCancelledWithoutDraft(
 ) {
   span?.setAttr('email_send.undo.outcome', 'cancelled_draft_not_reopened');
   reportUndoFailure(error, step, span);
-  toast.success('Send cancelled', { subtext: 'Your draft is in Drafts' });
+  toast.success(t('emailCompose.sendCancelled'), {
+    subtext: t('emailCompose.draftInDrafts'),
+  });
 }
 
 /** Durable undo survives navigation and restores only confirmed cancellations. */
@@ -105,12 +108,12 @@ export async function runQueuedUndoSend(options: {
       // A submitted send waits for the server to confirm the cancellation,
       // which online takes a moment; only then is the draft restored.
       await toast.promise(cancelEmailSendAndConfirm(intent), {
-        loading: 'Cancelling send…',
+        loading: t('emailCompose.cancellingSend'),
       });
       step = 'reopen';
       await options.onUndone();
       span.setAttr('email_send.undo.outcome', 'cancelled');
-      toast.success('Send cancelled');
+      toast.success(t('emailCompose.sendCancelled'));
     } catch (error) {
       if (error instanceof EmailSendDraftNotRestored) step = 'restore';
       // The claim stays: this send is cancelled, so a late click has nothing to undo.
@@ -121,16 +124,16 @@ export async function runQueuedUndoSend(options: {
       endUndoSend(draftId);
       if (error instanceof EmailSendCancellationPending) {
         span.setAttr('email_send.undo.outcome', 'pending');
-        toast.alert('Cancellation pending', {
-          subtext: 'Waiting for confirmation',
+        toast.alert(t('emailCompose.cancellationPending'), {
+          subtext: t('emailCompose.waitingConfirmation'),
         });
         return;
       }
       span.error(reportUndoFailure(error, step, span));
       if (error instanceof EmailSendCancellationTooLate) {
         span.setAttr('email_send.undo.outcome', 'too_late');
-        toast.failure('Too late to undo', {
-          subtext: 'Delivery has already started',
+        toast.failure(t('emailCompose.tooLate'), {
+          subtext: t('emailCompose.deliveryAlreadyStarted'),
         });
       } else {
         const unconfirmed = error instanceof EmailSendDeliveryUnconfirmed;
@@ -141,7 +144,7 @@ export async function runQueuedUndoSend(options: {
         toast.failure(
           error instanceof EmailSendDeliveryUnconfirmed
             ? error.message
-            : 'Failed to undo send'
+            : t('emailCompose.undoSendFailed')
         );
       }
     }
@@ -176,11 +179,11 @@ export async function runUndoSend(options: {
         (e) => e.code === 'HTTP_ERROR' && e.message.includes('status: 400')
       );
       if (alreadySent) {
-        toast.failure('Too late to undo', {
-          subtext: 'The email was already sent',
+        toast.failure(t('emailCompose.tooLate'), {
+          subtext: t('emailCompose.wasAlreadySent'),
         });
       } else {
-        toast.failure('Failed to undo send');
+        toast.failure(t('emailCompose.undoSendFailed'));
       }
       return;
     }
@@ -191,7 +194,7 @@ export async function runUndoSend(options: {
 
     await options.onUndone();
 
-    toast.success('Send cancelled');
+    toast.success(t('emailCompose.sendCancelled'));
   } catch (e) {
     if (cancelled) {
       announceCancelledWithoutDraft(e, 'reopen');
@@ -203,7 +206,7 @@ export async function runUndoSend(options: {
         ? e
         : new Error(`Failed to undo send for draft ${draftId}`)
     );
-    toast.failure('Failed to undo send');
+    toast.failure(t('emailCompose.undoSendFailed'));
   }
 }
 

@@ -94,7 +94,7 @@ export function EmailThread(props: EmailThreadProps) {
         await navigator.clipboard.writeText(subject);
         return true;
       } catch {
-        compose.notices.feedback.failure('Unable to copy subject');
+        compose.notices.feedback.failure(t('emailReading.copySubjectFailed'));
         return false;
       }
     },

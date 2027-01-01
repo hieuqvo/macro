@@ -56,4 +56,10 @@ export default {
   tourShortcutsTitle: 'Move faster with shortcuts',
   tourShortcutsDescription:
     'Select messages and press ⌘K (Ctrl+K on Windows) to see available actions and their shortcuts. Use ⌘F / Ctrl+F to search email, and Escape to clear your selection.',
+  loadMore: 'Load More',
+  loadMoreFailed: 'Couldn’t load more email. Try again',
+  hasAttachments: 'Has attachments',
+  emptyPages: 'No matches in the next pages. Search further',
+  sharedBadge: 'shared',
+  sharedWithYou: 'shared this with you',
 };
