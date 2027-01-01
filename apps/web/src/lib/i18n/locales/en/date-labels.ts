@@ -5,4 +5,5 @@ export default {
   inTwoDays: 'In 2 days',
   dayAndTime: '{{day}}, {{time}}',
   dateAtTime: '{{date}} at {{time}}',
+  yesterdayShort: 'Yest',
 };

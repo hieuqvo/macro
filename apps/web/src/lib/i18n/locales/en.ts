@@ -30,6 +30,8 @@ import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
 import calls from './en/calls';
 import callsView from './en/calls-view';
+import channel from './en/channel';
+import channelBots from './en/channel-bots';
 import channelComposer from './en/channel-composer';
 import channelLabels from './en/channel-labels';
 import channelNotificationStacks from './en/channel-notification-stacks';
@@ -63,6 +65,7 @@ import emailThread from './en/email-thread';
 import emailViews from './en/email-views';
 import entityActions from './en/entity-actions';
 import entityIcons from './en/entity-icons';
+import externalChat from './en/external-chat';
 import githubConnect from './en/github-connect';
 import home from './en/home';
 import imap from './en/imap';
@@ -216,6 +219,9 @@ export default {
   snooze,
   bulkShare,
   nativeShareSheet,
+  channel,
+  channelBots,
+  externalChat,
   setup,
   setupPlan,
   agentCreator,
