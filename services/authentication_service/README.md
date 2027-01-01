@@ -188,7 +188,7 @@ marked enterprise. Sign-up still creates a Stripe customer unless
 `STRIPE_SECRET_KEY` is the local stub, `local-stripe-secret`.
 
 Turning the setting off takes nothing back. To do that, delete the `corporate`
-rows from `"RolesOnUsers"`, except any granted by hand.
+rows from `"RolesOnUsers"`, except any granted by hand or by an organization.
 
 ## Focused verification
 
