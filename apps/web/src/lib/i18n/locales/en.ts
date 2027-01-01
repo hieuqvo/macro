@@ -1,5 +1,6 @@
 import accessRequestLevels from './en/access-request-levels';
 import accountManager from './en/account-manager';
+import activityFeed from './en/activity-feed';
 import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
 import agentCards from './en/agent-cards';
@@ -27,10 +28,12 @@ import bookingPage from './en/booking-page';
 import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
 import calls from './en/calls';
+import callsView from './en/calls-view';
 import channelComposer from './en/channel-composer';
 import channelLabels from './en/channel-labels';
 import channelNotificationStacks from './en/channel-notification-stacks';
 import channelSections from './en/channel-sections';
+import channelsView from './en/channels-view';
 import codexConnect from './en/codex-connect';
 import commandMenu from './en/command-menu';
 import commands from './en/commands';
@@ -44,8 +47,10 @@ import crm from './en/crm';
 import crmRecord from './en/crm-record';
 import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
+import dateLabels from './en/date-labels';
 import dictation from './en/dictation';
 import documentLoading from './en/document-loading';
+import documentPreview from './en/document-preview';
 import drive from './en/drive';
 import emailAccounts from './en/email-accounts';
 import emailCompose from './en/email-compose';
@@ -63,10 +68,12 @@ import imap from './en/imap';
 import importJobs from './en/import-jobs';
 import inviteOffer from './en/invite-offer';
 import listEmpty from './en/list-empty';
+import listHotkeys from './en/list-hotkeys';
 import localRuntime from './en/local-runtime';
 import localRuntimeErrors from './en/local-runtime-errors';
 import markdownEditor from './en/markdown-editor';
 import markdownImage from './en/markdown-image';
+import mentionMenu from './en/mention-menu';
 import messageActions from './en/message-actions';
 import mobile from './en/mobile';
 import nav from './en/nav';
@@ -81,6 +88,7 @@ import prPage from './en/pr-page';
 import promptBlock from './en/prompt-block';
 import propertyPopover from './en/property-popover';
 import relativeTime from './en/relative-time';
+import reviewsView from './en/reviews-view';
 import routineDrafts from './en/routine-drafts';
 import routineFilters from './en/routine-filters';
 import routineMenu from './en/routine-menu';
@@ -116,8 +124,11 @@ import settingsTasks from './en/settings-tasks';
 import settingsTeam from './en/settings-team';
 import setup from './en/setup';
 import setupPlan from './en/setup-plan';
+import shareDialog from './en/share-dialog';
+import shortcutSheet from './en/shortcut-sheet';
 import signup from './en/signup';
 import signupTrust from './en/signup-trust';
+import skillMenu from './en/skill-menu';
 import slackImport from './en/slack-import';
 import slashMenu from './en/slash-menu';
 import splitMenu from './en/split-menu';
@@ -139,6 +150,7 @@ import tutorials from './en/tutorials';
 import usage from './en/usage';
 import video from './en/video';
 import viewMenus from './en/view-menus';
+import viewShell from './en/view-shell';
 
 /**
  * English, the source catalog. Each namespace lives in its own file under
@@ -184,6 +196,18 @@ export default {
   notificationSounds,
   localRuntimeErrors,
   accessRequestLevels,
+  listHotkeys,
+  shortcutSheet,
+  viewShell,
+  mentionMenu,
+  skillMenu,
+  dateLabels,
+  callsView,
+  reviewsView,
+  activityFeed,
+  channelsView,
+  shareDialog,
+  documentPreview,
   setup,
   setupPlan,
   agentCreator,

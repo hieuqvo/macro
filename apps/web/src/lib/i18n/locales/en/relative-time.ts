@@ -6,4 +6,11 @@ export default {
   hoursShort: { one: '{{count}} hr ago', other: '{{count}} hr ago' },
   yesterdayShort: 'yest',
   yesterday: '{{time}} yesterday',
+  compactNow: 'now',
+  compactMinutes: { other: '{{count}}m' },
+  compactHours: { other: '{{count}}h' },
+  compactDays: { other: '{{count}}d' },
+  compactWeeks: { other: '{{count}}w' },
+  compactMonths: { other: '{{count}}mo' },
+  compactYears: { other: '{{count}}y' },
 };
