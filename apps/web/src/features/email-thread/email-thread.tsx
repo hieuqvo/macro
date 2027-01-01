@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import { useUserContext } from '@core/context/user';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -129,7 +130,10 @@ export function EmailThread(props: EmailThreadProps) {
       renderTags: () => (
         <Suspense
           fallback={
-            <Skeleton.Root label="Loading tags" class="inline-flex">
+            <Skeleton.Root
+              label={t('emailReading.loadingTags')}
+              class="inline-flex"
+            >
               <Skeleton.Box radius="full" class="h-6 w-24" />
             </Skeleton.Root>
           }

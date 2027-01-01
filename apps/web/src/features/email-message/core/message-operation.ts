@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   ApiSendRejectionReason,
   SubmissionRefusal,
@@ -109,82 +110,65 @@ export function operationActions(
 }
 
 /** Routine progress and confirmed outcomes stay silent, matching Gmail. */
-const NOT_SUBMITTED = 'This message was not submitted. Try sending again.';
+const notSubmitted = () => t('emailReading.issueNotSubmitted');
 
 export function operationDescription(
   operation: MessageOperation,
   recipientEmails?: readonly string[]
 ): string | undefined {
   if (operation.issue === 'MOVE_PENDING')
-    return 'Finishing the inbox change. You can edit this copy; sending waits until the original draft is resolved.';
+    return t('emailReading.issueMovePending');
   if (operation.issue === 'MOVE_CONFLICT')
-    return 'The original draft changed in its mailbox. Keep that copy and continue here, or remove it in the original mailbox and check again.';
+    return t('emailReading.issueMoveConflict');
   if (operation.issue === 'MOVE_SOURCE_SENT')
-    return 'The original copy was already sent. Sending this copy may deliver a duplicate.';
+    return t('emailReading.issueMoveSourceSent');
   if (operation.issue === 'MOVE_REAUTHORIZATION')
-    return 'Reconnect the original inbox to finish moving this draft, or keep its original copy and continue here.';
+    return t('emailReading.issueMoveReauthorization');
   if (operation.issue === 'MOVE_ORIGINAL_REMAINS')
-    return 'The original Gmail draft remains in its mailbox. Review it before continuing with this copy.';
+    return t('emailReading.issueMoveOriginalRemains');
   if (operation.issue === 'ACCEPTING_REMOTE')
-    return 'Loading the mailbox version. Wait for synchronization before reopening the draft.';
+    return t('emailReading.issueAcceptingRemote');
   if (operation.issue === 'SEND_REJECTED') {
     const detail = operation.sendRefusal;
     const description = match(detail?.phase)
-      .with(
-        'sender',
-        () =>
-          'The server refused the sender address. Check the sending address in Settings → Email before trying again.'
-      )
+      .with('sender', () => t('emailReading.issueSenderRefused'))
       .with('recipient', () => {
         const recipient =
           detail?.recipient_index == null
             ? undefined
             : recipientEmails?.[detail.recipient_index];
         return recipient
-          ? `The server refused mail for ${recipient}. Check the recipient address before trying again.`
-          : 'The server refused a recipient address. Check the recipients before trying again.';
+          ? t('emailReading.issueRecipientRefusedNamed', { recipient })
+          : t('emailReading.issueRecipientRefused');
       })
-      .with(
-        'message',
-        () =>
-          'The server refused this message before delivery. Check its size and content before trying again.'
-      )
+      .with('message', () => t('emailReading.issueMessageRefused'))
       .with(undefined, () => undefined)
       .exhaustive(() => undefined);
     if (description) return description;
     return match(operation.sendRejectionReason)
-      .with(
-        'CONNECTION_UNAVAILABLE',
-        () =>
-          'No message was submitted because the mail server connection failed. Try sending again.'
-      )
-      .with(
-        'PROVIDER_REJECTED',
-        () =>
-          'The mail server refused this message. Check the recipient address and sender settings before trying again.'
-      )
-      .with(null, undefined, () => NOT_SUBMITTED)
-      .exhaustive(() => NOT_SUBMITTED);
+      .with('CONNECTION_UNAVAILABLE', () => t('emailReading.issueConnection'))
+      .with('PROVIDER_REJECTED', () => t('emailReading.issueProviderRejected'))
+      .with(null, undefined, notSubmitted)
+      .exhaustive(notSubmitted);
   }
   if (operation.issue === 'ACCESS_REVOKED')
-    return 'Access to this inbox has changed. Reconnect it or ask its owner to restore your access.';
+    return t('emailReading.issueAccessRevoked');
   if (operation.issue === 'INVALID_CONTENT')
-    return 'Your mail provider could not save this draft. Edit the message or attachments to try again.';
+    return t('emailReading.issueInvalidContent');
   const descriptions: Record<MessageOperation['state'], string | undefined> = {
     PENDING: undefined,
     SYNCHRONIZED: undefined,
-    CONFLICT:
-      'This draft changed in your mailbox. Choose which version to keep. Either choice cancels scheduled delivery.',
+    CONFLICT: t('emailReading.issueDraftConflict'),
     UNCERTAIN:
       operation.issue === 'SEND_UNKNOWN'
-        ? 'Delivery could not be confirmed. Macro will not resend automatically. Check Sent mail or check again here.'
-        : 'A draft or attachment write could not be confirmed. Your local copy is preserved; check again before making further changes.',
+        ? t('emailReading.issueSendUnknown')
+        : t('emailReading.issueWriteUnknown'),
     SUBMITTING: undefined,
     CONFIRMING: undefined,
     SENT: undefined,
     DELETED: undefined,
-    CANCELLED: 'This operation was cancelled. Your local copy is preserved.',
-    FAILED: 'This operation needs attention. Your local copy is preserved.',
+    CANCELLED: t('emailReading.issueCancelled'),
+    FAILED: t('emailReading.issueFailed'),
   };
   return descriptions[operation.state];
 }

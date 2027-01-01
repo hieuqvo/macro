@@ -8,6 +8,7 @@ import {
   TranslationProvider,
   type TranslationSource,
 } from '@app/features/message-translation/message-translation';
+import { t } from '@app/lib/i18n';
 import { ImageGalleryPreview } from '@core/component/ImageGalleryPreview';
 import { VideoPreview } from '@core/component/VideoPreview';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -325,7 +326,7 @@ export function EmailMessageView(props: EmailMessageViewProps) {
               >
                 <summary class={DISCLOSURE_SUMMARY}>
                   <CaretRight class={DISCLOSURE_CARET} />
-                  View original email
+                  {t('emailReading.viewOriginal')}
                 </summary>
                 {body()}
               </details>

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import type { ResourceLifetime } from '@macro-inc/email-renderer/browser';
 import type { EmailAttachment } from '../core/email-message';
@@ -36,7 +37,9 @@ export function openInlineImages(
     image.tabIndex = 0;
     image.setAttribute(
       'aria-label',
-      `Open ${attachment.filename || image.alt || 'image'}`
+      t('emailReading.openImage', {
+        name: attachment.filename || image.alt || t('emailReading.image'),
+      })
     );
     attachmentByImage.set(image, attachment);
   }

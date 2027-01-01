@@ -1,4 +1,4 @@
-import { inEnglishWhen, t } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import CalendarPlusIcon from '@icon/system/regular/calendar-plus.svg';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
@@ -38,11 +38,8 @@ export function AddToCalendarButton(props: {
   pending: boolean;
   onAdd: (calendarId: string | undefined) => void;
   onMenuOpenChange?: (open: boolean) => void;
-  /** Words it in English, for a surface not translated yet. */
-  english?: boolean;
 }) {
-  const label = () =>
-    inEnglishWhen(props.english, () => t('calendar.addToCalendar'));
+  const label = () => t('calendar.addToCalendar');
   const calendars = useVisibleCalendarsQuery();
   // Only Google imports a copy under the meeting's own UID, which is what
   // lets the event resolve to it. Reading `data` while the list is pending
@@ -84,9 +81,7 @@ export function AddToCalendarButton(props: {
     >
       <Match when={needsGoogleCalendar()}>
         <span role="status" class="text-xs text-ink-muted">
-          {inEnglishWhen(props.english, () =>
-            t('calendar.addToCalendarNeedsGoogle')
-          )}
+          {t('calendar.addToCalendarNeedsGoogle')}
         </span>
       </Match>
       <Match when={targetCalendars().length > 1}>

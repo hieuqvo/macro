@@ -45,6 +45,7 @@ import emailAccounts from './en/email-accounts';
 import emailConnect from './en/email-connect';
 import emailEmpty from './en/email-empty';
 import emailList from './en/email-list';
+import emailReading from './en/email-reading';
 import emailThread from './en/email-thread';
 import emailViews from './en/email-views';
 import entityActions from './en/entity-actions';
@@ -122,6 +123,7 @@ export default {
   searchView,
   tours,
   emailList,
+  emailReading,
   setup,
   setupPlan,
   agentCreator,

@@ -11099,4 +11099,184 @@ export default {
     tourShortcutsDescription:
       'Chọn thư rồi nhấn ⌘K (Ctrl+K trên Windows) để xem các thao tác và phím tắt. Dùng ⌘F / Ctrl+F để tìm email và Escape để bỏ chọn.',
   },
+  emailReading: {
+    loadingReferences: 'Đang tải tham chiếu',
+    references: 'Tham chiếu',
+    properties: 'Thuộc tính',
+    draftBadge: 'Đây là email nháp',
+    itemNavigation: 'Điều hướng mục',
+    sharing: 'Chia sẻ',
+    createTask: 'Tạo công việc',
+    collapseOrUnselect: 'Thu gọn hoặc bỏ chọn thư',
+    replyToMessage: 'Trả lời thư',
+    forwardMessage: 'Chuyển tiếp thư',
+    markAsUnread: 'Đánh dấu là chưa đọc',
+    markAsRead: 'Đánh dấu là đã đọc',
+    blockSender: 'Chặn người gửi',
+    senderSignal: 'Đánh dấu người gửi là Quan trọng',
+    senderNoise: 'Đánh dấu người gửi là Khác',
+    previousMessage: 'Thư trước',
+    nextMessage: 'Thư sau',
+    toggleMessage: 'Mở rộng hoặc thu gọn thư',
+    expandAll: 'Mở rộng tất cả thư',
+    attachmentUnavailable: 'Tệp đính kèm không khả dụng',
+    downloadAttachment: 'Tải xuống {{name}}',
+    removeAttachment: 'Xóa {{name}}',
+    openImage: 'Mở {{name}}',
+    image: 'hình ảnh',
+    calendarFile: 'Tệp lịch',
+    downloadIcs: 'Tải xuống .ics',
+    me: 'Tôi',
+    unknownSender: 'Không rõ',
+    showQuoted: 'Hiện nội dung trích dẫn',
+    viewOriginal: 'Xem email gốc',
+    copySubject: 'Sao chép tiêu đề',
+    draft: 'Nháp',
+    loadingTags: 'Đang tải thẻ',
+    replyComposer: 'Soạn thư trả lời',
+    moreCount: { other: '+{{count}} nữa' },
+    inviteCancelled: 'Đã hủy',
+    inviteBy: 'bởi {{name}}',
+    inviteShared: 'Sự kiện được chia sẻ',
+    inviteOrganizedBy: 'do {{name}} tổ chức',
+    inviteUpdatedInCalendar: 'Đã cập nhật trong lịch của bạn',
+    inviteUpdated: 'Lời mời đã cập nhật',
+    inviteFrom: 'từ {{name}}',
+    invite: 'Lời mời',
+    inviteSharedNamed: 'Sự kiện được chia sẻ: {{title}}',
+    inviteNamed: 'Lời mời lịch: {{title}}',
+    inviteNotification: 'Thông báo lịch',
+    inviteOnCalendar: 'Đã có trong lịch của bạn.',
+    inviteSharedAmbiguous:
+      'Sự kiện này khớp với nhiều tài khoản. Hãy mở lịch để chọn.',
+    inviteNotOnCalendar: 'Chưa có trong lịch của bạn.',
+    inviteConnectToAdd: 'Kết nối lịch để thêm sự kiện này.',
+    inviteChecking: 'Đang kiểm tra lịch đã kết nối…',
+    inviteSharedUnavailable:
+      'Lịch không khả dụng. Đang hiển thị thông tin sự kiện đã lưu.',
+    inviteSharedSaved: 'Sự kiện được chia sẻ.',
+    inviteSharedOpenOriginal:
+      'Sự kiện được chia sẻ. Hãy mở email gốc hoặc tệp sự kiện đính kèm để thêm vào lịch.',
+    inviteConnectToRespond: 'Kết nối lịch để phản hồi từ Macro.',
+    inviteAmbiguous:
+      'Lời mời này khớp với nhiều tài khoản. Hãy mở lịch để chọn.',
+    inviteUnavailable:
+      'Lịch không khả dụng. Đang hiển thị thông tin lời mời đã lưu.',
+    inviteStale: 'Đang chờ lịch của bạn cập nhật. Tạm thời chưa thể phản hồi.',
+    inviteReadOnly:
+      'Lịch đã kết nối của bạn không cho phép phản hồi sự kiện này.',
+    inviteSaved: 'Lời mời đã lưu.',
+    inviteSavedOpenOriginal:
+      'Lời mời đã lưu. Hãy mở email gốc hoặc tệp lời mời đính kèm để có thêm lựa chọn.',
+    inviteRetryCalendar: 'Thử lại lịch',
+    inviteOnline: 'Cuộc họp trực tuyến',
+    inviteShowFewer: 'Hiện ít hơn',
+    inviteLastResponse: 'Phản hồi gần nhất: {{response}}',
+    inviteYourResponse: 'Phản hồi của bạn',
+    inviteConnectCalendar: 'Kết nối lịch',
+    inviteOpenInCalendar: 'Mở trong lịch',
+    inviteRespondingAs: 'Phản hồi với tư cách {{email}}',
+    inviteViewDay: 'Xem ngày của bạn',
+    inviteThisEvent: 'sự kiện này',
+    inviteGuest: 'Một khách mời',
+    inviteVerbProposed: 'đã đề xuất thời gian mới cho',
+    inviteVerbAccepted: 'đã đồng ý tham gia',
+    inviteVerbDeclined: 'đã từ chối',
+    inviteVerbMaybe: 'đã trả lời có thể tham gia',
+    inviteVerbReplied: 'đã phản hồi',
+    inviteNoTime: 'Thông báo này không có thời gian',
+    inviteTimeUnavailable: 'Không có thời gian — hãy xem email gốc',
+    inviteTimezoneUnresolved:
+      'Không xác định được múi giờ: {{timezone}}. Hãy kiểm tra lời mời gốc.',
+    inviteFloatingTime: 'Giờ địa phương — không có múi giờ.',
+    inviteShowingLastKnown:
+      'Lịch không khả dụng. Đang hiển thị thông tin và phản hồi gần nhất.',
+    inviteShowingSaved:
+      'Lịch không khả dụng. Đang hiển thị thông tin lời mời đã lưu.',
+    dayLoading: 'Đang tải ngày của bạn',
+    dayTitle: 'Ngày của bạn',
+    dayThisInvitation: 'Lời mời này',
+    dayTimeUnresolved:
+      'Không xác định được thời gian của lời mời này nên không thể kiểm tra trùng lịch.',
+    dayLoadingCalendar: 'Đang tải lịch',
+    dayUnavailable: 'Lịch không khả dụng. Không thể kiểm tra trùng lịch.',
+    daySyncing: 'Lịch đang đồng bộ. Danh sách này có thể chưa đầy đủ.',
+    dayEmpty: 'Không có sự kiện nào trong ngày này.',
+    dayOverlaps: 'Trùng với lời mời này',
+    dayMore: 'Còn sự kiện khác trong lịch của bạn.',
+    opStar: 'Gắn sao thư',
+    opUnstar: 'Bỏ gắn sao thư',
+    opArchive: 'Lưu trữ',
+    opRestoreInbox: 'Khôi phục về Hộp thư đến',
+    opTrash: 'Chuyển vào Thùng rác',
+    opJunk: 'Chuyển vào Thư rác',
+    opRestoreJunk: 'Khôi phục từ Thư rác',
+    opAddCategory: 'Thêm danh mục “{{name}}”',
+    opRemoveCategory: 'Xóa danh mục “{{name}}”',
+    opPending: '{{action}}: Đang chờ hộp thư xác nhận.',
+    opFailed: '{{action}}: Không thể áp dụng thay đổi này. Hãy thực hiện lại.',
+    recoverKeepLocal: 'Giữ bản trong Macro',
+    recoverUseProvider: 'Dùng bản trong hộp thư',
+    recoverRecheck: 'Kiểm tra lại',
+    recoverRetrySend: 'Gửi lại',
+    recoverKeepOriginal: 'Giữ bản gốc và tiếp tục',
+    recoverFailed:
+      'Không thể hoàn tất thao tác. Hãy làm mới bản nháp này rồi thử lại.',
+    recoverReady:
+      'Bản trong hộp thư đã sẵn sàng. Hãy tải lại bản nháp để tiếp tục chỉnh sửa.',
+    recoverReload: 'Tải lại bản nháp',
+    recoverAskKeepOriginal:
+      'Giữ bản gốc trong hộp thư của nó và cho phép gửi bản này? Hãy xem lại bản gốc và Thư đã gửi trước khi tiếp tục.',
+    recoverAskRetry:
+      'Gửi lại email này? Lần gửi trước có thể đã đến người nhận.',
+    recoverAskUseProvider:
+      'Thay bản nháp đã lưu trong Macro bằng bản trong hộp thư?',
+    recoverAskKeepLocal:
+      'Thay bản nháp trong hộp thư bằng bản đã lưu trong Macro?',
+    recoverAcceptOriginal:
+      'Tôi đã xem bản gốc và hiểu rằng gửi một trong hai bản đều có thể tạo thư trùng lặp.',
+    recoverAcceptRetry:
+      'Tôi hiểu rằng thao tác này có thể gửi email trùng lặp.',
+    recoverConfirm: 'Xác nhận',
+    recoverWorking: 'Đang xử lý…',
+    issueNotSubmitted: 'Thư này chưa được gửi đi. Hãy thử gửi lại.',
+    issueMovePending:
+      'Đang hoàn tất việc đổi hộp thư. Bạn có thể chỉnh sửa bản này; việc gửi sẽ chờ đến khi bản nháp gốc được xử lý xong.',
+    issueMoveConflict:
+      'Bản nháp gốc đã thay đổi trong hộp thư của nó. Hãy giữ bản đó và tiếp tục tại đây, hoặc xóa nó trong hộp thư gốc rồi kiểm tra lại.',
+    issueMoveSourceSent:
+      'Bản gốc đã được gửi. Gửi bản này có thể tạo thư trùng lặp.',
+    issueMoveReauthorization:
+      'Hãy kết nối lại hộp thư gốc để hoàn tất việc chuyển bản nháp này, hoặc giữ bản gốc và tiếp tục tại đây.',
+    issueMoveOriginalRemains:
+      'Bản nháp Gmail gốc vẫn còn trong hộp thư của nó. Hãy xem lại trước khi tiếp tục với bản này.',
+    issueAcceptingRemote:
+      'Đang tải bản trong hộp thư. Hãy chờ đồng bộ xong trước khi mở lại bản nháp.',
+    issueSenderRefused:
+      'Máy chủ từ chối địa chỉ người gửi. Hãy kiểm tra địa chỉ gửi trong Cài đặt → Email trước khi thử lại.',
+    issueRecipientRefusedNamed:
+      'Máy chủ từ chối thư gửi đến {{recipient}}. Hãy kiểm tra địa chỉ người nhận trước khi thử lại.',
+    issueRecipientRefused:
+      'Máy chủ từ chối một địa chỉ người nhận. Hãy kiểm tra người nhận trước khi thử lại.',
+    issueMessageRefused:
+      'Máy chủ từ chối thư này trước khi chuyển đi. Hãy kiểm tra kích thước và nội dung trước khi thử lại.',
+    issueConnection:
+      'Thư chưa được gửi đi vì không kết nối được với máy chủ thư. Hãy thử gửi lại.',
+    issueProviderRejected:
+      'Máy chủ thư từ chối thư này. Hãy kiểm tra địa chỉ người nhận và cài đặt người gửi trước khi thử lại.',
+    issueAccessRevoked:
+      'Quyền truy cập hộp thư này đã thay đổi. Hãy kết nối lại hoặc nhờ chủ hộp thư khôi phục quyền cho bạn.',
+    issueInvalidContent:
+      'Nhà cung cấp thư của bạn không thể lưu bản nháp này. Hãy chỉnh sửa thư hoặc tệp đính kèm rồi thử lại.',
+    issueDraftConflict:
+      'Bản nháp này đã thay đổi trong hộp thư của bạn. Hãy chọn bản muốn giữ. Cả hai lựa chọn đều hủy lịch gửi.',
+    issueSendUnknown:
+      'Không thể xác nhận thư đã được gửi. Macro sẽ không tự động gửi lại. Hãy xem Thư đã gửi hoặc kiểm tra lại tại đây.',
+    issueWriteUnknown:
+      'Không thể xác nhận việc lưu bản nháp hoặc tệp đính kèm. Bản trên máy của bạn vẫn được giữ; hãy kiểm tra lại trước khi thay đổi thêm.',
+    issueCancelled:
+      'Thao tác này đã bị hủy. Bản trên máy của bạn vẫn được giữ.',
+    issueFailed:
+      'Thao tác này cần được xử lý. Bản trên máy của bạn vẫn được giữ.',
+  },
 } satisfies PartialDictionary;
