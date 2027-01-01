@@ -1,3 +1,4 @@
+import { formatLocale, type TranslationKey, t } from '@app/lib/i18n';
 import { For, Show } from 'solid-js';
 import { match } from 'ts-pattern';
 import {
@@ -53,19 +54,16 @@ export function ShareReport(props: {
 function noticeText(notice: ShareNotice): string {
   return match(notice)
     .with({ t: 'left-out' }, ({ items }) =>
-      items.length === 1
-        ? `${itemNames(items)} will be left out, because only its owner can share it.`
-        : `${itemNames(items)} will be left out, because only their owners can share them.`
+      t('bulkShare.leftOut', { items: itemNames(items), count: items.length })
     )
     .with({ t: 'not-owner' }, ({ items }) =>
-      items.length === 1
-        ? `You don't own ${itemNames(items)}, so recipients get view access through the message. Only its owner can grant more.`
-        : `You don't own ${itemNames(items)}, so recipients get view access through the message. Only their owners can grant more.`
+      t('bulkShare.notOwner', { items: itemNames(items), count: items.length })
     )
-    .with(
-      { t: 'split' },
-      ({ messagesPerRecipient }) =>
-        `Each recipient gets ${messagesPerRecipient} messages, because a message holds up to ${MAX_ATTACHMENTS_PER_MESSAGE} items. Your message goes in the first.`
+    .with({ t: 'split' }, ({ messagesPerRecipient }) =>
+      t('bulkShare.split', {
+        count: messagesPerRecipient,
+        max: String(MAX_ATTACHMENTS_PER_MESSAGE),
+      })
     )
     .exhaustive();
 }
@@ -75,18 +73,16 @@ function headline(outcome: ShareOutcome): string {
     (recipient) => recipient.unsent.length > 0
   );
   const summary = missing
-    ? 'Not every recipient got every item.'
-    : 'Every recipient got every item, but some access was not updated.';
-  return outcome.retryable
-    ? `${summary} Retry repeats only what failed.`
-    : summary;
+    ? t('bulkShare.someMissing')
+    : t('bulkShare.accessNotUpdated');
+  return outcome.retryable ? t('bulkShare.retryNote', { summary }) : summary;
 }
 
 const ACCESS_PROBLEM = {
-  failed: 'access was not updated',
-  'not-allowed': 'only the owner can change access',
-  unsupported: 'access cannot be changed here',
-} as const satisfies Record<ChannelAccessError['kind'], string>;
+  failed: 'bulkShare.gotButFailed',
+  'not-allowed': 'bulkShare.gotButNotAllowed',
+  unsupported: 'bulkShare.gotButUnsupported',
+} as const satisfies Record<ChannelAccessError['kind'], TranslationKey>;
 
 function recipientLines(recipient: RecipientOutcome, name: string): string[] {
   const unsent = new Set(recipient.unsent.map(itemKey));
@@ -96,24 +92,25 @@ function recipientLines(recipient: RecipientOutcome, name: string): string[] {
   const kinds = [...new Set(received.map(({ error }) => error.kind))];
   return [
     ...(recipient.unsent.length > 0
-      ? [`${name} did not get ${itemNames(recipient.unsent)}.`]
+      ? [t('bulkShare.didNotGet', { name, items: itemNames(recipient.unsent) })]
       : []),
     ...kinds.map((kind) => {
       const items = received
         .filter(({ error }) => error.kind === kind)
         .map(({ item }) => item);
-      return `${name} got ${itemNames(items)}, but ${ACCESS_PROBLEM[kind]}.`;
+      return t(ACCESS_PROBLEM[kind], { name, items: itemNames(items) });
     }),
   ];
 }
 
-const listFormat = new Intl.ListFormat('en', { type: 'conjunction' });
-
 function itemNames(items: readonly ShareItem[]): string {
-  const names = items.map((item) => item.name || 'Untitled');
-  return listFormat.format(
+  const names = items.map((item) => item.name || t('common.untitled'));
+  return new Intl.ListFormat(formatLocale(), { type: 'conjunction' }).format(
     names.length > 3
-      ? [...names.slice(0, 2), `${names.length - 2} more`]
+      ? [
+          ...names.slice(0, 2),
+          t('bulkShare.moreNames', { count: names.length - 2 }),
+        ]
       : names
   );
 }
