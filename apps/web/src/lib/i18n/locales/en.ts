@@ -79,6 +79,7 @@ import mobile from './en/mobile';
 import nav from './en/nav';
 import notificationEvents from './en/notification-events';
 import notificationSounds from './en/notification-sounds';
+import notificationText from './en/notification-text';
 import notificationsInbox from './en/notifications-inbox';
 import passwords from './en/passwords';
 import paywall from './en/paywall';
@@ -131,6 +132,7 @@ import signupTrust from './en/signup-trust';
 import skillMenu from './en/skill-menu';
 import slackImport from './en/slack-import';
 import slashMenu from './en/slash-menu';
+import snooze from './en/snooze';
 import splitMenu from './en/split-menu';
 import subRoutines from './en/sub-routines';
 import suggestions from './en/suggestions';
@@ -208,6 +210,8 @@ export default {
   channelsView,
   shareDialog,
   documentPreview,
+  notificationText,
+  snooze,
   setup,
   setupPlan,
   agentCreator,
