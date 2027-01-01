@@ -102,7 +102,7 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
           channelDirectory.lookup(channel.channel_id)
         )?.name?.trim() ||
         channel.name?.trim() ||
-        'Unnamed channel',
+        t('channelBots.unnamedChannel'),
     }));
   });
   const isDirty = createMemo(() => {
@@ -172,13 +172,15 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
         setChannelIds(actualChannelIds);
         setInitialChannelIds(actualChannelIds);
         toast.failure(
-          `${channelResult.failedCount} channel change${channelResult.failedCount === 1 ? '' : 's'} could not be saved`
+          t('channelBots.channelChangesFailed', {
+            count: channelResult.failedCount,
+          })
         );
       } else {
         setInitialChannelIds([...channelIds()]);
       }
     } catch {
-      toast.failure('Failed to update bot');
+      toast.failure(t('channelBots.updateFailed'));
     } finally {
       setSaving(false);
     }
@@ -193,10 +195,10 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
         ),
       });
       setDeleteOpen(false);
-      toast.success('Bot deleted');
+      toast.success(t('channelBots.deleted'));
       props.onBack();
     } catch {
-      toast.failure('Failed to delete bot');
+      toast.failure(t('channelBots.deleteFailed'));
     }
   };
 
@@ -216,7 +218,7 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
             onClick={leave}
           >
             <CaretLeftIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-            Back to bots
+            {t('channelBots.back')}
           </Button>
           <Show
             when={initialized() && botQuery.data}
@@ -276,15 +278,15 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
                         )
                       }
                     >
-                      Message
+                      {t('channelBots.message')}
                     </Button>
                   </Show>
                 </header>
 
                 <BotFormSection
                   class="mt-3"
-                  title="Profile"
-                  description="Update how this bot appears in channels and mentions."
+                  title={t('channelBots.profile')}
+                  description={t('channelBots.profileHint')}
                 >
                   <BotProfileFields
                     value={form}
@@ -312,8 +314,8 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
                 </BotFormSection>
 
                 <BotFormSection
-                  title="Channels"
-                  description="Choose every channel this bot can post to."
+                  title={t('channelBots.channels')}
+                  description={t('channelBots.channelsHint')}
                 >
                   <ChannelMultiSelect
                     channelIds={channelIds()}
@@ -322,7 +324,7 @@ export function BotDetail(props: { botId: string; onBack: () => void }) {
                     disabled={saving()}
                   />
                   <p class="mt-2 text-xs text-ink-muted">
-                    Each assigned channel has a separate webhook URL.
+                    {t('channelBots.separateWebhooks')}
                   </p>
                 </BotFormSection>
 

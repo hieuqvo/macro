@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import CheckIcon from '@icon/system/regular/check.svg';
 import CopyIcon from '@icon/system/regular/copy.svg';
@@ -17,7 +18,9 @@ export function CredentialField(props: {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      toast.failure(`Failed to copy ${props.label.toLowerCase()}`);
+      toast.failure(
+        t('channelBots.copyNamedFailed', { name: props.label.toLowerCase() })
+      );
     }
   };
 
@@ -37,8 +40,12 @@ export function CredentialField(props: {
           onClick={(event) => event.currentTarget.select()}
         />
         <Button
-          aria-label={`Copy ${props.label.toLowerCase()}`}
-          tooltip={`Copy ${props.label.toLowerCase()}`}
+          aria-label={t('channelBots.copyNamed', {
+            name: props.label.toLowerCase(),
+          })}
+          tooltip={t('channelBots.copyNamed', {
+            name: props.label.toLowerCase(),
+          })}
           type="button"
           variant={copied() ? 'success' : 'ghost'}
           size="sm"
@@ -51,7 +58,7 @@ export function CredentialField(props: {
             }
           >
             <CheckIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-            Copied
+            {t('agentWork.stepCopied')}
           </Show>
         </Button>
       </div>
