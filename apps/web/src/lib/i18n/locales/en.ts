@@ -1,3 +1,4 @@
+import accessRequestLevels from './en/access-request-levels';
 import accountManager from './en/account-manager';
 import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
@@ -12,13 +13,16 @@ import agentRequests from './en/agent-requests';
 import agentScreen from './en/agent-screen';
 import agentSessionLoad from './en/agent-session-load';
 import agentSetup from './en/agent-setup';
+import agentStrips from './en/agent-strips';
 import agentWork from './en/agent-work';
 import agentsView from './en/agents-view';
 import aiToolRows from './en/ai-tool-rows';
 import aiUsage from './en/ai-usage';
+import apiKeys from './en/api-keys';
 import appearance from './en/appearance';
 import artifacts from './en/artifacts';
 import auth from './en/auth';
+import billing from './en/billing';
 import bookingPage from './en/booking-page';
 import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
@@ -27,6 +31,7 @@ import channelComposer from './en/channel-composer';
 import channelLabels from './en/channel-labels';
 import channelNotificationStacks from './en/channel-notification-stacks';
 import channelSections from './en/channel-sections';
+import codexConnect from './en/codex-connect';
 import commandMenu from './en/command-menu';
 import commands from './en/commands';
 import common from './en/common';
@@ -37,6 +42,7 @@ import connectorRemoval from './en/connector-removal';
 import create from './en/create';
 import crm from './en/crm';
 import crmRecord from './en/crm-record';
+import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
 import dictation from './en/dictation';
 import documentLoading from './en/document-loading';
@@ -55,19 +61,26 @@ import githubConnect from './en/github-connect';
 import home from './en/home';
 import imap from './en/imap';
 import importJobs from './en/import-jobs';
+import inviteOffer from './en/invite-offer';
 import listEmpty from './en/list-empty';
 import localRuntime from './en/local-runtime';
+import localRuntimeErrors from './en/local-runtime-errors';
 import markdownEditor from './en/markdown-editor';
 import markdownImage from './en/markdown-image';
 import messageActions from './en/message-actions';
 import mobile from './en/mobile';
 import nav from './en/nav';
+import notificationEvents from './en/notification-events';
+import notificationSounds from './en/notification-sounds';
 import notificationsInbox from './en/notifications-inbox';
 import passwords from './en/passwords';
+import paywall from './en/paywall';
 import planRaise from './en/plan-raise';
+import plans from './en/plans';
 import prPage from './en/pr-page';
 import promptBlock from './en/prompt-block';
 import propertyPopover from './en/property-popover';
+import relativeTime from './en/relative-time';
 import routineDrafts from './en/routine-drafts';
 import routineFilters from './en/routine-filters';
 import routineMenu from './en/routine-menu';
@@ -79,19 +92,33 @@ import savedViews from './en/saved-views';
 import searchOperators from './en/search-operators';
 import searchResults from './en/search-results';
 import searchView from './en/search-view';
+import settingsAccount from './en/settings-account';
 import settingsAgents from './en/settings-agents';
+import settingsAppearance from './en/settings-appearance';
 import settingsBilling from './en/settings-billing';
+import settingsBots from './en/settings-bots';
+import settingsCoding from './en/settings-coding';
+import settingsConnections from './en/settings-connections';
 import settingsDownloads from './en/settings-downloads';
 import settingsEmail from './en/settings-email';
 import settingsIntegrations from './en/settings-integrations';
 import settingsLanguage from './en/settings-language';
+import settingsMachines from './en/settings-machines';
+import settingsMcp from './en/settings-mcp';
 import settingsNativeApp from './en/settings-native-app';
 import settingsNav from './en/settings-nav';
+import settingsNotifications from './en/settings-notifications';
+import settingsSearch from './en/settings-search';
+import settingsShortcuts from './en/settings-shortcuts';
+import settingsSignature from './en/settings-signature';
+import settingsTags from './en/settings-tags';
 import settingsTasks from './en/settings-tasks';
+import settingsTeam from './en/settings-team';
 import setup from './en/setup';
 import setupPlan from './en/setup-plan';
 import signup from './en/signup';
 import signupTrust from './en/signup-trust';
+import slackImport from './en/slack-import';
 import slashMenu from './en/slash-menu';
 import splitMenu from './en/split-menu';
 import subRoutines from './en/sub-routines';
@@ -101,6 +128,7 @@ import taskDates from './en/task-dates';
 import taskProperties from './en/task-properties';
 import tasksView from './en/tasks-view';
 import teamAgents from './en/team-agents';
+import teamInvite from './en/team-invite';
 import teamJoin from './en/team-join';
 import teamMembers from './en/team-members';
 import teammatePeople from './en/teammate-people';
@@ -108,6 +136,7 @@ import teammateSidebar from './en/teammate-sidebar';
 import timeTracking from './en/time-tracking';
 import tours from './en/tours';
 import tutorials from './en/tutorials';
+import usage from './en/usage';
 import video from './en/video';
 import viewMenus from './en/view-menus';
 
@@ -126,6 +155,35 @@ export default {
   emailList,
   emailReading,
   emailCompose,
+  settingsAccount,
+  settingsAppearance,
+  settingsNotifications,
+  notificationEvents,
+  settingsCoding,
+  settingsTags,
+  settingsSignature,
+  settingsShortcuts,
+  settingsSearch,
+  plans,
+  paywall,
+  billing,
+  inviteOffer,
+  settingsTeam,
+  teamInvite,
+  relativeTime,
+  settingsMachines,
+  cursorConnect,
+  settingsBots,
+  apiKeys,
+  settingsMcp,
+  agentStrips,
+  settingsConnections,
+  codexConnect,
+  slackImport,
+  usage,
+  notificationSounds,
+  localRuntimeErrors,
+  accessRequestLevels,
   setup,
   setupPlan,
   agentCreator,
