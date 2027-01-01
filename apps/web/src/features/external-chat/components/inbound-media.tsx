@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { MediaItem } from '@channel/Media/media-items';
 import { MediaPreview } from '@channel/Message/MediaPreview';
 import { staticFileSizedUrl } from '@core/constant/servers';
@@ -47,7 +48,10 @@ function Reserved(props: { file: InboundMediaFile; max: number }) {
         'aspect-ratio': `${boxFor(props.file, props.max).width} / ${boxFor(props.file, props.max).height}`,
       }}
     >
-      <Skeleton.Root label={`Loading ${props.file.fileName}`} class="size-full">
+      <Skeleton.Root
+        label={t('externalChat.loadingFile', { name: props.file.fileName })}
+        class="size-full"
+      >
         <Skeleton.Box class="size-full rounded-2xl" />
       </Skeleton.Root>
     </div>
@@ -64,7 +68,7 @@ function Sticker(props: { file: InboundMediaFile; onError: () => void }) {
       {(url) => (
         <img
           src={url()}
-          alt="Sticker"
+          alt={t('externalChat.sticker')}
           data-whatsapp-sticker
           width={boxFor(props.file, STICKER_MAX).width}
           height={boxFor(props.file, STICKER_MAX).height}
@@ -112,7 +116,7 @@ function Audio(props: { file: InboundMediaFile; onError: () => void }) {
   const voice = () => props.file.presentation === 'voice_note';
   const label = () =>
     [
-      voice() ? 'Voice note' : props.file.fileName,
+      voice() ? t('externalChat.voiceNote') : props.file.fileName,
       props.file.durationSeconds
         ? formatDuration(props.file.durationSeconds)
         : undefined,
@@ -132,7 +136,9 @@ function Audio(props: { file: InboundMediaFile; onError: () => void }) {
       <Show
         when={props.file.url}
         fallback={
-          <Skeleton.Root label={`Loading ${props.file.fileName}`}>
+          <Skeleton.Root
+            label={t('externalChat.loadingFile', { name: props.file.fileName })}
+          >
             <Skeleton.Box radius="full" class="h-10 w-full" />
           </Skeleton.Root>
         }

@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { match, P } from 'ts-pattern';
 
 /** Someone WhatsApp named; `userId` when they are a verified Macro user. */
@@ -82,18 +83,24 @@ export type RichContent = SystemLine | Poll | Location | Contacts | ChatEvent;
 /** A short label for a quoted or replied-to rich message. */
 export function richPreview(rich: RichContent): string {
   return match(rich)
-    .with({ type: 'system' }, () => 'WhatsApp update')
-    .with({ type: 'poll' }, ({ question }) => `Poll: ${question}`)
+    .with({ type: 'system' }, () => t('externalChat.update'))
+    .with({ type: 'poll' }, ({ question }) =>
+      t('externalChat.pollPreview', { question })
+    )
     .with(
       { type: 'location' },
-      ({ name, live }) => name ?? (live ? 'Live location' : 'Location')
+      ({ name, live }) =>
+        name ??
+        (live ? t('externalChat.liveLocation') : t('externalChat.location'))
     )
     .with({ type: 'contacts' }, ({ contacts }) =>
       contacts.length === 1
-        ? `Contact: ${contacts[0]?.name ?? ''}`
-        : `${contacts.length} contacts`
+        ? t('externalChat.contactPreview', { name: contacts[0]?.name ?? '' })
+        : t('externalChat.contactCount', { count: contacts.length })
     )
-    .with({ type: 'event' }, ({ name }) => `Event: ${name}`)
+    .with({ type: 'event' }, ({ name }) =>
+      t('externalChat.eventPreview', { name })
+    )
     .exhaustive();
 }
 
@@ -147,20 +154,30 @@ export function disappearingLabel(
   const seconds = Number(value ?? '0');
   if (!Number.isFinite(seconds) || seconds <= 0) return undefined;
   const days = seconds / 86400;
-  if (Number.isInteger(days)) return days === 1 ? '24 hours' : `${days} days`;
+  if (Number.isInteger(days))
+    return days === 1
+      ? t('channel.durationHours', { count: 24 })
+      : t('externalChat.days', { count: days });
   const hours = seconds / 3600;
-  if (Number.isInteger(hours)) return hours === 1 ? '1 hour' : `${hours} hours`;
-  return `${Math.round(seconds / 60)} minutes`;
+  if (Number.isInteger(hours))
+    return t('channel.durationHours', { count: hours });
+  return t('channel.durationMinutes', { count: Math.round(seconds / 60) });
 }
 
 /** "Ben", "Ben and Cy", "Ben, Cy and 2 others". */
 export function namesList(people: Person[]): string {
   const names = people.map((person) => person.name);
-  if (names.length === 0) return 'someone';
+  if (names.length === 0) return t('externalChat.someone');
   if (names.length === 1) return names[0] ?? '';
   if (names.length <= 3)
-    return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
-  return `${names.slice(0, 2).join(', ')} and ${names.length - 2} others`;
+    return t('externalChat.namesAnd', {
+      names: names.slice(0, -1).join(', '),
+      last: names.at(-1) ?? '',
+    });
+  return t('externalChat.namesMore', {
+    names: names.slice(0, 2).join(', '),
+    count: names.length - 2,
+  });
 }
 
 /**
@@ -201,66 +218,76 @@ function systemLineParts(
       value
         ? {
             actor,
-            verb: 'created the group',
+            verb: t('externalChat.createdGroup'),
             subject: `“${value}”`,
             icon: 'added',
           }
-        : { actor, verb: 'created the group', icon: 'added' }
+        : {
+            actor,
+            verb: t('externalChat.createdGroup'),
+            icon: 'added',
+          }
     )
     .with({ action: 'participants_added' }, () => ({
       actor,
-      verb: 'added',
+      verb: t('channel.added'),
       subject: people,
       icon: 'added',
     }))
     .with({ action: 'participants_removed' }, () => ({
       actor,
-      verb: 'removed',
+      verb: t('channel.removed'),
       subject: people,
       icon: 'removed',
     }))
     .with({ action: 'participants_left' }, () => ({
       actor: people,
-      verb: 'left',
+      verb: t('externalChat.leftGroup'),
       icon: 'removed',
     }))
     .with({ action: 'participants_joined' }, () => ({
       actor: people,
-      verb: "joined using this group's invite link",
+      verb: t('externalChat.joinedByLink'),
       icon: 'added',
     }))
     .with({ action: 'participants_promoted' }, () => ({
       actor,
-      verb: 'made',
-      subject: `${people} ${line.participants.length === 1 ? 'an admin' : 'admins'}`,
+      verb: t('externalChat.made'),
+      subject: t('externalChat.asAdmin', {
+        people,
+        count: line.participants.length,
+      }),
       icon: 'edit',
     }))
     .with({ action: 'participants_demoted' }, () => ({
       actor,
-      verb: 'dismissed',
-      subject: `${people} as ${line.participants.length === 1 ? 'admin' : 'admins'}`,
+      verb: t('externalChat.dismissed'),
+      subject: t('externalChat.fromAdmin', {
+        people,
+        count: line.participants.length,
+      }),
       icon: 'edit',
     }))
     .with({ action: 'subject_changed' }, ({ value }) =>
       value
         ? {
             actor,
-            verb: 'changed the subject to',
+            verb: t('externalChat.subjectChangedTo'),
             subject: `“${value}”`,
             icon: 'edit',
           }
-        : { actor, verb: 'changed the subject', icon: 'edit' }
+        : { actor, verb: t('externalChat.subjectChanged'), icon: 'edit' }
     )
     .with({ action: 'icon_changed' }, () => ({
       actor,
-      verb: 'changed the group icon',
+      verb: t('externalChat.iconChanged'),
       icon: 'picture',
     }))
     .with({ action: 'description_changed' }, ({ value }) => ({
       actor,
       verb: value
-        ? 'changed the group description'
-        : 'removed the group description',
+        ? t('externalChat.descriptionChanged')
+        : t('externalChat.descriptionRemoved'),
       icon: 'edit',
     }))
     .with({ action: 'disappearing_changed' }, ({ value }) => {
@@ -268,20 +295,20 @@ function systemLineParts(
       return timer
         ? {
             actor,
-            verb: 'turned on disappearing messages',
+            verb: t('externalChat.disappearingOn'),
             subject: `(${timer})`,
             icon: 'timer',
           }
-        : { actor, verb: 'turned off disappearing messages', icon: 'timer' };
+        : { actor, verb: t('externalChat.disappearingOff'), icon: 'timer' };
     })
     .with({ action: 'message_pinned' }, () => ({
       actor,
-      verb: 'pinned a message',
+      verb: t('externalChat.pinned'),
       icon: 'pin',
     }))
     .with({ action: 'message_unpinned' }, () => ({
       actor,
-      verb: 'unpinned a message',
+      verb: t('externalChat.unpinned'),
       icon: 'pin',
     }))
     .with({ action: 'call' }, ({ call }) => ({
@@ -295,11 +322,18 @@ function callLine(
   call: CallSummary | undefined,
   chat: 'group' | 'direct'
 ): string {
-  const kind = `${chat === 'group' ? 'group ' : ''}${call?.video ? 'video call' : 'voice call'}`;
+  const kind =
+    chat === 'group'
+      ? t(
+          call?.video
+            ? 'externalChat.groupVideoCall'
+            : 'externalChat.groupVoiceCall'
+        )
+      : t(call?.video ? 'externalChat.videoCall' : 'externalChat.voiceCall');
   const plain = `${kind.charAt(0).toUpperCase()}${kind.slice(1)}`;
   return match(call?.outcome)
-    .with('missed', () => `Missed ${kind}`)
-    .with('rejected', () => `Declined ${kind}`)
+    .with('missed', () => t('externalChat.missed', { kind }))
+    .with('rejected', () => t('externalChat.declined', { kind }))
     .with('answered', () =>
       call?.durationSeconds
         ? `${plain} · ${formatDuration(call.durationSeconds)}`
@@ -314,26 +348,28 @@ export function systemLineSentence(text: SystemLineText): string {
   return [text.actor, text.verb, text.subject].filter(Boolean).join(' ');
 }
 
-const DAY = new Intl.DateTimeFormat(undefined, {
+const DAY = {
   weekday: 'short',
   month: 'short',
   day: 'numeric',
   year: 'numeric',
-});
-const TIME = new Intl.DateTimeFormat(undefined, {
+} as const;
+const TIME = {
   hour: 'numeric',
   minute: '2-digit',
-});
+} as const;
 
 /** "Fri, Oct 24, 2026 · 6:00 PM – 8:00 PM"; undefined without a start. */
 export function eventWhen(event: ChatEvent): string | undefined {
   if (!event.startAt) return undefined;
+  const day = new Intl.DateTimeFormat(formatLocale(), DAY);
+  const time = new Intl.DateTimeFormat(formatLocale(), TIME);
   const start = new Date(event.startAt);
   if (Number.isNaN(start.getTime())) return undefined;
-  const from = `${DAY.format(start)} · ${TIME.format(start)}`;
+  const from = `${day.format(start)} · ${time.format(start)}`;
   const end = event.endAt ? new Date(event.endAt) : undefined;
   if (!end || Number.isNaN(end.getTime())) return from;
-  return DAY.format(end) === DAY.format(start)
-    ? `${from} – ${TIME.format(end)}`
-    : `${from} – ${DAY.format(end)} · ${TIME.format(end)}`;
+  return day.format(end) === day.format(start)
+    ? `${from} – ${time.format(end)}`
+    : `${from} – ${day.format(end)} · ${time.format(end)}`;
 }

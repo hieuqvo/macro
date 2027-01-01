@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { buildChannelMessageListMeta } from '@channel/Channel/message-list-meta';
 import { ChannelInput } from '@channel/Input/ChannelInput';
 import { ChannelInputContainer } from '@channel/Input/ChannelInputContainer';
@@ -89,15 +91,15 @@ function mentionable(group: ChatDetail): IUser[] {
 class DraftRefusal extends Error {}
 
 function quotePreview(message: ChatMessage) {
-  if (message.deleted) return 'Deleted message';
+  if (message.deleted) return t('externalChat.deletedMessage');
   if (message.body) return message.body;
   if (message.rich) return richPreview(message.rich);
   const attachment = message.attachments[0];
-  if (!attachment) return 'Attachment';
+  if (!attachment) return t('externalChat.attachment');
   return match(attachment.presentation)
-    .with('sticker', () => 'Sticker')
+    .with('sticker', () => t('externalChat.sticker'))
     .with('gif', () => 'GIF')
-    .with('voice_note', () => 'Voice note')
+    .with('voice_note', () => t('externalChat.voiceNote'))
     .with(undefined, () => attachment.fileName)
     .exhaustive();
 }
@@ -110,7 +112,7 @@ function ForwardedTag() {
       data-whatsapp-forwarded
     >
       <ShareFatIcon class="size-3.5 shrink-0" aria-hidden="true" />
-      Forwarded
+      {t('externalChat.forwarded')}
     </span>
   );
 }
@@ -327,7 +329,7 @@ export function ExternalChatView(props: {
     try {
       await source.importHistory();
     } catch {
-      toast.failure("Couldn't start importing earlier messages. Try again.");
+      toast.failure(t('externalChat.importFailed'));
     } finally {
       setStartingImport(false);
     }
@@ -347,8 +349,7 @@ export function ExternalChatView(props: {
     while (alive && !find() && source.hasOlder()) {
       const count = storedCount();
       if (!(await older())) {
-        if (alive)
-          toast.failure("Couldn't load the quoted message. Try again.");
+        if (alive) toast.failure(t('externalChat.quoteFailed'));
         return;
       }
       if (storedCount() === count) break;
@@ -356,7 +357,7 @@ export function ExternalChatView(props: {
     if (!alive) return;
     const row = find();
     if (!row) {
-      toast.alert('This quoted message is no longer available.');
+      toast.alert(t('externalChat.quoteGone'));
       return;
     }
     following = false;
@@ -458,7 +459,11 @@ export function ExternalChatView(props: {
   return (
     <div class="flex h-full min-h-0 min-w-0 flex-col bg-panel text-ink touch:pt-(--mobile-content-inset-top)">
       <ExternalChatHeader
-        title={source.chat.data ? chatTitle(source.chat.data) : 'Chat'}
+        title={
+          source.chat.data
+            ? chatTitle(source.chat.data)
+            : t('externalChat.chat')
+        }
         provider={provider()}
         pictureUrl={source.chat.data?.pictureUrl}
         leading={props.leading}
@@ -472,21 +477,21 @@ export function ExternalChatView(props: {
       {/* Always reachable, however far back the timeline is scrolled. */}
       <Show when={canImport()}>
         <div class="flex min-w-0 items-center gap-3 border-b border-edge-muted px-4 py-2 text-xs text-ink-muted">
-          <span class="min-w-0 flex-1">
-            Open WhatsApp on your phone to import earlier messages.
-          </span>
+          <span class="min-w-0 flex-1">{t('externalChat.importHint')}</span>
           <Button
             type="button"
             variant="secondary"
             size="sm"
             class="shrink-0"
-            aria-label="Import earlier messages"
+            aria-label={t('externalChat.importEarlier')}
             disabled={startingImport()}
             onClick={() =>
               fireAndForget(startImport(), 'external-chat.import-history')
             }
           >
-            {startingImport() ? 'Starting…' : 'Import'}
+            {startingImport()
+              ? t('channelComposer.voiceMemoStarting')
+              : t('externalChat.import')}
           </Button>
         </div>
       </Show>
@@ -504,7 +509,7 @@ export function ExternalChatView(props: {
                   try {
                     await source.stopSync();
                   } catch {
-                    toast.failure("Couldn't stop syncing. Try again.");
+                    toast.failure(t('externalChat.stopSyncFailed'));
                     return false;
                   }
                   if (alive) setStopped(true);
@@ -529,7 +534,9 @@ export function ExternalChatView(props: {
                       ref={setScroller}
                       class="scrollbar-hidden h-full overflow-y-auto overscroll-contain px-2 pb-4 [overflow-anchor:none] touch:pb-(--mobile-content-inset-bottom)"
                       role="log"
-                      aria-label={`${provider()?.label} messages`}
+                      aria-label={t('externalChat.messagesIn', {
+                        app: provider()?.label ?? '',
+                      })}
                       onWheel={intent}
                       onTouchMove={intent}
                       onKeyDown={intent}
@@ -560,7 +567,7 @@ export function ExternalChatView(props: {
                             }
                           >
                             <Skeleton.List
-                              label="Loading conversation"
+                              label={t('channel.loadingConversation')}
                               variant="channel-message"
                               count={3}
                             />
@@ -571,10 +578,7 @@ export function ExternalChatView(props: {
                             }
                           >
                             <div class="p-4 text-sm">
-                              <p role="alert">
-                                Couldn't load this chat. You may need access
-                                from its owner.
-                              </p>
+                              <p role="alert">{t('externalChat.loadFailed')}</p>
                               <Button
                                 variant="secondary"
                                 size="sm"
@@ -583,7 +587,7 @@ export function ExternalChatView(props: {
                                   source.timeline.refetch();
                                 }}
                               >
-                                Try again
+                                {t('calls.tryAgain')}
                               </Button>
                             </div>
                           </Show>
@@ -597,7 +601,7 @@ export function ExternalChatView(props: {
                                   fireAndForget(older(), 'external-chat.older')
                                 }
                               >
-                                Load earlier messages
+                                {t('externalChat.loadEarlier')}
                               </Button>
                             </div>
                           </Show>
@@ -636,8 +640,9 @@ export function ExternalChatView(props: {
                             }
                           >
                             <p class="p-6 text-center text-sm text-ink-muted">
-                              No messages yet. New {provider()?.label} messages
-                              will appear here.
+                              {t('externalChat.empty', {
+                                app: provider()?.label ?? '',
+                              })}
                             </p>
                           </Show>
                           <For each={rows()}>
@@ -733,7 +738,9 @@ export function ExternalChatView(props: {
                                             >
                                               <Show
                                                 when={quoted()}
-                                                fallback="View quoted message"
+                                                fallback={t(
+                                                  'externalChat.viewQuoted'
+                                                )}
                                               >
                                                 {(reply) => (
                                                   <>
@@ -803,7 +810,7 @@ export function ExternalChatView(props: {
                           <div class="macro-message-width flex shrink-0 flex-wrap items-center gap-2 border-t border-edge-muted px-4 pt-3 text-sm text-ink-muted touch:rounded-2xl touch:border-0 touch:island touch:px-3 touch:py-2">
                             <span role="status">
                               {stopped()
-                                ? 'This chat is no longer syncing'
+                                ? t('externalChat.notSyncing')
                                 : composerNote(
                                     group(),
                                     getDisplayName(
@@ -822,7 +829,9 @@ export function ExternalChatView(props: {
                                 size="sm"
                                 onClick={props.onConnect}
                               >
-                                Connect {provider()?.label}
+                                {t('externalChat.connect', {
+                                  app: provider()?.label ?? '',
+                                })}{' '}
                               </Button>
                             </Show>
                           </div>
@@ -839,14 +848,20 @@ export function ExternalChatView(props: {
                               <InputFlag
                                 label={
                                   target().kind === 'edit' ? (
-                                    'Editing message'
+                                    t('channel.editingMessage')
                                   ) : (
-                                    <>
-                                      Replying to{' '}
-                                      <SenderName
-                                        message={messageData(target().message)}
-                                      />
-                                    </>
+                                    <RichMessage
+                                      message={t('channel.replyingTo')}
+                                      tags={{
+                                        name: () => (
+                                          <SenderName
+                                            message={messageData(
+                                              target().message
+                                            )}
+                                          />
+                                        ),
+                                      }}
+                                    />
                                   )
                                 }
                                 onActivate={() =>
@@ -857,8 +872,8 @@ export function ExternalChatView(props: {
                                 }
                                 dismissLabel={
                                   target().kind === 'edit'
-                                    ? 'Cancel edit'
-                                    : 'Cancel reply'
+                                    ? t('channel.cancelEdit')
+                                    : t('channel.hotkeyCancelReply')
                                 }
                                 onDismiss={() => setTarget(undefined)}
                               />
@@ -896,7 +911,9 @@ export function ExternalChatView(props: {
                               toast.failure(
                                 error instanceof DraftRefusal
                                   ? error.message
-                                  : `Couldn't send to ${provider()?.label}. Try again.`
+                                  : t('externalChat.sendFailed', {
+                                      app: provider()?.label ?? '',
+                                    })
                               )
                             }
                             onEscape={
@@ -920,9 +937,9 @@ export function ExternalChatView(props: {
         onOpenChange={(open) => {
           if (!open) setDeleting(undefined);
         }}
-        title="Delete this message for everyone?"
-        body={`This also deletes the message in ${provider()?.label}.`}
-        confirmLabel="Delete"
+        title={t('externalChat.deleteTitle')}
+        body={t('externalChat.deleteBody', { app: provider()?.label ?? '' })}
+        confirmLabel={t('messageActions.delete')}
         tone="danger"
         onConfirm={async () => {
           const id = deleting();

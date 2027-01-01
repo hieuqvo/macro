@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ExternalChatProvider } from '@service-storage/generated/schemas/externalChatProvider';
 import type { ExternalChatReplyBlock } from '@service-storage/generated/schemas/externalChatReplyBlock';
 import { match, P } from 'ts-pattern';
@@ -151,34 +152,33 @@ export function canChangeMessage(
 export function composerNote(
   chat: ChatDetail,
   /** Who owns the chat, for "Only Ana can reply in this chat". */
-  ownerName = 'its owner'
+  ownerName = t('externalChat.itsOwner')
 ): string {
   const { label } = chatProvider(chat.provider);
   if (chat.canSend)
     return chat.phone
-      ? `Sending as ${chat.phone}`
-      : `Sending from your ${label}`;
+      ? t('externalChat.sendingAs', { phone: chat.phone })
+      : t('externalChat.sendingFrom', { app: label });
   return match(chat.sendReason)
-    .with(
-      P.union('no_account', 'disconnected'),
-      () => `Connect your ${label} to reply`
+    .with(P.union('no_account', 'disconnected'), () =>
+      t('externalChat.connectToReply', { app: label })
     )
     .with('not_added', () =>
       chat.kind === 'direct'
-        ? `Only ${ownerName} can reply in this chat`
-        : `Your ${label} isn't in this chat`
+        ? t('externalChat.onlyOwnerReplies', { name: ownerName })
+        : t('externalChat.notInChat', { app: label })
     )
-    .with('not_allowed', () => `Your ${label} can't post in this chat`)
-    .with('unavailable', () => 'This chat is no longer syncing')
-    .with(undefined, () => `Sending to ${label} is unavailable right now`)
+    .with('not_allowed', () => t('externalChat.cannotPost', { app: label }))
+    .with('unavailable', () => t('externalChat.notSyncing'))
+    .with(undefined, () => t('externalChat.sendingUnavailable', { app: label }))
     .exhaustive();
 }
 
 /** "Message Test 11 as +1…": the composer says who is sending. */
 export function composerPlaceholder(group: ChatDetail): string {
   return group.phone
-    ? `Message ${group.name} as ${group.phone}`
-    : `Message ${group.name}`;
+    ? t('externalChat.messageAs', { name: group.name, phone: group.phone })
+    : t('channel.messagePerson', { name: group.name });
 }
 
 /** A send's outcome after DSS recorded it. */
@@ -201,34 +201,21 @@ function deliveryFailure(progress: SendProgress, label: string): string {
   // DSS never resends an unknown outcome; resending the restored draft reuses
   // its key, so it cannot arrive twice.
   if (progress.state === 'unknown')
-    return `${label} didn't confirm this message.`;
+    return t('externalChat.notConfirmed', { app: label });
   return match(progress.errorCode ?? '')
-    .with(
-      'send_expired',
-      () => `${label} wasn't reachable for 10 minutes, so this wasn't sent.`
+    .with('send_expired', () => t('externalChat.notReachable', { app: label }))
+    .with('chat_detached', () => t('externalChat.stoppedBeforeSend'))
+    .with('target_unavailable', () =>
+      t('externalChat.targetGone', { app: label })
     )
-    .with(
-      'chat_detached',
-      () => 'This chat stopped syncing before the message was sent.'
+    .with('disconnected', () =>
+      t('externalChat.disconnectedBeforeSend', { app: label })
     )
-    .with(
-      'target_unavailable',
-      () => `The message you replied to or changed is no longer in ${label}.`
+    .with('recipient_not_on_provider', () =>
+      t('externalChat.personNotOnApp', { app: label })
     )
-    .with(
-      'disconnected',
-      () => `Your ${label} disconnected before this was sent.`
-    )
-    .with(
-      'recipient_not_on_provider',
-      () => `This person isn't on ${label}, so this wasn't sent.`
-    )
-    .with(
-      'rate_limited',
-      () =>
-        `${label} is limiting messages right now. Try again in a few minutes.`
-    )
-    .otherwise(() => `${label} didn't accept this message.`);
+    .with('rate_limited', () => t('externalChat.rateLimited', { app: label }))
+    .otherwise(() => t('externalChat.notAccepted', { app: label }));
 }
 
 /** While history is still coming from the owner's phone; quiet once it settled. */
@@ -240,10 +227,10 @@ export function backfillStatus(
   if (!backfill) return undefined;
   return (
     match(backfill.state)
-      .with(P.union('pending', 'running'), () => 'Importing history…')
+      .with(P.union('pending', 'running'), () => t('externalChat.importing'))
       // The owner gets the import bar with its button instead.
       .with('waiting_for_phone', () =>
-        viewerOwns ? undefined : "Earlier messages wait for the owner's phone"
+        viewerOwns ? undefined : t('externalChat.waitingForPhone')
       )
       .with(P.union('waiting_for_message', 'done', 'partial'), () => undefined)
       .exhaustive()
@@ -253,7 +240,7 @@ export function backfillStatus(
 /** "Launch · Design", or "Launch · Announcements" for its announcement group. */
 export function chatTitle(group: ChatDetail): string {
   if (!group.community) return group.name;
-  return `${group.community.name} · ${group.community.announcements ? 'Announcements' : group.name}`;
+  return `${group.community.name} · ${group.community.announcements ? t('externalChat.announcements') : group.name}`;
 }
 
 /** The provider deletes this chat's messages after a while; Macro doesn't. */
@@ -262,13 +249,13 @@ export function disappearingNote(chat: ChatDetail): string | undefined {
   const { label } = chatProvider(chat.provider);
   const timer = disappearingLabel(String(chat.disappearingSeconds));
   return timer
-    ? `Disappearing messages are on in ${label} (${timer}). Macro keeps them.`
-    : `Disappearing messages are on in ${label}. Macro keeps them.`;
+    ? t('externalChat.disappearingNoteTimer', { app: label, timer })
+    : t('externalChat.disappearingNote', { app: label });
 }
 
 /** Shown above the oldest message once the import stopped at its limit. */
 export function historyStartNote(chat: ChatDetail): string | undefined {
   return chat.backfill?.state === 'partial'
-    ? `Earlier messages stay in ${chatProvider(chat.provider).label}`
+    ? t('externalChat.earlierStay', { app: chatProvider(chat.provider).label })
     : undefined;
 }
