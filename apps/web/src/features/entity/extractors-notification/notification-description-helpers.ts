@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { NotificationType } from '@core/types';
 import { GITHUB_EVENT_TYPES } from '@notifications/github-event-types';
 import { match } from 'ts-pattern';
@@ -99,52 +100,80 @@ export function getUniqueGithubLogins(notifications: Notification[]): string[] {
 export function getActionVerb(type: NotificationType): string {
   return (
     match(type)
-      .with('channel_mention', () => 'mentioned you')
-      .with('document_mention', () => 'shared with you')
-      .with('mentioned_in_document_comment', () => 'mentioned you in a comment')
-      .with('replied_to_document_comment_thread', () => 'replied to a comment')
-      .with('initiative_discussion', () => 'commented')
-      .with('entity_access_requested', () => 'requested access')
-      .with('entity_access_granted', () => 'granted access')
-      .with('runtime_access_removed', () => 'removed access')
-      .with('commented_on_document', 'crm_discussion', () => 'commented')
-      .with('channel_message_reply', () => 'replied')
-      .with(
-        'channel_message_send',
-        'external_chat_message',
-        () => 'sent a message'
+      .with('channel_mention', () => t('notificationText.mentionedYou'))
+      .with('document_mention', () => t('notificationText.sharedWithYou'))
+      .with('mentioned_in_document_comment', () =>
+        t('notificationText.mentionedYouInComment')
       )
-      .with('channel_message_reaction', () => 'reacted to your message')
-      .with('ai_response', () => 'AI responded')
-      .with('new_email', () => 'sent an email')
-      .with('channel_invite', () => 'invited you')
-      .with('channel_access_requested', () => 'asked to join')
-      .with('invite_to_team', () => 'invited you')
-      .with('team_member_joined', () => 'joined')
-      .with('task_assigned', () => 'assigned you')
-      .with('github_pr_status_changed', () => 'updated a pull request')
-      .with('github_pr_check_run', () => 'completed a check')
-      .with('github_review_requested', () => 'requested your review')
-      .with('github_pr_comment', () => 'commented on a pull request')
-      .with('github_pr_mention', () => 'mentioned you on a pull request')
-      .with('github_pr_review', () => 'reviewed your pull request')
-      .with('call_started', () => 'started a call')
+      .with('replied_to_document_comment_thread', () =>
+        t('notificationText.repliedToComment')
+      )
+      .with('initiative_discussion', () => t('notificationText.commented'))
+      .with('entity_access_requested', () =>
+        t('notificationText.requestedAccess')
+      )
+      .with('entity_access_granted', () => t('notificationText.grantedAccess'))
+      .with('runtime_access_removed', () => t('notificationText.removedAccess'))
+      .with('commented_on_document', 'crm_discussion', () =>
+        t('notificationText.commented')
+      )
+      .with('channel_message_reply', () => t('notificationText.replied'))
+      .with('channel_message_send', 'external_chat_message', () =>
+        t('notificationText.sentAMessage')
+      )
+      .with('channel_message_reaction', () =>
+        t('notificationText.reactedToYourMessage')
+      )
+      .with('ai_response', () => t('notificationText.aiResponded'))
+      .with('new_email', () => t('notificationText.sentAnEmail'))
+      .with('channel_invite', () => t('notificationText.invitedYou'))
+      .with('channel_access_requested', () => t('notificationText.askedToJoin'))
+      .with('invite_to_team', () => t('notificationText.invitedYou'))
+      .with('team_member_joined', () => t('notificationText.joined'))
+      .with('task_assigned', () => t('notificationText.assignedYou'))
+      .with('github_pr_status_changed', () =>
+        t('notificationText.updatedAPullRequest')
+      )
+      .with('github_pr_check_run', () => t('notificationText.completedACheck'))
+      .with('github_review_requested', () =>
+        t('notificationText.requestedYourReview')
+      )
+      .with('github_pr_comment', () =>
+        t('notificationText.commentedOnAPullRequest')
+      )
+      .with('github_pr_mention', () =>
+        t('notificationText.mentionedYouOnAPullRequest')
+      )
+      .with('github_pr_review', () =>
+        t('notificationText.reviewedYourPullRequest')
+      )
+      .with('call_started', () => t('notificationText.startedACall'))
       // Reads as a standalone phrase, not an actor's action — nobody sent it.
-      .with('reminder', () => 'reminder')
-      .with('calendar_event_reminder', () => 'upcoming event')
-      .with('calendar_event_join_request', () => 'asked to join')
-      .with('password_access_requested', () => 'requested access')
-      .with('inbox_reauth_required', () => 'needs reconnection')
-      .with('crm_email_sharing_changed', () => 'changed')
-      .with('agent_session_settled', () => 'finished')
-      .with('agent_session_waiting_for_input', () => 'needs your answer')
-      .with('agent_session_mentioned', () => 'mentioned you')
-      .with('routine_run_finished', () => 'ran')
-      .with('agent_sign_in_expiry', () => 'needs a new sign-in')
-      .with('computer_setup', () => 'finished setup')
-      .with('ping', () => 'pinged you')
-      .with('account_manager_notice', () => 'now has access to your account')
-      .exhaustive(() => 'updated')
+      .with('reminder', () => t('notificationText.reminderAction'))
+      .with('calendar_event_reminder', () =>
+        t('notificationText.upcomingEventAction')
+      )
+      .with('calendar_event_join_request', () =>
+        t('notificationText.askedToJoin')
+      )
+      .with('password_access_requested', () =>
+        t('notificationText.requestedAccess')
+      )
+      .with('inbox_reauth_required', () =>
+        t('notificationText.needsReconnection')
+      )
+      .with('crm_email_sharing_changed', () => t('notificationText.changed'))
+      .with('agent_session_settled', () => t('notificationText.finished'))
+      .with('agent_session_waiting_for_input', () =>
+        t('notificationText.needsYourAnswer')
+      )
+      .with('agent_session_mentioned', () => t('notificationText.mentionedYou'))
+      .with('routine_run_finished', () => t('notificationText.ran'))
+      .with('agent_sign_in_expiry', () => t('notificationText.needsANewSignIn'))
+      .with('computer_setup', () => t('notificationText.finishedSetup'))
+      .with('ping', () => t('notificationText.pingedYou'))
+      .with('account_manager_notice', () => t('notificationText.nowHasAccess'))
+      .exhaustive(() => t('notificationText.updated'))
   );
 }
 
@@ -154,97 +183,105 @@ export function getActionVerb(type: NotificationType): string {
  */
 export function getTypeNoun(type: NotificationType, count: number): string {
   return match(type)
-    .with('channel_message_reply', () => (count === 1 ? 'reply' : 'replies'))
+    .with('channel_message_reply', () =>
+      t('notificationText.nounReply', { count })
+    )
     .with('channel_message_send', 'external_chat_message', () =>
-      count === 1 ? 'message' : 'messages'
+      t('notificationText.nounMessage', { count })
     )
     .with('channel_message_reaction', () =>
-      count === 1 ? 'reaction' : 'reactions'
+      t('notificationText.nounReaction', { count })
     )
-    .with('ai_response', () => (count === 1 ? 'response' : 'responses'))
-    .with('channel_mention', () => (count === 1 ? 'mention' : 'mentions'))
+    .with('ai_response', () => t('notificationText.nounResponse', { count }))
+    .with('channel_mention', () => t('notificationText.nounMention', { count }))
     .with('document_mention', () =>
-      count === 1 ? 'document shared' : 'documents shared'
+      t('notificationText.nounDocument', { count })
     )
     .with('mentioned_in_document_comment', () =>
-      count === 1 ? 'mention' : 'mentions'
+      t('notificationText.nounMention', { count })
     )
     .with('replied_to_document_comment_thread', () =>
-      count === 1 ? 'reply' : 'replies'
+      t('notificationText.nounReply', { count })
     )
-    .with('initiative_discussion', () => (count === 1 ? 'comment' : 'comments'))
+    .with('initiative_discussion', () =>
+      t('notificationText.nounComment', { count })
+    )
     .with('entity_access_requested', () =>
-      count === 1 ? 'access request' : 'access requests'
+      t('notificationText.nounAccessRequest', { count })
     )
     .with('entity_access_granted', () =>
-      count === 1 ? 'access grant' : 'access grants'
+      t('notificationText.nounAccessGrant', { count })
     )
     .with('runtime_access_removed', () =>
-      count === 1 ? 'access removal' : 'access removals'
+      t('notificationText.nounAccessRemoval', { count })
     )
     .with('commented_on_document', 'crm_discussion', () =>
-      count === 1 ? 'comment' : 'comments'
+      t('notificationText.nounComment', { count })
     )
-    .with('new_email', () => (count === 1 ? 'email' : 'emails'))
-    .with('channel_invite', () => (count === 1 ? 'invite' : 'invites'))
+    .with('new_email', () => t('notificationText.nounEmail', { count }))
+    .with('channel_invite', () => t('notificationText.nounInvite', { count }))
     .with('channel_access_requested', () =>
-      count === 1 ? 'request to join' : 'requests to join'
+      t('notificationText.nounJoinRequest', { count })
     )
-    .with('invite_to_team', () => (count === 1 ? 'invite' : 'invites'))
-    .with('task_assigned', () => (count === 1 ? 'task' : 'tasks'))
+    .with('invite_to_team', () => t('notificationText.nounInvite', { count }))
+    .with('task_assigned', () => t('notificationText.nounTask', { count }))
     .with('github_pr_status_changed', () =>
-      count === 1 ? 'pull request' : 'pull requests'
+      t('notificationText.nounPullRequest', { count })
     )
-    .with('github_pr_check_run', () => (count === 1 ? 'check' : 'checks'))
+    .with('github_pr_check_run', () =>
+      t('notificationText.nounCheck', { count })
+    )
     .with('github_review_requested', () =>
-      count === 1 ? 'review request' : 'review requests'
+      t('notificationText.nounReviewRequest', { count })
     )
-    .with('github_pr_comment', () => (count === 1 ? 'comment' : 'comments'))
-    .with('github_pr_mention', () => (count === 1 ? 'mention' : 'mentions'))
-    .with('github_pr_review', () => (count === 1 ? 'review' : 'reviews'))
-    .with('call_started', () => (count === 1 ? 'call' : 'calls'))
-    .with('reminder', () => (count === 1 ? 'reminder' : 'reminders'))
-    .with('calendar_event_reminder', () => (count === 1 ? 'event' : 'events'))
+    .with('github_pr_comment', () =>
+      t('notificationText.nounComment', { count })
+    )
+    .with('github_pr_mention', () =>
+      t('notificationText.nounMention', { count })
+    )
+    .with('github_pr_review', () => t('notificationText.nounReview', { count }))
+    .with('call_started', () => t('notificationText.nounCall', { count }))
+    .with('reminder', () => t('notificationText.nounReminder', { count }))
+    .with('calendar_event_reminder', () =>
+      t('notificationText.nounEvent', { count })
+    )
     .with('calendar_event_join_request', () =>
-      count === 1 ? 'request to join' : 'requests to join'
+      t('notificationText.nounJoinRequest', { count })
     )
     .with('password_access_requested', () =>
-      count === 1 ? 'access request' : 'access requests'
+      t('notificationText.nounAccessRequest', { count })
     )
-    .with('inbox_reauth_required', () => (count === 1 ? 'inbox' : 'inboxes'))
+    .with('inbox_reauth_required', () =>
+      t('notificationText.nounInbox', { count })
+    )
     .with('team_member_joined', () =>
-      count === 1 ? 'team join' : 'team joins'
+      t('notificationText.nounTeamJoin', { count })
     )
     .with('crm_email_sharing_changed', () =>
-      count === 1 ? 'email sharing change' : 'email sharing changes'
+      t('notificationText.nounEmailSharing', { count })
     )
     .with('agent_session_settled', () =>
-      count === 1 ? 'agent run' : 'agent runs'
+      t('notificationText.nounAgentRun', { count })
     )
     .with('agent_session_waiting_for_input', () =>
-      count === 1 ? 'question' : 'questions'
+      t('notificationText.nounQuestion', { count })
     )
     .with('agent_session_mentioned', () =>
-      count === 1 ? 'mention' : 'mentions'
+      t('notificationText.nounMention', { count })
     )
     .with('routine_run_finished', () =>
-      count === 1 ? 'routine run' : 'routine runs'
+      t('notificationText.nounRoutineRun', { count })
     )
     .with('agent_sign_in_expiry', () =>
-      count === 1 ? 'agent sign-in' : 'agent sign-ins'
+      t('notificationText.nounSignIn', { count })
     )
     .with('computer_setup', () =>
-      count === 1 ? 'computer setup' : 'computer setups'
+      t('notificationText.nounComputerSetup', { count })
     )
-    .with('ping', () => (count === 1 ? 'ping' : 'pings'))
+    .with('ping', () => t('notificationText.nounPing', { count }))
     .with('account_manager_notice', () =>
-      count === 1 ? 'account manager notice' : 'account manager notices'
+      t('notificationText.nounManagerNotice', { count })
     )
-    .exhaustive(() => (count === 1 ? 'notification' : 'notifications'));
-}
-
-export function getTypePreposition(type: NotificationType): string {
-  return match(type)
-    .with('document_mention', () => 'by')
-    .otherwise(() => 'from');
+    .exhaustive(() => t('notificationText.nounNotification', { count }));
 }

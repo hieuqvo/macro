@@ -97,7 +97,7 @@ export function useNotificationStackActions(props: NotificationActionsProps) {
     };
 
     const stackHandle = pushUndo({
-      label: 'Mark Done',
+      label: t('entityActions.markDone'),
       undo: async () => {
         dismiss();
         const splitAtUndo = globalSplitManager()?.activeSplitId();

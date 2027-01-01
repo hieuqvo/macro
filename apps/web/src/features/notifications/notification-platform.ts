@@ -26,7 +26,7 @@ import {
 } from './notification-resolvers';
 import {
   getNotificationSenderAvatarUrl,
-  UNKNOWN_SENDER_NAME,
+  unknownSenderName,
 } from './notification-sender';
 import {
   joinedMemberName,
@@ -149,7 +149,7 @@ export async function toPlatformNotificationData(
   // manufacture an actor/target sentence or resolve its id as a document.
   if (metadata.tag === 'reminder') {
     return {
-      title: 'Reminder',
+      title: t('notificationText.reminder'),
       options: {
         body: markdownToPlainText(metadata.content.description),
         icon,
@@ -171,7 +171,7 @@ export async function toPlatformNotificationData(
     resolveActorName(notification, resolveUserName),
     resolveSenderAvatarUrl(notification, resolveUserAvatar),
   ]);
-  const actor = actorName ?? UNKNOWN_SENDER_NAME;
+  const actor = actorName ?? unknownSenderName();
   const sender = actorName
     ? {
         id: notification.sender_id ?? actorName,

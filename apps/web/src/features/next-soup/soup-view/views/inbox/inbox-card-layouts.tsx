@@ -1,4 +1,5 @@
 import { ListPropertyValue } from '@app/features/next-soup/soup-view/views/tasks/list-property-value';
+import { t } from '@app/lib/i18n';
 import { formatCallDuration } from '@block-call/utils';
 import { channelListName } from '@channel/group-chat-name';
 import { BotIcon } from '@channel/Message/BotIcon';
@@ -61,7 +62,7 @@ import {
   getNotificationAgentSender,
   getNotificationSenderFallbackName,
   getNotificationUserSenderId,
-  UNKNOWN_SENDER_NAME,
+  unknownSenderName,
 } from '@notifications/notification-sender';
 import {
   PropertiesProvider,
@@ -525,22 +526,32 @@ const githubAction = (notification?: Notification): string => {
 
   return match(metadata)
     .with(
-      { tag: 'github_pr_status_changed', content: { status: 'merged' } },
-      () => 'merged'
+      {
+        tag: 'github_pr_status_changed',
+        content: { status: 'merged' },
+      },
+      () => t('notificationText.merged')
     )
     .with(
-      { tag: 'github_pr_status_changed', content: { status: 'closed' } },
-      () => 'closed'
+      {
+        tag: 'github_pr_status_changed',
+        content: { status: 'closed' },
+      },
+      () => t('notificationText.closed')
     )
     .with(
       { tag: 'github_pr_status_changed', content: { status: 'open' } },
-      () => 'opened'
+      () => t('notificationText.opened')
     )
-    .with({ tag: 'github_review_requested' }, () => 'requested your review on')
-    .with({ tag: 'github_pr_comment' }, () => 'commented on')
-    .with({ tag: 'github_pr_mention' }, () => 'mentioned you')
-    .with({ tag: 'github_pr_review' }, () => 'reviewed')
-    .otherwise(() => 'updated');
+    .with({ tag: 'github_review_requested' }, () =>
+      t('notificationText.requestedYourReviewOn')
+    )
+    .with({ tag: 'github_pr_comment' }, () => t('notificationText.commentedOn'))
+    .with({ tag: 'github_pr_mention' }, () =>
+      t('notificationText.mentionedYou')
+    )
+    .with({ tag: 'github_pr_review' }, () => t('notificationText.reviewed'))
+    .otherwise(() => t('notificationText.updated'));
 };
 
 /**
@@ -727,7 +738,7 @@ export function ChannelCardLayout(
   });
 
   const senderLabel = () => {
-    if (messageSenderId() === currentUserId()) return 'You';
+    if (messageSenderId() === currentUserId()) return t('notificationText.you');
     return isDM() ? undefined : messageSenderName();
   };
 
@@ -740,7 +751,7 @@ export function ChannelCardLayout(
     let action = '';
 
     if (tag === 'document_mention' && isDM()) {
-      action = 'shared a document with you';
+      action = t('notificationText.sharedADocumentWithYou');
     }
 
     const content = itemContent(value, props.item.notification);
@@ -823,9 +834,9 @@ export function ChannelMessageCardLayout(props: InboxCardLayoutProps) {
 
   const text = createMemo(() => {
     const location = channelLocation(props.item.entity);
-    let action = 'sent a message';
+    let action = t('notificationText.sentAMessage');
     if (location) {
-      action = 'sent a message in';
+      action = t('notificationText.sentAMessageIn');
     }
 
     return {
@@ -948,7 +959,7 @@ export function ChannelThreadCardLayout(props: InboxCardLayoutProps) {
   const currentUserId = useUserId();
 
   const senderLabel = () =>
-    senderId() === currentUserId() ? 'You' : senderName();
+    senderId() === currentUserId() ? t('notificationText.you') : senderName();
 
   // The root/original thread message sender (who a reply is replying to).
   const originalSenderId = () =>
@@ -957,7 +968,9 @@ export function ChannelThreadCardLayout(props: InboxCardLayoutProps) {
       : undefined;
   const originalSenderName = createSenderDisplayName(originalSenderId);
   const originalSenderLabel = () =>
-    originalSenderId() === currentUserId() ? 'You' : originalSenderName();
+    originalSenderId() === currentUserId()
+      ? t('notificationText.you')
+      : originalSenderName();
 
   const text = createMemo(() => threadCardText(props.item));
 
@@ -1081,7 +1094,10 @@ export function DocumentCardLayout(props: InboxCardLayoutProps) {
 
     if (metadata?.tag === 'commented_on_document') {
       return {
-        action: buildActionLabel({ sender: senderName(), action: 'commented' }),
+        action: buildActionLabel({
+          sender: senderName(),
+          action: t('notificationText.commented'),
+        }),
         content,
       };
     }
@@ -1090,7 +1106,7 @@ export function DocumentCardLayout(props: InboxCardLayoutProps) {
       return {
         action: buildActionLabel({
           sender: senderName(),
-          action: 'mentioned you in a comment',
+          action: t('notificationText.mentionedYouInComment'),
         }),
         content,
       };
@@ -1100,7 +1116,7 @@ export function DocumentCardLayout(props: InboxCardLayoutProps) {
       return {
         action: buildActionLabel({
           sender: senderName(),
-          action: 'replied to a comment',
+          action: t('notificationText.repliedToComment'),
         }),
         content,
       };
@@ -1166,7 +1182,7 @@ export function TaskCardLayout(props: InboxCardLayoutProps) {
       return {
         title: buildActionLabel({
           sender: senderName(),
-          action: 'assigned you a task',
+          action: t('notificationText.assignedYouATask'),
         }),
         content: content || props.item.entity.name,
       };
@@ -1271,7 +1287,9 @@ export function AgentSessionCardLayout(props: InboxCardLayoutProps) {
     const current = meta();
     if (!current) return undefined;
     if (mentionedBy()) {
-      return mentionedBy() === currentUserId() ? 'You' : mentionedByName();
+      return mentionedBy() === currentUserId()
+        ? t('notificationText.you')
+        : mentionedByName();
     }
     return current.content.botName;
   };
@@ -1369,9 +1387,8 @@ export function EmailCardLayout(props: InboxCardLayoutProps) {
         {(subject) => (
           <InboxCard.Content class="truncate">
             {props.item.notification?.notification_event_type === 'reminder'
-              ? 'Reminder: '
-              : ''}
-            {subject()}
+              ? t('notificationText.reminderAbout', { subject: subject() })
+              : subject()}
           </InboxCard.Content>
         )}
       </Show>
@@ -1506,7 +1523,9 @@ export function CallCardLayout(props: InboxCardLayoutProps) {
       return {
         title: buildActionLabel({
           sender: senderName(),
-          action: location ? 'started a call in' : 'started a call',
+          action: location
+            ? t('notificationText.startedACallIn')
+            : t('notificationText.startedACall'),
           location,
         }),
       };
@@ -1514,19 +1533,25 @@ export function CallCardLayout(props: InboxCardLayoutProps) {
 
     if (entity.type === 'call' && entity.status === 'MISSED') {
       return {
-        title: entity.name ? `Missed call in ${entity.name}` : 'Missed call',
+        title: entity.name
+          ? t('notificationText.missedCallIn', { name: entity.name })
+          : t('notificationText.missedCall'),
       };
     }
 
     if (entity.type === 'call' && entity.status === 'UNATTENDED') {
       return {
         title: entity.name
-          ? `Call unattended in ${entity.name}`
-          : 'Call unattended',
+          ? t('notificationText.callUnattendedIn', { name: entity.name })
+          : t('notificationText.callUnattended'),
       };
     }
 
-    return { title: entity.name ? `Call in ${entity.name}` : 'Call' };
+    return {
+      title: entity.name
+        ? t('notificationText.callIn', { name: entity.name })
+        : t('notificationText.call'),
+    };
   });
 
   const participantIds = () =>
@@ -1536,11 +1561,13 @@ export function CallCardLayout(props: InboxCardLayoutProps) {
     const entity = props.item.entity;
     if (entity.type !== 'call') {
       return getNotificationTag(props.item.notification) === 'call_started'
-        ? 'In progress'
+        ? t('notificationText.inProgress')
         : undefined;
     }
     if (entity.durationMs != null) return formatCallDuration(entity.durationMs);
-    return entity.isActive ? 'In progress' : 'No duration';
+    return entity.isActive
+      ? t('notificationText.inProgress')
+      : t('notificationText.noDuration');
   };
 
   return (
@@ -1591,7 +1618,10 @@ export function CalendarEventCardLayout(props: InboxCardLayoutProps) {
   const joinRequest = () =>
     props.item.notification?.notification_metadata.tag ===
     'calendar_event_join_request'
-      ? buildActionLabel({ sender: senderName(), action: 'asked to join' })
+      ? buildActionLabel({
+          sender: senderName(),
+          action: t('notificationText.askedToJoin'),
+        })
       : undefined;
 
   const occurrence = () => {
@@ -1626,7 +1656,7 @@ export function CalendarEventCardLayout(props: InboxCardLayoutProps) {
     <BaseCard
       {...props}
       icon={<CalendarBlankIcon class={AVATAR_GLYPH_CLASS} />}
-      title={props.item.entity.name || '(No title)'}
+      title={props.item.entity.name || t('notificationText.noTitle')}
     >
       <Show when={joinRequest()}>
         {(value) => (
@@ -1680,7 +1710,7 @@ export function ReactionCardLayout(props: InboxCardLayoutProps) {
       icon={<InboxAvatar senderId={senderId()} />}
       // A name still loading is blank; only a reaction with no sender is
       // from someone unnamed.
-      title={senderName() ?? (senderId() ? '' : UNKNOWN_SENDER_NAME)}
+      title={senderName() ?? (senderId() ? '' : unknownSenderName())}
     >
       <Show when={reaction()}>
         {(content) => (
@@ -1761,7 +1791,7 @@ export function AccountManagerNoticeCardLayout(props: InboxCardLayoutProps) {
   const title = () => {
     const content = notice();
     if (!content) return undefined;
-    const name = agentName() ?? UNKNOWN_SENDER_NAME;
+    const name = agentName() ?? unknownSenderName();
     return `${name} ${accountManagerNoticeAction(content.stage)}`;
   };
 
@@ -1790,8 +1820,8 @@ export function AccountManagerNoticeCardLayout(props: InboxCardLayoutProps) {
 export function GenericCardLayout(props: InboxCardLayoutProps) {
   const text = createMemo(() => ({
     title: props.item.entity.name
-      ? `${props.item.entity.name} updated`
-      : 'Updated',
+      ? t('notificationText.itemUpdated', { name: props.item.entity.name })
+      : t('notificationText.updatedStart'),
     content: itemContent(props.item.entity, props.item.notification),
   }));
 
