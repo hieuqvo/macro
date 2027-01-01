@@ -83,8 +83,8 @@ export function EmailComposeToolbar(props: {
             <Button
               variant="ghost"
               onClick={ctx.onDelete}
-              aria-label="Delete draft"
-              tooltip="Delete draft"
+              aria-label={t('emailThread.deleteDraft')}
+              tooltip={t('emailThread.deleteDraft')}
               size="icon-md"
               disabled={ctx.deleteDisabled?.() ?? ctx.disabled()}
             >
@@ -101,8 +101,8 @@ export function EmailComposeToolbar(props: {
                   onSelect: ctx.onAddAttachments,
                 }))
               }
-              aria-label="Attach"
-              tooltip="Attach"
+              aria-label={t('emailCompose.attach')}
+              tooltip={t('emailCompose.attach')}
               size="icon-md"
               disabled={ctx.disabled()}
             >
@@ -121,8 +121,8 @@ export function EmailComposeToolbar(props: {
                     constrainedMediaDimensions: { width: 542, height: 542 },
                   })
               }
-              aria-label="Insert image"
-              tooltip="Insert image"
+              aria-label={t('emailCompose.insertImage')}
+              tooltip={t('emailCompose.insertImage')}
               size="icon-md"
               disabled={ctx.disabled()}
             >
@@ -131,8 +131,8 @@ export function EmailComposeToolbar(props: {
           </Show>
           <Button
             variant="ghost"
-            tooltip="Format"
-            aria-label="Format"
+            tooltip={t('emailCompose.format')}
+            aria-label={t('emailCompose.format')}
             size="icon-md"
             disabled={ctx.disabled()}
             onClick={() => setShowFormatRibbon(!showFormatRibbon())}
@@ -188,7 +188,7 @@ function MobileToolbar() {
     if (!ctx.hasDraft() || !onDelete) return undefined;
     if (ctx.schedule.state().type === 'scheduled') return undefined;
     return {
-      label: 'Delete draft',
+      label: t('emailThread.deleteDraft'),
       disabled: ctx.deleteDisabled?.() ?? ctx.disabled(),
       onDiscard: onDelete,
     };

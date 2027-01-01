@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   createFilesReadyHandler,
   getDragDropPosition,
@@ -244,7 +245,7 @@ export function createEmailComposeContext(): EmailComposeContext {
       feedback: composeToastFeedback,
       async blockingNotice({ title, body }) {
         await confirmDialog(
-          { title, body, confirmLabel: 'OK' },
+          { title, body, confirmLabel: t('emailCompose.ok') },
           { owner: dialogOwner }
         );
       },

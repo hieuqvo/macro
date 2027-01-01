@@ -1,4 +1,4 @@
-import { inEnglishWhen, t } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { useRsvpCalendarEventMutation } from '@queries/calendar/mutations';
 import type { CalendarRsvpScope } from '@service-email/client';
 import { type Accessor, createSignal } from 'solid-js';
@@ -12,14 +12,9 @@ export type CalendarRsvpTarget = {
 };
 export type CalendarRsvpResponse = 'accepted' | 'tentative' | 'declined';
 
-/**
- * Shared response/scope interaction; optimistic ownership lives in the
- * mutation. `english` keeps its messages English, for the email invitation
- * card, which isn't translated yet.
- */
+/** Shared response/scope interaction; optimistic ownership lives in the mutation. */
 export function createCalendarRsvpController(
-  target: Accessor<CalendarRsvpTarget | undefined>,
-  options: { english?: boolean } = {}
+  target: Accessor<CalendarRsvpTarget | undefined>
 ) {
   const [pendingResponse, setPendingResponse] =
     createSignal<CalendarRsvpResponse>();
@@ -57,11 +52,9 @@ export function createCalendarRsvpController(
     error: () => {
       const failure = error();
       if (!failure) return undefined;
-      return inEnglishWhen(options.english, () =>
-        failure === 'offline'
-          ? t('calendar.rsvpOffline')
-          : t('calendar.rsvpFailed')
-      );
+      return failure === 'offline'
+        ? t('calendar.rsvpOffline')
+        : t('calendar.rsvpFailed');
     },
     scope,
     setScope,

@@ -107,7 +107,7 @@ function EmailViewBreadcrumbs(props: ParentProps) {
 function EmailListFallback() {
   return (
     <div class="size-full min-h-0 min-w-0 overflow-hidden touch:pt-(--mobile-content-inset-top) touch:pb-(--mobile-content-inset-bottom)">
-      <SoupListSkeleton label="Loading email" />
+      <SoupListSkeleton label={t('emailList.loading')} />
     </div>
   );
 }
@@ -487,7 +487,7 @@ function EmailViewRoot() {
     focusEmailSearchResults(panel, listElement());
 
   onMount(() => {
-    panel.handle.setDisplayName('Email');
+    panel.handle.setDisplayName(t('nav.email'));
     panel.handle.updateMeta?.({ splitPanelLayout: 'composable' });
   });
 

@@ -1,3 +1,4 @@
+import { homeDateBucketLabel } from '@app/features/home/queries/home-date-buckets';
 import {
   buildGroupedSoupRows,
   type DateBucket,
@@ -5,9 +6,13 @@ import {
   groupSoupEntities,
   type SoupGroup,
 } from '@app/features/soup/collection';
+import { formatLocale, t } from '@app/lib/i18n';
 import type { DateValue } from '@core/util/date';
 import type { EntityData, WithNotification } from '@entity';
 import { differenceInCalendarDays, format, isSameYear } from 'date-fns';
+
+const formatDay = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(formatLocale(), options).format(date);
 
 /** A row held in place keeps the timestamp it was bucketed by. */
 type HeldSortTimestamp = (entityId: string) => DateValue | undefined;
@@ -27,7 +32,9 @@ export function groupEmailEntitiesByDate(
     getGroupId: (entity) =>
       dateBucket(emailSortTimestamp(entity, held), now).key,
     getGroupLabel: (_groupId, firstEntity) =>
-      dateBucket(emailSortTimestamp(firstEntity, held), now).label,
+      homeDateBucketLabel(
+        dateBucket(emailSortTimestamp(firstEntity, held), now)
+      ),
   });
 }
 
@@ -51,26 +58,30 @@ export function buildEmailDateRows(
 /**
  * Focus's day headers: Today, Yesterday, the weekday for the rest of the last
  * week, then the date. A pinned Focus header names the one day under it, where
- * the shared `dateBucket` sections that Signal uses span weeks. English, like
- * the rows' own dates: this list is not translated yet.
+ * the shared `dateBucket` sections that Signal uses span weeks.
  */
 export function focusDateBucket(
   value: DateValue | null | undefined,
   now = new Date()
 ): DateBucket {
   const date = new Date(value ?? Number.NaN);
-  if (Number.isNaN(date.getTime())) return { key: 'older', label: 'Older' };
+  if (Number.isNaN(date.getTime()))
+    return { key: 'older', label: t('notificationsInbox.dateOlder') };
 
   const daysAgo = differenceInCalendarDays(now, date);
   // A future time (clock skew) reads as today, at the top of the list.
-  if (daysAgo <= 0) return { key: 'today', label: 'Today' };
-  if (daysAgo === 1) return { key: 'yesterday', label: 'Yesterday' };
+  if (daysAgo <= 0) return { key: 'today', label: t('common.today') };
+  if (daysAgo === 1)
+    return { key: 'yesterday', label: t('notificationsInbox.dateYesterday') };
 
   const key = format(date, 'yyyy-MM-dd');
-  if (daysAgo < 7) return { key, label: format(date, 'EEEE') };
+  if (daysAgo < 7) return { key, label: formatDay(date, { weekday: 'long' }) };
 
-  const dateFormat = isSameYear(date, now) ? 'MMM d' : 'MMM d, yyyy';
-  return { key, label: format(date, dateFormat) };
+  const year = isSameYear(date, now) ? undefined : 'numeric';
+  return {
+    key,
+    label: formatDay(date, { month: 'short', day: 'numeric', year }),
+  };
 }
 
 /** Focus's rows under its day headers, Today's included. */

@@ -45,17 +45,18 @@ const withIcons = (
   })),
 });
 
-const STATIC_FILTER_GROUPS: EmailFilterGroup[] =
+// Built where they render, so their labels follow the interface language.
+const staticFilterGroups = (): EmailFilterGroup[] =>
   EMAIL_FILTER_GROUPS.map(withIcons);
 const facetGroup = (id: EmailFilterGroupId) =>
-  STATIC_FILTER_GROUPS.filter((group) => group.id === id);
+  staticFilterGroups().filter((group) => group.id === id);
 
 // Focus lists only threads still in the inbox, so Done has nothing to filter.
 // Read status filters on the client, where opening a thread would mark it read and
 // drop it from an Unread list mid-read, so Focus leaves it out too.
-const FOCUS_FILTER_GROUPS: EmailFilterGroup[] = [
+const focusFilterGroups = (): EmailFilterGroup[] => [
   withIcons(EMAIL_FOCUS_FILTER_GROUP),
-  ...STATIC_FILTER_GROUPS.filter(
+  ...staticFilterGroups().filter(
     (group) => group.id !== 'done' && group.id !== 'read'
   ),
 ];
@@ -402,7 +403,7 @@ export function useEmailFilters() {
     groups: createMemo((): EmailFilterGroup[] => {
       if (state.conditions) return conditionGroups();
       return [
-        ...(state.tab === 'focus' ? FOCUS_FILTER_GROUPS : STATIC_FILTER_GROUPS),
+        ...(state.tab === 'focus' ? focusFilterGroups() : staticFilterGroups()),
         // Tags and labels come last: the static groups are short, their lists
         // grow with use.
         ...tags(),
@@ -428,7 +429,7 @@ export function createEmailFilters(
     groups: createMemo((): EmailFilterGroup[] => {
       const labels = labelGroup();
       return [
-        ...STATIC_FILTER_GROUPS,
+        ...staticFilterGroups(),
         ...(tagGroup().options.length > 0 ? [tagGroup()] : []),
         ...(labels ? [labels] : []),
       ];

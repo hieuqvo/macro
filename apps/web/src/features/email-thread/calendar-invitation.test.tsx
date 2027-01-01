@@ -307,21 +307,21 @@ describe('forwarded event email', () => {
     ).toBeNull();
   });
 
-  // The card isn't translated yet: its Add to calendar, which event cards
-  // elsewhere translate, stays in English beside its other words.
-  it('keeps Add to calendar in English in another interface language', async () => {
+  it('reads in the interface language', async () => {
     const language = interfaceLanguage();
     onTestFinished(() => setInterfaceLanguage(language));
-    setInterfaceLanguage('de');
+    setInterfaceLanguage('vi');
     await interfaceLanguageReady(5000);
-    expect(t('calendar.addToCalendar')).not.toBe('Add to calendar');
     queryState.failed = () => false;
     queryState.data = { [key]: { kind: 'no_match' } };
     renderShared();
-    expect(screen.getByText('Not on your calendar.')).toBeTruthy();
+    expect(screen.getByText('Chưa có trong lịch của bạn.')).toBeTruthy();
     expect(
-      screen.getByRole('button', { name: 'Add to calendar' })
+      screen.getByRole('button', { name: t('calendar.addToCalendar') })
     ).toBeTruthy();
+    expect(
+      screen.queryByRole('button', { name: 'Add to calendar' })
+    ).toBeNull();
   });
 
   it('withholds Add to calendar while the calendar check is failing', () => {

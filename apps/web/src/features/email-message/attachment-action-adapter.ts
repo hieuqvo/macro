@@ -1,4 +1,5 @@
 import { preloadFileViewer } from '@app/components/entity-detail/preload-file-viewer';
+import { t } from '@app/lib/i18n';
 import { beginInteraction } from '@app/observability/flow';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { toast } from '@core/component/Toast/Toast';
@@ -61,8 +62,8 @@ export function createEmailAttachmentOpener() {
     const response = await findDriveCopy(attachmentId, span);
     if (response.isErr()) {
       span.error('Attachment unavailable');
-      toast.failure('Attachment unavailable', {
-        subtext: 'Please try again',
+      toast.failure(t('emailReading.attachmentUnavailable'), {
+        subtext: t('common.pleaseTryAgain'),
       });
       return Telemetry.error(
         new Error(

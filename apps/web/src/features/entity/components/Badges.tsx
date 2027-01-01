@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { formatTimeZoneAbbreviation } from '@core/util/date';
 import ClockIcon from '@icon/system/regular/clock.svg';
 import HashIcon from '@icon/system/regular/hash.svg';
@@ -32,7 +33,7 @@ export function SharedBadge(props: { ownerId: string }) {
       <span class="flex min-w-0 normal-case font-sans">
         <OwnerLabel ownerId={props.ownerId} userAvatarOnly />
       </span>
-      shared
+      {t('emailList.sharedBadge')}
     </Badge>
   );
 }
@@ -47,7 +48,7 @@ export function SharedBadgeSmall(props: { ownerId: string }) {
             suppressClick
             showTooltip={false}
           />
-          <span>shared this with you</span>
+          <span>{t('emailList.sharedWithYou')}</span>
         </div>
       }
     >

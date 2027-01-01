@@ -113,14 +113,10 @@ function ConnectedInvitation(
     const value = state();
     return value.kind === 'resolved' ? value : undefined;
   };
-  // The invitation card isn't translated yet, so its RSVP speaks English.
-  const rsvp = createCalendarRsvpController(
-    () => {
-      const value = resolved();
-      return value?.canRespond ? value : undefined;
-    },
-    { english: true }
-  );
+  const rsvp = createCalendarRsvpController(() => {
+    const value = resolved();
+    return value?.canRespond ? value : undefined;
+  });
   const addSharedEvent = useCalendarAddSharedEventFlag();
   // A forwarded event the viewer does not hold yet is added as a snapshot,
   // like a channel-shared one; once it lands the card resolves to it.
@@ -150,7 +146,6 @@ function ConnectedInvitation(
             <Match when={mayAdd() && state().kind === 'no_match'}>
               <AddToCalendarButton
                 size="md"
-                english
                 pending={copy.isPending}
                 onAdd={(calendarId) =>
                   copy.mutate({
@@ -178,8 +173,8 @@ function ConnectedInvitation(
           get notice() {
             return query.isError
               ? resolved()
-                ? 'Calendar unavailable. Showing last-known details and response.'
-                : 'Calendar unavailable. Showing saved invitation details.'
+                ? t('emailReading.inviteShowingLastKnown')
+                : t('emailReading.inviteShowingSaved')
               : undefined;
           },
           retryCalendar: () => {
@@ -216,11 +211,12 @@ function ConnectedInvitation(
         onScopeChange={rsvp.setScope}
         onClose={rsvp.closeScope}
         onConfirm={rsvp.confirmScope}
-        english
       />
       <Show when={showDay() && resolved()}>
         {(current) => (
-          <Suspense fallback={<AgendaSkeleton label="Loading your day" />}>
+          <Suspense
+            fallback={<AgendaSkeleton label={t('emailReading.dayLoading')} />}
+          >
             <CalendarInvitationDay
               invitation={displayedInvitation(props.invitation, current())}
               eventId={current().eventId}

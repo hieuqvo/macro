@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { RecipientSelector } from '@core/component/RecipientSelector';
 import ChevronDown from '@icon/system/regular/caret-down.svg';
 import CaretRight from '@icon/system/regular/caret-right.svg';
@@ -68,7 +69,9 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
     const recipients = [...values.to, ...values.cc, ...values.bcc];
     const first = recipients[0];
     const action =
-      props.replyType() === 'forward' ? 'Forwarding' : 'Replying to';
+      props.replyType() === 'forward'
+        ? t('emailCompose.forwarding')
+        : t('emailCompose.replyingTo');
     if (!first) return action;
     const suffix = recipients.length > 1 ? ` + ${recipients.length - 1}` : '';
     return `${action} ${getRecipientDisplayName(first)}${suffix}`;
@@ -175,7 +178,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                 <div class="flex items-center gap-2 min-w-0 border-b border-edge-muted">
                   <div class="flex items-center gap-2 min-w-0 flex-1 py-3">
                     <div class="w-14 shrink-0 text-sm text-ink-placeholder">
-                      From
+                      {t('emailViews.fieldFrom')}
                     </div>
                     <FromInboxSelector
                       pill
@@ -200,7 +203,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                           queueMicrotask(() => ccRef()?.focus());
                         }}
                       >
-                        Cc
+                        {t('emailViews.fieldCc')}
                       </Button>
                     </Show>
                     <Show when={!isBccVisible()}>
@@ -213,7 +216,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                           queueMicrotask(() => bccRef()?.focus());
                         }}
                       >
-                        Bcc
+                        {t('emailViews.fieldBcc')}
                       </Button>
                     </Show>
                   </div>
@@ -226,7 +229,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                   onDrop={handleRecipientDrop}
                 >
                   <div class="w-14 shrink-0 text-sm text-ink-placeholder">
-                    To
+                    {t('emailViews.fieldTo')}
                   </div>
                   <RecipientInput field="to" />
                 </RecipientDropRow>
@@ -241,7 +244,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                     onDrop={handleRecipientDrop}
                   >
                     <div class="w-14 shrink-0 text-sm text-ink-placeholder">
-                      Cc
+                      {t('emailViews.fieldCc')}
                     </div>
                     <RecipientInput field="cc" />
                   </RecipientDropRow>
@@ -255,7 +258,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                     onDrop={handleRecipientDrop}
                   >
                     <div class="w-14 shrink-0 text-sm text-ink-placeholder">
-                      Bcc
+                      {t('emailViews.fieldBcc')}
                     </div>
                     <RecipientInput field="bcc" />
                   </RecipientDropRow>
@@ -269,7 +272,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
               props.showSubject ? 'flex' : 'hidden'
             )}
           >
-            <div class="text-sm min-w-16 pl-4">Subject</div>
+            <div class="text-sm min-w-16 pl-4">{t('emailCompose.subject')}</div>
             <input
               type="text"
               class="flex-1 text-ellipsis text-base bg-transparent outline-none border-0 px-3 py-1"
@@ -282,7 +285,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
                 e.preventDefault();
                 e.currentTarget.blur();
               }}
-              placeholder="Subject"
+              placeholder={t('emailCompose.subject')}
               disabled={props.disabled()}
               aria-invalid={limitHint() ? true : undefined}
               aria-describedby={limitHint() ? limitHintId : undefined}
@@ -303,7 +306,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
           onDrop={handleRecipientDrop}
         >
           <div class="flex min-h-12 shrink-0 items-center text-ink-placeholder">
-            To:
+            {t('emailViews.fieldTo')}:
           </div>
           <RecipientInput field="to" mobile />
           <div class="flex min-h-12 shrink-0 items-center">
@@ -311,7 +314,11 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
               variant="ghost"
               size="icon-sm"
               class="shrink-0 bg-transparent text-ink-placeholder"
-              tooltip={mobileDrawerCcBccOpen() ? 'Hide Cc/Bcc' : 'Show Cc/Bcc'}
+              tooltip={
+                mobileDrawerCcBccOpen()
+                  ? t('emailCompose.hideCcBcc')
+                  : t('emailCompose.showCcBcc')
+              }
               aria-label="Cc/Bcc"
               aria-expanded={mobileDrawerCcBccOpen()}
               disabled={props.fields.disabled()}
@@ -339,7 +346,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
             onDrop={handleRecipientDrop}
           >
             <div class="flex min-h-12 shrink-0 items-center text-ink-placeholder">
-              Cc:
+              {t('emailViews.fieldCc')}:
             </div>
             <RecipientInput field="cc" mobile />
           </RecipientDropRow>
@@ -356,7 +363,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
             onDrop={handleRecipientDrop}
           >
             <div class="flex min-h-12 shrink-0 items-center text-ink-placeholder">
-              Bcc:
+              {t('emailViews.fieldBcc')}:
             </div>
             <RecipientInput field="bcc" mobile />
           </RecipientDropRow>
@@ -366,7 +373,9 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
           class="min-h-14 border-b border-edge-muted/70 flex items-center min-w-0"
           data-corvu-no-drag=""
         >
-          <span class="shrink-0 text-ink-placeholder">From:&nbsp;</span>
+          <span class="shrink-0 text-ink-placeholder">
+            {t('emailViews.fieldFrom')}:&nbsp;
+          </span>
           <FromInboxSelector
             compact
             class="min-w-0 truncate text-ink-muted"
@@ -393,7 +402,7 @@ export function ReplyEnvelope(props: ReplyEnvelopeProps) {
               e.preventDefault();
               e.currentTarget.blur();
             }}
-            placeholder="Subject:"
+            placeholder={`${t('emailCompose.subject')}:`}
             disabled={props.disabled()}
             aria-invalid={limitHint() ? true : undefined}
             aria-describedby={limitHint() ? limitHintId : undefined}
