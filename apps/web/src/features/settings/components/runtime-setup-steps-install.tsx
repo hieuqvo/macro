@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
@@ -287,37 +288,34 @@ export function InstallSteps(props: { children: JSX.Element }) {
         </span>
         <div aria-hidden="true" class="h-px flex-1 bg-edge-muted" />
       </div>
-      <ol aria-label="Machine setup steps" class="list-none">
-        <SetupStep number={1} title="Install macrod">
-          <p>On macOS or Linux, run in a terminal:</p>
+      <ol aria-label={t('settingsMachines.setupSteps')} class="list-none">
+        <SetupStep number={1} title={t('settingsMachines.installMacrod')}>
+          <p>{t('settingsMachines.installUnix')}</p>
           <SetupCommand
             prompt="$"
             command={`curl -fsSL ${INSTALL_SCRIPT_BASE}/macrod-install.sh | sh`}
           />
-          <p>On Windows, run in PowerShell:</p>
+          <p>{t('settingsMachines.installWindows')}</p>
           <SetupCommand
             prompt=">"
             command={`irm ${INSTALL_SCRIPT_BASE}/macrod-install.ps1 | iex`}
           />
-          <p>Run it again later to update macrod.</p>
+          <p>{t('settingsMachines.runAgain')}</p>
         </SetupStep>
-        <SetupStep number={2} title="Run macrod">
-          <p>
-            Open a terminal in the folder where macrod should keep its
-            configuration and run:
-          </p>
+        <SetupStep number={2} title={t('settingsMachines.runMacrod')}>
+          <p>{t('settingsMachines.openTerminal')}</p>
           <SetupCommand prompt="$" command="macrod" />
           <p>
-            Choose your agent, workspace, and access in Quickstart, then select{' '}
-            <span class="font-medium text-ink">Create and pair</span>. Keep
-            macrod running.
+            <RichMessage
+              message={t('settingsMachines.quickstart')}
+              tags={{
+                ui: (text) => <span class="font-medium text-ink">{text}</span>,
+              }}
+            />
           </p>
         </SetupStep>
-        <SetupStep number={3} title="Enter your pairing code">
-          <p>
-            Enter the device code from your terminal to review and connect this
-            machine.
-          </p>
+        <SetupStep number={3} title={t('settingsMachines.enterCode')}>
+          <p>{t('settingsMachines.enterCodeBody')}</p>
           {props.children}
         </SetupStep>
       </ol>

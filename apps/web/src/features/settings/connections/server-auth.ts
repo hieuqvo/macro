@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ThrownResultError } from '@core/util/result';
 import type { ServerAuth, ServerAuthInput } from '@queries/connectors';
 
@@ -40,8 +41,11 @@ export function serverDescription(
 ): string {
   if (auth?.type !== 'apiKey') return subtitle;
   return auth.headerName
-    ? `${subtitle} · API key (${auth.headerName})`
-    : `${subtitle} · API key`;
+    ? t('settingsConnections.authKeyHeader', {
+        address: subtitle,
+        header: auth.headerName,
+      })
+    : t('settingsConnections.authKey', { address: subtitle });
 }
 
 /**

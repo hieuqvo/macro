@@ -165,7 +165,7 @@ export function AiProviderPage(props: {
       icon={providerIcon(props.provider)}
       description={copy.outcome}
       onBack={view.closeProvider}
-      backLabel="Integrations"
+      backLabel={t('settingsConnections.title')}
     >
       <SettingsSection title="Macro AI">
         <SettingsCard>
@@ -222,7 +222,9 @@ export function AiProviderPage(props: {
       >
         <Suspense
           fallback={
-            <Skeleton.Root label="Loading Slack channels">
+            <Skeleton.Root
+              label={t('settingsConnections.loadingSlackChannels')}
+            >
               <Skeleton.Box radius="xl" class="h-40 w-full" />
             </Skeleton.Root>
           }

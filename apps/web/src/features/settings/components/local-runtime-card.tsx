@@ -1,5 +1,7 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { LocalRuntimeSetup } from '@app/features/local-runtime/local-runtime-setup';
 import { useBundledRuntime } from '@app/features/local-runtime/queries/bundled-runtime';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import LaptopIcon from '@icon/system/regular/laptop.svg';
@@ -48,7 +50,7 @@ export function LocalRuntimeCard() {
       {(runtime) => (
         <div>
           <h2 class="mb-3 px-6 text-sm font-semibold text-ink">
-            This computer
+            {t('settingsMachines.thisComputer')}
           </h2>
           <SettingsCard inset="wide">
             <ThisComputerRuntime
@@ -140,7 +142,7 @@ export function ThisComputerRuntime(props: {
     try {
       await macrodStart({});
     } catch (error) {
-      toast.failure(errorMessage(error, 'Could not start this computer'));
+      toast.failure(errorMessage(error, t('settingsMachines.startFailed')));
     } finally {
       setBusy(false);
     }
@@ -152,12 +154,19 @@ export function ThisComputerRuntime(props: {
     try {
       await macrodStop();
     } catch (error) {
-      toast.failure(errorMessage(error, 'Could not stop this computer'));
+      toast.failure(errorMessage(error, t('settingsMachines.stopFailed')));
     } finally {
       setBusy(false);
     }
   };
 
+  const agentReadyMessage = (handle: string) => {
+    const agent = `@${handle}`;
+    const dir = snapshot()?.workspace;
+    return dir
+      ? t('settingsMachines.readyIn', { agent, dir })
+      : t('settingsMachines.ready', { agent });
+  };
   const phase = () => snapshot()?.phase ?? 'stopped';
   const working = () =>
     phase() === 'starting' ||
@@ -173,7 +182,7 @@ export function ThisComputerRuntime(props: {
         <div class="flex min-h-5 items-center justify-between gap-3">
           <div class="flex min-w-0 items-center gap-2">
             <h2 class="min-w-0 text-sm/5 font-medium text-ink">
-              Run agents on this computer
+              {t('settingsMachines.runOnComputer')}
             </h2>
             <StatusDot
               state={
@@ -185,10 +194,10 @@ export function ThisComputerRuntime(props: {
               }
               label={
                 phase() === 'running'
-                  ? 'Running'
+                  ? t('settingsMachines.running')
                   : phase() === 'error'
-                    ? 'Error'
-                    : 'Not running'
+                    ? t('settingsMachines.error')
+                    : t('settingsMachines.notRunning')
               }
             />
           </div>
@@ -200,14 +209,12 @@ export function ThisComputerRuntime(props: {
               disabled={busy()}
               onClick={() => fireAndForget(stop(), 'local-runtime-card')}
             >
-              Stop
+              {t('settingsMachines.stop')}
             </Button>
           </Show>
         </div>
         <p class="mt-1 text-sm text-ink-muted">
-          Macro runs agents you already have installed — Claude Code, Codex, and
-          more — right here on your machine, using your own subscriptions and
-          your local files.
+          {t('settingsMachines.localDescription')}
         </p>
 
         <Switch>
@@ -230,12 +237,12 @@ export function ThisComputerRuntime(props: {
               <Spinner size="sm" decorative />
               <Switch>
                 <Match when={phase() === 'installing-adapter'}>
-                  Installing the agent adapter…
+                  {t('settingsMachines.installingAdapter')}
                 </Match>
                 <Match when={phase() === 'pairing'}>
-                  Connecting this computer to your account…
+                  {t('settingsMachines.connectingComputer')}
                 </Match>
-                <Match when>Starting…</Match>
+                <Match when>{t('settingsMachines.starting')}</Match>
               </Switch>
             </div>
           </Match>
@@ -267,10 +274,18 @@ export function ThisComputerRuntime(props: {
               fallback={
                 <div class="mt-4 flex flex-wrap items-center gap-3">
                   <p class="text-sm text-ink-muted">
-                    <span class="font-medium text-ink">
-                      {snapshot()?.agentName ?? 'Your agent'}
-                    </span>{' '}
-                    is connected, but no Macro agent runs on it yet.
+                    <RichMessage
+                      message={t('settingsMachines.connectedNoAgent', {
+                        agent:
+                          snapshot()?.agentName ??
+                          t('settingsMachines.yourAgent'),
+                      })}
+                      tags={{
+                        agent: (text) => (
+                          <span class="font-medium text-ink">{text}</span>
+                        ),
+                      }}
+                    />
                   </p>
                   <Button
                     type="button"
@@ -278,26 +293,24 @@ export function ThisComputerRuntime(props: {
                     size="sm"
                     onClick={() => setSetup({ running: snapshot() })}
                   >
-                    Create agent
+                    {t('settingsMachines.createAgent')}
                   </Button>
                 </div>
               }
             >
               {(agent) => (
                 <p class="mt-4 text-sm text-ink-muted">
-                  <span class="font-medium text-ink">
-                    @{agent().bot.handle}
-                  </span>{' '}
-                  is ready
-                  <Show when={snapshot()?.workspace}>
-                    {(dir) => (
-                      <>
-                        {' '}
-                        in <span class="font-mono text-xs">{dir()}</span>
-                      </>
-                    )}
-                  </Show>
-                  . Keep the app open while you use it.
+                  <RichMessage
+                    message={agentReadyMessage(agent().bot.handle)}
+                    tags={{
+                      agent: (text) => (
+                        <span class="font-medium text-ink">{text}</span>
+                      ),
+                      dir: (text) => (
+                        <span class="font-mono text-xs">{text}</span>
+                      ),
+                    }}
+                  />
                 </p>
               )}
             </Show>
@@ -306,8 +319,7 @@ export function ThisComputerRuntime(props: {
           <Match when={phase() === 'error'}>
             <div class="mt-4 flex flex-wrap items-center gap-3">
               <p class="text-sm text-failure">
-                {snapshot()?.lastError ??
-                  'This computer stopped running agents.'}
+                {snapshot()?.lastError ?? t('settingsMachines.stoppedRunning')}
               </p>
               <Button
                 type="button"
@@ -320,7 +332,7 @@ export function ThisComputerRuntime(props: {
                     : setSetup({})
                 }
               >
-                Try again
+                {t('settingsMachines.tryAgain')}
               </Button>
             </div>
           </Match>
@@ -328,7 +340,7 @@ export function ThisComputerRuntime(props: {
           <Match when={configured()}>
             <div class="mt-4 flex flex-wrap items-center gap-3">
               <p class="text-sm text-ink-muted">
-                This computer is set up but not running.
+                {t('settingsMachines.setUpNotRunning')}
               </p>
               <Button
                 type="button"
@@ -339,7 +351,9 @@ export function ThisComputerRuntime(props: {
                   fireAndForget(startExisting(), 'local-runtime-card')
                 }
               >
-                {busy() ? 'Starting…' : 'Start'}
+                {busy()
+                  ? t('settingsMachines.starting')
+                  : t('settingsMachines.start')}
               </Button>
             </div>
           </Match>
@@ -352,7 +366,7 @@ export function ThisComputerRuntime(props: {
                 size="sm"
                 onClick={() => setSetup({})}
               >
-                Set up
+                {t('settingsMachines.setUp')}
               </Button>
             </div>
           </Match>

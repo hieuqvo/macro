@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   Connector,
   ConnectorSource,
@@ -105,21 +106,27 @@ export const CURATED_AI: Record<
 > = {
   github: {
     title: 'GitHub',
-    outcome:
-      'Macro AI can answer questions about your repos, pull requests, and issues.',
+    get outcome() {
+      return t('settingsConnections.githubOutcome');
+    },
   },
   linear: {
     title: 'Linear',
-    outcome:
-      'Macro AI can create, read, and update Linear issues without leaving Macro.',
+    get outcome() {
+      return t('settingsConnections.linearOutcome');
+    },
   },
   notion: {
     title: 'Notion',
-    outcome: 'Macro AI can search your pages and wikis.',
+    get outcome() {
+      return t('settingsConnections.notionOutcome');
+    },
   },
   slack: {
     title: 'Slack',
-    outcome: 'Macro AI can search conversations and post updates for you.',
+    get outcome() {
+      return t('settingsConnections.slackOutcome');
+    },
   },
 };
 

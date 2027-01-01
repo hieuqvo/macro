@@ -56,24 +56,24 @@ export function CatalogRows(props: {
         }
       >
         <div class="flex items-center justify-center gap-3 px-3 py-6 text-sm text-ink-muted">
-          Couldn't load the app catalog.
+          {t('settingsConnections.appsFailed')}
           <Button
             variant="secondary"
             size="sm"
             onClick={() => props.catalog.query.refetch()}
           >
-            Retry
+            {t('settingsConnections.retry')}
           </Button>
         </div>
       </Show>
       <Show when={props.catalog.incomplete()}>
         <p role="status" class="px-3 py-4 text-sm text-ink-muted">
-          Some apps can't be listed right now. Try again later.
+          {t('settingsConnections.someUnavailable')}
         </p>
       </Show>
       <Show when={props.catalog.query.isFetching}>
         <Skeleton.Root
-          label="Loading apps"
+          label={t('settingsConnections.loadingApps')}
           class="grid grid-cols-1 gap-2 px-3 py-2 @lg:grid-cols-2"
         >
           <For each={[0, 1, 2, 3]}>
@@ -83,9 +83,9 @@ export function CatalogRows(props: {
       </Show>
       <Show when={props.catalog.query.isFetchNextPageError}>
         <div class="flex items-center justify-center gap-3 py-4 text-sm text-ink-muted">
-          Couldn't load more apps.
+          {t('settingsConnections.moreFailed')}
           <Button variant="secondary" size="sm" onClick={loadMore}>
-            Retry
+            {t('settingsConnections.retry')}
           </Button>
         </div>
       </Show>
@@ -187,8 +187,12 @@ function AvailableCatalogRow(props: { entry: CatalogApp }) {
     >
       <ImportAction appSlug={props.entry.slug} name={name()} />
       <ConnectAction
-        label="Connect"
-        ariaLabel={busy() ? `Connecting ${name()}` : `Connect ${name()}`}
+        label={t('settingsConnections.connect')}
+        ariaLabel={
+          busy()
+            ? t('settingsConnections.connectingNamed', { name: name() })
+            : t('settingsConnections.connectNamed', { name: name() })
+        }
         loading={busy()}
         onClick={() =>
           fireAndForget(connectAfterNotice(), 'connections-settings')

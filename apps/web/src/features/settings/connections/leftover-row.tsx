@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { ConnectedAppIcon } from '@core/connectors/ConnectedAppIcon';
@@ -38,9 +39,6 @@ import {
   serverDescription,
   serverErrorMessage,
 } from './server-auth';
-
-const AGENT_APP_DESCRIPTION =
-  'Agents can use this app when you ask them to. Nothing is copied into Macro.';
 
 /** The badges for a connected app: what its connection provides. */
 export function leftoverAppKinds(surfaces: {
@@ -209,14 +207,18 @@ export function LeftoverRow(props: {
   };
 
   const apiKeyItem = (): ConnectionMenuItem => ({
-    label: isApiKeyServer() ? 'Update API key' : 'Set API key',
+    label: isApiKeyServer()
+      ? t('settingsConnections.updateKey')
+      : t('settingsConnections.setKey'),
     onSelect: openApiKeyDialog,
     disabled: busy(),
     icon: 'key',
   });
 
   const disconnectItem = (connected = true): ConnectionMenuItem => ({
-    label: connected ? 'Disconnect' : 'Remove',
+    label: connected
+      ? t('settingsConnections.disconnect')
+      : t('settingsConnections.remove'),
     onSelect: () => askRemove(connected),
     disabled: busy(),
     danger: true,
@@ -225,7 +227,7 @@ export function LeftoverRow(props: {
 
   // Only a server added by URL is named by the user.
   const renameItem = (): ConnectionMenuItem => ({
-    label: 'Rename',
+    label: t('settingsConnections.rename'),
     onSelect: openRename,
     disabled: busy(),
     icon: 'rename',
@@ -240,7 +242,7 @@ export function LeftoverRow(props: {
     reconnectable() ? [reconnectItem()] : [];
 
   const reconnectItem = (): ConnectionMenuItem => ({
-    label: 'Reconnect',
+    label: t('settingsConnections.reconnect'),
     icon: 'reconnect',
     onSelect: startConnect,
     disabled: busy(),
@@ -253,8 +255,10 @@ export function LeftoverRow(props: {
   // finished, or an expired token with no refresh. Either way, sign in.
   const signInAction = () => (
     <ConnectAction
-      label="Sign in"
-      ariaLabel={`Sign in to ${props.leftover.title}`}
+      label={t('settingsConnections.signIn')}
+      ariaLabel={t('settingsConnections.signInTo', {
+        name: props.leftover.title,
+      })}
       onClick={startConnect}
       loading={connectBusy()}
       disabled={busy()}
@@ -262,7 +266,7 @@ export function LeftoverRow(props: {
   );
 
   const signInItem = (): ConnectionMenuItem => ({
-    label: 'Sign in',
+    label: t('settingsConnections.signIn'),
     icon: 'reconnect',
     onSelect: startConnect,
     disabled: busy(),
@@ -285,7 +289,7 @@ export function LeftoverRow(props: {
         <ConnectionRowActions
           items={[
             {
-              label: 'Disable',
+              label: t('settingsConnections.disable'),
               onSelect: () => setEnabled(false),
               disabled: busy(),
               icon: 'disable',
@@ -301,7 +305,7 @@ export function LeftoverRow(props: {
         <ConnectionRowActions
           primary={
             <ConnectAction
-              label="Enable"
+              label={t('settingsConnections.enable')}
               variant="neutral"
               onClick={() => setEnabled(true)}
               disabled={busy()}
@@ -348,7 +352,7 @@ export function LeftoverRow(props: {
     if (props.leftover.kind === 'app' && props.leftover.needsMoreAccess)
       return (
         <ConnectAction
-          label="Grant access"
+          label={t('settingsConnections.grantAccess')}
           onClick={startConnect}
           disabled={busy()}
         />
@@ -367,7 +371,7 @@ export function LeftoverRow(props: {
               ) : undefined
             ) : (
               <ConnectAction
-                label="Connect"
+                label={t('settingsConnections.connect')}
                 onClick={
                   props.leftover.status === 'not-connected'
                     ? startFirstConnect
@@ -385,7 +389,7 @@ export function LeftoverRow(props: {
           primary={connectedAppPrimary()}
           items={[
             {
-              label: 'Disable',
+              label: t('settingsConnections.disable'),
               onSelect: () => setEnabled(false),
               disabled: busy(),
               icon: 'disable',
@@ -399,7 +403,7 @@ export function LeftoverRow(props: {
         <ConnectionRowActions
           primary={
             <ConnectAction
-              label="Enable"
+              label={t('settingsConnections.enable')}
               variant="neutral"
               onClick={() => setEnabled(true)}
               disabled={busy()}
@@ -457,7 +461,7 @@ export function LeftoverRow(props: {
           icon={<ConnectedAppIcon appSlug={item.appSlug} class="size-5" />}
           name={item.title}
           kind={leftoverAppKinds(item.surfaces)}
-          description={props.description ?? AGENT_APP_DESCRIPTION}
+          description={props.description ?? t('settingsConnections.agentApp')}
           status={leftoverUnusable(item) ? 'available' : status()}
           statusLabel={
             leftoverUnusable(item)
@@ -499,11 +503,15 @@ export function LeftoverRow(props: {
       >
         <Panel depth={2} class="rounded-xl">
           <Panel.Header class="px-6">
-            <span class="text-ink text-sm font-semibold">Rename</span>
+            <span class="text-ink text-sm font-semibold">
+              {t('settingsConnections.rename')}
+            </span>
           </Panel.Header>
           <Panel.Body class="p-6 flex flex-col gap-5">
             <label class="flex flex-col gap-1.5">
-              <span class="text-xs text-ink-muted">Name</span>
+              <span class="text-xs text-ink-muted">
+                {t('settingsConnections.name')}
+              </span>
               <input
                 type="text"
                 class="settings-input w-full"
@@ -521,7 +529,7 @@ export function LeftoverRow(props: {
                 size="sm"
                 onClick={() => setRenaming(false)}
               >
-                Cancel
+                {t('settingsConnections.cancel')}
               </Button>
               <Button
                 variant="secondary"
@@ -529,7 +537,9 @@ export function LeftoverRow(props: {
                 disabled={!nameDraft().trim() || update.isPending}
                 onClick={saveRename}
               >
-                {update.isPending ? 'Saving...' : 'Save'}
+                {update.isPending
+                  ? t('settingsConnections.saving')
+                  : t('settingsConnections.save')}
               </Button>
             </div>
           </Panel.Body>
@@ -547,18 +557,26 @@ export function LeftoverRow(props: {
         <Panel depth={2} class="rounded-xl">
           <Panel.Header class="p-6">
             <span class="text-ink text-sm font-semibold">
-              {isApiKeyServer() ? 'Update API key' : 'Set API key'}
+              {isApiKeyServer()
+                ? t('settingsConnections.updateKey')
+                : t('settingsConnections.setKey')}
             </span>
           </Panel.Header>
           <Panel.Body class="p-6 flex flex-col gap-5">
             <div class="flex flex-col gap-3">
               <p class="text-xs text-ink-muted">
                 {isApiKeyServer()
-                  ? `Enter a new API key for ${props.leftover.title}. Existing keys are never shown.`
-                  : `Authenticate ${props.leftover.title} with a static API key instead of OAuth.`}
+                  ? t('settingsConnections.enterNewKey', {
+                      name: props.leftover.title,
+                    })
+                  : t('settingsConnections.authenticateKey', {
+                      name: props.leftover.title,
+                    })}
               </p>
               <label class="flex flex-col gap-1.5">
-                <span class="text-xs text-ink-muted">API Key</span>
+                <span class="text-xs text-ink-muted">
+                  {t('settingsConnections.apiKey')}
+                </span>
                 <SecretInput
                   autocomplete="new-password"
                   icon={<KeyIcon class="size-3.5" />}
@@ -584,11 +602,13 @@ export function LeftoverRow(props: {
                 >
                   <CaretDownIcon class="size-3 shrink-0" />
                 </Show>
-                Custom header (optional)
+                {t('settingsConnections.customHeader')}
               </button>
               <Show when={showCustomHeader()}>
                 <label class="flex flex-col gap-1.5">
-                  <span class="text-xs text-ink-muted">Header name</span>
+                  <span class="text-xs text-ink-muted">
+                    {t('settingsConnections.headerName')}
+                  </span>
                   <input
                     type="text"
                     class="settings-input w-full font-mono text-xs"
@@ -604,15 +624,21 @@ export function LeftoverRow(props: {
                     }}
                   />
                   <span class="text-xs text-ink-muted">
-                    Leave blank to send{' '}
-                    <code class="font-mono">Authorization: Bearer</code>.
+                    <RichMessage
+                      message={t('settingsConnections.leaveBlank', {
+                        header: 'Authorization: Bearer',
+                      })}
+                      tags={{
+                        code: (text) => <code class="font-mono">{text}</code>,
+                      }}
+                    />
                   </span>
                 </label>
               </Show>
             </div>
             <div class="flex justify-end gap-2">
               <Button variant="ghost" size="sm" onClick={closeApiKeyDialog}>
-                Cancel
+                {t('settingsConnections.cancel')}
               </Button>
               <Button
                 variant="primary"
@@ -620,7 +646,9 @@ export function LeftoverRow(props: {
                 disabled={!apiKeyDraft().trim() || update.isPending}
                 onClick={saveApiKey}
               >
-                {update.isPending ? 'Saving...' : 'Save'}
+                {update.isPending
+                  ? t('settingsConnections.saving')
+                  : t('settingsConnections.save')}
               </Button>
             </div>
           </Panel.Body>

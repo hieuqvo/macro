@@ -40,13 +40,13 @@ export function AiGrantActions(props: {
   const reconnectItems = (): ConnectionMenuItem[] =>
     canReconnect() ? [reconnectItem()] : [];
   const reconnectItem = (): ConnectionMenuItem => ({
-    label: 'Reconnect',
+    label: t('settingsConnections.reconnect'),
     onSelect: props.onReconnect,
     disabled: props.authPending || props.connectBusy,
     icon: 'reconnect',
   });
   const disconnectItem = (): ConnectionMenuItem => ({
-    label: 'Disconnect',
+    label: t('settingsConnections.disconnect'),
     danger: true,
     onSelect: props.onDisconnect,
     disabled: props.removePending,
@@ -66,7 +66,7 @@ export function AiGrantActions(props: {
     if (props.needsMoreAccess)
       return (
         <ConnectAction
-          label="Grant access"
+          label={t('settingsConnections.grantAccess')}
           onClick={props.onReconnect}
           disabled={props.authPending || props.connectBusy}
         />
@@ -82,7 +82,7 @@ export function AiGrantActions(props: {
             primary={
               props.connectable === false ? undefined : (
                 <ConnectAction
-                  label="Connect"
+                  label={t('settingsConnections.connect')}
                   onClick={props.onConnect}
                   loading={props.connectBusy}
                 />
@@ -96,7 +96,7 @@ export function AiGrantActions(props: {
             primary={
               canReconnect() ? (
                 <ConnectAction
-                  label="Reconnect"
+                  label={t('settingsConnections.reconnect')}
                   onClick={props.onReconnect}
                   disabled={props.authPending || props.connectBusy}
                 />
@@ -110,7 +110,7 @@ export function AiGrantActions(props: {
             primary={connectedPrimary()}
             items={[
               {
-                label: 'Disable',
+                label: t('settingsConnections.disable'),
                 onSelect: props.onDisable,
                 disabled: props.updatePending,
                 icon: 'disable',
@@ -124,7 +124,7 @@ export function AiGrantActions(props: {
           <ConnectionRowActions
             primary={
               <ConnectAction
-                label="Enable"
+                label={t('settingsConnections.enable')}
                 variant="neutral"
                 onClick={props.onEnable}
                 disabled={props.updatePending}

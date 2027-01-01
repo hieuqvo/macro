@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { connectFailureMessage } from '@core/connectors/connect-failure';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { appConnectorKey, connectConnector } from '@queries/connectors';
@@ -34,7 +35,7 @@ export function SlackChannelImportFlow(props: {
         setError(
           connectFailureMessage(
             { error, key: appConnectorKey('slack'), name: 'Slack' },
-            'Could not connect Slack. Please try again.'
+            t('slackImport.connectFailed')
           )
         );
     } finally {
@@ -47,19 +48,16 @@ export function SlackChannelImportFlow(props: {
 
   return (
     <SettingsPage
-      title="Import channels without history"
-      description="Copy public channel names and matching teammates into Macro. Messages stay in Slack; channels do not sync."
+      title={t('slackImport.withoutHistory')}
+      description={t('slackImport.withoutHistoryBody')}
       onBack={props.onBack}
-      backLabel="Connections"
+      backLabel={t('slackImport.connections')}
     >
       <Show
         when={props.connected || authorized()}
         fallback={
           <div class="space-y-3 text-sm text-ink-muted">
-            <p>
-              Connect your Slack account to choose channels. No Slack admin role
-              is needed, but your workspace may require app approval.
-            </p>
+            <p>{t('slackImport.connectBody')}</p>
             <Show when={error()}>
               {(message) => (
                 <p role="alert" class="text-failure">
@@ -72,7 +70,7 @@ export function SlackChannelImportFlow(props: {
               disabled={busy()}
               onClick={() => fireAndForget(connect(), 'slack-import')}
             >
-              {busy() ? 'Connecting Slack…' : 'Connect Slack to continue'}
+              {busy() ? t('slackImport.connecting') : t('slackImport.connect')}
             </Button>
           </div>
         }
