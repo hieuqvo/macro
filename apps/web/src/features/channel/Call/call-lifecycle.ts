@@ -30,10 +30,8 @@ export const LEAVE_TIMEOUT_MS = 10_000;
  * reports the end cannot spin the leave loop.
  */
 const MAX_ENDED_CALL_RELEASES = 2;
-const ALREADY_IN_CALL_MESSAGE =
-  "You're already in another call. Leave your current call before joining a new one.";
-const MICROPHONE_BLOCKED_MESSAGE =
-  'Microphone access is off. Allow it in Settings to join the call.';
+const alreadyInCallMessage = () => t('calls.alreadyInCall');
+const microphoneBlockedMessage = () => t('calls.microphoneAccessOff');
 export type CallIdentity = { channelId: string; callId: string | null };
 
 /** Only an explicit Start action is allowed to create a session. */
@@ -204,14 +202,14 @@ function changeIntent(event: Event) {
 export function joinFailureMessage(error: unknown, intent: CallJoinIntent) {
   if (
     thrownResultErrorHasCode(error, 'CONFLICT') ||
-    (error instanceof Error && error.message === ALREADY_IN_CALL_MESSAGE)
+    (error instanceof Error && error.message === alreadyInCallMessage())
   )
-    return ALREADY_IN_CALL_MESSAGE;
+    return alreadyInCallMessage();
   if (thrownResultErrorHasCode(error, 'CALL_JOIN_PENDING'))
     return t('calls.anotherCallConnecting');
   if (thrownResultErrorHasCode(error, 'GONE'))
-    return 'This call has ended. Start a new call to continue.';
-  if (isMicrophoneAccessError(error)) return MICROPHONE_BLOCKED_MESSAGE;
+    return t('calls.callEndedStartNew');
+  if (isMicrophoneAccessError(error)) return microphoneBlockedMessage();
 
   // The call service answered, so the user's connection is fine. Timeouts and
   // media connection failures are untyped and stay on the connection copy.
@@ -219,11 +217,11 @@ export function joinFailureMessage(error: unknown, intent: CallJoinIntent) {
     error instanceof ThrownResultError && !isResponseFreeNetworkError(error);
   if (serverAnswered) {
     return intent.kind === 'start'
-      ? "Couldn't start the call. Try again."
-      : "Couldn't join the call. Try again.";
+      ? t('calls.startFailed')
+      : t('calls.joinCallFailed');
   }
 
-  return 'Unable to join the call. Please check your connection.';
+  return t('calls.joinFailedConnection');
 }
 
 function shouldRejoin(reason?: DisconnectReason) {
@@ -581,7 +579,7 @@ export function createCallLifecycle(options: {
         };
       },
       'retry-wait': ({ attempt }, dispatch) => {
-        options.setError('Call disconnected. Reconnecting…');
+        options.setError(t('calls.reconnecting'));
         const timer = setTimeout(() => {
           // The session owns this channel even if the initiating view navigates.
           // A new join or leave exits the scope and cancels the recovery.
@@ -786,15 +784,15 @@ export function createCallLifecycle(options: {
       ) {
         return Promise.reject(
           new ThrownResultError([
-            { code: 'CONFLICT', message: ALREADY_IN_CALL_MESSAGE },
+            { code: 'CONFLICT', message: alreadyInCallMessage() },
           ])
         );
       }
       try {
         onJoin?.();
         if (state.call.channelId !== channelId) {
-          options.setError(ALREADY_IN_CALL_MESSAGE);
-          return Promise.reject(new Error(ALREADY_IN_CALL_MESSAGE));
+          options.setError(alreadyInCallMessage());
+          return Promise.reject(new Error(alreadyInCallMessage()));
         }
         options.setError(null);
         return Promise.resolve();

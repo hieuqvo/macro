@@ -31,11 +31,20 @@ type CallChatHistoryProps = {
 export function CallChatHistory(props: CallChatHistoryProps) {
   if (props.render) return <CallChatHistoryContent {...props} />;
   return (
-    <section class="flex min-w-0 flex-col gap-3" aria-label="Call chat">
-      <h3 class="text-sm font-semibold text-ink">Call chat</h3>
+    <section
+      class="flex min-w-0 flex-col gap-3"
+      aria-label={t('calls.detailCallChat')}
+    >
+      <h3 class="text-sm font-semibold text-ink">
+        {t('calls.detailCallChat')}
+      </h3>
       <Suspense
         fallback={
-          <Skeleton.List label="Loading chat" variant="message" count={3} />
+          <Skeleton.List
+            label={t('calls.loadingChat')}
+            variant="message"
+            count={3}
+          />
         }
       >
         <CallChatHistoryContent {...props} />
@@ -74,9 +83,14 @@ function ChannelThreadHistory(props: {
   return (
     <Show when={thread.isSuccess && thread.data}>
       {(data) => (
-        <section class="flex min-w-0 flex-col gap-3" aria-label="Call chat">
+        <section
+          class="flex min-w-0 flex-col gap-3"
+          aria-label={t('calls.detailCallChat')}
+        >
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-ink">Call chat</h3>
+            <h3 class="text-sm font-semibold text-ink">
+              {t('calls.detailCallChat')}
+            </h3>
             <a
               class="text-xs text-ink-muted hover:text-ink"
               href={buildMessageLink(props.channelId, props.rootId)}
@@ -127,7 +141,7 @@ export function CallDiscussionHistory(
         <Suspense
           fallback={
             <Skeleton.List
-              label="Loading discussion"
+              label={t('calls.loadingDiscussion')}
               variant="message"
               count={3}
             />
@@ -153,24 +167,26 @@ function CallChatHistoryContent(props: CallChatHistoryProps) {
   return (
     <StaticMarkdownContext>
       <Show when={chat.loading()}>
-        <Skeleton.List label="Loading chat" variant="message" count={3} />
+        <Skeleton.List
+          label={t('calls.loadingChat')}
+          variant="message"
+          count={3}
+        />
       </Show>
       <Show when={chat.empty()}>
-        <p class="text-sm text-ink-muted">
-          No messages were sent during this call.
-        </p>
+        <p class="text-sm text-ink-muted">{t('calls.chatNone')}</p>
       </Show>
       <Show when={chat.failed()}>
         <div>
           <p role="alert" class="text-sm text-ink-muted">
-            Could not load chat.
+            {t('calls.chatLoadFailed')}
           </p>
           <button
             type="button"
             class="mt-2 text-sm text-accent"
             onClick={() => fireAndForget(chat.refresh(), 'channel-call')}
           >
-            Retry
+            {t('accessRequestLevels.retry')}
           </button>
         </div>
       </Show>

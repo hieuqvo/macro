@@ -977,7 +977,9 @@ function createCallState() {
         'audioInputDevices',
         devices.map((d) => ({
           deviceId: d.deviceId,
-          label: d.label || `Microphone (${d.deviceId.slice(0, 5)})`,
+          label:
+            d.label ||
+            t('calls.microphoneNumbered', { id: d.deviceId.slice(0, 5) }),
           kind: d.kind,
         }))
       );
@@ -991,7 +993,9 @@ function createCallState() {
         'audioOutputDevices',
         devices.map((d) => ({
           deviceId: d.deviceId,
-          label: d.label || `Speaker (${d.deviceId.slice(0, 5)})`,
+          label:
+            d.label ||
+            t('calls.speakerNumbered', { id: d.deviceId.slice(0, 5) }),
           kind: d.kind,
         }))
       );
@@ -1005,7 +1009,9 @@ function createCallState() {
         'videoInputDevices',
         devices.map((d) => ({
           deviceId: d.deviceId,
-          label: d.label || `Camera (${d.deviceId.slice(0, 5)})`,
+          label:
+            d.label ||
+            t('calls.cameraNumbered', { id: d.deviceId.slice(0, 5) }),
           kind: d.kind,
         }))
       );

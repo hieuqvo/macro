@@ -226,13 +226,13 @@ function MicrophoneControl(props: MediaToggleProps) {
   return (
     <MediaSplitButton
       device="microphone"
-      label="Microphone"
+      label={t('calls.microphone')}
       off={props.muted}
       blocked={blocked()}
       shortcut={bar.props.showShortcuts && !isMobile() ? 'cmd+d' : undefined}
       toggleLabel={label()}
       tooltipLabel={blocked() ? t('calls.microphoneBlockedTooltip') : undefined}
-      menuLabel="Audio settings"
+      menuLabel={t('calls.audioSettings')}
       mobileContent={props.mobileContent}
       disabled={bar.props.disabled}
       onToggle={props.onToggle}
@@ -262,7 +262,7 @@ function CameraControl(props: MediaToggleProps) {
   return (
     <MediaSplitButton
       device="camera"
-      label="Camera"
+      label={t('calls.camera')}
       off={props.muted}
       blocked={blocked()}
       shortcut={
@@ -270,7 +270,7 @@ function CameraControl(props: MediaToggleProps) {
       }
       toggleLabel={label()}
       tooltipLabel={blocked() ? t('calls.cameraBlockedTooltip') : undefined}
-      menuLabel="Video settings"
+      menuLabel={t('calls.videoSettings')}
       mobileContent={props.mobileContent}
       disabled={bar.props.disabled}
       onToggle={props.onToggle}
@@ -302,11 +302,13 @@ function ScreenControl(props: {
     <Show when={!isMobile()}>
       <MediaSplitButton
         device="screen"
-        label="Screen share"
+        label={t('calls.screenShare')}
         hideMenu={bar.props.compact && !bar.props.unframed}
         mobileContent={props.mobileContent}
-        toggleLabel={props.sharing ? 'Stop sharing screen' : 'Share screen'}
-        menuLabel="Screen share settings"
+        toggleLabel={
+          props.sharing ? t('calls.stopSharingScreen') : t('calls.shareScreen')
+        }
+        menuLabel={t('calls.screenShareSettings')}
         pressed={props.sharing}
         disabled={bar.props.disabled || props.unavailable}
         onToggle={props.onToggle}

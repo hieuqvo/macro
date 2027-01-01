@@ -1,10 +1,11 @@
+import { t } from '@app/lib/i18n';
 import { SystemActivityLine } from '@channel/components/SystemActivityRow';
 import { getDisplayName, tryMacroId } from '@core/user';
 import PhoneFillIcon from '@icon/system/fill/phone-fill.svg';
 import type { Message } from '@service-storage/messages';
 
 export function callerName(message: Message): string {
-  return getDisplayName(tryMacroId(message.sender_id)) || 'Someone';
+  return getDisplayName(tryMacroId(message.sender_id)) || t('calls.someone');
 }
 
 /** The system line for a call that is over, or whose record is gone. */
@@ -33,7 +34,7 @@ export function DetachedCallRootLine(props: { message: Message }) {
   return (
     <PastCallLine
       message={props.message}
-      verb="started a call"
+      verb={t('calls.startedACall')}
       at={props.message.created_at}
     />
   );
