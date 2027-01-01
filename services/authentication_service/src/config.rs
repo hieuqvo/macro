@@ -265,6 +265,10 @@ pub struct Config {
     /// calendar feature isn't using yet.
     #[macro_config_default(false)]
     pub calendar_scope_enabled: bool,
+    /// Whether every account gets the Pro features without a subscription, for
+    /// self-hosted servers that don't sell plans. Setup then skips the plan step.
+    #[macro_config_default(false)]
+    pub pro_feature_enabled: bool,
 }
 
 /// Complete Microsoft OAuth credentials used to enable Outlook account linking.

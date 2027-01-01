@@ -420,6 +420,9 @@ pub(crate) struct ApiContext {
     pub email_connection_flags: Option<feature_flags_outbound::FeatureFlagsClient>,
     /// Whether Gmail link consent requests the Google Calendar scope.
     pub calendar_scope_enabled: bool,
+    /// Whether every account gets the Pro features without a subscription.
+    #[from_ref(skip)]
+    pub pro_feature_enabled: bool,
     /// Google's OAuth authorization endpoint, where a Gmail link sends the browser.
     pub google_authorization_url: url::Url,
     /// Signs and verifies the `state` on account-link OAuth round trips.

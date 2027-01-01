@@ -171,6 +171,25 @@ turn the bypass off. Accounts created while the bypass is on remain afterward.
   bypass ignore `DEVELOPMENT_BYPASS_SIGNUP_ALLOWLIST` and enforce the allowlist,
   so keep a valid Develop allowlist configured even while the bypass is on.
 
+## Pro features without a subscription
+
+`PRO_FEATURE_ENABLED` (exactly `true` or `false`, `false` when absent) is for
+self-hosted servers that don't sell plans. While it is on, every account holds
+the `corporate` role, which grants Pro access and limits with no Stripe
+subscription, and setup skips the plan step. Leave it off wherever plans are sold.
+
+- Existing accounts, people and AI teammates, get the role when the service starts.
+- New sign-ups, extra verified emails and new AI teammates get it when they are
+  created.
+- Shared mailboxes are skipped: nobody signs in to them.
+
+It does not cover buying a Macro computer, which needs a team that pays or is
+marked enterprise. Sign-up still creates a Stripe customer unless
+`STRIPE_SECRET_KEY` is the local stub, `local-stripe-secret`.
+
+Turning the setting off takes nothing back. To do that, delete the `corporate`
+rows from `"RolesOnUsers"`, except any granted by hand or by an organization.
+
 ## Focused verification
 
 Useful checks after editing signup configuration behavior:

@@ -115,6 +115,33 @@ async fn an_agent_account_round_trips_and_is_marked_as_an_agent(pool: PgPool) {
 }
 
 #[sqlx::test(migrator = "MACRO_DB_MIGRATIONS")]
+async fn an_agent_gets_paid_access_only_where_pro_features_are_on(pool: PgPool) {
+    insert_team(&pool).await;
+
+    let second = NewAgentAccount {
+        purchase_key: PurchaseKey::try_new("invite-2".to_owned()).unwrap(),
+        ..sam_again()
+    };
+
+    for (account, pro_features, expected) in [
+        (sam(), false, vec!["self_serve"]),
+        (second, true, vec!["corporate", "self_serve"]),
+    ] {
+        let repo = PgTeamAgentsRepo::new(pool.clone()).with_pro_features(pro_features);
+        repo.create_account(&account).await.unwrap();
+
+        let roles = sqlx::query_scalar!(
+            r#"SELECT "roleId" FROM "RolesOnUsers" WHERE "userId" = $1 ORDER BY "roleId""#,
+            account.user_id.as_ref()
+        )
+        .fetch_all(&pool)
+        .await
+        .unwrap();
+        assert_eq!(roles, expected);
+    }
+}
+
+#[sqlx::test(migrator = "MACRO_DB_MIGRATIONS")]
 async fn a_repeated_purchase_key_returns_the_first_agent_and_creates_no_account(pool: PgPool) {
     insert_team(&pool).await;
     let repo = PgTeamAgentsRepo::new(pool.clone());

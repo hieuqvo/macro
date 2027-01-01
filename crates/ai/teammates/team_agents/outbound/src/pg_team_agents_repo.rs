@@ -23,6 +23,9 @@ mod test;
 /// Role every self-serve account starts with, as at signup.
 const SELF_SERVE_ROLE: &str = "self_serve";
 
+/// Role for paid access that isn't sold through Stripe.
+const CORPORATE_ROLE: &str = "corporate";
+
 /// Errors from the Postgres agent repository.
 #[derive(Debug, thiserror::Error)]
 pub enum PgTeamAgentsError {
@@ -48,12 +51,26 @@ pub enum PgTeamAgentsError {
 #[derive(Clone)]
 pub struct PgTeamAgentsRepo {
     pool: PgPool,
+    initial_roles: Vec<&'static str>,
 }
 
 impl PgTeamAgentsRepo {
     /// Build the repository on a pool.
     pub fn new(pool: PgPool) -> Self {
-        Self { pool }
+        Self {
+            pool,
+            initial_roles: vec![SELF_SERVE_ROLE],
+        }
+    }
+
+    /// Whether the accounts it creates get the Pro features without a
+    /// subscription.
+    pub fn with_pro_features(mut self, enabled: bool) -> Self {
+        if enabled {
+            self.initial_roles.push(CORPORATE_ROLE);
+        }
+
+        self
     }
 }
 
@@ -502,16 +519,18 @@ impl PgTeamAgentsRepo {
         .execute(&mut *transaction)
         .await?;
 
-        sqlx::query!(
-            r#"
+        for role in &self.initial_roles {
+            sqlx::query!(
+                r#"
             INSERT INTO "RolesOnUsers" ("userId", "roleId")
             VALUES ($1, $2)
             "#,
-            account.user_id.as_ref(),
-            SELF_SERVE_ROLE,
-        )
-        .execute(&mut *transaction)
-        .await?;
+                account.user_id.as_ref(),
+                role,
+            )
+            .execute(&mut *transaction)
+            .await?;
+        }
 
         // Waits for a concurrent insert of the same key, then skips the row
         // if that one committed.

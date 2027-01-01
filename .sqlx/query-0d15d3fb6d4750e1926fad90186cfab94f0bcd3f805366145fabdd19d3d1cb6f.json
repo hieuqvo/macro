@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO \"RolesOnUsers\" (\"userId\", \"roleId\")\n        SELECT u.id, $1\n        FROM \"User\" u\n        WHERE NOT EXISTS (\n            SELECT 1 FROM promoted_shared_mailboxes m WHERE m.macro_id = u.id\n        )\n        ON CONFLICT DO NOTHING\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "0d15d3fb6d4750e1926fad90186cfab94f0bcd3f805366145fabdd19d3d1cb6f"
+}
