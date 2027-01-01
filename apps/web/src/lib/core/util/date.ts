@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { tz } from '@date-fns/tz';
 import {
   compareAsc,
@@ -33,10 +34,9 @@ export const formatTime = (
 ): string => {
   if (!date) return '';
   const d = date instanceof Date ? date : toDate(date);
-  return d.toLocaleTimeString('en-US', {
+  return d.toLocaleTimeString(formatLocale(), {
     hour: 'numeric',
     minute: '2-digit',
-    hour12: true,
     timeZone,
   });
 };
@@ -79,24 +79,33 @@ export const formatDate = (
   }
 
   if (isYesterday(date, timeZoneOpts)) {
-    return `${shortWeekday ? 'Yest' : 'Yesterday'} at ${time}`;
+    return t('dateLabels.dateAtTime', {
+      date: t(
+        shortWeekday ? 'dateLabels.yesterdayShort' : 'dateLabels.yesterday'
+      ),
+      time,
+    });
   }
 
   if (differenceInCalendarDays(now, d, timeZoneOpts) < 7) {
-    const weekday = d.toLocaleDateString(undefined, {
+    const weekday = d.toLocaleDateString(formatLocale(), {
       weekday: shortWeekday ? 'short' : 'long',
       timeZone,
     });
-    return showTime ? `${weekday} at ${time}` : weekday;
+    return showTime
+      ? t('dateLabels.dateAtTime', { date: weekday, time })
+      : weekday;
   }
 
-  const displayDate = d.toLocaleDateString(undefined, {
+  const displayDate = d.toLocaleDateString(formatLocale(), {
     month: '2-digit',
     day: '2-digit',
     year: '2-digit',
     timeZone,
   });
-  return showTime ? `${displayDate} at ${time}` : displayDate;
+  return showTime
+    ? t('dateLabels.dateAtTime', { date: displayDate, time })
+    : displayDate;
 };
 
 /**
@@ -116,7 +125,11 @@ export const formatMessageTime = (
 
   // A message from just after midnight can arrive before our clock gets there.
   if (daysAgo <= 0) return time;
-  if (daysAgo === 1) return `Yesterday at ${time}`;
+  if (daysAgo === 1)
+    return t('dateLabels.dateAtTime', {
+      date: t('dateLabels.yesterday'),
+      time,
+    });
 
   return d.toLocaleString(undefined, {
     dateStyle: 'short',
