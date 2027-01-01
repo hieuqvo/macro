@@ -644,7 +644,7 @@ function NoTeamState() {
       <SettingsSection>
         <SettingsCard>
           <div class="px-6 py-8 text-center text-sm text-ink-muted">
-            Join or create a team to set up the CRM.
+            {t('crm.needTeamForSettings')}
           </div>
         </SettingsCard>
       </SettingsSection>

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretLeftIcon from '@icon/system/regular/caret-left.svg';
 import { Button, type ButtonProps, ComposerSurface, cn } from '@ui';
 import { children, createContext, type JSX, Show, useContext } from 'solid-js';
@@ -84,7 +85,7 @@ export function SettingsPage(props: {
           onClick={props.onBack}
         >
           <CaretLeftIcon class="size-4" />
-          {props.backLabel ?? 'Back'}
+          {props.backLabel ?? t('settingsCoding.back')}
         </button>
       </Show>
       <header class="flex flex-wrap items-start justify-between gap-4 @max-[480px]/settings-page:flex-col @max-[480px]/settings-page:gap-3">
@@ -377,7 +378,7 @@ export function ChoiceRow(props: {
           {props.title}
           <Show when={props.suggested}>
             <span class="rounded-full bg-ink/6 px-2 py-0.5 text-xs font-medium text-ink-muted">
-              Suggested
+              {t('settingsCoding.suggested')}
             </span>
           </Show>
         </span>

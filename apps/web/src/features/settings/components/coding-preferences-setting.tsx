@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
@@ -24,7 +25,7 @@ export function CodingPreferencesSetting() {
     try {
       await setPreferences.mutateAsync({ ...current, [preference]: enabled });
     } catch {
-      toast.failure('Could not update coding preferences');
+      toast.failure(t('settingsCoding.updateFailed'));
     }
   };
 
@@ -37,7 +38,7 @@ export function CodingPreferencesSetting() {
       <Show
         when={!preferences.isPending}
         fallback={
-          <Skeleton.Root label="Loading setting">
+          <Skeleton.Root label={t('settingsCoding.loadingSetting')}>
             <Skeleton.Box radius="full" class="h-5 w-9" />
           </Skeleton.Root>
         }
@@ -61,18 +62,21 @@ export function CodingPreferencesSetting() {
   );
 
   return (
-    <SettingsSection title="Coding sessions">
+    <SettingsSection
+      title={t('settingsCoding.sessions')}
+      target="Coding sessions"
+    >
       <SettingsCard>
         <DefaultRepository />
         <PreferenceRow
           preference="createTasks"
-          label="Create tasks"
-          description="Link each coding session to a Macro task"
+          label={t('settingsCoding.createTasks')}
+          description={t('settingsCoding.createTasksDescription')}
         />
         <PreferenceRow
           preference="openPullRequests"
-          label="Open pull requests"
-          description="Deliver coding work as a pull request"
+          label={t('settingsCoding.openPullRequests')}
+          description={t('settingsCoding.openPullRequestsDescription')}
         />
       </SettingsCard>
     </SettingsSection>

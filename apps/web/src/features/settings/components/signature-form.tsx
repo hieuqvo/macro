@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import DownloadIcon from '@icon/system/regular/download-simple.svg?component-solid';
 import { ToggleSwitch } from '@ui';
 import { cn } from '@ui/utils/classname';
@@ -44,10 +45,9 @@ export function SignatureForm(props: {
             <p class="mt-1 text-sm text-ink-muted">
               <Show
                 when={props.shared}
-                fallback="Automatically added to new emails from this account."
+                fallback={t('settingsSignature.autoAdded')}
               >
-                Shared inbox. Automatically added to new emails anyone sends
-                from this account.
+                {t('settingsSignature.autoAddedShared')}
               </Show>
             </p>
           </Show>
@@ -62,7 +62,9 @@ export function SignatureForm(props: {
               onClick={() => onImport()()}
             >
               <DownloadIcon class="size-4" />
-              {props.importing ? 'Importing…' : 'Import from Gmail'}
+              {props.importing
+                ? t('settingsSignature.importing')
+                : t('settingsSignature.importGmail')}
             </Button>
           )}
         </Show>
@@ -86,7 +88,7 @@ export function SignatureForm(props: {
               disabled={props.pending}
               label={
                 <span class="text-sm text-ink-muted">
-                  Add to replies & forwards
+                  {t('settingsSignature.addToReplies')}
                 </span>
               }
             />
@@ -99,7 +101,7 @@ export function SignatureForm(props: {
             disabled={!props.hasContent || props.pending || props.importing}
             onClick={props.onClear}
           >
-            Clear signature
+            {t('settingsSignature.clear')}
           </Button>
           <Show when={!props.mobile}>
             <Button
@@ -108,7 +110,9 @@ export function SignatureForm(props: {
               disabled={!props.dirty || props.pending || props.importing}
               onClick={props.onSave}
             >
-              {props.pending ? 'Saving…' : 'Save signature'}
+              {props.pending
+                ? t('settingsSignature.saving')
+                : t('settingsSignature.save')}
             </Button>
           </Show>
         </div>

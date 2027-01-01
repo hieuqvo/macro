@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { NotifEvent } from '@service-notification/generated/schemas';
 import type { NotificationSoundId } from './sounds';
 
@@ -24,57 +25,89 @@ export const NOTIFICATION_SOUND_CATEGORIES: readonly NotificationSoundCategory[]
   [
     {
       id: 'messages',
-      label: 'Messages',
-      description: 'New messages in channels and direct messages',
+      get label() {
+        return t('notificationSounds.messages');
+      },
+      get description() {
+        return t('notificationSounds.messagesHint');
+      },
       defaultEnabled: true,
       defaultSound: 'knock',
     },
     {
       id: 'mentions',
-      label: 'Mentions',
-      description: 'When someone mentions you anywhere',
+      get label() {
+        return t('notificationSounds.mentions');
+      },
+      get description() {
+        return t('notificationSounds.mentionsHint');
+      },
       defaultEnabled: true,
       defaultSound: 'ding',
     },
     {
       id: 'replies',
-      label: 'Thread replies',
-      description: 'Replies in threads and comment threads you are part of',
+      get label() {
+        return t('notificationSounds.replies');
+      },
+      get description() {
+        return t('notificationSounds.repliesHint');
+      },
       defaultEnabled: true,
       defaultSound: 'pop',
     },
     {
       id: 'email',
-      label: 'Email',
-      description: 'When a new email arrives',
+      get label() {
+        return t('notificationSounds.email');
+      },
+      get description() {
+        return t('notificationSounds.emailHint');
+      },
       defaultEnabled: false,
       defaultSound: 'pluck',
     },
     {
       id: 'meetings',
-      label: 'Meetings & reminders',
-      description: 'Event reminders, requests to join, and your reminders',
+      get label() {
+        return t('notificationSounds.meetings');
+      },
+      get description() {
+        return t('notificationSounds.meetingsHint');
+      },
       defaultEnabled: true,
       defaultSound: 'chime',
     },
     {
       id: 'tasks',
-      label: 'Tasks',
-      description: 'When a task is assigned to you',
+      get label() {
+        return t('notificationSounds.tasks');
+      },
+      get description() {
+        return t('notificationSounds.tasksHint');
+      },
       defaultEnabled: true,
       defaultSound: 'bloom',
     },
     {
       id: 'agents',
-      label: 'AI & agents',
-      description: 'AI replies, and agents that finish or need an answer',
+      get label() {
+        return t('notificationSounds.agents');
+      },
+      get description() {
+        return t('notificationSounds.agentsHint');
+      },
       defaultEnabled: false,
       defaultSound: 'ping',
     },
     {
       id: 'other',
-      label: 'Everything else',
-      description: 'Comments, reactions, sharing, GitHub, and invites',
+      get label() {
+        return t('notificationSounds.other');
+      },
+      get description() {
+        return t('notificationSounds.otherHint');
+      },
       defaultEnabled: false,
       defaultSound: 'pop',
     },

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Skeleton } from '@ui/components/Skeleton';
 import { For, Show, useContext } from 'solid-js';
 import { SettingsPageLayout, SettingsSheetContext } from '../primitives';
@@ -19,7 +20,7 @@ export function SettingsRowsSkeleton(props: {
   const widths = ['2/5', '1/3', '1/2', '1/4'] as const;
   return (
     <Skeleton.Root
-      label={props.label ?? 'Loading settings'}
+      label={props.label ?? t('settingsCoding.loadingSettings')}
       class={props.class}
     >
       <For each={rows()}>
@@ -73,7 +74,7 @@ export function SettingsPageSkeleton(props: { label?: string }) {
   const inSheet = useContext(SettingsSheetContext);
   return (
     <SettingsPageLayout>
-      <Skeleton.Root label={props.label ?? 'Loading settings'}>
+      <Skeleton.Root label={props.label ?? t('settingsCoding.loadingSettings')}>
         <Show when={!inSheet}>
           <Skeleton.Line size="title" width={160} class="mb-6" />
         </Show>
