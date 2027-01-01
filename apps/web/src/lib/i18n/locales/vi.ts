@@ -13998,4 +13998,130 @@ export default {
     monday: 'Đến Thứ Hai',
     week: 'Trong một tuần',
   },
+  bulkShare: {
+    title: { other: 'Chia sẻ {{count}} mục' },
+    items: { other: '{{count}} mục' },
+    allItems: { other: 'tất cả {{count}} mục' },
+    allItemsStart: { other: 'Tất cả {{count}} mục' },
+    someItems: '{{some}} trên {{total}} mục',
+    people: { other: '{{count}} người' },
+    moreNames: { other: '{{count}} mục khác' },
+    unknownPerson: 'Người không xác định',
+    conversation: 'Cuộc trò chuyện',
+    optionalMessage: 'Tin nhắn (không bắt buộc)',
+    formLoadFailed: 'Không thể tải phần chia sẻ của biểu mẫu này.',
+    share: 'Chia sẻ',
+    sharedWith: 'Đã chia sẻ với {{name}}',
+    sharedWithMany: { other: 'Đã chia sẻ với {{count}} người nhận' },
+    viewInChannel: 'Xem trong kênh',
+    leftOut: {
+      other:
+        '{{items}} sẽ không được chia sẻ, vì chỉ chủ sở hữu mới có thể chia sẻ.',
+    },
+    notOwner: {
+      other:
+        'Bạn không sở hữu {{items}}, nên người nhận chỉ có quyền xem qua tin nhắn. Chỉ chủ sở hữu mới có thể cấp thêm quyền.',
+    },
+    split: {
+      other:
+        'Mỗi người nhận sẽ nhận {{count}} tin nhắn, vì một tin nhắn chứa tối đa {{max}} mục. Lời nhắn của bạn nằm trong tin đầu tiên.',
+    },
+    someMissing: 'Có người nhận chưa nhận được đủ các mục.',
+    accessNotUpdated:
+      'Mọi người nhận đều đã nhận đủ các mục, nhưng một số quyền truy cập chưa được cập nhật.',
+    retryNote: '{{summary}} Thử lại chỉ thực hiện lại phần thất bại.',
+    didNotGet: '{{name}} chưa nhận được {{items}}.',
+    gotButFailed:
+      '{{name}} đã nhận {{items}}, nhưng quyền truy cập chưa được cập nhật.',
+    gotButNotAllowed:
+      '{{name}} đã nhận {{items}}, nhưng chỉ chủ sở hữu mới có thể thay đổi quyền truy cập.',
+    gotButUnsupported:
+      '{{name}} đã nhận {{items}}, nhưng không thể thay đổi quyền truy cập tại đây.',
+    mixedAccess: 'Nhiều mức truy cập',
+    linkMixed: 'Bất kỳ ai hoặc thành viên nhóm có liên kết',
+    currentAccess: 'Quyền truy cập hiện tại',
+    peopleWithAccess: 'Người có quyền truy cập',
+    noOneElse: 'Chưa có ai khác được thêm vào các mục này.',
+    generalAccess: 'Quyền truy cập chung',
+    linkSharing: 'Chia sẻ liên kết',
+    turnOffLink: 'Tắt chia sẻ liên kết',
+    confirmLinkOff: 'Xác nhận tắt chia sẻ liên kết',
+    keepLink: 'Giữ chia sẻ liên kết',
+    linkOffQuestion:
+      'Tắt chia sẻ liên kết của {{items}}? Khi tắt liên kết của một tài liệu, mọi người được thêm trực tiếp vào tài liệu đó lúc thực hiện cũng bị gỡ.',
+    linkOffSweeps:
+      'Tắt chia sẻ liên kết của {{items}}? Khi tắt liên kết của một tài liệu, mọi người được thêm trực tiếp vào tài liệu đó cũng bị gỡ: {{people}} trên {{sweptItems}}, cùng bất kỳ ai được thêm trước khi thực hiện.',
+    turnOffTeam: 'Tắt quyền truy cập của nhóm',
+    restrict: 'Giới hạn quyền truy cập',
+    restrictHint:
+      'Gỡ mọi người ở trên và tắt chia sẻ qua liên kết và với nhóm. Quyền truy cập qua thư mục bạn không chọn vẫn giữ nguyên.',
+    confirmRestrict: 'Xác nhận giới hạn quyền truy cập',
+    keepAccess: 'Giữ quyền truy cập',
+    restrictItems: 'Giới hạn {{items}}',
+    restrictQuestion:
+      'Giới hạn quyền truy cập {{items}}? Mọi người trong danh sách trên sẽ mất quyền truy cập, và chia sẻ qua liên kết và với nhóm sẽ tắt. Quyền truy cập qua thư mục bạn không chọn vẫn giữ nguyên.',
+    restrictSweeps:
+      'Với tài liệu đang chia sẻ liên kết, người được thêm trực tiếp trước khi thực hiện cũng mất quyền truy cập.',
+    unnamedConversations: {
+      other: 'Trong đó có {{count}} cuộc trò chuyện không tải được tên.',
+    },
+    loadingName: 'Đang tải tên',
+    removeFrom: 'Gỡ {{name}} khỏi {{items}}',
+    recipient: 'người nhận',
+    remove: 'Gỡ',
+    locked: {
+      other:
+        'Bạn không thể thay đổi chia sẻ của {{count}} trên {{total}} mục ({{names}}). Chỉ chủ sở hữu của mục mới có thể.',
+    },
+    loadFailed: {
+      other:
+        'Không thể tải danh sách người có {{names}}, nên phần này được bỏ qua.',
+    },
+    folderCascade:
+      'Khi gỡ quyền truy cập một thư mục, quyền đối với mọi thứ trong thư mục đó cũng bị gỡ.',
+    changing: 'Đang thay đổi quyền truy cập…',
+    tryAgain: 'Thử lại',
+    confirmRetry: 'Xác nhận thử lại',
+    dontRetry: 'Không thử lại',
+    retryQuestion:
+      'Thử lại? Tắt liên kết của tài liệu lúc này cũng sẽ gỡ {{people}} được thêm từ lần thử đầu, cùng bất kỳ ai được thêm trước khi thực hiện.',
+    loadingAccess: 'Đang tải người có quyền truy cập',
+    off: 'Tắt',
+    offAll: { other: 'Tắt trên tất cả {{count}} mục' },
+    onCoverage: 'Bật · {{items}}',
+    removed: 'Đã gỡ {{name}} khỏi {{items}}.',
+    linkOffRemoved:
+      'Đã tắt chia sẻ liên kết của {{items}} và gỡ {{people}} được thêm trực tiếp.',
+    linkTurnedOff: 'Đã tắt chia sẻ liên kết của {{items}}.',
+    teamTurnedOff: 'Đã tắt quyền truy cập của nhóm với {{items}}.',
+    restricted: 'Đã giới hạn quyền truy cập {{items}}.',
+    changeFailed: {
+      other: 'Không thể thay đổi xong {{count}} trên {{total}} mục: {{names}}.',
+    },
+    ownerOnly: 'Chỉ chủ sở hữu mới có thể thay đổi người có quyền truy cập.',
+    addedSince: {
+      other:
+        'Đã có người được thêm vào {{names}} sau đó, nên phần này được giữ nguyên.',
+    },
+    done: 'Xong',
+  },
+  nativeShareSheet: {
+    send: 'Gửi',
+    loadFailed: 'Không thể tải khung soạn tin.',
+    loadFailedHint: 'Hãy đóng bảng này và thử chia sẻ lại.',
+    sendFailed: 'Không thể gửi tin nhắn',
+    selectRecipient: 'Chọn một người nhận',
+    selectValidRecipient: 'Chọn một người nhận hợp lệ',
+    addMessage: 'Thêm tin nhắn',
+    uploadFailed: { other: 'Không thể tải lên {{count}} tệp đính kèm.' },
+    retrying: 'Đang thử lại…',
+    recipients: 'Người nhận',
+    recipientsPlaceholder: 'Gửi tới: Người, kênh hoặc địa chỉ email',
+    shareToMacro: 'Chia sẻ vào Macro',
+    discardTitle: 'Bỏ nội dung chia sẻ này?',
+    discardBody: 'Tin nhắn và các tệp đính kèm đã chia sẻ sẽ bị xóa.',
+    keepEditing: 'Tiếp tục chỉnh sửa',
+    discard: 'Bỏ',
+    iosUnsupported: 'Chưa thể chia sẻ {{name}} từ iOS',
+  },
 } satisfies PartialDictionary;

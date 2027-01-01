@@ -25,6 +25,7 @@ import artifacts from './en/artifacts';
 import auth from './en/auth';
 import billing from './en/billing';
 import bookingPage from './en/booking-page';
+import bulkShare from './en/bulk-share';
 import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
 import calls from './en/calls';
@@ -76,6 +77,7 @@ import markdownImage from './en/markdown-image';
 import mentionMenu from './en/mention-menu';
 import messageActions from './en/message-actions';
 import mobile from './en/mobile';
+import nativeShareSheet from './en/native-share-sheet';
 import nav from './en/nav';
 import notificationEvents from './en/notification-events';
 import notificationSounds from './en/notification-sounds';
@@ -212,6 +214,8 @@ export default {
   documentPreview,
   notificationText,
   snooze,
+  bulkShare,
+  nativeShareSheet,
   setup,
   setupPlan,
   agentCreator,
