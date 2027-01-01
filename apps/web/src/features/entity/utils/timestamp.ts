@@ -142,24 +142,29 @@ export function formatCompactRelativeTimestamp(value: string): string {
   const now = new Date();
   const ageMs = Math.max(0, differenceInMilliseconds(now, date));
   const seconds = Math.floor(ageMs / 1000);
-  if (seconds < 60) return 'now';
+  if (seconds < 60) return t('relativeTime.compactNow');
 
   const minutes = Math.floor(seconds / 60);
-  if (minutes < 60) return `${minutes}m`;
+  if (minutes < 60) return t('relativeTime.compactMinutes', { count: minutes });
 
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours}h`;
+  if (hours < 24) return t('relativeTime.compactHours', { count: hours });
 
   const days = differenceInDays(now, date);
-  if (days < 7) return `${Math.max(1, days)}d`;
+  if (days < 7)
+    return t('relativeTime.compactDays', { count: Math.max(1, days) });
 
   const weeks = differenceInWeeks(now, date);
-  if (weeks < 5) return `${Math.max(1, weeks)}w`;
+  if (weeks < 5)
+    return t('relativeTime.compactWeeks', { count: Math.max(1, weeks) });
 
   const months = differenceInMonths(now, date);
-  if (months < 12) return `${Math.max(1, months)}mo`;
+  if (months < 12)
+    return t('relativeTime.compactMonths', { count: Math.max(1, months) });
 
-  return `${Math.max(1, differenceInYears(now, date))}y`;
+  return t('relativeTime.compactYears', {
+    count: Math.max(1, differenceInYears(now, date)),
+  });
 }
 
 /**
@@ -169,9 +174,19 @@ export function formatCompactRelativeTimestamp(value: string): string {
  */
 export function formatDateAndTime(date: DateValue): string {
   const d = typeof date === 'string' ? new Date(date) : date;
-  const dateLabel = isSameYear(d, new Date())
-    ? format(d, 'MMM d')
-    : format(d, 'M/d/yy');
-  const timeLabel = format(d, 'h:mm a');
-  return `${dateLabel}, ${timeLabel}`;
+  const locale = formatLocale();
+  return t('dateLabels.dayAndTime', {
+    day: new Intl.DateTimeFormat(
+      locale,
+      isSameYear(d, new Date())
+        ? { month: 'short', day: 'numeric' }
+        : { month: 'numeric', day: 'numeric', year: '2-digit' }
+    ).format(d),
+    time: new Intl.DateTimeFormat(locale, {
+      hour: 'numeric',
+      minute: '2-digit',
+    })
+      .format(d)
+      .replace('\u202f', ' '),
+  });
 }

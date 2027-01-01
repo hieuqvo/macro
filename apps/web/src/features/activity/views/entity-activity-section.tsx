@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel/SidePanel';
 import CaretUpDownIcon from '@icon/system/regular/caret-up-down.svg';
 import { cn } from '@ui';
@@ -63,7 +64,13 @@ export function EntityActivitySectionConditional(
 }
 
 function EntityActivitySkeleton() {
-  return <ActivityFeedSkeleton label="Loading activity" count={3} compact />;
+  return (
+    <ActivityFeedSkeleton
+      label={t('viewShell.loadingActivity')}
+      count={3}
+      compact
+    />
+  );
 }
 
 /** The section itself. Reads `ActivityContext`. */
@@ -80,17 +87,21 @@ export function EntityActivitySection(props: EntityActivitySectionProps) {
 
   return (
     <Show when={state.isEnabled()}>
-      <SidePanel.Section id="activity" title="Activity" order={props.order}>
+      <SidePanel.Section
+        id="activity"
+        title={t('nav.activity')}
+        order={props.order}
+      >
         <Suspense fallback={<EntityActivitySkeleton />}>
           <Switch>
             <Match when={state.view().t === 'loading'}>
               <EntityActivitySkeleton />
             </Match>
             <Match when={state.view().t === 'error'}>
-              <SidePanel.EmptyPill label="Activity is unavailable" />
+              <SidePanel.EmptyPill label={t('activityFeed.unavailable')} />
             </Match>
             <Match when={state.view().t === 'empty'}>
-              <SidePanel.EmptyPill label="No activity yet" />
+              <SidePanel.EmptyPill label={t('activityFeed.none')} />
             </Match>
             <Match when={ready()}>
               {(current) => <ReadyActivityList events={current().events} />}
@@ -193,7 +204,7 @@ type RecordMerge = Extract<
 function MergeDropped(props: { merge: RecordMerge; railBelow: boolean }) {
   const from = (record: string) =>
     props.merge.merged.find((merged) => merged.id === record)?.name ??
-    'a merged company';
+    t('activityFeed.mergedCompany');
   return (
     <ActivityRowDetail railBelow={props.railBelow} compact>
       <ul class="flex flex-col gap-1" data-activity-merge-dropped>
@@ -221,12 +232,17 @@ function DroppedValue(props: {
   const label = () => propertyValueLabel(props.value, definition());
   return (
     <li class="min-w-0 wrap-anywhere">
-      <span class="text-ink">{definition()?.displayName ?? 'A property'}</span>
+      <span class="text-ink">
+        {definition()?.displayName ?? t('activityFeed.propertyFallback')}
+      </span>
       {': '}
-      <Show when={label()} fallback="a value">
+      <Show when={label()} fallback={t('activityFeed.aValue')}>
         {(text) => <s>{text()}</s>}
       </Show>
-      <span class="text-ink-extra-muted"> · dropped from {props.from}</span>
+      <span class="text-ink-extra-muted">
+        {' '}
+        · {t('activityFeed.droppedFrom', { name: props.from })}
+      </span>
     </li>
   );
 }
@@ -261,7 +277,7 @@ function FoldToggle(props: { expanded: boolean; onToggle: () => void }) {
         />
       </span>
       <span class="flex min-h-8 min-w-0 flex-1 items-center rounded-lg px-1 text-ink hover:bg-hover/30">
-        {props.expanded ? 'Show less' : 'View all activities'}
+        {props.expanded ? t('common.showLess') : t('activityFeed.viewAll')}
       </span>
     </button>
   );

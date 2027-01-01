@@ -24,6 +24,8 @@ export type ContributionWeek = Array<ContributionDay | null>;
 
 export type ContributionMonthLabel = {
   label: string;
+  /** The labelled day, whose month the label names. */
+  date: string;
   weekIndex: number;
 };
 
@@ -217,7 +219,11 @@ export function buildContributionGrid(overview: {
     );
     const labelDay = firstOfMonth ?? (weekIndex === 0 ? visibleDays[0] : null);
     if (labelDay) {
-      monthLabels.push({ label: labelMonth(labelDay), weekIndex });
+      monthLabels.push({
+        label: labelMonth(labelDay),
+        date: labelDay.date,
+        weekIndex,
+      });
     }
   }
   if (monthLabels[0]?.weekIndex === 0 && monthLabels[1]?.weekIndex === 1) {

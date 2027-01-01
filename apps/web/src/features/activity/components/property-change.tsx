@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { PropertyValueIcon } from '@property/component/propertyValue/PropertyValueIcon';
 import { TagDot } from '@property/tags/TagDot';
 import type { PropertyDefinitionDomain } from '@property/types';
@@ -101,11 +102,11 @@ export function PropertyChangeText(props: {
       <span class="shrink-0">
         {cleared()
           ? props.capitalize
-            ? 'Cleared'
-            : 'cleared'
+            ? t('activityFeed.clearedStart')
+            : t('activityFeed.cleared')
           : props.capitalize
-            ? 'Changed'
-            : 'changed'}
+            ? t('activityFeed.changedStart')
+            : t('activityFeed.changed')}
       </span>
       <Show
         when={definition()?.displayName}
@@ -114,7 +115,7 @@ export function PropertyChangeText(props: {
             class="shrink-0 truncate font-medium text-ink"
             data-activity-gives-way-last
           >
-            a property
+            {t('activityFeed.aProperty')}
           </span>
         }
       >
@@ -128,7 +129,7 @@ export function PropertyChangeText(props: {
         )}
       </Show>
       <Show when={hasFrom()}>
-        <span class="shrink-0">from</span>
+        <span class="shrink-0">{t('activityFeed.from')}</span>
         <PropertyValueDisplay
           raw={props.action.from}
           lead={leadOf(props.action.from, props.action.to)}
@@ -137,7 +138,7 @@ export function PropertyChangeText(props: {
         />
       </Show>
       <Show when={hasTo()}>
-        <span class="shrink-0">to</span>
+        <span class="shrink-0">{t('activityFeed.to')}</span>
         <PropertyValueDisplay
           raw={props.action.to}
           lead={leadOf(props.action.to, props.action.from)}
@@ -165,14 +166,14 @@ export function PropertyChangeValues(props: {
       data-activity-property-values
     >
       <Show when={sides().from}>
-        <span>from</span>
+        <span>{t('activityFeed.from')}</span>
         <PropertyValueList
           raw={props.action.from}
           definition={props.definition}
         />
       </Show>
       <Show when={sides().to}>
-        <span>to</span>
+        <span>{t('activityFeed.to')}</span>
         <PropertyValueList
           raw={props.action.to}
           definition={props.definition}
