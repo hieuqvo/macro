@@ -54,11 +54,36 @@ const SCOPE_ITEMS: Record<
   ReviewsScope,
   { label: string; icon: Component<{ class?: string }> }
 > = {
-  all: { label: 'Pull requests', icon: GitPullRequestIcon },
-  authored: { label: 'Authored by me', icon: UserIcon },
-  assigned: { label: 'Assigned to me', icon: UserCircleCheckIcon },
-  involving: { label: 'Involves me', icon: UsersThreeIcon },
-  review_requests: { label: 'Review requests', icon: EyeIcon },
+  all: {
+    get label() {
+      return t('reviewsView.pullRequests');
+    },
+    icon: GitPullRequestIcon,
+  },
+  authored: {
+    get label() {
+      return t('reviewsView.authored');
+    },
+    icon: UserIcon,
+  },
+  assigned: {
+    get label() {
+      return t('reviewsView.assigned');
+    },
+    icon: UserCircleCheckIcon,
+  },
+  involving: {
+    get label() {
+      return t('reviewsView.involving');
+    },
+    icon: UsersThreeIcon,
+  },
+  review_requests: {
+    get label() {
+      return t('reviewsView.requests');
+    },
+    icon: EyeIcon,
+  },
 };
 
 type OpenReviewHandler = (
@@ -181,18 +206,18 @@ function ReviewFavorites(props: {
     <Show when={favorites().length > 0}>
       <CollapsibleSection.Root
         sectionId="favorites"
-        sectionLabel="Favorites"
+        sectionLabel={t('reviewsView.favorites')}
         open={open()}
         onOpenChange={setOpen}
       >
         <CollapsibleSection.Header>
           <CollapsibleSection.Trigger>
-            <span class="min-w-0 truncate">Favorites</span>
+            <span class="min-w-0 truncate">{t('reviewsView.favorites')}</span>
             <CollapsibleSection.Indicator />
           </CollapsibleSection.Trigger>
         </CollapsibleSection.Header>
         <CollapsibleSection.Content>
-          <ViewSidebar.Nav aria-label="Favorite pull requests">
+          <ViewSidebar.Nav aria-label={t('reviewsView.favoritePullRequests')}>
             <For each={favorites()}>
               {(favorite) => (
                 <ReviewFavoriteItem
@@ -227,18 +252,18 @@ function ReviewLabels(props: {
     <Show when={props.labels.length > 0}>
       <CollapsibleSection.Root
         sectionId="labels"
-        sectionLabel="Labels"
+        sectionLabel={t('reviewsView.labels')}
         open={open()}
         onOpenChange={setOpen}
       >
         <CollapsibleSection.Header>
           <CollapsibleSection.Trigger>
-            <span class="min-w-0 truncate">Labels</span>
+            <span class="min-w-0 truncate">{t('reviewsView.labels')}</span>
             <CollapsibleSection.Indicator />
           </CollapsibleSection.Trigger>
         </CollapsibleSection.Header>
         <CollapsibleSection.Content>
-          <ViewSidebar.Nav aria-label="Pull request labels">
+          <ViewSidebar.Nav aria-label={t('reviewsView.pullRequestLabels')}>
             <For each={props.labels}>
               {(label) => (
                 <ViewSidebar.Item
@@ -281,18 +306,18 @@ function ReviewAgents(props: {
     <Show when={props.tools.length > 0}>
       <CollapsibleSection.Root
         sectionId="agents"
-        sectionLabel="Agents"
+        sectionLabel={t('nav.agents')}
         open={open()}
         onOpenChange={setOpen}
       >
         <CollapsibleSection.Header>
           <CollapsibleSection.Trigger>
-            <span class="min-w-0 truncate">Agents</span>
+            <span class="min-w-0 truncate">{t('nav.agents')}</span>
             <CollapsibleSection.Indicator />
           </CollapsibleSection.Trigger>
         </CollapsibleSection.Header>
         <CollapsibleSection.Content>
-          <ViewSidebar.Nav aria-label="Pull request agents">
+          <ViewSidebar.Nav aria-label={t('reviewsView.pullRequestAgents')}>
             <For each={props.tools}>
               {(tool) => (
                 <ViewSidebar.Item
@@ -341,11 +366,14 @@ export function ReviewsSidebar(props: {
   activeForeignEntityId?: string;
 }) {
   return (
-    <ViewSidebar.Root reorderId="reviews" aria-label="Reviews navigation">
+    <ViewSidebar.Root
+      reorderId="reviews"
+      aria-label={t('reviewsView.navigation')}
+    >
       <ViewSidebar.Header>
         <div class="flex min-w-0 items-center gap-1">
           <ViewSidebar.CloseButton />
-          <ViewSidebar.Title>Reviews</ViewSidebar.Title>
+          <ViewSidebar.Title>{t('nav.reviews')}</ViewSidebar.Title>
         </div>
       </ViewSidebar.Header>
       <Show when={!isTouchDevice()}>
@@ -356,8 +384,8 @@ export function ReviewsSidebar(props: {
       <Show when={isTouchDevice()}>
         <ViewSidebar.Primary class="flex flex-col gap-2">
           <SearchBar
-            label="Search reviews"
-            placeholder="Search reviews"
+            label={t('reviewsView.search')}
+            placeholder={t('reviewsView.search')}
             autocomplete="off"
             value={props.search}
             onValueChange={props.onSearchChange}
@@ -381,7 +409,7 @@ export function ReviewsSidebar(props: {
           label={t('viewMenus.reviewViews')}
           headerless
         >
-          <ViewSidebar.Nav aria-label="Pull request views">
+          <ViewSidebar.Nav aria-label={t('reviewsView.views')}>
             <For each={REVIEWS_SCOPES}>
               {(scope) => {
                 const Icon = SCOPE_ITEMS[scope].icon;

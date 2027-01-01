@@ -141,12 +141,21 @@ export const CALENDAR_ACCOUNTS_PROMOTION = {
 export const PULL_REQUEST_REPOSITORIES_PROMOTION = {
   id: 'pull-request-repositories',
   logos: [logo('GitHub', IconGithub)],
-  headline: 'Bring in more repositories',
-  pitch:
-    'Add more GitHub orgs and repositories to review their pull requests right here.',
-  action: 'Add repositories',
+  get headline() {
+    return t('reviewsView.promotionHeadline');
+  },
+  get pitch() {
+    return t('reviewsView.promotionPitch');
+  },
+  get action() {
+    return t('reviewsView.promotionAction');
+  },
   /** Shown instead while no GitHub account is linked. */
-  connectAction: 'Connect GitHub',
+  get connectAction() {
+    return t('settingsConnections.connectGithub');
+  },
   /** Shown instead while the GitHub link has expired. */
-  reconnectAction: 'Reconnect GitHub',
+  get reconnectAction() {
+    return t('settingsConnections.reconnectGithub');
+  },
 } satisfies PromotionCopy & { connectAction: string; reconnectAction: string };

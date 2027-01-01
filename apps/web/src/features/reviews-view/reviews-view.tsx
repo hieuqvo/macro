@@ -10,6 +10,7 @@ import {
 import { CollectionPanes } from '@app/components/view-shell/CollectionPanes';
 import { ListHeaderSearch } from '@app/components/view-shell/ListHeader';
 import { ViewCreateMenu } from '@app/features/command/view-create-menu';
+import { t } from '@app/lib/i18n';
 import {
   createSearchParams,
   type SplitNavigateOptions,
@@ -99,14 +100,29 @@ import { ReviewsListHeader } from './views/ReviewsListHeader';
 import { ReviewsListTopBar } from './views/ReviewsListTopBar';
 
 const REVIEW_SCOPE_TITLES: Record<ReviewsScope, string> = {
-  all: 'Pull requests',
-  authored: 'Authored by me',
-  assigned: 'Assigned to me',
-  involving: 'Involves me',
-  review_requests: 'Review requests',
+  get all() {
+    return t('reviewsView.pullRequests');
+  },
+  get authored() {
+    return t('reviewsView.authored');
+  },
+  get assigned() {
+    return t('reviewsView.assigned');
+  },
+  get involving() {
+    return t('reviewsView.involving');
+  },
+  get review_requests() {
+    return t('reviewsView.requests');
+  },
 };
 const REVIEW_SCOPE_TABS: PillTabItem<ReviewsScope>[] = REVIEWS_SCOPES.map(
-  (scope) => ({ value: scope, label: REVIEW_SCOPE_TITLES[scope] })
+  (scope) => ({
+    value: scope,
+    get label() {
+      return REVIEW_SCOPE_TITLES[scope];
+    },
+  })
 );
 /** The board's status filter: open pull requests on their way, and merged ones. */
 const BOARD_STATUSES = ['open', 'merged'];
@@ -162,7 +178,7 @@ function ReviewsRoot() {
     scopeId: panel.splitHotkeyScope,
     enabled: () => panel.isPanelActive() && listVisible() && !isTouchDevice(),
     search: {
-      description: 'Search reviews',
+      description: t('reviewsView.search'),
       run: () => {
         focusSearch?.();
         return true;
@@ -378,7 +394,9 @@ function ReviewsRoot() {
         when={isTouchDevice()}
         fallback={
           <ReviewsListHeader
-            scope={<ViewBreadcrumbs.Outlet aria-label="Review location" />}
+            scope={
+              <ViewBreadcrumbs.Outlet aria-label={t('reviewsView.location')} />
+            }
             status={statusToggle()}
           >
             <ReviewsControls
@@ -388,7 +406,7 @@ function ReviewsRoot() {
             />
             <ViewCreateMenu presentation="toolbar" />
             <ListHeaderSearch
-              label="Search reviews"
+              label={t('reviewsView.search')}
               value={search()}
               onValueChange={setSearch}
               focusResults={() => panel.panelRef()?.focus()}
@@ -413,10 +431,10 @@ function ReviewsRoot() {
               <ReviewsFilterDrawer {...controls()} />
             </div>
             <SearchBar
-              label="Search reviews"
+              label={t('reviewsView.search')}
               value={search()}
               onValueChange={setSearch}
-              placeholder="Search reviews"
+              placeholder={t('reviewsView.search')}
             />
           </div>
           {/* The sidebar holds the toggle; without one it sits above the list. */}
@@ -472,14 +490,17 @@ function ReviewsRoot() {
         >
           <Switch>
             <Match when={listSource.isLoading()}>
-              <Skeleton.Board label="Loading pull requests" class="size-full" />
+              <Skeleton.Board
+                label={t('reviewsView.loadingPullRequests')}
+                class="size-full"
+              />
             </Match>
             <Match when={listSource.error()}>
               <div
                 role="alert"
                 class="flex size-full flex-col items-center justify-center gap-3 text-sm text-ink-muted"
               >
-                <span>Reviews couldn’t be loaded.</span>
+                <span>{t('reviewsView.loadFailed')}</span>
                 <Button
                   variant="secondary"
                   size="sm"
@@ -487,7 +508,7 @@ function ReviewsRoot() {
                     fireAndForget(listSource.retry(), 'reviews-view')
                   }
                 >
-                  Try again
+                  {t('common.tryAgain')}
                 </Button>
               </div>
             </Match>
@@ -517,7 +538,7 @@ function ReviewsRoot() {
     </>
   );
 
-  onMount(() => panel.handle.setDisplayName('Reviews'));
+  onMount(() => panel.handle.setDisplayName(t('nav.reviews')));
   return (
     <ViewBreadcrumbs.Root
       value={
@@ -587,7 +608,7 @@ function ReviewsRoot() {
               <Suspense
                 fallback={
                   <Skeleton.List
-                    label="Loading reviews"
+                    label={t('reviewsView.loading')}
                     variant="entity"
                     class="size-full px-2"
                   />

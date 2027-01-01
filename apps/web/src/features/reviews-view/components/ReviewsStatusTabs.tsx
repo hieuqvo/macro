@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import GitMergeIcon from '@icon/system/regular/git-merge.svg';
 import GitPullRequestIcon from '@icon/system/regular/git-pull-request.svg';
@@ -7,9 +8,27 @@ import type { ReviewsStatusTabId } from '../reviews-types';
 
 /** Open, Closed (closed and merged), or All pull requests, left to right. */
 export const REVIEWS_STATUS_TABS = [
-  { value: 'open', label: 'Open', icon: GitPullRequestIcon },
-  { value: 'closed', label: 'Closed', icon: GitMergeIcon },
-  { value: 'all', label: 'All', icon: StackIcon },
+  {
+    value: 'open',
+    get label() {
+      return t('reviewsView.open');
+    },
+    icon: GitPullRequestIcon,
+  },
+  {
+    value: 'closed',
+    get label() {
+      return t('reviewsView.closed');
+    },
+    icon: GitMergeIcon,
+  },
+  {
+    value: 'all',
+    get label() {
+      return t('viewMenus.all');
+    },
+    icon: StackIcon,
+  },
 ] as const satisfies readonly {
   value: ReviewsStatusTabId;
   label: string;
@@ -28,7 +47,7 @@ export function ReviewsStatusTabs(props: {
   return (
     <Tabs
       ref={props.ref}
-      aria-label="Pull request status"
+      aria-label={t('reviewsView.status')}
       touch="inset"
       fullWidth={isTouchDevice()}
       iconOnly={props.iconOnly}

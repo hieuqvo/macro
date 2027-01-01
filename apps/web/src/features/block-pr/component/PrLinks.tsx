@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { URL_PARAMS as CHANNEL_URL_PARAMS } from '@block-channel/constants';
 import type { SplitContent } from '@components/app/split-layout/layoutManager';
 import { CrmRecordIcon } from '@core/component/CrmRecordIcon';
@@ -57,9 +58,12 @@ const isolate = {
 
 function priorityTooltip(priority: PrPriority, taskName?: string) {
   if (priority.id === 'none') return PR_PRIORITY_LABELS.none;
-  const label = `${PR_PRIORITY_LABELS[priority.id]} priority`;
-  if (priority.source === 'label') return `${label}, from a GitHub label`;
-  return taskName ? `${label}, from ${taskName}` : label;
+  const label = PR_PRIORITY_LABELS[priority.id];
+  if (priority.source === 'label')
+    return t('reviewsView.priorityFromLabel', { priority: label });
+  return taskName
+    ? t('reviewsView.priorityFromTask', { priority: label, task: taskName })
+    : t('reviewsView.priorityNamed', { priority: label });
 }
 
 /** A priority's icon; `none` draws an empty slot. */
@@ -97,7 +101,9 @@ export function PrPriorityBadge(props: {
         >
           <span
             role="img"
-            aria-label={`${PR_PRIORITY_LABELS[id()]} priority`}
+            aria-label={t('reviewsView.priorityNamed', {
+              priority: PR_PRIORITY_LABELS[id()],
+            })}
             class="inline-flex"
           >
             <PrPriorityIcon priority={id()} />
