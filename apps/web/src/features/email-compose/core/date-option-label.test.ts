@@ -3,8 +3,9 @@ import {
   interfaceLanguageReady,
   setInterfaceLanguage,
 } from '@app/lib/i18n';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { expect, it, onTestFinished } from 'vitest';
-import { dateOptionDetail, dateOptionLabel } from './date-option-label';
+import { dateOptionDetail } from './date-option-label';
 
 const now = new Date(2027, 0, 1, 7);
 

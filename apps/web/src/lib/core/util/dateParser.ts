@@ -2,6 +2,7 @@
  * Parse natural language date inputs like "today", "tomorrow", "next week", etc.
  */
 
+import { formatLocale, t } from '@app/lib/i18n';
 import { differenceInCalendarDays } from 'date-fns';
 import { formatDateWithContext } from './dateSearch/useDateSearch';
 
@@ -342,9 +343,9 @@ export function formatDate(date: Date): string {
   dateOnly.setHours(0, 0, 0, 0);
 
   if (dateOnly.getTime() === today.getTime()) {
-    return 'Today';
+    return t('common.today');
   } else if (dateOnly.getTime() === tomorrow.getTime()) {
-    return 'Tomorrow';
+    return t('dateLabels.tomorrow');
   }
 
   // Calculate if we should show the year
@@ -367,7 +368,7 @@ export function formatDate(date: Date): string {
     options.year = 'numeric';
   }
 
-  return date.toLocaleDateString('en-US', options);
+  return date.toLocaleDateString(formatLocale(), options);
 }
 
 /**
@@ -416,15 +417,15 @@ export function formatRelativeDay(date: Date): string {
   const diff = differenceInCalendarDays(date, new Date());
   switch (diff) {
     case -2:
-      return '2 days ago';
+      return t('dateLabels.twoDaysAgo');
     case -1:
-      return 'Yesterday';
+      return t('dateLabels.yesterday');
     case 0:
-      return 'Today';
+      return t('common.today');
     case 1:
-      return 'Tomorrow';
+      return t('dateLabels.tomorrow');
     case 2:
-      return 'In 2 days';
+      return t('dateLabels.inTwoDays');
     default:
       return formatDate(date);
   }
@@ -445,9 +446,8 @@ export function formatTooltipDate(date: Date): string {
   if (diff <= 5) {
     options.hour = 'numeric';
     options.minute = '2-digit';
-    options.hour12 = true;
   }
-  return date.toLocaleDateString('en-US', options);
+  return date.toLocaleDateString(formatLocale(), options);
 }
 
 function _getDateSuggestions(input: string): ParsedDate[] {

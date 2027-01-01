@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import type { EntityItem } from '@core/context/quickAccess';
 import { recordMention } from '@core/signal/mention';
@@ -254,7 +255,7 @@ async function handleRoutineMention(
   const awaitId = nanoid(21);
   const pending = editor.dispatchCommand(INSERT_AWAIT_NODE_COMMAND, {
     awaitId,
-    text: `Sharing ${routine.name}`,
+    text: t('mentionMenu.sharingRoutine', { name: routine.name }),
   });
   const shared = await Telemetry.span(
     'routine.template.share',
@@ -276,8 +277,8 @@ async function handleRoutineMention(
   if (!shared) {
     if (pending)
       editor.dispatchCommand(REPLACE_AWAIT_NODE_COMMAND, { awaitId });
-    toast.failure('Could not share this routine', {
-      subtext: 'Please try again',
+    toast.failure(t('mentionMenu.shareRoutineFailed'), {
+      subtext: t('common.pleaseTryAgain'),
     });
     return;
   }

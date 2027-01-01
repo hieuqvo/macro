@@ -1,5 +1,6 @@
 import { useCalendarSearchUiFlag } from '@app/features/calendar/hooks/use-calendar-ui-flag';
 import { CALENDAR_ONLY_SEARCH_FILTERS } from '@app/features/calendar-view/calendar-only-search-filters';
+import { t } from '@app/lib/i18n';
 import type { CalendarEventEntity, EntityData, WithSearch } from '@entity';
 import { queryReadyGate } from '@queries/gate';
 import {
@@ -60,7 +61,7 @@ export function calendarEventMentionItems(
       id: event.id,
       data: {
         eventId: event.id,
-        title: event.name || 'Untitled event',
+        title: event.name || t('calendar.untitledEvent'),
         occurrenceKey: event.isRecurring ? event.occurrenceKey : undefined,
         when: calendarEventMentionWhen(event),
       },

@@ -1,6 +1,8 @@
+import { t } from '@app/lib/i18n';
 import type { BlockAlias, BlockName } from '@core/block';
 import { fileTypeToBlockName } from '@core/constant/allBlocks';
 import type { EntityItem } from '@core/context/quickAccess';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { match } from 'ts-pattern';
 import type { MentionItem } from '../../../../utils/mentionsUtils';
 
@@ -48,10 +50,10 @@ export function getMentionItemName(item: MentionItem): string {
     case 'group':
       return `@${item.data.groupAlias}`;
     case 'date':
-      return item.data.displayText;
+      return dateOptionLabel(item.data.displayText, item.data.date);
     case 'agentSession':
       return [
-        item.data.name || 'Agent session',
+        item.data.name || t('mentionMenu.agentSession'),
         item.data.bot?.name ? `@${item.data.bot.name}` : undefined,
       ]
         .filter(Boolean)
@@ -60,12 +62,15 @@ export function getMentionItemName(item: MentionItem): string {
     case 'calendarEvent':
       return item.data.title;
     case 'entity':
-      return item.data.name ?? (item.bucket === 'email' ? 'No Subject' : '');
+      return (
+        item.data.name ??
+        (item.bucket === 'email' ? t('taskProperties.noSubject') : '')
+      );
     case 'externalChat':
     case 'routine':
     case 'pipeline':
       return item.data.name;
     case 'databaseRow':
-      return item.data.title || 'Untitled row';
+      return item.data.title || t('mentionMenu.untitledRow');
   }
 }

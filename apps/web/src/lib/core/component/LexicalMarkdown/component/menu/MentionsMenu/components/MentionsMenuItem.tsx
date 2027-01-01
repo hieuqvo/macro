@@ -1,5 +1,5 @@
 import { supportsEntityAppearance } from '@app/features/entity-appearance/core/appearance';
-import { DEFAULT_LANGUAGE } from '@app/lib/i18n';
+import { DEFAULT_LANGUAGE, t } from '@app/lib/i18n';
 import { AgentOfflineBadge } from '@core/component/AgentOfflineBadge';
 import { EntityIcon } from '@core/component/EntityIcon';
 import { TaskStatusIcon } from '@core/component/TaskStatusIcon';
@@ -60,7 +60,7 @@ export function MentionsMenuItem(props: {
         detail: data.name && data.name !== data.email ? data.email : undefined,
       }))
       .with({ kind: 'agentSession' }, ({ data }) => ({
-        name: data.name || 'Agent session',
+        name: data.name || t('mentionMenu.agentSession'),
         detail: data.bot?.name ? `@${data.bot.name}` : undefined,
       }))
       .with({ kind: 'bookingLink' }, ({ data }) => ({
@@ -72,7 +72,7 @@ export function MentionsMenuItem(props: {
         detail: data.when,
       }))
       .with({ kind: 'databaseRow' }, ({ data }) => ({
-        name: data.title || 'Untitled row',
+        name: data.title || t('mentionMenu.untitledRow'),
         detail:
           [data.databaseName, data.tableName].filter(Boolean).join(' · ') ||
           undefined,
@@ -203,7 +203,9 @@ export function MentionsMenuItem(props: {
             'ph-no-capture min-w-0 max-w-full overflow-hidden text-nowrap text-xs sm:text-sm font-medium',
             props.offline ? 'text-ink-muted' : 'text-ink'
           )}
-          title={props.offline ? `${name()} — offline` : name()}
+          title={
+            props.offline ? t('mentionMenu.offline', { name: name() }) : name()
+          }
           style={{ 'text-overflow': 'ellipsis' }}
         >
           {labelParts().name}
@@ -213,7 +215,7 @@ export function MentionsMenuItem(props: {
         </span>
         <Show when={isBotMentionItem(props.item)}>
           <span class="inline-flex shrink-0 items-center rounded-sm bg-hover px-1.5 py-0.5 text-[10px] font-medium leading-none text-ink-muted">
-            Agent
+            {t('mentionMenu.agent')}
           </span>
         </Show>
         <Show when={props.offline}>

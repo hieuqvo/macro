@@ -1,6 +1,7 @@
 import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { DatePickerUI } from '@core/component/DatePicker/DatePickerUI';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { useDateSearch } from '@core/util/dateSearch/useDateSearch';
 import { fireAndForget } from '@core/util/fireAndForget';
 import SearchIcon from '@icon/system/regular/magnifying-glass.svg';
@@ -21,7 +22,7 @@ import {
   on,
   Show,
 } from 'solid-js';
-import { dateOptionDetail, dateOptionLabel } from '../core/date-option-label';
+import { dateOptionDetail } from '../core/date-option-label';
 import { sendTimeLabel } from '../core/send-time-label';
 
 type DateSelectorMode = 'search' | 'calendar';
