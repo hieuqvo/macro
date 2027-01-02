@@ -1,3 +1,4 @@
+import { t as translate } from '@app/lib/i18n';
 import { Accordion } from '@kobalte/core/accordion';
 import { cn } from '@ui';
 import Scrollbars from 'solid-custom-scrollbars';
@@ -261,15 +262,18 @@ export function DefinitionsAccordion(props: IProps) {
                       <AccordionText>
                         <Show
                           when={nearestSection()}
-                          fallback={<>On page {t.pageNum + 1}</>}
+                          fallback={translate('pdfView.onPage', {
+                            page: String(t.pageNum + 1),
+                          })}
                         >
                           {(section) => (
                             <>
-                              In{' '}
-                              {truncateSectionDescriptor(
-                                section().fullDescriptor
-                              )}{' '}
-                              on page {t.pageNum + 1}
+                              {translate('pdfView.inSection', {
+                                section: truncateSectionDescriptor(
+                                  section().fullDescriptor
+                                ),
+                                page: String(t.pageNum + 1),
+                              })}
                             </>
                           )}
                         </Show>

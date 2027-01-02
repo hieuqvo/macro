@@ -4,6 +4,7 @@
  * and spreadsheet editors share (`@core/component/OfficeRibbon`).
  */
 
+import { t } from '@app/lib/i18n';
 import {
   ColorBarIcon,
   PopoverItem,
@@ -99,35 +100,174 @@ const FONT_FAMILIES = [
 
 /** Word's standard text colors (`RRGGBB`). */
 const TEXT_COLORS: Array<{ name: string; hex: string }> = [
-  { name: 'Black', hex: '000000' },
-  { name: 'Dark red', hex: 'C00000' },
-  { name: 'Red', hex: 'FF0000' },
-  { name: 'Orange', hex: 'FFC000' },
-  { name: 'Yellow', hex: 'FFFF00' },
-  { name: 'Light green', hex: '92D050' },
-  { name: 'Green', hex: '00B050' },
-  { name: 'Light blue', hex: '00B0F0' },
-  { name: 'Blue', hex: '0070C0' },
-  { name: 'Dark blue', hex: '002060' },
-  { name: 'Purple', hex: '7030A0' },
+  {
+    get name() {
+      return t('wordDoc.black');
+    },
+    hex: '000000',
+  },
+  {
+    get name() {
+      return t('wordDoc.darkRed');
+    },
+    hex: 'C00000',
+  },
+  {
+    get name() {
+      return t('wordDoc.red');
+    },
+    hex: 'FF0000',
+  },
+  {
+    get name() {
+      return t('wordDoc.orange');
+    },
+    hex: 'FFC000',
+  },
+  {
+    get name() {
+      return t('wordDoc.yellow');
+    },
+    hex: 'FFFF00',
+  },
+  {
+    get name() {
+      return t('wordDoc.lightGreen');
+    },
+    hex: '92D050',
+  },
+  {
+    get name() {
+      return t('wordDoc.green');
+    },
+    hex: '00B050',
+  },
+  {
+    get name() {
+      return t('wordDoc.lightBlue');
+    },
+    hex: '00B0F0',
+  },
+  {
+    get name() {
+      return t('wordDoc.blue');
+    },
+    hex: '0070C0',
+  },
+  {
+    get name() {
+      return t('wordDoc.darkBlue');
+    },
+    hex: '002060',
+  },
+  {
+    get name() {
+      return t('wordDoc.purple');
+    },
+    hex: '7030A0',
+  },
 ];
 
 /** Word's highlight colors: name in the file, label, swatch. */
 const HIGHLIGHTS: Array<{ value: string; name: string; hex: string }> = [
-  { value: 'yellow', name: 'Yellow', hex: 'FFFF00' },
-  { value: 'green', name: 'Bright green', hex: '00FF00' },
-  { value: 'cyan', name: 'Turquoise', hex: '00FFFF' },
-  { value: 'magenta', name: 'Pink', hex: 'FF00FF' },
-  { value: 'blue', name: 'Blue', hex: '0000FF' },
-  { value: 'red', name: 'Red', hex: 'FF0000' },
-  { value: 'darkBlue', name: 'Dark blue', hex: '000080' },
-  { value: 'darkCyan', name: 'Teal', hex: '008080' },
-  { value: 'darkGreen', name: 'Green', hex: '008000' },
-  { value: 'darkMagenta', name: 'Violet', hex: '800080' },
-  { value: 'darkRed', name: 'Dark red', hex: '800000' },
-  { value: 'darkYellow', name: 'Dark yellow', hex: '808000' },
-  { value: 'darkGray', name: 'Gray 50%', hex: '808080' },
-  { value: 'lightGray', name: 'Gray 25%', hex: 'C0C0C0' },
+  {
+    value: 'yellow',
+    get name() {
+      return t('wordDoc.yellow');
+    },
+    hex: 'FFFF00',
+  },
+  {
+    value: 'green',
+    get name() {
+      return t('wordDoc.brightGreen');
+    },
+    hex: '00FF00',
+  },
+  {
+    value: 'cyan',
+    get name() {
+      return t('wordDoc.turquoise');
+    },
+    hex: '00FFFF',
+  },
+  {
+    value: 'magenta',
+    get name() {
+      return t('wordDoc.pink');
+    },
+    hex: 'FF00FF',
+  },
+  {
+    value: 'blue',
+    get name() {
+      return t('wordDoc.blue');
+    },
+    hex: '0000FF',
+  },
+  {
+    value: 'red',
+    get name() {
+      return t('wordDoc.red');
+    },
+    hex: 'FF0000',
+  },
+  {
+    value: 'darkBlue',
+    get name() {
+      return t('wordDoc.darkBlue');
+    },
+    hex: '000080',
+  },
+  {
+    value: 'darkCyan',
+    get name() {
+      return t('wordDoc.teal');
+    },
+    hex: '008080',
+  },
+  {
+    value: 'darkGreen',
+    get name() {
+      return t('wordDoc.green');
+    },
+    hex: '008000',
+  },
+  {
+    value: 'darkMagenta',
+    get name() {
+      return t('wordDoc.violet');
+    },
+    hex: '800080',
+  },
+  {
+    value: 'darkRed',
+    get name() {
+      return t('wordDoc.darkRed');
+    },
+    hex: '800000',
+  },
+  {
+    value: 'darkYellow',
+    get name() {
+      return t('wordDoc.darkYellow');
+    },
+    hex: '808000',
+  },
+  {
+    value: 'darkGray',
+    get name() {
+      return t('wordDoc.gray50');
+    },
+    hex: '808080',
+  },
+  {
+    value: 'lightGray',
+    get name() {
+      return t('wordDoc.gray25');
+    },
+    hex: 'C0C0C0',
+  },
 ];
 
 /** Line spacing multiples offered. */
@@ -138,24 +278,55 @@ const TABLE_INSERT_OPS: Array<{
   label: string;
   icon: () => JSX.Element;
 }> = [
-  { op: 'rowAbove', label: 'Insert row above', icon: () => <RowsPlusTop /> },
-  { op: 'rowBelow', label: 'Insert row below', icon: () => <RowsPlusBottom /> },
+  {
+    op: 'rowAbove',
+    get label() {
+      return t('wordDoc.rowAbove');
+    },
+    icon: () => <RowsPlusTop />,
+  },
+  {
+    op: 'rowBelow',
+    get label() {
+      return t('wordDoc.rowBelow');
+    },
+    icon: () => <RowsPlusBottom />,
+  },
   {
     op: 'columnLeft',
-    label: 'Insert column left',
+    get label() {
+      return t('wordDoc.columnLeft');
+    },
     icon: () => <ColumnsPlusLeft />,
   },
   {
     op: 'columnRight',
-    label: 'Insert column right',
+    get label() {
+      return t('wordDoc.columnRight');
+    },
     icon: () => <ColumnsPlusRight />,
   },
 ];
 
 const TABLE_DELETE_OPS: Array<{ op: DocxTableOp; label: string }> = [
-  { op: 'deleteRow', label: 'Delete row' },
-  { op: 'deleteColumn', label: 'Delete column' },
-  { op: 'deleteTable', label: 'Delete table' },
+  {
+    op: 'deleteRow',
+    get label() {
+      return t('wordDoc.deleteRow');
+    },
+  },
+  {
+    op: 'deleteColumn',
+    get label() {
+      return t('wordDoc.deleteColumn');
+    },
+  },
+  {
+    op: 'deleteTable',
+    get label() {
+      return t('wordDoc.deleteTable');
+    },
+  },
 ];
 
 export type DocxRibbonProps = {
@@ -225,36 +396,48 @@ const INLINE: Array<{
 }> = [
   {
     format: 'bold',
-    label: 'Bold',
+    get label() {
+      return t('wordDoc.bold');
+    },
     icon: () => <TextB />,
     shortcut: 'Mod+B',
   },
   {
     format: 'italic',
-    label: 'Italic',
+    get label() {
+      return t('wordDoc.italic');
+    },
     icon: () => <TextItalic />,
     shortcut: 'Mod+I',
   },
   {
     format: 'underline',
-    label: 'Underline',
+    get label() {
+      return t('wordDoc.underline');
+    },
     icon: () => <TextUnderline />,
     shortcut: 'Mod+U',
   },
   {
     format: 'strike',
-    label: 'Strikethrough',
+    get label() {
+      return t('wordDoc.strikethrough');
+    },
     icon: () => <TextStrikethrough />,
   },
   {
     format: 'superscript',
-    label: 'Superscript',
+    get label() {
+      return t('wordDoc.superscript');
+    },
     icon: () => <TextSuperscript />,
     shortcut: 'Mod+Shift+=',
   },
   {
     format: 'subscript',
-    label: 'Subscript',
+    get label() {
+      return t('wordDoc.subscript');
+    },
     icon: () => <TextSubscript />,
     shortcut: 'Mod+=',
   },
@@ -265,14 +448,34 @@ const ALIGNMENTS: Array<{
   label: string;
   icon: () => JSX.Element;
 }> = [
-  { alignment: 'left', label: 'Align left', icon: () => <TextAlignLeft /> },
+  {
+    alignment: 'left',
+    get label() {
+      return t('wordDoc.alignLeft');
+    },
+    icon: () => <TextAlignLeft />,
+  },
   {
     alignment: 'center',
-    label: 'Align center',
+    get label() {
+      return t('wordDoc.alignCenter');
+    },
     icon: () => <TextAlignCenter />,
   },
-  { alignment: 'right', label: 'Align right', icon: () => <TextAlignRight /> },
-  { alignment: 'justify', label: 'Justify', icon: () => <TextAlignJustify /> },
+  {
+    alignment: 'right',
+    get label() {
+      return t('wordDoc.alignRight');
+    },
+    icon: () => <TextAlignRight />,
+  },
+  {
+    alignment: 'justify',
+    get label() {
+      return t('wordDoc.justify');
+    },
+    icon: () => <TextAlignJustify />,
+  },
 ];
 
 /** A square of a document color. */
@@ -305,11 +508,11 @@ function FontGroup(props: DocxRibbonProps) {
       : FONT_SIZES;
 
   return (
-    <RibbonGroup label="Font" icon={<TextAa />}>
+    <RibbonGroup label={t('wordDoc.font')} icon={<TextAa />}>
       <RibbonStack>
         <RibbonRow>
           <RibbonPopover
-            label="Font"
+            label={t('wordDoc.font')}
             field="w-32"
             text={props.fontFamily ?? ''}
             testId="docx-menu-font"
@@ -336,7 +539,7 @@ function FontGroup(props: DocxRibbonProps) {
             )}
           </RibbonPopover>
           <RibbonPopover
-            label="Font size"
+            label={t('wordDoc.fontSize')}
             field="w-14"
             text={sizeLabel(props.fontSize)}
             testId="docx-menu-size"
@@ -375,7 +578,7 @@ function FontGroup(props: DocxRibbonProps) {
             )}
           </For>
           <RibbonPopover
-            label="Highlight"
+            label={t('wordDoc.highlight')}
             icon={
               <ColorBarIcon
                 icon={<Highlighter />}
@@ -395,7 +598,7 @@ function FontGroup(props: DocxRibbonProps) {
                   }}
                 >
                   <Swatch hex={null} />
-                  <span>No highlight</span>
+                  <span>{t('wordDoc.noHighlight')}</span>
                 </PopoverRow>
                 <For each={HIGHLIGHTS}>
                   {(h) => (
@@ -415,7 +618,7 @@ function FontGroup(props: DocxRibbonProps) {
             )}
           </RibbonPopover>
           <RibbonPopover
-            label="Text color"
+            label={t('wordDoc.textColor')}
             icon={
               <ColorBarIcon
                 icon={<TextAUnderline />}
@@ -435,7 +638,7 @@ function FontGroup(props: DocxRibbonProps) {
                   }}
                 >
                   <Swatch hex={null} />
-                  <span>Automatic</span>
+                  <span>{t('wordDoc.automatic')}</span>
                 </PopoverRow>
                 <For each={TEXT_COLORS}>
                   {(c) => (
@@ -455,8 +658,8 @@ function FontGroup(props: DocxRibbonProps) {
             )}
           </RibbonPopover>
           <RibbonButton
-            aria-label="Clear formatting"
-            tooltip="Clear formatting"
+            aria-label={t('wordDoc.clearFormatting')}
+            tooltip={t('wordDoc.clearFormatting')}
             disabled={ro()}
             onClick={() => props.onClearFormat()}
           >
@@ -471,36 +674,36 @@ function FontGroup(props: DocxRibbonProps) {
 function ParagraphGroup(props: DocxRibbonProps) {
   const ro = () => !props.canEdit;
   return (
-    <RibbonGroup label="Paragraph" icon={<TextAlignLeft />}>
+    <RibbonGroup label={t('wordDoc.paragraph')} icon={<TextAlignLeft />}>
       <RibbonStack>
         <RibbonRow>
           <RibbonButton
-            aria-label="Bulleted list"
-            tooltip="Bulleted list"
+            aria-label={t('wordDoc.bulleted')}
+            tooltip={t('wordDoc.bulleted')}
             disabled={ro()}
             onClick={() => props.onList('bullet')}
           >
             <ListBullets />
           </RibbonButton>
           <RibbonButton
-            aria-label="Numbered list"
-            tooltip="Numbered list"
+            aria-label={t('wordDoc.numbered')}
+            tooltip={t('wordDoc.numbered')}
             disabled={ro()}
             onClick={() => props.onList('number')}
           >
             <ListNumbers />
           </RibbonButton>
           <RibbonButton
-            aria-label="Decrease indent"
-            tooltip={{ content: 'Decrease indent', shortcut: 'Shift+Tab' }}
+            aria-label={t('wordDoc.outdent')}
+            tooltip={{ content: t('wordDoc.outdent'), shortcut: 'Shift+Tab' }}
             disabled={ro()}
             onClick={() => props.onIndent(false)}
           >
             <TextOutdent />
           </RibbonButton>
           <RibbonButton
-            aria-label="Increase indent"
-            tooltip="Increase indent"
+            aria-label={t('wordDoc.indent')}
+            tooltip={t('wordDoc.indent')}
             disabled={ro()}
             onClick={() => props.onIndent(true)}
           >
@@ -521,7 +724,7 @@ function ParagraphGroup(props: DocxRibbonProps) {
             )}
           </For>
           <RibbonPopover
-            label="Line spacing"
+            label={t('wordDoc.lineSpacing')}
             icon={<ArrowsDownUp />}
             testId="docx-menu-line-spacing"
             disabled={ro()}
@@ -553,11 +756,12 @@ function ParagraphGroup(props: DocxRibbonProps) {
 function StylesGroup(props: DocxRibbonProps) {
   const current = () =>
     props.paragraphStyles.find((style) => style.id === props.paragraphStyle)
-      ?.name ?? (props.paragraphStyle ? 'Custom style' : 'Style');
+      ?.name ??
+    (props.paragraphStyle ? t('wordDoc.customStyle') : t('wordDoc.style'));
   return (
-    <RibbonGroup label="Styles" icon={<TextAa />}>
+    <RibbonGroup label={t('wordDoc.styles')} icon={<TextAa />}>
       <RibbonPopover
-        label="Paragraph style"
+        label={t('wordDoc.paragraphStyle')}
         field="w-36"
         text={current()}
         testId="docx-menu-style"
@@ -587,17 +791,17 @@ function StylesGroup(props: DocxRibbonProps) {
 function homeTab(props: DocxRibbonProps): RibbonTab {
   return {
     id: 'home',
-    label: 'Home',
+    label: t('wordDoc.home'),
     content: () => (
       <>
         <FontGroup {...props} />
         <ParagraphGroup {...props} />
         <StylesGroup {...props} />
-        <RibbonGroup label="Editing" icon={<MagnifyingGlass />}>
+        <RibbonGroup label={t('wordDoc.editing')} icon={<MagnifyingGlass />}>
           <RibbonLargeButton
-            label="Find"
-            aria-label="Find and replace"
-            tooltip={{ content: 'Find and replace', shortcut: 'Mod+F' }}
+            label={t('wordDoc.find')}
+            aria-label={t('wordDoc.findReplace')}
+            tooltip={{ content: t('wordDoc.findReplace'), shortcut: 'Mod+F' }}
             icon={<MagnifyingGlass />}
             onClick={() => props.onFind()}
           />
@@ -610,9 +814,12 @@ function homeTab(props: DocxRibbonProps): RibbonTab {
 function CommentButton(props: DocxRibbonProps) {
   return (
     <RibbonLargeButton
-      label="New Comment"
-      aria-label="Comment on selection"
-      tooltip={{ content: 'Comment on selection', shortcut: 'Mod+Alt+M' }}
+      label={t('wordDoc.newComment')}
+      aria-label={t('wordDoc.commentSelection')}
+      tooltip={{
+        content: t('wordDoc.commentSelection'),
+        shortcut: 'Mod+Alt+M',
+      }}
       icon={<ChatCircleText />}
       disabled={!props.canComment}
       onClick={() => props.onComment()}
@@ -624,42 +831,42 @@ function insertTab(props: DocxRibbonProps): RibbonTab {
   const ro = () => !props.canEdit;
   return {
     id: 'insert',
-    label: 'Insert',
+    label: t('wordDoc.insert'),
     content: () => (
       <>
-        <RibbonGroup label="Tables" icon={<Table />}>
+        <RibbonGroup label={t('wordDoc.tables')} icon={<Table />}>
           <RibbonLargeButton
-            label="Table"
-            aria-label="Insert table"
-            tooltip="Insert table"
+            label={t('wordDoc.table')}
+            aria-label={t('wordDoc.insertTable')}
+            tooltip={t('wordDoc.insertTable')}
             icon={<Table />}
             disabled={ro()}
             onClick={() => props.onInsertTable()}
           />
         </RibbonGroup>
-        <RibbonGroup label="Notes" icon={<AsteriskSimple />}>
+        <RibbonGroup label={t('wordDoc.notes')} icon={<AsteriskSimple />}>
           <RibbonStack>
             <RibbonTextButton
-              aria-label="Footnote"
-              tooltip="Footnote"
+              aria-label={t('wordDoc.footnote')}
+              tooltip={t('wordDoc.footnote')}
               disabled={ro() || !props.inBody}
               onClick={() => props.onInsertNote(false)}
             >
               <AsteriskSimple />
-              Footnote
+              {t('wordDoc.footnote')}
             </RibbonTextButton>
             <RibbonTextButton
-              aria-label="Endnote"
-              tooltip="Endnote"
+              aria-label={t('wordDoc.endnote')}
+              tooltip={t('wordDoc.endnote')}
               disabled={ro() || !props.inBody}
               onClick={() => props.onInsertNote(true)}
             >
               <Note />
-              Endnote
+              {t('wordDoc.endnote')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
-        <RibbonGroup label="Comments" icon={<ChatCircleText />}>
+        <RibbonGroup label={t('wordDoc.comments')} icon={<ChatCircleText />}>
           <CommentButton {...props} />
         </RibbonGroup>
       </>
@@ -671,19 +878,25 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
   const ro = () => !props.canEdit;
   return {
     id: 'review',
-    label: 'Review',
+    label: t('wordDoc.review'),
     content: () => (
       <>
-        <RibbonGroup label="Comments" icon={<ChatCircleText />}>
+        <RibbonGroup label={t('wordDoc.comments')} icon={<ChatCircleText />}>
           <CommentButton {...props} />
         </RibbonGroup>
-        <RibbonGroup label="Tracking" icon={<GitDiff />}>
+        <RibbonGroup label={t('wordDoc.tracking')} icon={<GitDiff />}>
           <RibbonLargeButton
-            label="Track Changes"
+            label={t('wordDoc.trackChangesTitle')}
             aria-label={
-              props.tracking ? 'Stop tracking changes' : 'Track changes'
+              props.tracking
+                ? t('wordDoc.stopTracking')
+                : t('wordDoc.trackChanges')
             }
-            tooltip={props.tracking ? 'Stop tracking changes' : 'Track changes'}
+            tooltip={
+              props.tracking
+                ? t('wordDoc.stopTracking')
+                : t('wordDoc.trackChanges')
+            }
             aria-pressed={props.tracking}
             data-docx-track-changes
             icon={<GitDiff />}
@@ -694,13 +907,13 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
             <RibbonTextButton
               aria-label={
                 props.showMarkup
-                  ? 'Hide tracked changes'
-                  : 'Show tracked changes'
+                  ? t('wordDoc.hideTracked')
+                  : t('wordDoc.showTracked')
               }
               tooltip={
                 props.showMarkup
-                  ? 'Hide tracked changes'
-                  : 'Show tracked changes'
+                  ? t('wordDoc.hideTracked')
+                  : t('wordDoc.showTracked')
               }
               aria-pressed={props.showMarkup}
               disabled={ro()}
@@ -709,14 +922,14 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
               <Show when={props.showMarkup} fallback={<EyeSlash />}>
                 <Eye />
               </Show>
-              Show Markup
+              {t('wordDoc.showMarkup')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
-        <RibbonGroup label="Changes" icon={<Check />}>
+        <RibbonGroup label={t('wordDoc.changes')} icon={<Check />}>
           <RibbonPopover
-            label="Accept changes"
-            text="Accept"
+            label={t('wordDoc.acceptChanges')}
+            text={t('wordDoc.accept')}
             icon={<Check />}
             large
             testId="docx-menu-accept"
@@ -725,7 +938,7 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
             {(close) => (
               <>
                 <PopoverItem
-                  label="Accept change"
+                  label={t('wordDoc.acceptChange')}
                   disabled={!props.onRevision}
                   onClick={() => {
                     close();
@@ -733,7 +946,7 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
                   }}
                 />
                 <PopoverItem
-                  label="Accept all changes"
+                  label={t('wordDoc.acceptAll')}
                   onClick={() => {
                     close();
                     props.onAccept(true);
@@ -743,8 +956,8 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
             )}
           </RibbonPopover>
           <RibbonPopover
-            label="Reject changes"
-            text="Reject"
+            label={t('wordDoc.rejectChanges')}
+            text={t('wordDoc.reject')}
             icon={<X />}
             large
             testId="docx-menu-reject"
@@ -753,7 +966,7 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
             {(close) => (
               <>
                 <PopoverItem
-                  label="Reject change"
+                  label={t('wordDoc.rejectChange')}
                   disabled={!props.onRevision}
                   onClick={() => {
                     close();
@@ -761,7 +974,7 @@ function reviewTab(props: DocxRibbonProps): RibbonTab {
                   }}
                 />
                 <PopoverItem
-                  label="Reject all changes"
+                  label={t('wordDoc.rejectAll')}
                   onClick={() => {
                     close();
                     props.onReject(true);
@@ -780,11 +993,11 @@ function tableTab(props: DocxRibbonProps): RibbonTab {
   const op = (value: DocxTableOp) => () => props.onTable(value);
   return {
     id: 'table',
-    label: 'Table',
+    label: t('wordDoc.table'),
     contextual: true,
     content: () => (
       <>
-        <RibbonGroup label="Rows & Columns" icon={<RowsPlusBottom />}>
+        <RibbonGroup label={t('wordDoc.rowsColumns')} icon={<RowsPlusBottom />}>
           <RibbonStack>
             <For each={TABLE_INSERT_OPS.slice(0, 2)}>
               {(item) => (
@@ -816,10 +1029,10 @@ function tableTab(props: DocxRibbonProps): RibbonTab {
             </For>
           </RibbonStack>
         </RibbonGroup>
-        <RibbonGroup label="Delete" icon={<Trash />}>
+        <RibbonGroup label={t('wordDoc.delete')} icon={<Trash />}>
           <RibbonPopover
-            label="Delete rows, columns or the table"
-            text="Delete"
+            label={t('wordDoc.deleteParts')}
+            text={t('wordDoc.delete')}
             icon={<Trash />}
             large
             testId="docx-menu-table-delete"
@@ -869,16 +1082,16 @@ export function DocxRibbon(props: DocxRibbonProps) {
       start={
         <>
           <RibbonButton
-            aria-label="Undo"
-            tooltip={{ content: 'Undo', shortcut: 'Mod+Z' }}
+            aria-label={t('wordDoc.undo')}
+            tooltip={{ content: t('wordDoc.undo'), shortcut: 'Mod+Z' }}
             disabled={!props.canEdit}
             onClick={() => props.onUndo()}
           >
             <ArrowCounterClockwise />
           </RibbonButton>
           <RibbonButton
-            aria-label="Redo"
-            tooltip={{ content: 'Redo', shortcut: 'Mod+Shift+Z' }}
+            aria-label={t('wordDoc.redo')}
+            tooltip={{ content: t('wordDoc.redo'), shortcut: 'Mod+Shift+Z' }}
             disabled={!props.canEdit}
             onClick={() => props.onRedo()}
           >

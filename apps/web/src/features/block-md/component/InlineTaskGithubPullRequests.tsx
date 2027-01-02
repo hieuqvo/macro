@@ -135,7 +135,9 @@ export function PullRequestPill(props: { pr: GithubPullRequest }): JSX.Element {
         when={foreignEntityId()}
         fallback={
           <a
-            aria-label={`Open GitHub pull request ${pullRequestLabel(props.pr)}`}
+            aria-label={t('mdDoc.openGithubPr', {
+              name: pullRequestLabel(props.pr),
+            })}
             class={PILL_CLASS}
             href={props.pr.url}
             target="_blank"
@@ -148,7 +150,7 @@ export function PullRequestPill(props: { pr: GithubPullRequest }): JSX.Element {
       >
         <button
           type="button"
-          aria-label={`Open pull request ${pullRequestLabel(props.pr)}`}
+          aria-label={t('mdDoc.openPr', { name: pullRequestLabel(props.pr) })}
           class={PILL_CLASS}
           title={pullRequestTitle(props.pr)}
           {...navHandlers}

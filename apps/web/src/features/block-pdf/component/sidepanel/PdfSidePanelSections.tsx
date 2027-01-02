@@ -1,4 +1,5 @@
 import { AskMacroButton } from '@app/features/chat/ChatWithAgentButton';
+import { t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import {
   FileDetailsSection,
@@ -23,11 +24,11 @@ export function PdfSidePanelSections() {
 
 function PdfHeaderActions() {
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Unknown Filename');
+  const name = useBlockDocumentName(t('pdfView.unknownName'));
   const fileType = () => blockMetadataSignal()?.fileType;
 
   return (
-    <HeaderActionGroup label="Actions">
+    <HeaderActionGroup label={t('pdfView.actions')}>
       <AskMacroButton
         grouped
         entity={{

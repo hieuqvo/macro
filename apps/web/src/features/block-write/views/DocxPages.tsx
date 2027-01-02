@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useSplitPanel } from '@components/app/split-layout/layoutUtils';
 import {
   advanceClipboardGeneration,
@@ -227,13 +228,17 @@ function StoryChrome(props: {
                         }}
                         onMouseDown={(event) => event.preventDefault()}
                       >
-                        <span>{k() === 'header' ? 'Header' : 'Footer'}</span>
+                        <span>
+                          {k() === 'header'
+                            ? t('wordDoc.header')
+                            : t('wordDoc.footer')}
+                        </span>
                         <button
                           type="button"
                           class="rounded-sm px-1 underline-offset-2 hover:underline"
                           onClick={() => props.onClose()}
                         >
-                          Close
+                          {t('wordDoc.close')}
                         </button>
                       </div>
                     </Show>
@@ -756,7 +761,7 @@ export function DocxPages(props: DocxPagesProps) {
         ops.push({
           op: 'insertImage',
           data: img.data,
-          description: img.description ?? 'Picture',
+          description: img.description ?? t('wordDoc.picture'),
         });
       }
       run(ops);
@@ -783,7 +788,10 @@ export function DocxPages(props: DocxPagesProps) {
       const onInsertImages = props.onInsertImages;
       fireAndForget(
         (async () => {
-          const file = await fetchSafeImageAsFile(htmlImageUrl, 'Picture');
+          const file = await fetchSafeImageAsFile(
+            htmlImageUrl,
+            t('wordDoc.picture')
+          );
           if (file && props.editable) onInsertImages([file]);
         })(),
         'docx-paste-image'
@@ -1043,7 +1051,7 @@ export function DocxPages(props: DocxPagesProps) {
           height: `${Math.max(caret()?.height ?? 16, 16)}px`,
           'font-size': '16px',
         }}
-        aria-label="Document text"
+        aria-label={t('wordDoc.documentText')}
         aria-multiline="true"
         readOnly={!props.editable}
         autocapitalize="off"

@@ -1,4 +1,5 @@
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel';
 import { blockDataSignalAs, useBlockId, useIsNestedBlock } from '@core/block';
 import { DocumentBlockContainer } from '@core/component/DocumentBlockContainer';
@@ -36,7 +37,7 @@ export default function BlockPdf() {
     ? () => undefined
     : createPdfRouteTarget(() => documentId);
   const metadata = blockMetadataSignal.get;
-  const documentName = useBlockDocumentName('Unknown Filename');
+  const documentName = useBlockDocumentName(t('pdfView.unknownName'));
   const canComment = useCanComment();
   const canEdit = useCanEdit();
   const isOwner = useIsDocumentOwner();

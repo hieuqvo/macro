@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { isMacroAgentId, MACRO_AGENT_NAME } from '@core/constant/macroAgent';
 import { getDisplayName, getShownEmail, tryMacroId } from '@core/user';
 import { getHashedPaletteColor } from '@ui/utils/palette';
@@ -24,7 +25,7 @@ export function aiAuthorOnBehalfOf(authorId: string): string | undefined {
 }
 
 export function userLabel(userId: string): string {
-  if (userId === 'unknown') return 'Unknown';
+  if (userId === 'unknown') return t('mdDoc.unknown');
   if (userId === SYSTEM_AUTHOR_ID) return MACRO_AGENT_NAME;
   const onBehalfOf = aiAuthorOnBehalfOf(userId);
   if (onBehalfOf !== undefined) return `${userLabel(onBehalfOf)} (AI)`;

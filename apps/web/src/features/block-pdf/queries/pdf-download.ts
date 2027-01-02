@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { anyAbortSignal } from '@core/util/abort-signal';
 import type { DownloadSource } from '@core/util/createFileDownload';
 import { catchToResult } from '@core/util/result';
@@ -17,9 +18,13 @@ export function exportedPdfDownloadSource(
   documentId: string,
   documentName: string
 ): DownloadSource {
-  const name = formatDocumentName(documentName || 'Document', 'pdf', {
-    caseInsensitiveSuffix: true,
-  });
+  const name = formatDocumentName(
+    documentName || t('pdfView.document'),
+    'pdf',
+    {
+      caseInsensitiveSuffix: true,
+    }
+  );
   const stored = storedDocumentDownloadSource(documentId);
   return {
     id: documentId,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   SplitToolbarLeft,
   SplitToolbarRight,
@@ -17,8 +18,12 @@ export function PdfTabsToggle() {
   return (
     <Show when={canEdit()}>
       <Button
-        aria-label={pdf.tabs.isVisible() ? 'Hide Tabs' : 'Show Tabs'}
-        tooltip={pdf.tabs.isVisible() ? 'Hide Tabs' : 'Show Tabs'}
+        aria-label={
+          pdf.tabs.isVisible() ? t('pdfView.hideTabs') : t('pdfView.showTabs')
+        }
+        tooltip={
+          pdf.tabs.isVisible() ? t('pdfView.hideTabs') : t('pdfView.showTabs')
+        }
         size="icon-sm"
         variant="ghost"
         onClick={pdf.tabs.commands.toggleVisibility}

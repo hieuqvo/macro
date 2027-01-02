@@ -49,7 +49,7 @@ import {
   untrack,
 } from 'solid-js';
 import { EditorSystemMessage } from './EditorSystemMessage';
-import { SKILL_DESCRIPTION_PLACEHOLDER } from './SkillDescriptionField';
+import { skillDescriptionPlaceholder } from './SkillDescriptionField';
 
 function composerTitleNavigationPlugin(
   bodyEditor: Accessor<LexicalEditor | undefined>
@@ -180,7 +180,7 @@ function ComposeSkillTitleEditor(props: {
       />
       <Show when={showPlaceholder()}>
         <div class="pointer-events-none absolute top-1.5 text-xl font-medium text-ink-placeholder">
-          New skill
+          {t('mdDoc.newSkill')}
         </div>
       </Show>
     </div>
@@ -239,11 +239,11 @@ export function ComposeSkill(props: ComposeSkillProps) {
       await navigator.clipboard.writeText(url);
       linkCopied = true;
     } catch {
-      toast.failure('Failed to copy link to clipboard');
+      toast.failure(t('mdDoc.clipboardFailed'));
     }
 
-    toast.success('Skill created', {
-      subtext: linkCopied ? 'Link copied' : undefined,
+    toast.success(t('mdDoc.skillCreated'), {
+      subtext: linkCopied ? t('mdDoc.linkCopiedShort') : undefined,
       dismissStyle: 'icon',
       actions: [
         {
@@ -291,7 +291,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
     setIsCreating(false);
 
     if (!documentId) {
-      toast.failure('Failed to create Skill');
+      toast.failure(t('mdDoc.skillFailed'));
       return null;
     }
 
@@ -310,7 +310,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
     if (isCreating()) return;
 
     if (!title().trim()) {
-      setErrorMessage('Please give this skill a name');
+      setErrorMessage(t('mdDoc.nameSkill'));
       return;
     }
     const descriptionProblem = skillDescriptionProblem(description());
@@ -350,7 +350,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
   };
 
   onMount(() => {
-    splitPanel.handle.setDisplayName('New skill');
+    splitPanel.handle.setDisplayName(t('mdDoc.newSkill'));
     const container = containerRef();
     if (container) {
       attachHotkeys(container);
@@ -360,7 +360,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
   registerHotkey({
     hotkey: 'cmd+enter',
     scopeId: composeHotkeyScope,
-    description: 'Create skill',
+    description: t('mdDoc.createSkill'),
     keyDownHandler: () => {
       handleCreateSkill().catch((error) =>
         Telemetry.error(error, { surface: 'compose-skill' })
@@ -404,7 +404,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
               onMouseDown={handleContinueInSplit}
               disabled={isCreating()}
               tabIndex={-1}
-              tooltip="Continue editing in split"
+              tooltip={t('mdDoc.continueSplit')}
               size="icon-sm"
             >
               <ArrowsOutIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -416,7 +416,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
             variant="ghost"
             onMouseDown={handleClose}
             tabIndex={-1}
-            tooltip="Close"
+            tooltip={t('mdDoc.close')}
             size="icon-sm"
           >
             <XIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -444,8 +444,8 @@ export function ComposeSkill(props: ComposeSkillProps) {
             variant="bare"
             size="sm"
             class="px-0 text-sm text-ink-muted"
-            aria-label="When to use this skill"
-            placeholder={SKILL_DESCRIPTION_PLACEHOLDER}
+            aria-label={t('mdDoc.whenToUse')}
+            placeholder={skillDescriptionPlaceholder()}
             maxLength={300}
             value={description()}
             disabled={isCreating()}
@@ -469,7 +469,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
                 <MarkdownShell
                   config={editorConfig}
                   initialValue={props.initialContent || undefined}
-                  placeholder={props.placeholder ?? 'Add instructions...'}
+                  placeholder={props.placeholder ?? t('mdDoc.addInstructions')}
                   portalScope={portalScope()}
                 />
               </div>
@@ -499,7 +499,7 @@ export function ComposeSkill(props: ComposeSkillProps) {
           variant="secondary"
           class="gap-3"
         >
-          Create Skill
+          {t('mdDoc.createSkillTitle')}
           <Hotkey shortcut="cmd+enter" theme="current" />
         </Button>
       </div>

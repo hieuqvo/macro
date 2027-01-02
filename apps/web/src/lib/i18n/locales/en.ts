@@ -117,6 +117,7 @@ import localRuntime from './en/local-runtime';
 import localRuntimeErrors from './en/local-runtime-errors';
 import markdownEditor from './en/markdown-editor';
 import markdownImage from './en/markdown-image';
+import mdDoc from './en/md-doc';
 import meetings from './en/meetings';
 import mentionMenu from './en/mention-menu';
 import messageActions from './en/message-actions';
@@ -129,6 +130,7 @@ import notificationText from './en/notification-text';
 import notificationsInbox from './en/notifications-inbox';
 import passwords from './en/passwords';
 import paywall from './en/paywall';
+import pdfView from './en/pdf-view';
 import planRaise from './en/plan-raise';
 import plans from './en/plans';
 import prPage from './en/pr-page';
@@ -217,6 +219,7 @@ import viewMenus from './en/view-menus';
 import viewShell from './en/view-shell';
 import viewTours from './en/view-tours';
 import whatsappLink from './en/whatsapp-link';
+import wordDoc from './en/word-doc';
 
 /**
  * English, the source catalog. Each namespace lives in its own file under
@@ -340,6 +343,9 @@ export default {
   soupList,
   themeEditor,
   smallNotices,
+  mdDoc,
+  wordDoc,
+  pdfView,
   setup,
   setupPlan,
   agentCreator,
