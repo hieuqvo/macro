@@ -88,7 +88,9 @@ export function useMarkdownDocumentTools() {
       ? ([
           {
             group: 'sharing' as const,
-            label: t('mdDoc.copyBranch'),
+            get label() {
+              return t('mdDoc.copyBranch');
+            },
             icon: GitBranch,
             action: copyBranchName,
             copy: true,
@@ -99,7 +101,9 @@ export function useMarkdownDocumentTools() {
       ? ([
           {
             group: 'sharing' as const,
-            label: t('mdDoc.copyMarkdown'),
+            get label() {
+              return t('mdDoc.copyMarkdown');
+            },
             icon: Copy,
             action: copyAsMarkdown,
             copy: true,
@@ -108,7 +112,9 @@ export function useMarkdownDocumentTools() {
       : []),
     {
       group: 'file',
-      label: t('mdDoc.download'),
+      get label() {
+        return t('mdDoc.download');
+      },
       icon: Download,
       action: downloadAsMarkdownText,
     },
@@ -119,7 +125,9 @@ export function useMarkdownDocumentTools() {
   const actions = {
     history: {
       group: 'file',
-      label: t('mdDoc.historyShort'),
+      get label() {
+        return t('mdDoc.historyShort');
+      },
       icon: ClockCounterClockwise,
       condition: () => isFeatureEnabled(enableHistoryComponent),
       action: () => history.enter(),
@@ -139,12 +147,16 @@ export function useMarkdownDocumentTools() {
       action: () => setMarkdownWideMode((wide) => !wide),
     },
     askMacro: {
-      label: t('mdDoc.askMacro'),
+      get label() {
+        return t('mdDoc.askMacro');
+      },
       icon: ChatWithAgentIcon,
       action: () => openChatWithAgent(chatEntity()),
     },
     codeActions: {
-      label: t('mdDoc.codeActions'),
+      get label() {
+        return t('mdDoc.codeActions');
+      },
       icon: TerminalWindowIcon,
       action: () => {},
       condition: () => isTask,
@@ -152,7 +164,9 @@ export function useMarkdownDocumentTools() {
     },
     share: {
       group: 'sharing',
-      label: t('mdDoc.share'),
+      get label() {
+        return t('mdDoc.share');
+      },
       icon: IconLink,
       action: openShare,
       focusTarget: getShareDrawerRecipientInput,

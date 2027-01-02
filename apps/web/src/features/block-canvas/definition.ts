@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   defineBlock,
   type ExtractLoadType,
@@ -23,7 +24,14 @@ export const definition = defineBlock({
     canvas: 'application/x-macro-canvas',
   },
   // A deck is a canvas whose slides it opens on: same storage, sync and undo.
-  aliases: [{ name: 'slides', defaultFileName: 'New deck' }],
+  aliases: [
+    {
+      name: 'slides',
+      get defaultFileName() {
+        return t('fileFallback.newDeck');
+      },
+    },
+  ],
   liveTrackingEnabled: true,
   async load(source, intent, parentSpan) {
     if (source.type === 'dss') {

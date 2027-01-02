@@ -1,6 +1,7 @@
 import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { useUserId } from '@core/context/user';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { useDateSearch } from '@core/util/dateSearch/useDateSearch';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Telemetry } from '@macro-inc/observability';
@@ -38,7 +39,7 @@ function createSnoozeOptions() {
       .filter((date) => date.date.getTime() > Date.now())
       .map((date) => ({
         id: date.id,
-        label: date.displayText,
+        label: dateOptionLabel(date.displayText, date.date),
         until: date.date,
       }));
     const seen = new Set<number>();

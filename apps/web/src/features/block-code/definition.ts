@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   defineBlock,
   type ExtractLoadType,
@@ -13,7 +14,14 @@ import { supportedExtensions } from './util/languageSupport';
 export const definition = defineBlock({
   name: 'code',
   description: 'Edit code files with syntax highlighting and formatting',
-  aliases: [{ name: 'csv', defaultFileName: 'New CSV' }],
+  aliases: [
+    {
+      name: 'csv',
+      get defaultFileName() {
+        return t('fileFallback.newCsv');
+      },
+    },
+  ],
   component: lazy(() => import('./component/Block')),
   loading: CodeSkeleton,
   async load(source, intent) {

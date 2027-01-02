@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, type ExtractLoadType, LoadErrors } from '@core/block';
 import { ENABLE_MARKDOWN_LIVE_COLLABORATION } from '@core/constant/featureFlags';
 import { lazy } from '@core/util/lazy';
@@ -11,11 +12,28 @@ import { MarkdownSkeleton } from './component/MarkdownSkeleton';
 export const definition = defineBlock({
   name: 'md',
   description: 'write markdown notes',
-  defaultFilename: 'New Document',
+  get defaultFilename() {
+    return t('fileFallback.newDocument');
+  },
   aliases: [
-    { name: 'task', defaultFileName: 'New Task' },
-    { name: 'snippet', defaultFileName: 'New Snippet' },
-    { name: 'skill', defaultFileName: 'New Skill' },
+    {
+      name: 'task',
+      get defaultFileName() {
+        return t('fileFallback.newTask');
+      },
+    },
+    {
+      name: 'snippet',
+      get defaultFileName() {
+        return t('fileFallback.newSnippet');
+      },
+    },
+    {
+      name: 'skill',
+      get defaultFileName() {
+        return t('fileFallback.newSkill');
+      },
+    },
   ],
   component: lazy(() => import('./component/Block')),
   loading: MarkdownSkeleton,

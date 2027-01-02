@@ -3125,7 +3125,9 @@ export function PptxEditor() {
   );
   const chartTab: RibbonTab = {
     id: 'chart-design',
-    label: t('deck.chartDesign'),
+    get label() {
+      return t('deck.chartDesign');
+    },
     contextual: true,
     content: () => (
       <Show
@@ -3146,13 +3148,17 @@ export function PptxEditor() {
   };
   const equationTab: RibbonTab = {
     id: 'equation',
-    label: t('deck.equation'),
+    get label() {
+      return t('deck.equation');
+    },
     contextual: true,
     content: () => <EquationTab editor={equations} readonly={readonly()} />,
   };
   const transitionsTab: RibbonTab = {
     id: 'transitions',
-    label: t('deck.transitions'),
+    get label() {
+      return t('deck.transitions');
+    },
     content: () => <TransitionsTab />,
   };
 
@@ -3169,7 +3175,7 @@ export function PptxEditor() {
       <div
         class="contents"
         classList={{
-          '[&_[role=group][aria-label=Slides]]:hidden': masterActive(),
+          '[&_[data-testid=pptx-slides-group]]:hidden': masterActive(),
         }}
       >
         {tab()}

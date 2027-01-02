@@ -32,13 +32,15 @@ export function AgendaDayHeader(props: { date: Date; end?: Date }) {
             </>
           }
         >
-          {(end) =>
-            new Intl.DateTimeFormat(formatLocale(), {
-              weekday: 'short',
-              month: 'short',
-              day: 'numeric',
-            }).formatRange(props.date, end())
-          }
+          {(end) => (
+            <>
+              {new Intl.DateTimeFormat(formatLocale(), {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric',
+              }).formatRange(props.date, end())}
+            </>
+          )}
         </Show>
       </h2>
     </Layer>

@@ -584,7 +584,7 @@ export default function GlobalShortcuts() {
     // '?' arrives as shift+/ and prints back as '?'.
     hotkey: 'shift+/',
     scopeId: 'global',
-    description: t('sharedParts.showKeyboardShortcuts'),
+    description: () => t('sharedParts.showKeyboardShortcuts'),
     keywords: ['hotkeys', 'keys', 'help', 'cheat sheet'],
     // Only the key: run from the command menu, the sheet would describe the
     // menu rather than the view it was opened from.

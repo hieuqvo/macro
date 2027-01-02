@@ -73,7 +73,11 @@ export function CrmExport(props: {
           <div class="flex max-h-[85vh] flex-col">
             <div class="px-5 pt-5 pb-4">
               <Dialog.Title class="text-base font-semibold">
-                {t('crmTransfer.export')} {props.kind}
+                {t(
+                  props.kind === 'people'
+                    ? 'crmTransfer.exportPeople'
+                    : 'crmTransfer.exportCompanies'
+                )}
               </Dialog.Title>
               <Dialog.Description class="mt-1 text-sm text-ink-muted">
                 {t('crmTransfer.exportHelp')}

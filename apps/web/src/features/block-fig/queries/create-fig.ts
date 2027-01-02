@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { cacheSessionGeneration } from '@graphql-cache/session-generation';
 /**
  * Creating a new, empty design document.
@@ -22,7 +23,7 @@ export async function createFigDocument(args: {
   source?: string;
 }): Promise<string | undefined> {
   const generation = cacheSessionGeneration.capture();
-  const title = args.title ?? 'Untitled design';
+  const title = args.title ?? t('fileFallback.untitledDesign');
   const bytes = await FigEngine.blank(title);
   const sha = await contentHash(bytes);
   const created = await storageServiceClient.createDocument({

@@ -288,7 +288,7 @@ function DaySquare(props: { day: ContributionDay | null; skeleton: boolean }) {
     return <span class="size-(--heatmap-cell) shrink-0" />;
   }
 
-  const label = actionLabel(day);
+  const label = () => actionLabel(day);
   return (
     <Show
       when={!props.skeleton}
@@ -300,12 +300,12 @@ function DaySquare(props: { day: ContributionDay | null; skeleton: boolean }) {
         as="span"
         placement="top"
         class="block size-(--heatmap-cell) shrink-0"
-        label={label}
+        label={label()}
       >
         <IntensitySwatch
           level={day.intensity}
           class="block size-full rounded-[3px]"
-          aria-label={label}
+          aria-label={label()}
           data-activity-day
         />
       </Tooltip>

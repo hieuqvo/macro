@@ -123,4 +123,6 @@ export default {
   colFirstContact: 'First contact',
   colAdded: 'Date added',
   colContactId: 'Contact ID',
+  exportPeople: 'Export people',
+  exportCompanies: 'Export companies',
 };

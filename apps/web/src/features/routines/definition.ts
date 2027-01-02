@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, type ExtractLoadType, LoadErrors } from '@core/block';
 import { lazy } from '@core/util/lazy';
 import { ok } from 'neverthrow';
@@ -7,7 +8,9 @@ export const definition = defineBlock({
   loading: RoutineDetailSkeleton,
   name: 'routine',
   description: 'view and edit a single routine',
-  defaultFilename: 'Untitled routine',
+  get defaultFilename() {
+    return t('routineProblems.untitledRoutine');
+  },
   component: lazy(async () => ({
     default: (await import('./routine-detail')).Routine,
   })),

@@ -110,12 +110,14 @@ export function Notifications() {
     }
   };
 
-  const pushLabel = isNativeMobilePlatform()
-    ? t('settingsNotifications.mobile')
-    : t('settingsNotifications.desktop');
-  const pushDescription = isNativeMobilePlatform()
-    ? t('settingsNotifications.mobileDescription')
-    : t('settingsNotifications.desktopDescription');
+  const pushLabel = () =>
+    isNativeMobilePlatform()
+      ? t('settingsNotifications.mobile')
+      : t('settingsNotifications.desktop');
+  const pushDescription = () =>
+    isNativeMobilePlatform()
+      ? t('settingsNotifications.mobileDescription')
+      : t('settingsNotifications.desktopDescription');
 
   return (
     <SettingsPage
@@ -139,7 +141,7 @@ export function Notifications() {
           <Show
             when={platformSettings.isSupported && platformSettings}
             fallback={
-              <SettingsRow label={pushLabel} description={pushDescription}>
+              <SettingsRow label={pushLabel()} description={pushDescription()}>
                 <span class="text-sm text-ink-muted">
                   {t('settingsNotifications.notSupported')}
                 </span>
@@ -147,10 +149,10 @@ export function Notifications() {
             }
           >
             {(settings) => (
-              <SettingsRow label={pushLabel} description={pushDescription}>
+              <SettingsRow label={pushLabel()} description={pushDescription()}>
                 <ToggleSwitch
                   size="md"
-                  label={pushLabel}
+                  label={pushLabel()}
                   labelClass="sr-only"
                   checked={settings().isEnabled()}
                   disabled={pushPending()}

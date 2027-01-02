@@ -42,62 +42,62 @@ export const SLIDE_LAYOUT_LABELS: Record<SlideLayout, string> = {
 
 const PADDED = 'padding: 120px 160px; display: flex; flex-direction: column';
 
-const BODIES: Record<SlideLayout, { style: string; body: string }> = {
+const bodies = (): Record<SlideLayout, { style: string; body: string }> => ({
   title: {
     style: `${PADDED}; justify-content: center; gap: 40px`,
     body: `
-  <h1>Title</h1>
-  <p>Double-click any text to edit it.</p>`,
+  <h1>${t('canvas.slideTitle')}</h1>
+  <p>${t('canvas.slideEditHint')}</p>`,
   },
   'title-content': {
     style: `${PADDED}; gap: 56px`,
     body: `
-  <h2>Heading</h2>
+  <h2>${t('canvas.slideHeading')}</h2>
   <ul style="margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 24px">
-    <li>First point</li>
-    <li>Second point</li>
-    <li>Third point</li>
+    <li>${t('canvas.slideFirstPoint')}</li>
+    <li>${t('canvas.slideSecondPoint')}</li>
+    <li>${t('canvas.slideThirdPoint')}</li>
   </ul>`,
   },
   section: {
     style: `${PADDED}; justify-content: flex-end; gap: 24px`,
     body: `
   <p style="opacity: 0.6">01</p>
-  <h1>Section</h1>`,
+  <h1>${t('canvas.slideSection')}</h1>`,
   },
   'two-columns': {
     style: `${PADDED}; gap: 64px`,
     body: `
-  <h2>Heading</h2>
+  <h2>${t('canvas.slideHeading')}</h2>
   <div style="display: flex; gap: 96px">
     <div style="flex: 1; display: flex; flex-direction: column; gap: 20px">
-      <h3>First</h3>
-      <p>What the first column says.</p>
+      <h3>${t('canvas.slideFirst')}</h3>
+      <p>${t('canvas.slideFirstText')}</p>
     </div>
     <div style="flex: 1; display: flex; flex-direction: column; gap: 20px">
-      <h3>Second</h3>
-      <p>What the second column says.</p>
+      <h3>${t('canvas.slideSecond')}</h3>
+      <p>${t('canvas.slideSecondText')}</p>
     </div>
   </div>`,
   },
   quote: {
     style: `${PADDED}; justify-content: center; gap: 48px`,
     body: `
-  <h2 style="font-weight: 500">“A line worth remembering.”</h2>
-  <p style="opacity: 0.6">Name, role</p>`,
+  <h2 style="font-weight: 500">${t('canvas.slideQuote')}</h2>
+  <p style="opacity: 0.6">${t('canvas.slideQuoteBy')}</p>`,
   },
   'big-number': {
     style: `${PADDED}; justify-content: center; gap: 24px`,
     body: `
   <h1 style="font-size: 240px; line-height: 1">42%</h1>
-  <p>What the number means.</p>`,
+  <p>${t('canvas.slideNumberText')}</p>`,
   },
   blank: { style: '', body: '' },
-};
+});
 
 /** A new slide's markup in a layout, under its own id. */
 export function slideLayoutHtml(layout: SlideLayout, id: string): string {
-  const { style, body } = BODIES[layout];
+  const { style, body } = bodies()[layout];
   const styled = style ? ` style="${style}"` : '';
   return `<section id="${id}"${styled}>${body}${body ? '\n' : ''}</section>`;
 }

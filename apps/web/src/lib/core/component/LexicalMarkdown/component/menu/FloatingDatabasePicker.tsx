@@ -45,7 +45,7 @@ import {
 } from '../../plugins/actions/database-picker';
 import {
   embedDatabase,
-  UNTITLED_DATABASE_NAME,
+  untitledDatabaseName,
 } from '../../plugins/actions/insert-database';
 import {
   $restorePendingEmbedSelection,
@@ -250,7 +250,7 @@ export function FloatingDatabasePicker(props: { canEdit?: Accessor<boolean> }) {
   const createAndEmbed = (current: Pending, typedName?: string) => {
     const lexical = editor();
     if (!lexical) return Promise.resolve();
-    const name = typedName ?? UNTITLED_DATABASE_NAME;
+    const name = typedName ?? untitledDatabaseName();
     const saving: Pending = {
       ...current,
       phase: 'saving',

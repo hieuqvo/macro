@@ -103,11 +103,13 @@ export function ShareRoutineDialog(props: {
           </div>
           <p class="text-ink-muted">
             <Show when={props.template} fallback={t('routineEditor.shareHelp')}>
-              {(template) =>
-                t('routineEditor.activePrivate', {
-                  count: template().active_count,
-                })
-              }
+              {(template) => (
+                <>
+                  {t('routineEditor.activePrivate', {
+                    count: template().active_count,
+                  })}
+                </>
+              )}
             </Show>
           </p>
         </div>

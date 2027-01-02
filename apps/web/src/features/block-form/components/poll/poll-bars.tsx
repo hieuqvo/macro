@@ -124,7 +124,8 @@ export function PollBars(props: {
                   <span class="relative flex shrink-0 items-center gap-2 text-xs text-ink-muted tabular-nums">
                     {bar().count}
                     <span class="sr-only">
-                      {bar().count === 1 ? ' vote' : ' votes'}
+                      {' '}
+                      {t('formMessages.votesWord', { count: bar().count })}
                     </span>
                     {/* w-8 (32px) is narrower than tabular "100%" (~35px),
                         and some engines break before "%". */}

@@ -368,7 +368,7 @@ export function DriveRedesignTrash() {
                       </div>
                       <div class="hidden w-24 shrink-0 text-right text-xs tabular-nums text-ink-muted sm:block">
                         <Show when={item.deletedAt}>
-                          {(date) => formatRelativeTimestamp(date())}
+                          {(date) => <>{formatRelativeTimestamp(date())}</>}
                         </Show>
                       </div>
                       <div class="flex w-40 shrink-0 items-center justify-end gap-1">

@@ -339,7 +339,9 @@ function QueuedRow(props: QueuedRowProps) {
                   when={props.item.queuedBy}
                   fallback={t('agentSessionParts.queued')}
                 >
-                  {(name) => t('agentSessionParts.queuedBy', { name: name() })}
+                  {(name) => (
+                    <>{t('agentSessionParts.queuedBy', { name: name() })}</>
+                  )}
                 </Show>
               </span>
             }

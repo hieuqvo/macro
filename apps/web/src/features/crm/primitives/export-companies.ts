@@ -96,6 +96,9 @@ export function createCrmExport(
         ? `all-${props.kind}`
         : props.currentView
             .toLowerCase()
+            .replaceAll('đ', 'd')
+            .normalize('NFD')
+            .replace(/\p{M}/gu, '')
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/^-|-$/g, '') || props.kind
     }-${new Date().toISOString().slice(0, 10)}.csv`;

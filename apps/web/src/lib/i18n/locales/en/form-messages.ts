@@ -105,4 +105,5 @@ export default {
   beforeSection:
     '{{question}} must come before the section shown depending on it.',
   shorten: 'Shorten the text to {{max}} characters or fewer.',
+  votesWord: { one: 'vote', other: 'votes' },
 };

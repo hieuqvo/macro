@@ -352,11 +352,11 @@ export function CreateChannelModal() {
                         setName(event.currentTarget.value);
                         setError(undefined);
                       }}
-                      placeholder="e.g. Feature Requests"
+                      placeholder={t('channel.nameExample')}
                       maxLength={80}
                       autocomplete="off"
                       data-1p-ignore
-                      aria-invalid={error() === 'Enter a channel name'}
+                      aria-invalid={error() === t('channel.enterName')}
                       aria-describedby="new-channel-name-description"
                     />
                     <InputGroup.Addon align="inline-end">

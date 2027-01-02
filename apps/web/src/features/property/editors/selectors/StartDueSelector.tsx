@@ -1,4 +1,5 @@
 import { formatLocale, t } from '@app/lib/i18n';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { parseTime } from '@core/util/dateSearch/parseTime';
 import {
   type DateOption,
@@ -61,7 +62,9 @@ export function StartDueSelector(props: StartDueSelectorProps) {
   const isSet = () => props.dates[props.field] != null;
   const clearAndClose: PickerAction = {
     id: 'clear',
-    label: t('taskDates.clearDate'),
+    get label() {
+      return t('taskDates.clearDate');
+    },
     icon: XIcon,
     run: () => {
       apply(clearDate(props.dates, props.field));
@@ -211,7 +214,7 @@ function DateMenu(props: {
     suggestions().map(
       (option): PickerAction => ({
         id: option.id,
-        label: option.displayText,
+        label: dateOptionLabel(option.displayText, option.date),
         detail: suggestionDetail(option.displayText, option.date),
         run: () => props.onPick(option.date, typedTime()),
       })

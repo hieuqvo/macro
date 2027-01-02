@@ -35,7 +35,11 @@ export function PrPageTopBar(
 ) {
   const name = () => props.page?.pullRequest.name ?? t('prPage.loading');
   const inlineHeader = useSplitHeaderScope();
-  const detailsTooltip = { tooltip: t('prPage.details') };
+  const detailsTooltip = {
+    get tooltip() {
+      return t('prPage.details');
+    },
+  };
   return (
     <>
       <SidePanel.HeaderActions>

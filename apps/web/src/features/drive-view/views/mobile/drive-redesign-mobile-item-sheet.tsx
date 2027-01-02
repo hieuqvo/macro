@@ -210,7 +210,9 @@ export function DriveRedesignMobileItemSheet(props: {
                       <div class="truncate text-xs text-ink-muted">
                         {driveKindLabel(kind())} · {parentFolderName()}
                         <Show when={updatedAt()}>
-                          {(date) => ` · ${formatRelativeTimestamp(date())}`}
+                          {(date) => (
+                            <>{` · ${formatRelativeTimestamp(date())}`}</>
+                          )}
                         </Show>
                       </div>
                     </div>

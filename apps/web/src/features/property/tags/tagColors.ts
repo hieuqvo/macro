@@ -4,7 +4,8 @@ export const TAG_COLORS = COLOR_PALETTE.map(({ color }) => color);
 
 export const DEFAULT_TAG_COLOR: string = COLOR_PALETTE[11].color;
 
-export const TAG_COLOR_OPTIONS = COLOR_PALETTE.map(({ color, name }) => ({
+export const TAG_COLOR_OPTIONS = COLOR_PALETTE.map(({ key, color, name }) => ({
+  key,
   color,
   name,
 }));

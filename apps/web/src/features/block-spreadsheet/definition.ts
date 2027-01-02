@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, type ExtractLoadType, LoadErrors } from '@core/block';
 import { lazy } from '@core/util/lazy';
 import { catchToResult, type ResultError } from '@core/util/result';
@@ -39,7 +40,9 @@ function mapOfficeOpenFailure(errors: readonly ResultError<string>[]) {
 export const definition = defineBlock({
   name: 'spreadsheet',
   description: 'Calculate, organize, and collaborate in a spreadsheet',
-  defaultFilename: 'New Spreadsheet',
+  get defaultFilename() {
+    return t('sheet.newSpreadsheet');
+  },
   accepted: {
     spreadsheet: 'application/x-macro-spreadsheet',
     xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

@@ -78,7 +78,7 @@ export const blockNameToFileExtensionSet: Record<
 // @ts-ignore This type is built below
 const blockNameToMimeTypeSet: Record<BlockName, Set<MimeType>> = {};
 const blockNameToDefaultFilename: Partial<
-  Record<BlockName | BlockAlias, string>
+  Record<BlockName | BlockAlias, () => string | undefined>
 > = {};
 
 for (const [name, block] of Object.entries(blocks)) {
@@ -93,7 +93,7 @@ for (const [name, block] of Object.entries(blocks)) {
     for (const alias of block.aliases) {
       aliasToBlockName_[alias.name] = name as BlockName;
       if (alias.defaultFileName) {
-        blockNameToDefaultFilename[alias.name] = alias.defaultFileName;
+        blockNameToDefaultFilename[alias.name] = () => alias.defaultFileName;
       }
     }
   } else {
@@ -111,7 +111,7 @@ for (const [name, block] of Object.entries(blocks)) {
     blockAcceptedFileExtensionToMimeType[fileExtension] ??= mimeType;
   }
   if (block.defaultFilename) {
-    blockNameToDefaultFilename[name as BlockName] = block.defaultFilename;
+    blockNameToDefaultFilename[name as BlockName] = () => block.defaultFilename;
   }
 }
 
@@ -232,7 +232,7 @@ export function blockNameToDefaultFile(block?: BlockName | string | null) {
   if (!block) return DefaultFilename;
   if (block in blockNameToDefaultFilename) {
     return (
-      blockNameToDefaultFilename[block as BlockName | BlockAlias] ||
+      blockNameToDefaultFilename[block as BlockName | BlockAlias]?.() ||
       DefaultFilename
     );
   }

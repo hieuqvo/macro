@@ -302,7 +302,7 @@ function StateLine(props: SuggestionRowProps) {
               when={routineWhen(suggestion())}
               fallback={t('suggestions.routineAdded')}
             >
-              {(when) => t('suggestions.routineRuns', { when: when() })}
+              {(when) => <>{t('suggestions.routineRuns', { when: when() })}</>}
             </Show>
           </span>
         </RowLine>
