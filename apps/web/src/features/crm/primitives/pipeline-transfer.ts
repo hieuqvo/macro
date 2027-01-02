@@ -44,6 +44,9 @@ function pipelineCsvFilename(name: string, now: Date) {
   const slug =
     name
       .toLowerCase()
+      .replaceAll('đ', 'd')
+      .normalize('NFD')
+      .replace(/\p{M}/gu, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'pipeline';
   return `macro-${slug}-${now.toISOString().slice(0, 10)}.csv`;

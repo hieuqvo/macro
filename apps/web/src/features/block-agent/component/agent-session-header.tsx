@@ -156,7 +156,9 @@ export function useAgentSessionHeader(props: {
       condition: () => Boolean(props.session()?.external?.url),
     },
     share: {
-      label: t('agentSession.share'),
+      get label() {
+        return t('agentSession.share');
+      },
       icon: ShareIcon,
       action: openShare,
       condition: () => Boolean(entity()),

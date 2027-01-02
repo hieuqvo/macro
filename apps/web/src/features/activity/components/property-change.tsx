@@ -2,6 +2,7 @@ import { t } from '@app/lib/i18n';
 import { PropertyValueIcon } from '@property/component/propertyValue/PropertyValueIcon';
 import { TagDot } from '@property/tags/TagDot';
 import type { PropertyDefinitionDomain } from '@property/types';
+import { propertyDisplayName } from '@property/utils/system-labels';
 import { cn, Tooltip } from '@ui';
 import { For, Show } from 'solid-js';
 import type { ActivityAction } from '../core/event';
@@ -10,6 +11,9 @@ import {
   type SelectOptionEntry,
   selectOptionEntries,
 } from '../queries/property-value';
+
+const nameOf = (definition: PropertyDefinitionDomain | undefined) =>
+  definition && propertyDisplayName(definition);
 
 export type PropertyChangedAction = Extract<
   ActivityAction,
@@ -109,7 +113,7 @@ export function PropertyChangeText(props: {
             : t('activityFeed.changed')}
       </span>
       <Show
-        when={definition()?.displayName}
+        when={nameOf(definition())}
         fallback={
           <span
             class="shrink-0 truncate font-medium text-ink"

@@ -62,11 +62,13 @@ export function ConnectedCalendars(props: {
               when={accountNeedingPermission()}
               fallback={t('calendar.calendarAccountsDescription')}
             >
-              {(account) =>
-                t('calendar.calendarAccountsGrantAccess', {
-                  email: account().email,
-                })
-              }
+              {(account) => (
+                <>
+                  {t('calendar.calendarAccountsGrantAccess', {
+                    email: account().email,
+                  })}
+                </>
+              )}
             </Show>
           }
         >

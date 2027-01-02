@@ -2,6 +2,7 @@ import { formatLocale, t } from '@app/lib/i18n';
 import { DatePickerUI } from '@core/component/DatePicker/DatePickerUI';
 import { isModality } from '@core/mobile/inputModality';
 import { WEEKDAY_OPTIONS } from '@core/util/cron';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { parseTime } from '@core/util/dateSearch/parseTime';
 import { useDateSearch } from '@core/util/dateSearch/useDateSearch';
 import CalendarIcon from '@icon/system/regular/calendar-blank.svg';
@@ -150,7 +151,7 @@ function RunOnceSettings(props: {
                   props.onChange({ onceAt: option.date.toISOString() })
                 }
               >
-                <span>{option.displayText}</span>
+                <span>{dateOptionLabel(option.displayText, option.date)}</span>
                 <span class="text-xs text-ink-muted">
                   {shortDateTime(option.date)}
                 </span>

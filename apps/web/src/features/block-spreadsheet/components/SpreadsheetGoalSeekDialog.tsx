@@ -102,20 +102,22 @@ export function SpreadsheetGoalSeekDialog(props: {
         <p role="status" class="min-h-10 py-3 text-xs text-ink-muted">
           <Show when={props.seeking}>{t('sheet.seekingSolution')}</Show>
           <Show when={props.solution} keyed>
-            {(found) =>
-              found.status === 'found'
-                ? t('sheet.goalFound', {
-                    change: found.changeAddress,
-                    value: formatGoalNumber(found.value),
-                    set: found.setAddress,
-                    result: formatGoalNumber(found.result),
-                  })
-                : t('sheet.goalNotFound', {
-                    result: formatGoalNumber(found.result),
-                    change: found.changeAddress,
-                    value: formatGoalNumber(found.value),
-                  })
-            }
+            {(found) => (
+              <>
+                {found.status === 'found'
+                  ? t('sheet.goalFound', {
+                      change: found.changeAddress,
+                      value: formatGoalNumber(found.value),
+                      set: found.setAddress,
+                      result: formatGoalNumber(found.result),
+                    })
+                  : t('sheet.goalNotFound', {
+                      result: formatGoalNumber(found.result),
+                      change: found.changeAddress,
+                      value: formatGoalNumber(found.value),
+                    })}
+              </>
+            )}
           </Show>
           <Show when={props.message}>
             {props.seeking || props.solution

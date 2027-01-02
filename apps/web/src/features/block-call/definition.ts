@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   defineBlock,
   type ExtractLoadType,
@@ -16,7 +17,9 @@ export const definition = defineBlock({
   loading: CallDetailBlockSkeleton,
   name: 'call',
   description: '',
-  defaultFilename: 'Call',
+  get defaultFilename() {
+    return t('fileFallback.call');
+  },
   component: lazy(async () => ({
     default: (await import('./component/CallBlockAdapter')).CallBlockAdapter,
   })),

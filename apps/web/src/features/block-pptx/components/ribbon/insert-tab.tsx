@@ -94,7 +94,11 @@ export function InsertTab(props: {
   let audioInput!: HTMLInputElement;
   return (
     <>
-      <RibbonGroup label={t('deck.slides')} icon={<Plus />}>
+      <RibbonGroup
+        label={t('deck.slides')}
+        icon={<Plus />}
+        testId="pptx-slides-group"
+      >
         <RibbonSplitButton
           label={t('deck.newSlide')}
           icon={<Plus />}

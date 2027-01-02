@@ -1,6 +1,7 @@
 import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import XIcon from '@icon/system/regular/x.svg';
+import { propertyDisplayName } from '@property/utils/system-labels';
 import { Button, Checkbox, Hotkey, Input } from '@ui';
 import {
   type ComponentProps,
@@ -124,7 +125,7 @@ function TextValueEditor() {
         }}
         type="text"
         inputMode={isNumber ? 'decimal' : 'text'}
-        label={property.displayName}
+        label={propertyDisplayName(property)}
         placeholder={
           isNumber
             ? t('propertyPopover.numberPlaceholder')
@@ -219,7 +220,7 @@ function LinkValueEditor() {
           input = element;
         }}
         type="url"
-        label={property().displayName}
+        label={propertyDisplayName(property())}
         placeholder={t('propertyPopover.linkPlaceholder')}
         value={text()}
         error={error()}
@@ -325,7 +326,9 @@ function BooleanValueEditor() {
         onClick={() => closeAndSave({ valueType: 'BOOLEAN', value: !checked })}
       >
         <Checkbox checked={checked} tabIndex={-1} aria-hidden="true" />
-        <span class="min-w-0 flex-1 truncate">{property.displayName}</span>
+        <span class="min-w-0 flex-1 truncate">
+          {propertyDisplayName(property)}
+        </span>
       </button>
     </EditorPopover>
   );

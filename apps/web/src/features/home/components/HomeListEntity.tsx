@@ -125,12 +125,14 @@ export function HomeListEntity(props: HomeListEntityProps) {
                   }
                 >
                   <Match when={teamJoin()}>
-                    {(join) =>
-                      t('notificationsInbox.memberJoinedTeam', {
-                        member: joinedMemberName(join(), getShownEmailFor),
-                        team: join().teamName,
-                      })
-                    }
+                    {(join) => (
+                      <>
+                        {t('notificationsInbox.memberJoinedTeam', {
+                          member: joinedMemberName(join(), getShownEmailFor),
+                          team: join().teamName,
+                        })}
+                      </>
+                    )}
                   </Match>
                   <Match when={threadEntity()}>
                     {(thread) => (

@@ -286,14 +286,18 @@ export function UsageSettingsView(props: { context: UsageContext }) {
                             when={summary().purchaseLimit}
                             fallback={t('usage.sharedBalance')}
                           >
-                            {(limit) =>
-                              t('usage.sharedBalanceLimit', {
-                                remaining: formatCreditBalance(
-                                  limit().remainingCents
-                                ),
-                                limit: formatCreditBalance(limit().limitCents),
-                              })
-                            }
+                            {(limit) => (
+                              <>
+                                {t('usage.sharedBalanceLimit', {
+                                  remaining: formatCreditBalance(
+                                    limit().remainingCents
+                                  ),
+                                  limit: formatCreditBalance(
+                                    limit().limitCents
+                                  ),
+                                })}
+                              </>
+                            )}
                           </Show>
                         }
                       >

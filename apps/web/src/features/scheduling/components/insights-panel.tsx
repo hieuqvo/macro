@@ -1,5 +1,5 @@
 import { ListHeader } from '@app/components/view-shell/ListHeader';
-import { t } from '@app/lib/i18n';
+import { formatLocale, t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import DownloadIcon from '@icon/system/regular/download-simple.svg';
 import InfoIcon from '@icon/system/regular/info.svg';
@@ -76,7 +76,7 @@ const SERIES: { key: InsightMetric; label: string; color: string }[] = [
 ];
 
 function formatDate(date: string, long = false): string {
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(formatLocale(), {
     timeZone: 'UTC',
     month: 'short',
     day: 'numeric',
@@ -135,8 +135,10 @@ function Metric(props: {
       </div>
       <p class="text-2xl font-medium tracking-tight tabular-nums">
         {Number.isInteger(props.value)
-          ? props.value.toLocaleString()
-          : props.value.toLocaleString(undefined, { maximumFractionDigits: 1 })}
+          ? props.value.toLocaleString(formatLocale())
+          : props.value.toLocaleString(formatLocale(), {
+              maximumFractionDigits: 1,
+            })}
         <Show when={props.unit}>
           <span class="ml-1 text-base font-normal text-ink-muted">
             {props.unit}
@@ -639,14 +641,14 @@ export function InsightsPanel(props: {
                     definition={t('bookingsList.hoursHelp')}
                     value={current().meetingMinutes / 60}
                     previous={previous().meetingMinutes / 60}
-                    unit="hrs"
+                    unit={t('bookingsList.hoursUnit')}
                   />
                   <Metric
                     label={t('bookingsList.averageDuration')}
                     definition={t('bookingsList.averageHelp')}
                     value={current().averageMinutes}
                     previous={previous().averageMinutes}
-                    unit="min"
+                    unit={t('bookingsList.minutesUnit')}
                   />
                   <Metric
                     label={t('bookingsList.noShowHost')}

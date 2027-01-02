@@ -2,6 +2,7 @@ import { t } from '@app/lib/i18n';
 import { beginInteraction } from '@app/observability/flow';
 import { useUserId } from '@core/context/user';
 import PlusIcon from '@icon/system/regular/plus.svg';
+import { propertyDisplayName } from '@property/utils/system-labels';
 import { cn, Dropdown, Hotkey, Input } from '@ui';
 import {
   createMemo,
@@ -221,8 +222,10 @@ function ChooseStep(props: {
   const name = () => props.query.trim();
   const exactMatch = () => {
     const typed = name().toLowerCase();
-    return allProperties().some((property) =>
-      propertyNameMatches(property.id, property.displayName, typed)
+    return allProperties().some(
+      (property) =>
+        propertyNameMatches(property.id, property.displayName, typed) ||
+        propertyDisplayName(property).toLowerCase() === typed
     );
   };
   const rows = createMemo<Row[]>(() => {
@@ -330,7 +333,7 @@ function ChooseStep(props: {
               >
                 <PropertyDataTypeIcon property={row.property} class="size-4" />
                 <span class="min-w-0 flex-1 truncate">
-                  {row.property.displayName}
+                  {propertyDisplayName(row.property)}
                 </span>
                 <span class="shrink-0 text-xs text-ink-extra-muted">
                   {propertyTypeLabel(row.property)}

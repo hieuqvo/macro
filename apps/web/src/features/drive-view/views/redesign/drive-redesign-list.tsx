@@ -555,7 +555,9 @@ function DriveListRowItem(props: {
 
         {/* Modified timestamp */}
         <div class="hidden w-24 shrink-0 text-right text-xs tabular-nums text-ink-muted @min-[520px]/drive-list:block">
-          <Show when={ts()}>{(date) => formatRelativeTimestamp(date())}</Show>
+          <Show when={ts()}>
+            {(date) => <>{formatRelativeTimestamp(date())}</>}
+          </Show>
         </div>
 
         {/* Hover quick actions */}

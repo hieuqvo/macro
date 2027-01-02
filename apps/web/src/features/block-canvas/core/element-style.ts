@@ -166,9 +166,24 @@ export const FONT_WEIGHTS = [
 
 /** The text styles a text element can take, by the tag that gives it. */
 export const TEXT_STYLES = [
-  { value: 'h1', label: 'Heading 1' },
-  { value: 'h2', label: 'Heading 2' },
-  { value: 'h3', label: 'Heading 3' },
+  {
+    value: 'h1',
+    get label() {
+      return t('mdDoc.heading1');
+    },
+  },
+  {
+    value: 'h2',
+    get label() {
+      return t('mdDoc.heading2');
+    },
+  },
+  {
+    value: 'h3',
+    get label() {
+      return t('mdDoc.heading3');
+    },
+  },
   {
     value: 'p',
     get label() {

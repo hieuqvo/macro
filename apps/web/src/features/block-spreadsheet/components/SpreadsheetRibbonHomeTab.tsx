@@ -222,29 +222,46 @@ function ToggleButton(props: {
 
 function BorderMenu(props: SpreadsheetToolbarProps) {
   const choices: Array<{ label: string; run: () => void }> = [
-    { label: t('sheet.allBorders'), run: () => props.onCommand('border-all') },
     {
-      label: t('sheet.outerBorders'),
+      get label() {
+        return t('sheet.allBorders');
+      },
+      run: () => props.onCommand('border-all'),
+    },
+    {
+      get label() {
+        return t('sheet.outerBorders');
+      },
       run: () => props.onCommand('border-outer'),
     },
     {
-      label: t('sheet.bottomBorder'),
+      get label() {
+        return t('sheet.bottomBorder');
+      },
       run: () => props.onStyle({ borderBottom: true }),
     },
     {
-      label: t('sheet.topBorder'),
+      get label() {
+        return t('sheet.topBorder');
+      },
       run: () => props.onStyle({ borderTop: true }),
     },
     {
-      label: t('sheet.leftBorder'),
+      get label() {
+        return t('sheet.leftBorder');
+      },
       run: () => props.onStyle({ borderLeft: true }),
     },
     {
-      label: t('sheet.rightBorder'),
+      get label() {
+        return t('sheet.rightBorder');
+      },
       run: () => props.onStyle({ borderRight: true }),
     },
     {
-      label: t('sheet.clearBorders'),
+      get label() {
+        return t('sheet.clearBorders');
+      },
       run: () => props.onCommand('border-none'),
     },
   ];

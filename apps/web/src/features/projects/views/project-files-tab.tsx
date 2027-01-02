@@ -770,9 +770,9 @@ export function ProjectFilesTab(props: {
                                     </span>
                                     <span class="hidden w-24 shrink-0 text-right text-xs tabular-nums text-ink-muted md:block">
                                       <Show when={entity.updatedAt}>
-                                        {(date) =>
-                                          formatRelativeTimestamp(date())
-                                        }
+                                        {(date) => (
+                                          <>{formatRelativeTimestamp(date())}</>
+                                        )}
                                       </Show>
                                     </span>
                                     <div

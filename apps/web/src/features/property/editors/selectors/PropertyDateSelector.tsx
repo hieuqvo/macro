@@ -1,6 +1,7 @@
 import { DateSelector } from '@app/components/date-selector/date-selector';
 import { t } from '@app/lib/i18n';
 import { DatePickerUI } from '@core/component/DatePicker/DatePickerUI';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { useDateSearch } from '@core/util/dateSearch/useDateSearch';
 import SearchIcon from '@icon/system/regular/magnifying-glass.svg';
 import type { DateProperty } from '@property/types';
@@ -31,7 +32,7 @@ export const PropertyDateSelector = (props: DateSelectorProps) => {
   const options = createMemo(() =>
     dates().map((option) => ({
       value: option.date,
-      displayText: option.displayText,
+      displayText: dateOptionLabel(option.displayText, option.date),
       secondaryText: option.secondaryText,
     }))
   );

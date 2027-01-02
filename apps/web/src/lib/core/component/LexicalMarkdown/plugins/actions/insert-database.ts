@@ -34,7 +34,7 @@ import {
 import type { ActionContext } from './types';
 
 /** The name a database gets when nobody named it. */
-export const UNTITLED_DATABASE_NAME = 'Untitled database';
+export const untitledDatabaseName = () => t('fileFallback.untitledDatabase');
 
 /** Whether both ends of `selection` still point inside attached nodes. */
 function $isSelectionAttached(selection: RangeSelection) {
@@ -173,7 +173,7 @@ export async function insertNewDatabase(
   let mentionUuid: string | undefined;
   let inserted = false;
   try {
-    const name = UNTITLED_DATABASE_NAME;
+    const name = untitledDatabaseName();
     const created = await createDatabase({ name, source: 'slash-menu' });
     if (created.isErr()) {
       toast.failure(t('markdownEditor.databasePickerCreateFailed'));

@@ -26,9 +26,24 @@ export function EmailDraft(props: {
   const a = props.actions;
   const [showCopies, setShowCopies] = createSignal(false);
   const recipientFields = [
-    { key: 'recipients', label: t('universalInput.to') },
-    { key: 'cc', label: t('universalInput.cc') },
-    { key: 'bcc', label: t('universalInput.bcc') },
+    {
+      key: 'recipients',
+      get label() {
+        return t('universalInput.to');
+      },
+    },
+    {
+      key: 'cc',
+      get label() {
+        return t('universalInput.cc');
+      },
+    },
+    {
+      key: 'bcc',
+      get label() {
+        return t('universalInput.bcc');
+      },
+    },
   ] as const;
   type RecipientKey = (typeof recipientFields)[number]['key'];
   const inputs: Partial<Record<RecipientKey, HTMLInputElement>> = {};

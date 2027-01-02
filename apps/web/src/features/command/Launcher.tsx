@@ -411,7 +411,7 @@ export function runCreateAction(
         loading: true,
         createFn: async () => {
           const result = await createCanvasFile({
-            title: 'New Canvas',
+            title: t('fileFallback.newCanvas'),
             projectId: options.projectId,
             source,
           });
@@ -515,7 +515,7 @@ export function runCreateAction(
         loading: true,
         createFn: async () => {
           const created = await createDatabase({
-            name: 'Untitled database',
+            name: t('fileFallback.untitledDatabase'),
             source,
           });
           if (created.isErr()) {
@@ -534,7 +534,7 @@ export function runCreateAction(
         loading: true,
         createFn: async () => {
           const created = await createForm(
-            { name: 'Untitled form', source: { kind: 'new' } },
+            { name: t('fileFallback.untitledForm'), source: { kind: 'new' } },
             source
           );
           if (created.isErr()) {

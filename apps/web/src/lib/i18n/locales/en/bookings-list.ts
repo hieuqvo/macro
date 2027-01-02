@@ -211,4 +211,7 @@ export default {
   ownersOnly: 'Only team owners and admins can edit {{name}} scheduling.',
   maxRange: 'Choose a date range of up to 366 days.',
   newComparison: 'New',
+  hoursUnit: 'hrs',
+  minutesUnit: 'min',
+  bookingCount: { one: '{{count}} booking', other: '{{count}} bookings' },
 };

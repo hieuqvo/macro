@@ -30,9 +30,11 @@ export function CurrentPlanCard(props: {
                 </Skeleton.Root>
               }
             >
-              {(tier) =>
-                t('billing.planNamed', { plan: PLAN_BY_TIER[tier()].name })
-              }
+              {(tier) => (
+                <>
+                  {t('billing.planNamed', { plan: PLAN_BY_TIER[tier()].name })}
+                </>
+              )}
             </Show>
           }
           description={t('billing.seeDetails')}

@@ -89,7 +89,7 @@ export function WorkspaceIntro(props: {
       >
         <Switch fallback={t('signup.createWorkspace')}>
           <Match when={teamName(props.welcome)}>
-            {(name) => t('signup.welcomeToTeam', { name: name() })}
+            {(name) => <>{t('signup.welcomeToTeam', { name: name() })}</>}
           </Match>
           <Match when={props.welcome?.t === 'unknown'}>
             {t('signup.welcome')}

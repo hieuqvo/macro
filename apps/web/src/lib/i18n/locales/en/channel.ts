@@ -267,4 +267,5 @@ export default {
   callTab: 'Call',
   downloadImage: 'Download image',
   deleteImage: 'Delete image',
+  nameExample: 'e.g. Feature Requests',
 };

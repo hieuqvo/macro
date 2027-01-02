@@ -20,8 +20,8 @@ export function NativeAppUpdateRequiredDialog(props: {
     setLinkFailed(!(await openNativeUpdateLink(platform)));
     setOpening(false);
   }
-  const title = t('sharedParts.updateMacroAppRequired');
-  const description = t('sharedParts.thereNewVersionMacroApp');
+  const title = () => t('sharedParts.updateMacroAppRequired');
+  const description = () => t('sharedParts.thereNewVersionMacroApp');
 
   return (
     <Dialog
@@ -36,10 +36,10 @@ export function NativeAppUpdateRequiredDialog(props: {
         <div class="flex flex-col gap-4 px-4 py-5">
           <div class="flex flex-col gap-2">
             <Dialog.Title class="text-lg font-semibold text-ink">
-              {title}
+              {title()}
             </Dialog.Title>
             <Dialog.Description class="text-sm leading-5 text-ink-extra-muted">
-              {props.description ?? description}
+              {props.description ?? description()}
             </Dialog.Description>
           </div>
           <p class="text-sm text-ink-extra-muted">

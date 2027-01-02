@@ -161,7 +161,7 @@ function Root(
       hotkey: ']',
       scopeId: splitPanel.splitHotkeyScope,
       hotkeyToken: TOKENS.block.toggleSidePanel,
-      description: t('sharedParts.toggleSidePanel'),
+      description: () => t('sharedParts.toggleSidePanel'),
       keyDownHandler: () => {
         if (!hasSections()) return false;
         toggle();

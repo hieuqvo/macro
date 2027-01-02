@@ -3,6 +3,7 @@ import { toast } from '@core/component/Toast/Toast';
 import { registerHotkey, useHotkeyDOMScope } from '@core/hotkey/hotkeys';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { createControlledOpenSignal } from '@core/util/createControlledOpenSignal';
+import { dateOptionLabel } from '@core/util/dateSearch/date-option-label';
 import { useDateSearch } from '@core/util/dateSearch/useDateSearch';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { fuzzyFilter } from '@core/util/fuzzy';
@@ -38,6 +39,7 @@ import {
   toPropertyApiValue,
   toPropertyDefinitionDomain,
 } from '@property/utils';
+import { systemOptionLabel } from '@property/utils/system-labels';
 import { fetchPropertyDefinitionWithOptions } from '@queries/properties/definitions';
 import {
   useBulkUpdateEntityPropertyOptionsMutation,
@@ -1792,7 +1794,10 @@ function SelectPropertyEditor(props: {
     const options = props.property?.options || [];
     const search = props.searchValue().trim();
     if (!search) return options;
-    return fuzzyFilter(search, options, (opt) => String(opt.value.value));
+    return fuzzyFilter(search, options, (opt) => {
+      const name = String(opt.value.value);
+      return systemOptionLabel(opt.id, name) ?? name;
+    });
   });
 
   const orderedOptions = createMemo(() => {
@@ -2002,7 +2007,10 @@ function SelectPropertyEditor(props: {
                   </Show>
                   <div class="flex-1 text-left">
                     <p class="text-sm font-medium">
-                      {String(option().value.value)}
+                      {systemOptionLabel(
+                        option().id,
+                        String(option().value.value)
+                      ) ?? String(option().value.value)}
                     </p>
                   </div>
                   <Show when={shouldShowHotkeys() && index() < 9}>
@@ -2103,7 +2111,9 @@ function DatePropertyEditor(props: {
         {(option) => (
           <>
             <div class="flex-1 text-left">
-              <p class="text-sm font-medium">{option.displayText}</p>
+              <p class="text-sm font-medium">
+                {dateOptionLabel(option.displayText, option.date)}
+              </p>
             </div>
             <span class="text-xs text-ink-muted">{option.secondaryText}</span>
           </>
