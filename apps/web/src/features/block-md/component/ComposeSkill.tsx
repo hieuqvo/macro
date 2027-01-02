@@ -349,8 +349,8 @@ export function ComposeSkill(props: ComposeSkillProps) {
     props.onClose?.();
   };
 
+  createEffect(() => splitPanel.handle.setDisplayName(t('mdDoc.newSkill')));
   onMount(() => {
-    splitPanel.handle.setDisplayName(t('mdDoc.newSkill'));
     const container = containerRef();
     if (container) {
       attachHotkeys(container);

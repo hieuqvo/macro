@@ -256,4 +256,5 @@ export default {
   optionCellsCleared: 'Cells using “{{name}}” will be cleared.',
   rowDoesNotMatch: '“<name></name>” doesn’t match your filters.',
   rowDeleted: '“<name></name>” will be deleted.',
+  firstTable: 'Table 1',
 };

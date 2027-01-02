@@ -53,7 +53,9 @@ function rowKey(row: FeedRow): string {
   }
 }
 
-function sameRail(previous: FeedRow, next: FeedRow): boolean {
+function sameContent(previous: FeedRow, next: FeedRow): boolean {
+  if (previous.kind === 'day' && next.kind === 'day')
+    return previous.label === next.label;
   if (previous.kind !== 'entry' || next.kind !== 'entry') return true;
   return (
     previous.rail.above === next.rail.above &&
@@ -68,14 +70,15 @@ function sameRail(previous: FeedRow, next: FeedRow): boolean {
  * matching id is a matching row; a run is keyed by its first and last event,
  * so a run that grows with the next page reads as a new row. The last entry
  * of a day gains a rail below when the next page adds to that day, so a
- * changed rail also reads as a new row.
+ * changed rail also reads as a new row, as does a day whose label changed with
+ * the interface language.
  */
 export function reuseRows(previous: FeedRow[], next: FeedRow[]): FeedRow[] {
   if (previous.length === 0) return next;
   const byKey = new Map(previous.map((row) => [rowKey(row), row]));
   return next.map((row) => {
     const reused = byKey.get(rowKey(row));
-    return reused && sameRail(reused, row) ? reused : row;
+    return reused && sameContent(reused, row) ? reused : row;
   });
 }
 

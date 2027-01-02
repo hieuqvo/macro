@@ -252,7 +252,12 @@ export function layerMenu(f: SelectionFacts): MenuEntry[] {
       shortcut: '⌘R',
       disabled: !f.structural,
     },
-    { action: 'delete', label: 'Delete', shortcut: '⌫', disabled: !move },
+    {
+      action: 'delete',
+      label: t('design.deleteLabel'),
+      shortcut: '⌫',
+      disabled: !move,
+    },
   ]);
 }
 

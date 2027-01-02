@@ -486,8 +486,8 @@ function EmailViewRoot() {
   const focusSearchResults = () =>
     focusEmailSearchResults(panel, listElement());
 
+  createEffect(() => panel.handle.setDisplayName(t('nav.email')));
   onMount(() => {
-    panel.handle.setDisplayName(t('nav.email'));
     panel.handle.updateMeta?.({ splitPanelLayout: 'composable' });
   });
 

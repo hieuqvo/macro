@@ -41,7 +41,6 @@ import {
   type JSX,
   Match,
   on,
-  onMount,
   Show,
   Suspense,
   Switch,
@@ -274,7 +273,7 @@ function AgentsWorkspace(props: AgentsViewProps) {
       knownKindForBot(botId, rosterSource.roster())
     );
 
-  onMount(() => panel.handle.setDisplayName(t('agentsView.agents')));
+  createEffect(() => panel.handle.setDisplayName(t('agentsView.agents')));
 
   let composerFocus: (() => void) | undefined;
   const showComposer = () => {

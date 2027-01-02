@@ -121,4 +121,5 @@ export default {
   guestAuthor: '{{name}} (Guest)',
   documentation: 'Documentation',
   continueInSplit: 'Continue editing in split',
+  toastRegion: 'Notifications ({hotkey})',
 };

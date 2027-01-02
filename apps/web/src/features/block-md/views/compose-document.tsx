@@ -12,7 +12,7 @@ import { InlineTagsPill } from '@property/tags';
 import type { PropertyApiValues } from '@property/types';
 import { useUpsertToHistoryMutation } from '@queries/history/history';
 import { Button, EntityComposer, Skeleton } from '@ui';
-import { createSignal, onMount, Show, Suspense } from 'solid-js';
+import { createEffect, createSignal, onMount, Show, Suspense } from 'solid-js';
 import { DocumentFields } from '../../document-composer/components/document-fields';
 import { createDocumentEditor } from '../../document-composer/primitives/create-document-editor';
 import type { ComposeTaskSuccess } from '../../task-composer/core/types';
@@ -128,8 +128,8 @@ export function ComposeDocument(props: ComposeDocumentProps) {
     });
   let titleRoot: HTMLDivElement | undefined;
 
+  createEffect(() => panel.handle.setDisplayName(t('mdDoc.newDocument')));
   onMount(() => {
-    panel.handle.setDisplayName(t('mdDoc.newDocument'));
     const root = container();
     if (root) attachHotkeys(root);
   });

@@ -14,33 +14,35 @@ export interface PaletteAction {
 }
 
 /** The actions menu itself is not one of its entries. */
-const ALL: PaletteAction[] = SHORTCUT_GROUPS.flatMap((g) =>
-  g.items.flatMap((item) =>
-    item.id && item.id !== 'open-actions'
-      ? [
-          {
-            id: item.id,
-            label: item.action,
-            group: g.title,
-            keys: item.keys,
-            otherKeys: item.otherKeys,
-          },
-        ]
-      : []
-  )
-);
+const allActions = (): PaletteAction[] =>
+  SHORTCUT_GROUPS.flatMap((g) =>
+    g.items.flatMap((item) =>
+      item.id && item.id !== 'open-actions'
+        ? [
+            {
+              id: item.id,
+              label: item.action,
+              group: g.title,
+              keys: item.keys,
+              otherKeys: item.otherKeys,
+            },
+          ]
+        : []
+    )
+  );
 
 /**
  * The entries matching `query`: every word starts a word of the name or
  * the group. Names starting with the query come first.
  */
 export function paletteActions(query: string): PaletteAction[] {
+  const all = allActions();
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return ALL;
-  const matches = ALL.filter((a) => {
+  if (words.length === 0) return all;
+  const matches = all.filter((a) => {
     const haystack = `${a.label} ${a.group}`
       .toLowerCase()
-      .split(/[^a-z0-9%]+/)
+      .split(/[^\p{L}\p{M}\p{N}%]+/u)
       .filter(Boolean);
     return words.every((w) => haystack.some((h) => h.startsWith(w)));
   });

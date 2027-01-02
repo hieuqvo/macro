@@ -245,7 +245,12 @@ export function AgentComposerAddMenu(props: {
                   ? t('agentSession.connections')
                   : selected.title}
               </Dialog.Title>
-              <Dialog.CloseButton as={Button} variant="ghost" size="sm">
+              <Dialog.CloseButton
+                as={Button}
+                variant="ghost"
+                size="sm"
+                aria-label={t('agentSession.done')}
+              >
                 {t('agentSession.done')}
               </Dialog.CloseButton>
             </div>

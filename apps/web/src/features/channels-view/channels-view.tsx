@@ -330,8 +330,10 @@ function ChannelsViewRoot(props: {
   // The DM lists leave agent teammates' DMs to the Macro mates section.
   const listedInChat = useListedInChat();
   const listSources = chatListSources(sources, listedInChat);
+  createEffect(() =>
+    panel.handle.setDisplayName(t('channelSections.channels'))
+  );
   onMount(() => {
-    panel.handle.setDisplayName(t('channelSections.channels'));
     panel.handle.updateMeta?.({ splitPanelLayout: 'composable' });
   });
 

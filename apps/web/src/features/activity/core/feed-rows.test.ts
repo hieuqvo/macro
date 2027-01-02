@@ -92,6 +92,17 @@ describe('flattenFeed', () => {
 });
 
 describe('reuseRows', () => {
+  it('replaces a day row whose label changed', () => {
+    const day = (label: string) => ({
+      kind: 'day' as const,
+      key: 'today',
+      label,
+    });
+    expect(reuseRows([day('Today')], [day('Hôm nay')])).toEqual([
+      day('Hôm nay'),
+    ]);
+  });
+
   it('keeps previous row objects for matching keys and adds the rest', () => {
     const previous = flattenFeed(
       [{ key: 'today', label: 'Today', entries: [created] }],

@@ -1,5 +1,6 @@
 /** Database schemas and the typed ops that change them and their rows; row reads run in `@queries/database-sql`. */
 import { analytics } from '@app/lib/analytics';
+import { interfaceLanguage, t } from '@app/lib/i18n';
 import type { DatabaseOp } from '@core/database-sql/generated/types';
 import { traceDatabaseOps } from '@core/database-sql/trace';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -383,7 +384,13 @@ export function createDatabase(params: {
   source?: string;
 }): ResultAsync<string, ResultError<DatabaseSchemaErrorCode>[]> {
   return storageServiceClient.databases
-    .create({ name: params.name })
+    .create({
+      name: params.name,
+      // The service names it in English on its own.
+      ...(interfaceLanguage() !== 'en' && {
+        firstTable: t('databaseGrid.firstTable'),
+      }),
+    })
     .map(({ id }) => {
       analytics.track('create_entity', {
         entityType: 'database',

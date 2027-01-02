@@ -50,12 +50,12 @@ import { makePersisted } from '@solid-primitives/storage';
 import { Button } from '@ui';
 import { Skeleton } from '@ui/components/Skeleton';
 import {
+  createEffect,
   createMemo,
   createRenderEffect,
   createSignal,
   type JSX,
   Match,
-  onMount,
   Show,
   Suspense,
   Switch,
@@ -538,7 +538,7 @@ function ReviewsRoot() {
     </>
   );
 
-  onMount(() => panel.handle.setDisplayName(t('nav.reviews')));
+  createEffect(() => panel.handle.setDisplayName(t('nav.reviews')));
   return (
     <ViewBreadcrumbs.Root
       value={

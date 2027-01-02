@@ -1090,7 +1090,12 @@ export function CrmEmailPrivacyDialog(props: {
               >
                 {t('crm.privacyDialogTitle')}
               </Dialog.Title>
-              <Dialog.CloseButton as={Button} variant="ghost" size="sm">
+              <Dialog.CloseButton
+                as={Button}
+                variant="ghost"
+                size="sm"
+                aria-label={t('crm.privacyClose')}
+              >
                 {t('crm.privacyClose')}
               </Dialog.CloseButton>
             </Panel.Header>

@@ -554,7 +554,13 @@ export const SHORTCUT_GROUPS: { title: string; items: ShortcutHelp[] }[] = [
         keys: ['mod', '⇧', 'R'],
         id: 'paste-replace',
       },
-      { action: 'Delete', keys: ['⌫'], id: 'delete' },
+      {
+        get action() {
+          return t('design.deleteLabel');
+        },
+        keys: ['⌫'],
+        id: 'delete',
+      },
       {
         get action() {
           return t('design.nudge');

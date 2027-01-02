@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { BackgroundWorkIndicator } from '@core/component/BackgroundWork/BackgroundWorkIndicator';
 import { UploadProgressIndicator } from '@core/component/UploadProgress/UploadProgressIndicator';
 import { isMobile } from '@core/mobile/isMobile';
@@ -164,6 +165,7 @@ export function ToastRegion() {
         <Toast.Region
           ref={setDesktopReminderRegion}
           class="macro-toast-region"
+          aria-label={t('common.toastRegion')}
           regionId="reminder-region"
           duration={Infinity}
           limit={1}
@@ -175,6 +177,7 @@ export function ToastRegion() {
         <Toast.Region
           ref={setDesktopPromptRegion}
           class="macro-toast-region"
+          aria-label={t('common.toastRegion')}
           regionId="prompt-region"
           duration={Infinity}
           limit={1}
@@ -185,6 +188,7 @@ export function ToastRegion() {
         </Toast.Region>
         <Toast.Region
           class="macro-toast-region"
+          aria-label={t('common.toastRegion')}
           regionId="toast-region"
           limit={3}
           duration={4500}
@@ -240,6 +244,7 @@ export function ToastRegion() {
         >
           <Toast.Region
             class="macro-toast-region"
+            aria-label={t('common.toastRegion')}
             regionId="mobile-reminder-region"
             duration={Infinity}
             limit={1}
@@ -250,6 +255,7 @@ export function ToastRegion() {
           </Toast.Region>
           <Toast.Region
             class="macro-toast-region"
+            aria-label={t('common.toastRegion')}
             regionId="mobile-prompt-region"
             duration={Infinity}
             limit={1}
@@ -262,6 +268,7 @@ export function ToastRegion() {
         <MobileToastStack ref={setMobileTransientStack} class="z-toast-region">
           <Toast.Region
             class="macro-toast-region"
+            aria-label={t('common.toastRegion')}
             regionId="mobile-toast-region"
             limit={1}
             duration={4500}

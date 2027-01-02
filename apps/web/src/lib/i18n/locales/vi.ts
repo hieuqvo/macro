@@ -499,6 +499,7 @@ export default {
     guestAuthor: '{{name}} (Khách)',
     documentation: 'Tài liệu hướng dẫn',
     continueInSplit: 'Tiếp tục chỉnh sửa trong khung',
+    toastRegion: 'Thông báo ({hotkey})',
   },
   computers: {
     needsAttention: 'Cần xử lý: liên hệ bộ phận hỗ trợ',
@@ -17612,6 +17613,7 @@ export default {
     optionCellsCleared: 'Các ô dùng “{{name}}” sẽ bị xóa giá trị.',
     rowDoesNotMatch: '“<name></name>” không khớp với bộ lọc của bạn.',
     rowDeleted: '“<name></name>” sẽ bị xóa.',
+    firstTable: 'Bảng 1',
   },
   databaseMessages: {
     cannotEditColumns: 'Bạn không thể chỉnh sửa cột.',
@@ -20911,7 +20913,7 @@ export default {
     newSnippet: 'Đoạn mẫu mới',
     newSkill: 'Kỹ năng mới',
     newCsv: 'CSV mới',
-    newDeck: 'Bản trình bày mới',
+    newDeck: 'Deck mới',
     call: 'Cuộc gọi',
     untitledDesign: 'Thiết kế chưa đặt tên',
     untitledDatabase: 'Cơ sở dữ liệu chưa đặt tên',
