@@ -1,4 +1,5 @@
 import { useDefaultTimeZone } from '@app/features/calendar-time-zone/calendar-time-zone';
+import { t } from '@app/lib/i18n';
 import { isModality } from '@core/mobile/inputModality';
 import { isMobile } from '@core/mobile/isMobile';
 import CalendarIcon from '@icon/system/regular/calendar-blank.svg';
@@ -17,6 +18,7 @@ import {
   Show,
   untrack,
 } from 'solid-js';
+import { match } from 'ts-pattern';
 import {
   describeTrigger,
   isGlobalEvent,
@@ -47,15 +49,32 @@ type TriggerType = {
   choices: TriggerChoice[];
 };
 
+/** A kind of trigger's name in the interface language. */
+function typeLabel(label: TriggerType['label']): string {
+  return match(label)
+    .with('Schedule', () => t('routineTriggers.groupSchedule'))
+    .with('Channels', () => t('routineTriggers.groupChannels'))
+    .with('Documents', () => t('routineTriggers.groupDocuments'))
+    .with('Tasks', () => t('routineTriggers.groupTasks'))
+    .with('Email', () => t('routineTriggers.groupEmail'))
+    .with('Calls', () => t('routineTriggers.groupCalls'))
+    .with('GitHub', () => 'GitHub')
+    .exhaustive();
+}
+
 function eventChoices(group: RoutineEventGroup): TriggerChoice[] {
   return routineEvents
     .filter((event) => event.group === group)
-    .map((event) => ({
+    .map((event, index) => ({
       // GitHub's choices share one event and differ by their preset.
-      key: `${event.value}:${event.label}`,
+      key: `${event.value}:${index}`,
       event: event.value,
-      label: event.label,
-      description: event.description,
+      get label() {
+        return event.label;
+      },
+      get description() {
+        return event.description;
+      },
       make: () => ({
         id: crypto.randomUUID(),
         kind: 'event',
@@ -74,14 +93,22 @@ const TRIGGER_TYPES: TriggerType[] = [
     choices: [
       {
         key: 'schedule',
-        label: 'On a schedule',
-        description: 'Hourly, daily, weekly, monthly or on a cron.',
+        get label() {
+          return t('routineTriggers.onSchedule');
+        },
+        get description() {
+          return t('routineTriggers.onScheduleHint');
+        },
         make: (timeZone) => newScheduleTrigger('day', timeZone),
       },
       {
         key: 'once',
-        label: 'Once',
-        description: 'One time, at a date and time.',
+        get label() {
+          return t('routineTriggers.once');
+        },
+        get description() {
+          return t('routineTriggers.onceHint');
+        },
         make: (timeZone) => newScheduleTrigger('once', timeZone),
       },
     ],
@@ -249,7 +276,7 @@ export function TriggerMenu(props: {
     types().flatMap((type) =>
       type.choices
         .filter((choice) =>
-          `${type.label} ${choice.label} ${choice.description}`
+          `${typeLabel(type.label)} ${choice.label} ${choice.description}`
             .toLowerCase()
             .includes(query())
         )
@@ -302,8 +329,8 @@ export function TriggerMenu(props: {
           <SearchIcon class="size-4 shrink-0 text-ink-extra-muted" />
           <input
             ref={input}
-            aria-label="Search triggers"
-            placeholder="Search triggers"
+            aria-label={t('routineTriggers.searchTriggers')}
+            placeholder={t('routineTriggers.searchTriggers')}
             value={search()}
             onInput={(event) => setSearch(event.currentTarget.value)}
             onKeyDown={(event) => {
@@ -345,7 +372,7 @@ export function TriggerMenu(props: {
                         <Dropdown.SubTrigger>
                           <type.icon class="size-4 shrink-0 text-ink-muted" />
                           <span class="min-w-0 flex-1 truncate">
-                            {type.label}
+                            {typeLabel(type.label)}
                           </span>
                           <CaretRightIcon class="size-3 shrink-0 text-ink-extra-muted" />
                         </Dropdown.SubTrigger>
@@ -355,7 +382,7 @@ export function TriggerMenu(props: {
                         >
                           <Dropdown.Group>
                             <Dropdown.GroupLabel>
-                              {type.label}
+                              {typeLabel(type.label)}
                             </Dropdown.GroupLabel>
                             {group(type, () => (
                               <For each={type.choices}>
@@ -398,14 +425,16 @@ export function TriggerMenu(props: {
                               <>
                                 <type.icon class="size-4 shrink-0 text-ink-muted" />
                                 <span class="min-w-0 flex-1 truncate">
-                                  {type.label}
+                                  {typeLabel(type.label)}
                                 </span>
                                 <CaretRightIcon class="size-3 shrink-0 text-ink-extra-muted" />
                               </>
                             }
                           >
                             <CaretLeftIcon class="size-3.5 shrink-0 text-ink-muted" />
-                            <span class="font-medium">{type.label}</span>
+                            <span class="font-medium">
+                              {typeLabel(type.label)}
+                            </span>
                           </Show>
                         </span>
                       </Dropdown.Item>
@@ -481,7 +510,7 @@ export function TriggerMenu(props: {
                           {result.choice.label}
                         </span>
                         <span class="shrink-0 text-xs text-ink-extra-muted">
-                          {result.type.label}
+                          {typeLabel(result.type.label)}
                         </span>
                       </Dropdown.Item>
                     )}

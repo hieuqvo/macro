@@ -13,6 +13,8 @@
  *   weekly schedule by a day.
  */
 
+import { formatLocale } from '@app/lib/i18n';
+
 /**
  * How often a schedule repeats.
  *
@@ -125,7 +127,7 @@ export function formatTimeLabel(value: string): string {
   if (!isValidTime(value)) return value;
   const [hour, minute] = value.split(':').map(Number);
   const date = new Date(2026, 0, 1, hour, minute);
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(formatLocale(), {
     hour: 'numeric',
     minute: '2-digit',
   }).format(date);

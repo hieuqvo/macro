@@ -3,6 +3,8 @@ import { throwOnErr } from '@core/util/result';
 import { scheduledActionClient } from '@service-scheduled-action/client';
 import type { CatalogEntry } from '@service-scheduled-action/generated/schemas';
 import { queryOptions, useQuery } from '@tanstack/solid-query';
+import { createMemo } from 'solid-js';
+import { translatedTemplate } from '../core/catalog-text';
 import type { RoutineTemplate } from '../core/routine-templates';
 import { scheduledActionKeys } from './keys';
 import { parseRoutineTriggers } from './routine-trigger-mapping';
@@ -36,7 +38,11 @@ export function useLoadedRoutineCatalog(): () => RoutineTemplate[] | undefined {
   const query = useQuery(() =>
     routineCatalogQueryOptions(getDefaultTimezone())
   );
-  return () => (query.isPending ? undefined : (query.data ?? []));
+  // Translated here, not in the cache, so it follows language changes.
+  const translated = createMemo(() =>
+    query.isPending ? undefined : (query.data ?? []).map(translatedTemplate)
+  );
+  return translated;
 }
 
 /**

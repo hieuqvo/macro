@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { PickerSheet } from '@components/app/mobile/PickerSheet';
 import { EntityIcon } from '@core/component/EntityIcon';
 import { UserIcon } from '@core/component/UserIcon';
@@ -174,11 +175,17 @@ function EntityList(props: {
     props.onInput({ type, id });
   };
   return (
-    <Suspense fallback={<RoutinePickerSkeleton label="Loading items" search />}>
+    <Suspense
+      fallback={
+        <RoutinePickerSkeleton label={t('routineKnobs.loadingItems')} search />
+      }
+    >
       <PropertyEntitySelector
         config={{
           isMultiSelect: false,
-          placeholder: `Find ${aEntityKnob(props.knob)}`,
+          placeholder: t('routineKnobs.findItem', {
+            item: aEntityKnob(props.knob),
+          }),
           specificEntityType: types().length === 1 ? types()[0] : types(),
           fillHeight: isTouchDevice(),
         }}
