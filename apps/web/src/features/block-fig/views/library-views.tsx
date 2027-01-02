@@ -4,6 +4,7 @@
  * library's assets, and the update notice with its review dialog.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PublishedAsset } from '@core/fig-engine/library-types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowsClockwise from '@icon/system/regular/arrows-clockwise.svg';
@@ -54,7 +55,7 @@ export function LibrariesButton(props: {
           type="button"
           class="flex items-center gap-1 rounded px-1.5 py-0.5 text-accent hover:bg-hover"
           data-testid="fig-assets-updates"
-          title="Review library updates"
+          title={t('design.reviewLibraryUpdates')}
           onClick={() => libs.setReviewing(true)}
         >
           <ArrowsClockwise class="size-3.5" />
@@ -63,8 +64,8 @@ export function LibrariesButton(props: {
       </Show>
       <button
         type="button"
-        aria-label="Libraries"
-        title="Libraries"
+        aria-label={t('design.libraries')}
+        title={t('design.libraries')}
         class="rounded p-1 text-ink-muted hover:bg-hover hover:text-ink"
         data-testid="fig-assets-libraries"
         onClick={openDialog}

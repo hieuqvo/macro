@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Text from '@icon/system/regular/text-t.svg';
 import type { TextGeometry } from '@macro-inc/graphics';
 import { Show } from 'solid-js';
@@ -23,23 +24,23 @@ export function TextInspector(props: {
   ) => void;
 }) {
   return (
-    <InspectorSection title="Typography">
+    <InspectorSection title={t('canvas.typography')}>
       <div class="grid grid-cols-2 gap-2">
-        <InspectorField label="Font">
+        <InspectorField label={t('canvas.font')}>
           <InspectorSelect
-            label="Font family"
+            label={t('canvas.fontFamily')}
             value={props.geometry.fontFamily}
             options={[
-              { value: 'sans', label: 'Sans' },
-              { value: 'serif', label: 'Serif' },
-              { value: 'mono', label: 'Mono' },
+              { value: 'sans', label: t('canvas.sans') },
+              { value: 'serif', label: t('canvas.serif') },
+              { value: 'mono', label: t('canvas.mono') },
             ]}
             onChange={(fontFamily) => props.onChange({ fontFamily })}
           />
         </InspectorField>
-        <InspectorField label="Size">
+        <InspectorField label={t('canvas.size')}>
           <InspectorNumberField
-            label="Font size"
+            label={t('canvas.fontSize')}
             icon={<Text class="size-3" />}
             value={Math.round(props.geometry.fontSize * 10) / 10}
             min={4}
@@ -52,11 +53,11 @@ export function TextInspector(props: {
       </div>
       <Show when={props.onAlign}>
         {(onAlign) => (
-          <InspectorField label="Align">
+          <InspectorField label={t('canvas.align')}>
             <TextAlignGroup
               alignments={FLUSH_ALIGNMENTS}
               value={props.align}
-              prefix="text "
+              text
               onChange={(align) => onAlign()(align)}
             />
           </InspectorField>
@@ -71,7 +72,9 @@ export function TextInspector(props: {
             props.onChange({ autoWidth: !props.geometry.autoWidth })
           }
         >
-          {props.geometry.autoWidth ? 'Auto width' : 'Wrap to width'}
+          {props.geometry.autoWidth
+            ? t('canvas.autoWidth')
+            : t('canvas.wrapToWidth')}
         </button>
       </Show>
     </InspectorSection>

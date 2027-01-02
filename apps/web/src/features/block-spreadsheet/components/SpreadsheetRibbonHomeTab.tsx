@@ -1,4 +1,3 @@
-import { sheetLabel } from '../core/display-text';
 /**
  * The spreadsheet ribbon's Home tab: Clipboard, Font, Alignment, Number and
  * Editing groups shared by the desktop ribbon and phone command sheet.
@@ -48,6 +47,7 @@ import TextStrikethrough from '@icon/system/regular/text-strikethrough.svg';
 import TextUnderline from '@icon/system/regular/text-underline.svg';
 import { Button } from '@ui/components/Button';
 import { For, type JSX, Show } from 'solid-js';
+import { sheetLabel } from '../core/display-text';
 import type { SpreadsheetCell } from '../core/spreadsheet-document';
 import {
   SPREADSHEET_DATE_FORMATS,

@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * Photoshop's keyboard shortcuts, as editor commands. ⌘ is Ctrl off
  * macOS. Keys the editor does not use (⌘K, ⌘S, …) stay the app's.
@@ -168,54 +170,235 @@ export const SHORTCUT_GROUPS: {
   items: { action: string; keys: string[] }[];
 }[] = [
   {
-    title: 'Tools',
+    get title() {
+      return t('design.tools');
+    },
     items: [
-      { action: 'Move', keys: ['V'] },
-      { action: 'Marquee (⇧ cycles)', keys: ['M'] },
-      { action: 'Lasso (⇧ cycles)', keys: ['L'] },
-      { action: 'Magic Wand', keys: ['W'] },
-      { action: 'Crop', keys: ['C'] },
-      { action: 'Eyedropper', keys: ['I'] },
-      { action: 'Brush / Pencil', keys: ['B'] },
-      { action: 'Eraser', keys: ['E'] },
-      { action: 'Gradient / Paint Bucket', keys: ['G'] },
-      { action: 'Type', keys: ['T'] },
-      { action: 'Shapes', keys: ['U'] },
-      { action: 'Hand (or hold Space)', keys: ['H'] },
-      { action: 'Zoom', keys: ['Z'] },
+      {
+        get action() {
+          return t('design.move');
+        },
+        keys: ['V'],
+      },
+      {
+        get action() {
+          return t('design.marqueeShiftCycles');
+        },
+        keys: ['M'],
+      },
+      {
+        get action() {
+          return t('design.lassoShiftCycles');
+        },
+        keys: ['L'],
+      },
+      {
+        get action() {
+          return t('design.magicWand');
+        },
+        keys: ['W'],
+      },
+      {
+        get action() {
+          return t('design.crop');
+        },
+        keys: ['C'],
+      },
+      {
+        get action() {
+          return t('design.eyedropper');
+        },
+        keys: ['I'],
+      },
+      {
+        get action() {
+          return t('design.brushPencil');
+        },
+        keys: ['B'],
+      },
+      {
+        get action() {
+          return t('design.eraser');
+        },
+        keys: ['E'],
+      },
+      {
+        get action() {
+          return t('design.gradientPaintBucket');
+        },
+        keys: ['G'],
+      },
+      {
+        get action() {
+          return t('design.typeTool');
+        },
+        keys: ['T'],
+      },
+      {
+        get action() {
+          return t('design.shapes');
+        },
+        keys: ['U'],
+      },
+      {
+        get action() {
+          return t('design.handOrHoldSpace');
+        },
+        keys: ['H'],
+      },
+      {
+        get action() {
+          return t('design.zoom');
+        },
+        keys: ['Z'],
+      },
     ],
   },
   {
-    title: 'Edit',
+    get title() {
+      return t('design.edit');
+    },
     items: [
-      { action: 'Undo', keys: ['mod', 'Z'] },
-      { action: 'Redo', keys: ['⇧', 'mod', 'Z'] },
-      { action: 'Free Transform', keys: ['mod', 'T'] },
-      { action: 'Copy / Copy Merged', keys: ['mod', '(⇧)', 'C'] },
-      { action: 'Cut', keys: ['mod', 'X'] },
-      { action: 'Layer via Copy / Cut', keys: ['mod', '(⇧)', 'J'] },
-      { action: 'Fill with foreground', keys: ['⌥', '⌫'] },
-      { action: 'Fill with background', keys: ['mod', '⌫'] },
-      { action: 'Clear / delete layer', keys: ['⌫'] },
-      { action: 'Swap / reset colors', keys: ['X', 'D'] },
-      { action: 'Brush size', keys: ['[', ']'] },
-      { action: 'Brush hardness', keys: ['⇧', '[', ']'] },
-      { action: 'Opacity', keys: ['1…0'] },
+      {
+        get action() {
+          return t('design.undo');
+        },
+        keys: ['mod', 'Z'],
+      },
+      {
+        get action() {
+          return t('design.redo');
+        },
+        keys: ['⇧', 'mod', 'Z'],
+      },
+      {
+        get action() {
+          return t('design.freeTransform');
+        },
+        keys: ['mod', 'T'],
+      },
+      {
+        get action() {
+          return t('design.copyCopyMerged');
+        },
+        keys: ['mod', '(⇧)', 'C'],
+      },
+      {
+        get action() {
+          return t('design.cut');
+        },
+        keys: ['mod', 'X'],
+      },
+      {
+        get action() {
+          return t('design.layerViaCopyCut');
+        },
+        keys: ['mod', '(⇧)', 'J'],
+      },
+      {
+        get action() {
+          return t('design.fillWithForeground2');
+        },
+        keys: ['⌥', '⌫'],
+      },
+      {
+        get action() {
+          return t('design.fillWithBackground2');
+        },
+        keys: ['mod', '⌫'],
+      },
+      {
+        get action() {
+          return t('design.clearDeleteLayer');
+        },
+        keys: ['⌫'],
+      },
+      {
+        get action() {
+          return t('design.swapResetColors');
+        },
+        keys: ['X', 'D'],
+      },
+      {
+        get action() {
+          return t('design.brushSize');
+        },
+        keys: ['[', ']'],
+      },
+      {
+        get action() {
+          return t('design.brushHardness');
+        },
+        keys: ['⇧', '[', ']'],
+      },
+      {
+        get action() {
+          return t('design.opacity');
+        },
+        keys: ['1…0'],
+      },
     ],
   },
   {
-    title: 'Select, layers, and view',
+    get title() {
+      return t('design.selectLayersAndView');
+    },
     items: [
-      { action: 'Select all / deselect', keys: ['mod', 'A', 'D'] },
-      { action: 'Inverse', keys: ['⇧', 'mod', 'I'] },
-      { action: 'Feather', keys: ['⇧', 'F6'] },
-      { action: 'New layer', keys: ['⇧', 'mod', 'N'] },
-      { action: 'Group / ungroup', keys: ['mod', '(⇧)', 'G'] },
-      { action: 'Merge down', keys: ['mod', 'E'] },
-      { action: 'Clipping mask', keys: ['⌥', 'mod', 'G'] },
-      { action: 'Fit on screen', keys: ['mod', '0'] },
+      {
+        get action() {
+          return t('design.selectAllDeselect');
+        },
+        keys: ['mod', 'A', 'D'],
+      },
+      {
+        get action() {
+          return t('design.inverse');
+        },
+        keys: ['⇧', 'mod', 'I'],
+      },
+      {
+        get action() {
+          return t('design.feather');
+        },
+        keys: ['⇧', 'F6'],
+      },
+      {
+        get action() {
+          return t('design.newLayer');
+        },
+        keys: ['⇧', 'mod', 'N'],
+      },
+      {
+        get action() {
+          return t('design.groupUngroup');
+        },
+        keys: ['mod', '(⇧)', 'G'],
+      },
+      {
+        get action() {
+          return t('design.mergeDown2');
+        },
+        keys: ['mod', 'E'],
+      },
+      {
+        get action() {
+          return t('design.clippingMask');
+        },
+        keys: ['⌥', 'mod', 'G'],
+      },
+      {
+        get action() {
+          return t('design.fitOnScreen2');
+        },
+        keys: ['mod', '0'],
+      },
       { action: '100%', keys: ['mod', '1'] },
-      { action: 'Zoom in / out', keys: ['mod', '+', '−'] },
+      {
+        get action() {
+          return t('design.zoomInOut');
+        },
+        keys: ['mod', '+', '−'],
+      },
     ],
   },
 ];

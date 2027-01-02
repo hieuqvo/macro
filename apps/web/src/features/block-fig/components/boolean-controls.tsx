@@ -4,6 +4,7 @@
  * menu, both with Flatten. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import Exclude from '@icon/system/regular/exclude.svg';
 import Intersect from '@icon/system/regular/intersect.svg';
@@ -38,7 +39,7 @@ export function BooleanMenu(props: {
 }) {
   return (
     <EditorMenu
-      label="Boolean groups"
+      label={t('design.booleanGroups')}
       testId="fig-boolean-menu"
       items={[
         ...BOOLEAN_ITEMS.map((item) => ({
@@ -50,7 +51,7 @@ export function BooleanMenu(props: {
         })),
         'divider',
         {
-          label: 'Flatten',
+          label: t('design.flatten'),
           shortcut: flattenShortcut,
           icon: <StackSimple class="size-4" />,
           testId: 'fig-menu-flatten',
@@ -96,8 +97,8 @@ export function BooleanButtons(props: {
       <div aria-hidden="true" class="mx-1 h-4 w-px bg-edge-frame" />
       <button
         type="button"
-        aria-label="Flatten"
-        title={`Flatten · ${flattenShortcut}`}
+        aria-label={t('design.flatten')}
+        title={t('design.flattenShortcut', { shortcut: flattenShortcut })}
         data-testid="fig-flatten"
         class="rounded p-1 text-ink-muted hover:bg-hover hover:text-ink"
         onClick={() => props.onFlatten()}

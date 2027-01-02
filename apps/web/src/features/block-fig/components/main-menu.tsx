@@ -1,4 +1,5 @@
 /** File, edit, view, and layer commands grouped like Figma's main menu. */
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import List from '@icon/system/regular/list.svg';
 import { paletteActions } from '../core/palette';
@@ -66,34 +67,34 @@ export function MainMenu(props: {
 
   return (
     <EditorMenu
-      label="Main menu"
+      label={t('design.mainMenu')}
       testId="fig-main-menu"
       items={[
         {
-          label: 'Actions…',
+          label: t('design.actions'),
           shortcut: IS_MAC ? '⌘P' : 'Ctrl+P',
           onSelect: () => props.onRun('open-actions'),
         },
         'divider',
         {
-          label: 'File',
+          label: t('design.file'),
           testId: 'fig-main-file',
           items: [
-            menuAction('place-image', 'Place image…'),
+            menuAction('place-image', t('design.placeImage')),
             'divider',
             {
-              label: 'Export frames to PDF…',
+              label: t('design.exportFramesToPdf'),
               onSelect: () => props.onExportFramesPdf(),
               testId: 'fig-menu-export-frames-pdf',
             },
             {
-              ...menuAction('export', 'Export selection…'),
+              ...menuAction('export', t('design.exportSelection')),
               testId: 'fig-menu-export-selection',
             },
           ],
         },
         {
-          label: 'Edit',
+          label: t('design.edit'),
           testId: 'fig-main-edit',
           items: [
             menuAction('undo'),
@@ -102,7 +103,7 @@ export function MainMenu(props: {
             menuAction('copy'),
             menuAction('cut'),
             {
-              ...menuAction('paste', 'Paste'),
+              ...menuAction('paste', t('design.paste')),
               shortcut: IS_MAC ? '⌘V' : 'Ctrl+V',
             },
             menuAction('paste-replace'),
@@ -115,7 +116,7 @@ export function MainMenu(props: {
           ],
         },
         {
-          label: 'View',
+          label: t('design.view'),
           testId: 'fig-main-view',
           items: [
             ...props.zoomItems,
@@ -126,10 +127,10 @@ export function MainMenu(props: {
           ],
         },
         {
-          label: 'Object',
+          label: t('design.object'),
           testId: 'fig-main-object',
           items: [
-            menuAction('group', 'Group selection'),
+            menuAction('group', t('design.groupSelection')),
             menuAction('ungroup'),
             menuAction('frame-selection'),
             'divider',
@@ -139,13 +140,13 @@ export function MainMenu(props: {
             menuAction('create-component'),
             menuAction('detach-instance'),
             'divider',
-            menuAction('toggle-visible', 'Show/hide selection'),
-            menuAction('toggle-locked', 'Lock/unlock selection'),
+            menuAction('toggle-visible', t('design.showHideSelection')),
+            menuAction('toggle-locked', t('design.lockUnlockSelection')),
             menuAction('rename'),
           ],
         },
         {
-          label: 'Arrange',
+          label: t('design.arrange'),
           testId: 'fig-main-arrange',
           items: [
             menuAction('bring-to-front'),

@@ -1,6 +1,6 @@
-import { t } from '@app/lib/i18n';
 /** The v2 footer's calculations: what each column offers, what a view shows under it, and the figure it reads. */
 
+import { t } from '@app/lib/i18n';
 import type { SavedCalculation } from '@service-storage/generated/schemas/savedCalculation';
 import type { ViewDisplay } from '@service-storage/generated/schemas/viewDisplay';
 import { match } from 'ts-pattern';

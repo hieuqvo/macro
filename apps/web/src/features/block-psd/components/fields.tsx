@@ -5,6 +5,7 @@
  * one drag can be one undo step. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import { cn, TruncatedText } from '@ui';
 import { createSignal, For, type JSX, Show } from 'solid-js';
 
@@ -51,7 +52,7 @@ export function SliderField(props: {
           class="w-full min-w-0 bg-transparent text-right text-ink tabular-nums outline-none"
           value={formatNumber(props.value, step())}
           disabled={props.disabled}
-          aria-label={`${props.label} value`}
+          aria-label={t('design.labelValue', { label: props.label })}
           data-testid={props.testId ? `${props.testId}-value` : undefined}
           onChange={(e) => {
             const v = parse(e.currentTarget.value);
@@ -214,7 +215,7 @@ export function ScrubField(props: {
     <span class="flex items-center gap-1.5 text-ink-muted text-xs">
       <span
         class="shrink-0 cursor-ew-resize select-none"
-        title={`${props.label} (drag to change)`}
+        title={t('design.labelDragToChange', { label: props.label })}
         data-testid={props.testId ? `${props.testId}-scrub` : undefined}
         onPointerDown={scrub}
       >

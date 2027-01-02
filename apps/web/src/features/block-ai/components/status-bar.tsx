@@ -4,6 +4,7 @@
  * Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import ArrowUUpLeft from '@icon/system/regular/arrow-u-up-left.svg';
 import ArrowUUpRight from '@icon/system/regular/arrow-u-up-right.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
@@ -84,10 +85,10 @@ export function StatusBar(props: {
     >
       <Show when={props.editable}>
         <Button
-          aria-label="Undo"
+          aria-label={t('design.undo')}
           variant="ghost"
           size="icon-md"
-          tooltip={`Undo · ${mod()}Z`}
+          tooltip={t('design.undoShortcut', { shortcut: `${mod()}Z` })}
           disabled={!props.canUndo}
           data-testid="ai-undo"
           onClick={() => props.onUndo()}
@@ -95,10 +96,12 @@ export function StatusBar(props: {
           <ArrowUUpLeft class="size-4 touch:size-6 shrink-0 pointer-events-none" />
         </Button>
         <Button
-          aria-label="Redo"
+          aria-label={t('design.redo')}
           variant="ghost"
           size="icon-md"
-          tooltip={`Redo · ${props.mac ? '⇧⌘Z' : 'Ctrl+Shift+Z'}`}
+          tooltip={t('design.redoShortcut', {
+            shortcut: props.mac ? '⇧⌘Z' : 'Ctrl+Shift+Z',
+          })}
           disabled={!props.canRedo}
           data-testid="ai-redo"
           onClick={() => props.onRedo()}
@@ -110,10 +113,10 @@ export function StatusBar(props: {
           data-testid="ai-save-state"
           data-state={props.saveState}
           title={match(props.saveState)
-            .with('saved', () => 'All changes saved')
-            .with('unsaved', () => 'Unsaved changes')
-            .with('saving', () => 'Saving…')
-            .with('error', () => 'Save failed')
+            .with('saved', () => t('design.allChangesSaved'))
+            .with('unsaved', () => t('design.unsavedChanges'))
+            .with('saving', () => t('design.saving'))
+            .with('error', () => t('design.saveFailed'))
             .exhaustive()}
         >
           {match(props.saveState)

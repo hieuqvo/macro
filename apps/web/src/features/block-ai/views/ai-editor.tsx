@@ -6,6 +6,7 @@
 
 import { zoomLabel } from '@app/features/block-fig/core/camera';
 import { controlOwnsKey } from '@app/features/block-fig/core/shortcuts';
+import { t } from '@app/lib/i18n';
 import type { EdgeRect } from '@core/ai-engine/types';
 import { IS_MAC } from '@core/constant/isMac';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -376,7 +377,9 @@ export function AiEditorView() {
         `${safeName(context.fileName())}.ai`
       );
     } catch (e) {
-      context.notifyError(e instanceof Error ? e.message : 'Download failed');
+      context.notifyError(
+        e instanceof Error ? e.message : t('design.downloadFailed')
+      );
     }
   };
 
@@ -390,42 +393,44 @@ export function AiEditorView() {
         `${safeName(board ? board.name : context.fileName())}${suffix}.png`
       );
     } catch (e) {
-      context.notifyError(e instanceof Error ? e.message : 'Export failed');
+      context.notifyError(
+        e instanceof Error ? e.message : t('design.exportFailed')
+      );
     }
   };
 
   const viewItems = (): (MenuItem | 'divider')[] => [
     {
-      label: 'Zoom in',
+      label: t('design.zoomIn'),
       shortcut: mod('⌘+'),
       onSelect: () => run('zoom-in'),
     },
     {
-      label: 'Zoom out',
+      label: t('design.zoomOut'),
       shortcut: mod('⌘-'),
       onSelect: () => run('zoom-out'),
     },
     {
-      label: 'Fit artboard in window',
+      label: t('design.fitArtboardInWindow'),
       shortcut: mod('⌘0'),
       onSelect: () => run('zoom-fit'),
       testId: 'ai-zoom-fit',
     },
     {
-      label: 'Fit all in window',
+      label: t('design.fitAllInWindow'),
       shortcut: mod('⌥⌘0'),
       onSelect: () => run('zoom-fit-all'),
       testId: 'ai-zoom-fit-all',
     },
     {
-      label: 'Actual size',
+      label: t('design.actualSize'),
       shortcut: mod('⌘1'),
       onSelect: () => run('zoom-100'),
       testId: 'ai-zoom-100',
     },
     'divider',
     {
-      label: 'Outline',
+      label: t('design.outline'),
       shortcut: mod('⌘Y'),
       checked: viewer.outlineView(),
       onSelect: () => run('toggle-outline'),
@@ -435,17 +440,17 @@ export function AiEditorView() {
 
   const fileItems = (): (MenuItem | 'divider')[] => [
     {
-      label: 'Download .ai',
+      label: t('design.downloadAi'),
       onSelect: () => fireAndForget(downloadAi(), 'ai-editor'),
       testId: 'ai-menu-download',
     },
     {
-      label: 'Export artboard as PNG',
+      label: t('design.exportArtboardAsPng'),
       onSelect: () => fireAndForget(exportPng(1), 'ai-editor'),
       testId: 'ai-menu-export-png',
     },
     {
-      label: 'Export artboard as PNG @2x',
+      label: t('design.exportArtboardAsPng2x'),
       onSelect: () => fireAndForget(exportPng(2), 'ai-editor'),
       testId: 'ai-menu-export-png-2x',
     },
@@ -502,18 +507,18 @@ export function AiEditorView() {
         <div class="flex h-9 shrink-0 items-center gap-1 border-edge-muted border-b px-2 text-xs">
           <MainMenu items={fileItems()} />
           <For each={['layers', 'artboards'] as const}>
-            {(t) => (
+            {(tab) => (
               <button
                 type="button"
                 class="rounded-md px-2 py-1 font-medium"
                 classList={{
-                  'bg-hover text-ink': leftTab() === t,
-                  'text-ink-muted': leftTab() !== t,
+                  'bg-hover text-ink': leftTab() === tab,
+                  'text-ink-muted': leftTab() !== tab,
                 }}
-                data-testid={`ai-tab-${t}`}
-                onClick={() => setLeftTab(t)}
+                data-testid={`ai-tab-${tab}`}
+                onClick={() => setLeftTab(tab)}
               >
-                {t === 'layers' ? 'Layers' : 'Artboards'}
+                {tab === 'layers' ? t('design.layers') : t('design.artboards')}
               </button>
             )}
           </For>
@@ -589,14 +594,14 @@ export function AiEditorView() {
             <Show when={showIllustratorNote()}>
               <FileNotice
                 testId="ai-illustrator-note"
-                title="Saving writes a standard PDF-based .ai, which Illustrator opens. Illustrator-only editing data, such as live effects, is not kept."
+                title={t('design.savingWritesStandardPdfBased')}
                 onDismiss={() => setShowIllustratorNote(false)}
               />
             </Show>
             <Show when={showWarnings()}>
               <FileNotice
                 testId="ai-warnings"
-                title="Some of this file is shown differently than Illustrator shows it:"
+                title={t('design.someFileShownDifferentlyThan')}
                 details={engine.warnings}
                 onDismiss={() => setShowWarnings(false)}
               />

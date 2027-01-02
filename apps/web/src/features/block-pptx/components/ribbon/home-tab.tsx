@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Home tab: clipboard, slides, font, paragraph, drawing, and editing.
  */
@@ -69,6 +68,7 @@ import TextSuperscript from '@icon/system/regular/text-superscript.svg';
 import TextUnderline from '@icon/system/regular/text-underline.svg';
 import Trash from '@icon/system/regular/trash.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { CHARACTER_SPACINGS } from '../../core/formatting';
 import { swatchCss } from '../../core/palette';
 import type { AlignMode } from '../../core/selection';

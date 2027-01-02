@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * Figma's keyboard shortcuts for viewing and editing a file, as actions.
  *
@@ -410,107 +412,341 @@ export interface ShortcutHelp {
 /** The shortcuts panel, grouped; the actions menu lists the same. */
 export const SHORTCUT_GROUPS: { title: string; items: ShortcutHelp[] }[] = [
   {
-    title: 'Tools',
+    get title() {
+      return t('design.tools');
+    },
     items: [
-      { action: 'Move', keys: ['V'], id: 'tool-move' },
-      { action: 'Frame', keys: ['F'], id: 'tool-frame' },
-      { action: 'Rectangle', keys: ['R'], id: 'tool-rectangle' },
-      { action: 'Ellipse', keys: ['O'], id: 'tool-ellipse' },
-      { action: 'Line', keys: ['L'], id: 'tool-line' },
-      { action: 'Arrow', keys: ['⇧', 'L'], id: 'tool-arrow' },
-      { action: 'Text', keys: ['T'], id: 'tool-text' },
-      { action: 'Pen', keys: ['P'], id: 'tool-pen' },
-      { action: 'Pencil', keys: ['⇧', 'P'], id: 'tool-pencil' },
-      { action: 'Place image', keys: ['mod', '⇧', 'K'], id: 'place-image' },
-      { action: 'Hand (pan)', keys: ['H'], id: 'tool-hand' },
-      { action: 'Pan while held', keys: ['Space'] },
+      {
+        get action() {
+          return t('design.move');
+        },
+        keys: ['V'],
+        id: 'tool-move',
+      },
+      {
+        get action() {
+          return t('design.frame');
+        },
+        keys: ['F'],
+        id: 'tool-frame',
+      },
+      {
+        get action() {
+          return t('design.rectangle');
+        },
+        keys: ['R'],
+        id: 'tool-rectangle',
+      },
+      {
+        get action() {
+          return t('design.ellipse');
+        },
+        keys: ['O'],
+        id: 'tool-ellipse',
+      },
+      {
+        get action() {
+          return t('design.line');
+        },
+        keys: ['L'],
+        id: 'tool-line',
+      },
+      {
+        get action() {
+          return t('design.arrow');
+        },
+        keys: ['⇧', 'L'],
+        id: 'tool-arrow',
+      },
+      {
+        get action() {
+          return t('design.text');
+        },
+        keys: ['T'],
+        id: 'tool-text',
+      },
+      {
+        get action() {
+          return t('design.pen');
+        },
+        keys: ['P'],
+        id: 'tool-pen',
+      },
+      {
+        get action() {
+          return t('design.pencil');
+        },
+        keys: ['⇧', 'P'],
+        id: 'tool-pencil',
+      },
+      {
+        get action() {
+          return t('design.placeImage2');
+        },
+        keys: ['mod', '⇧', 'K'],
+        id: 'place-image',
+      },
+      {
+        get action() {
+          return t('design.handPan');
+        },
+        keys: ['H'],
+        id: 'tool-hand',
+      },
+      {
+        get action() {
+          return t('design.panWhileHeld');
+        },
+        keys: ['Space'],
+      },
     ],
   },
   {
-    title: 'Edit',
+    get title() {
+      return t('design.edit');
+    },
     items: [
-      { action: 'Undo', keys: ['mod', 'Z'], id: 'undo' },
-      { action: 'Redo', keys: ['mod', '⇧', 'Z'], id: 'redo' },
-      { action: 'Duplicate', keys: ['mod', 'D'], id: 'duplicate' },
-      { action: 'Copy', keys: ['mod', 'C'], id: 'copy' },
-      { action: 'Cut', keys: ['mod', 'X'], id: 'cut' },
-      { action: 'Paste (across files)', keys: ['mod', 'V'] },
       {
-        action: 'Paste to replace',
+        get action() {
+          return t('design.undo');
+        },
+        keys: ['mod', 'Z'],
+        id: 'undo',
+      },
+      {
+        get action() {
+          return t('design.redo');
+        },
+        keys: ['mod', '⇧', 'Z'],
+        id: 'redo',
+      },
+      {
+        get action() {
+          return t('design.duplicate');
+        },
+        keys: ['mod', 'D'],
+        id: 'duplicate',
+      },
+      {
+        get action() {
+          return t('design.copy');
+        },
+        keys: ['mod', 'C'],
+        id: 'copy',
+      },
+      {
+        get action() {
+          return t('design.cut');
+        },
+        keys: ['mod', 'X'],
+        id: 'cut',
+      },
+      {
+        get action() {
+          return t('design.pasteAcrossFiles');
+        },
+        keys: ['mod', 'V'],
+      },
+      {
+        get action() {
+          return t('design.pasteToReplace');
+        },
         keys: ['mod', '⇧', 'R'],
         id: 'paste-replace',
       },
       { action: 'Delete', keys: ['⌫'], id: 'delete' },
-      { action: 'Nudge', keys: ['←↑→↓'] },
-      { action: 'Nudge 10', keys: ['⇧', '←↑→↓'] },
-      { action: 'Rename', keys: ['mod', 'R'], id: 'rename' },
+      {
+        get action() {
+          return t('design.nudge');
+        },
+        keys: ['←↑→↓'],
+      },
+      {
+        get action() {
+          return t('design.nudge10');
+        },
+        keys: ['⇧', '←↑→↓'],
+      },
+      {
+        get action() {
+          return t('design.rename');
+        },
+        keys: ['mod', 'R'],
+        id: 'rename',
+      },
     ],
   },
   {
-    title: 'Arrange',
+    get title() {
+      return t('design.arrange');
+    },
     items: [
-      { action: 'Group', keys: ['mod', 'G'], id: 'group' },
-      { action: 'Ungroup', keys: ['mod', '⇧', 'G'], id: 'ungroup' },
       {
-        action: 'Frame selection',
+        get action() {
+          return t('design.group');
+        },
+        keys: ['mod', 'G'],
+        id: 'group',
+      },
+      {
+        get action() {
+          return t('design.ungroup');
+        },
+        keys: ['mod', '⇧', 'G'],
+        id: 'ungroup',
+      },
+      {
+        get action() {
+          return t('design.frameSelection');
+        },
         keys: ['mod', '⌥', 'G'],
         id: 'frame-selection',
       },
-      { action: 'Add auto layout', keys: ['⇧', 'A'], id: 'add-auto-layout' },
       {
-        action: 'Remove auto layout',
+        get action() {
+          return t('design.addAutoLayout');
+        },
+        keys: ['⇧', 'A'],
+        id: 'add-auto-layout',
+      },
+      {
+        get action() {
+          return t('design.removeAutoLayout');
+        },
         keys: ['⌥', '⇧', 'A'],
         id: 'remove-auto-layout',
       },
       {
-        action: 'Create component',
+        get action() {
+          return t('design.createComponent');
+        },
         keys: ['mod', '⌥', 'K'],
         id: 'create-component',
       },
       {
-        action: 'Detach instance',
+        get action() {
+          return t('design.detachInstance');
+        },
         keys: ['mod', '⌥', 'B'],
         id: 'detach-instance',
       },
-      { action: 'Bring forward', keys: ['mod', ']'], id: 'bring-forward' },
-      { action: 'Send backward', keys: ['mod', '['], id: 'send-backward' },
       {
-        action: 'Bring to front',
+        get action() {
+          return t('design.bringForward');
+        },
+        keys: ['mod', ']'],
+        id: 'bring-forward',
+      },
+      {
+        get action() {
+          return t('design.sendBackward');
+        },
+        keys: ['mod', '['],
+        id: 'send-backward',
+      },
+      {
+        get action() {
+          return t('design.bringToFront');
+        },
         keys: ['mod', '⌥', ']'],
         id: 'bring-to-front',
       },
-      { action: 'Send to back', keys: ['mod', '⌥', '['], id: 'send-to-back' },
-      { action: 'Show/hide', keys: ['mod', '⇧', 'H'], id: 'toggle-visible' },
-      { action: 'Lock/unlock', keys: ['mod', '⇧', 'L'], id: 'toggle-locked' },
-      { action: 'Flip horizontal', keys: ['⇧', 'H'], id: 'flip-horizontal' },
-      { action: 'Flip vertical', keys: ['⇧', 'V'], id: 'flip-vertical' },
+      {
+        get action() {
+          return t('design.sendToBack');
+        },
+        keys: ['mod', '⌥', '['],
+        id: 'send-to-back',
+      },
+      {
+        get action() {
+          return t('design.showHide');
+        },
+        keys: ['mod', '⇧', 'H'],
+        id: 'toggle-visible',
+      },
+      {
+        get action() {
+          return t('design.lockUnlock');
+        },
+        keys: ['mod', '⇧', 'L'],
+        id: 'toggle-locked',
+      },
+      {
+        get action() {
+          return t('design.flipHorizontal');
+        },
+        keys: ['⇧', 'H'],
+        id: 'flip-horizontal',
+      },
+      {
+        get action() {
+          return t('design.flipVertical');
+        },
+        keys: ['⇧', 'V'],
+        id: 'flip-vertical',
+      },
     ],
   },
   {
-    title: 'Align',
+    get title() {
+      return t('design.align');
+    },
     items: [
-      { action: 'Align left', keys: ['⌥', 'A'], id: 'align-left' },
       {
-        action: 'Align horizontal centers',
+        get action() {
+          return t('design.alignLeft');
+        },
+        keys: ['⌥', 'A'],
+        id: 'align-left',
+      },
+      {
+        get action() {
+          return t('design.alignHorizontalCenters');
+        },
         keys: ['⌥', 'H'],
         id: 'align-center',
       },
-      { action: 'Align right', keys: ['⌥', 'D'], id: 'align-right' },
-      { action: 'Align top', keys: ['⌥', 'W'], id: 'align-top' },
       {
-        action: 'Align vertical centers',
+        get action() {
+          return t('design.alignRight');
+        },
+        keys: ['⌥', 'D'],
+        id: 'align-right',
+      },
+      {
+        get action() {
+          return t('design.alignTop');
+        },
+        keys: ['⌥', 'W'],
+        id: 'align-top',
+      },
+      {
+        get action() {
+          return t('design.alignVerticalCenters');
+        },
         keys: ['⌥', 'V'],
         id: 'align-middle',
       },
-      { action: 'Align bottom', keys: ['⌥', 'S'], id: 'align-bottom' },
       {
-        action: 'Distribute horizontal spacing',
+        get action() {
+          return t('design.alignBottom');
+        },
+        keys: ['⌥', 'S'],
+        id: 'align-bottom',
+      },
+      {
+        get action() {
+          return t('design.distributeHorizontalSpacing');
+        },
         keys: ['⌃', '⌥', 'H'],
         otherKeys: ['Ctrl', 'Alt', 'H'],
         id: 'distribute-horizontal',
       },
       {
-        action: 'Distribute vertical spacing',
+        get action() {
+          return t('design.distributeVerticalSpacing');
+        },
         keys: ['⌃', '⌥', 'V'],
         otherKeys: ['Ctrl', 'Alt', 'V'],
         id: 'distribute-vertical',
@@ -518,101 +754,356 @@ export const SHORTCUT_GROUPS: { title: string; items: ShortcutHelp[] }[] = [
     ],
   },
   {
-    title: 'Shapes',
+    get title() {
+      return t('design.shapes');
+    },
     items: [
-      { action: 'Union', keys: ['⌥', '⇧', 'U'], id: 'boolean-union' },
-      { action: 'Subtract', keys: ['⌥', '⇧', 'S'], id: 'boolean-subtract' },
-      { action: 'Intersect', keys: ['⌥', '⇧', 'I'], id: 'boolean-intersect' },
-      { action: 'Exclude', keys: ['⌥', '⇧', 'E'], id: 'boolean-exclude' },
-      { action: 'Flatten', keys: ['mod', 'E'], id: 'flatten' },
-      { action: 'Edit points', keys: ['Enter'] },
+      {
+        get action() {
+          return t('design.union');
+        },
+        keys: ['⌥', '⇧', 'U'],
+        id: 'boolean-union',
+      },
+      {
+        get action() {
+          return t('design.subtract');
+        },
+        keys: ['⌥', '⇧', 'S'],
+        id: 'boolean-subtract',
+      },
+      {
+        get action() {
+          return t('design.intersect');
+        },
+        keys: ['⌥', '⇧', 'I'],
+        id: 'boolean-intersect',
+      },
+      {
+        get action() {
+          return t('design.exclude');
+        },
+        keys: ['⌥', '⇧', 'E'],
+        id: 'boolean-exclude',
+      },
+      {
+        get action() {
+          return t('design.flatten');
+        },
+        keys: ['mod', 'E'],
+        id: 'flatten',
+      },
+      {
+        get action() {
+          return t('design.editPoints');
+        },
+        keys: ['Enter'],
+      },
     ],
   },
   {
-    title: 'Fill and stroke',
+    get title() {
+      return t('design.fillAndStroke');
+    },
     items: [
-      { action: 'Opacity 10%–90%', keys: ['1…9'] },
-      { action: 'Opacity 100%', keys: ['0'], id: 'opacity-0' },
-      { action: 'Opacity, exact (e.g. 45%)', keys: ['4', '5'] },
       {
-        action: 'Swap fill and stroke',
+        get action() {
+          return t('design.opacity10Percent90Percent');
+        },
+        keys: ['1…9'],
+      },
+      {
+        get action() {
+          return t('design.opacity100Percent');
+        },
+        keys: ['0'],
+        id: 'opacity-0',
+      },
+      {
+        get action() {
+          return t('design.opacityExactEG45');
+        },
+        keys: ['4', '5'],
+      },
+      {
+        get action() {
+          return t('design.swapFillAndStroke');
+        },
         keys: ['⇧', 'X'],
         id: 'swap-fill-stroke',
       },
     ],
   },
   {
-    title: 'Zoom',
+    get title() {
+      return t('design.zoom');
+    },
     items: [
-      { action: 'Zoom in', keys: ['mod', '+'], id: 'zoom-in' },
-      { action: 'Zoom out', keys: ['mod', '-'], id: 'zoom-out' },
-      { action: 'Zoom to 100%', keys: ['⇧', '0'], id: 'zoom-100' },
-      { action: 'Zoom to fit', keys: ['⇧', '1'], id: 'zoom-fit' },
-      { action: 'Zoom to selection', keys: ['⇧', '2'], id: 'zoom-selection' },
-      { action: 'Zoom with scroll', keys: ['mod', 'Scroll'] },
-    ],
-  },
-  {
-    title: 'Navigate',
-    items: [
-      { action: 'Next frame', keys: ['N'], id: 'next-frame' },
-      { action: 'Previous frame', keys: ['⇧', 'N'], id: 'previous-frame' },
-      { action: 'Next page', keys: ['PgDn'], id: 'next-page' },
-      { action: 'Previous page', keys: ['PgUp'], id: 'previous-page' },
-      { action: 'Find layers', keys: ['mod', 'F'], id: 'find' },
-    ],
-  },
-  {
-    title: 'Selection',
-    items: [
-      { action: 'Select all', keys: ['mod', 'A'], id: 'select-all' },
-      { action: 'Deep select', keys: ['mod', 'Click'] },
-      { action: 'Select children', keys: ['Enter'], id: 'select-children' },
-      { action: 'Select parent', keys: ['⇧', 'Enter'], id: 'select-parent' },
-      { action: 'Next sibling', keys: ['Tab'], id: 'next-sibling' },
       {
-        action: 'Previous sibling',
+        get action() {
+          return t('design.zoomIn');
+        },
+        keys: ['mod', '+'],
+        id: 'zoom-in',
+      },
+      {
+        get action() {
+          return t('design.zoomOut');
+        },
+        keys: ['mod', '-'],
+        id: 'zoom-out',
+      },
+      {
+        get action() {
+          return t('design.zoomTo100Percent');
+        },
+        keys: ['⇧', '0'],
+        id: 'zoom-100',
+      },
+      {
+        get action() {
+          return t('design.zoomToFit');
+        },
+        keys: ['⇧', '1'],
+        id: 'zoom-fit',
+      },
+      {
+        get action() {
+          return t('design.zoomToSelection');
+        },
+        keys: ['⇧', '2'],
+        id: 'zoom-selection',
+      },
+      {
+        get action() {
+          return t('design.zoomWithScroll');
+        },
+        keys: ['mod', 'Scroll'],
+      },
+    ],
+  },
+  {
+    get title() {
+      return t('design.navigate');
+    },
+    items: [
+      {
+        get action() {
+          return t('design.nextFrame');
+        },
+        keys: ['N'],
+        id: 'next-frame',
+      },
+      {
+        get action() {
+          return t('design.previousFrame');
+        },
+        keys: ['⇧', 'N'],
+        id: 'previous-frame',
+      },
+      {
+        get action() {
+          return t('design.nextPage');
+        },
+        keys: ['PgDn'],
+        id: 'next-page',
+      },
+      {
+        get action() {
+          return t('design.previousPage');
+        },
+        keys: ['PgUp'],
+        id: 'previous-page',
+      },
+      {
+        get action() {
+          return t('design.findLayers');
+        },
+        keys: ['mod', 'F'],
+        id: 'find',
+      },
+    ],
+  },
+  {
+    get title() {
+      return t('design.selection');
+    },
+    items: [
+      {
+        get action() {
+          return t('design.selectAll');
+        },
+        keys: ['mod', 'A'],
+        id: 'select-all',
+      },
+      {
+        get action() {
+          return t('design.deepSelect');
+        },
+        keys: ['mod', 'Click'],
+      },
+      {
+        get action() {
+          return t('design.selectChildren');
+        },
+        keys: ['Enter'],
+        id: 'select-children',
+      },
+      {
+        get action() {
+          return t('design.selectParent');
+        },
+        keys: ['⇧', 'Enter'],
+        id: 'select-parent',
+      },
+      {
+        get action() {
+          return t('design.nextSibling');
+        },
+        keys: ['Tab'],
+        id: 'next-sibling',
+      },
+      {
+        get action() {
+          return t('design.previousSibling');
+        },
         keys: ['⇧', 'Tab'],
         id: 'previous-sibling',
       },
-      { action: 'Deselect / parent', keys: ['Esc'] },
-      { action: 'Measure to layer', keys: ['⌥', 'Hover'] },
+      {
+        get action() {
+          return t('design.deselectParent');
+        },
+        keys: ['Esc'],
+      },
+      {
+        get action() {
+          return t('design.measureToLayer');
+        },
+        keys: ['⌥', 'Hover'],
+      },
     ],
   },
   {
-    title: 'View',
+    get title() {
+      return t('design.view');
+    },
     items: [
-      { action: 'Actions', keys: ['mod', 'P'], id: 'open-actions' },
-      { action: 'Show/hide UI', keys: ['mod', '.'], id: 'toggle-ui' },
-      { action: 'Outline view', keys: ['mod', 'Y'], id: 'toggle-outline' },
-      { action: 'Rulers', keys: ['⇧', 'R'], id: 'toggle-rulers' },
-      { action: 'Pixel grid', keys: ['⇧', "'"], id: 'toggle-pixel-grid' },
       {
-        action: 'Layout grids',
+        get action() {
+          return t('design.actions2');
+        },
+        keys: ['mod', 'P'],
+        id: 'open-actions',
+      },
+      {
+        get action() {
+          return t('design.showHideUi');
+        },
+        keys: ['mod', '.'],
+        id: 'toggle-ui',
+      },
+      {
+        get action() {
+          return t('design.outlineView');
+        },
+        keys: ['mod', 'Y'],
+        id: 'toggle-outline',
+      },
+      {
+        get action() {
+          return t('design.rulers');
+        },
+        keys: ['⇧', 'R'],
+        id: 'toggle-rulers',
+      },
+      {
+        get action() {
+          return t('design.pixelGrid');
+        },
+        keys: ['⇧', "'"],
+        id: 'toggle-pixel-grid',
+      },
+      {
+        get action() {
+          return t('design.layoutGrids');
+        },
         keys: ['⌃', 'G'],
         otherKeys: ['Ctrl', '⇧', '4'],
         id: 'toggle-layout-grids',
       },
-      { action: 'Layers panel', keys: ['⌥', '1'], id: 'toggle-layers' },
-      { action: 'Assets panel', keys: ['⌥', '2'], id: 'toggle-assets' },
-      { action: 'Design panel', keys: ['⌥', '8'], id: 'toggle-design' },
-      { action: 'Collapse layers', keys: ['⌥', 'L'], id: 'collapse-layers' },
-    ],
-  },
-  {
-    title: 'Review',
-    items: [
-      { action: 'Comment', keys: ['C'] },
-      { action: 'Present', keys: ['mod', '⌥', '↵'] },
-    ],
-  },
-  {
-    title: 'Export',
-    items: [
-      { action: 'Copy as PNG', keys: ['mod', '⇧', 'C'], id: 'copy-png' },
-      { action: 'Export selection', keys: ['mod', '⇧', 'E'], id: 'export' },
       {
-        action: 'Keyboard shortcuts',
+        get action() {
+          return t('design.layersPanel');
+        },
+        keys: ['⌥', '1'],
+        id: 'toggle-layers',
+      },
+      {
+        get action() {
+          return t('design.assetsPanel');
+        },
+        keys: ['⌥', '2'],
+        id: 'toggle-assets',
+      },
+      {
+        get action() {
+          return t('design.designPanel');
+        },
+        keys: ['⌥', '8'],
+        id: 'toggle-design',
+      },
+      {
+        get action() {
+          return t('design.collapseLayers');
+        },
+        keys: ['⌥', 'L'],
+        id: 'collapse-layers',
+      },
+    ],
+  },
+  {
+    get title() {
+      return t('design.review');
+    },
+    items: [
+      {
+        get action() {
+          return t('design.comment');
+        },
+        keys: ['C'],
+      },
+      {
+        get action() {
+          return t('design.present');
+        },
+        keys: ['mod', '⌥', '↵'],
+      },
+    ],
+  },
+  {
+    get title() {
+      return t('design.export');
+    },
+    items: [
+      {
+        get action() {
+          return t('design.copyAsPng');
+        },
+        keys: ['mod', '⇧', 'C'],
+        id: 'copy-png',
+      },
+      {
+        get action() {
+          return t('design.exportSelection2');
+        },
+        keys: ['mod', '⇧', 'E'],
+        id: 'export',
+      },
+      {
+        get action() {
+          return t('design.keyboardShortcuts');
+        },
         keys: ['Ctrl', '⇧', '?'],
         id: 'show-shortcuts',
       },

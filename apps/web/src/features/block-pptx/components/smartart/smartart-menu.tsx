@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The SmartArt part of the slide's right-click menu: Add Shape, Change
  * Layout, Change Colors, Reset Graphic, and Convert to Shapes or Text.
@@ -14,6 +13,7 @@ import Swap from '@icon/system/regular/swap.svg';
 import TextAa from '@icon/system/regular/text-aa.svg';
 import TreeStructure from '@icon/system/regular/tree-structure.svg';
 import { For } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { colorGroups, shortId } from '../../core/smartart';
 import type { SmartArtState } from '../../primitives/create-smart-art';
 import { MenuSub } from '../menu';

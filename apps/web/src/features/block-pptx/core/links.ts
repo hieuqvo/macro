@@ -1,4 +1,3 @@
-import { deckLabel } from './deck-text';
 /**
  * Hyperlinks as the engine spells them (`RunPatch.link`, `setShapeLink`):
  * an address (`https://…`, `mailto:…`), `#slide=<id>` for another slide, or
@@ -14,6 +13,7 @@ import type {
   TextLayoutInfo,
   TextPos,
 } from '@core/pptx-engine/types';
+import { deckLabel } from './deck-text';
 
 export const JUMPS = [
   { link: '#firstslide', label: 'First Slide' },

@@ -5,6 +5,7 @@
  * Presentational: they report values; the editor applies them.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   Adjustment,
   FilterSpec,
@@ -83,7 +84,7 @@ function DialogShell(props: {
             data-testid={`${props.testId}-cancel`}
             onClick={() => props.onCancel()}
           >
-            Cancel
+            {t('design.cancel')}
           </Button>
           <Show when={props.onOk}>
             <Button
@@ -102,9 +103,24 @@ function DialogShell(props: {
 }
 
 const INTERPOLATIONS = [
-  { value: 'bicubic', label: 'Bicubic' },
-  { value: 'bilinear', label: 'Bilinear' },
-  { value: 'nearest', label: 'Nearest Neighbor' },
+  {
+    value: 'bicubic',
+    get label() {
+      return t('design.bicubic');
+    },
+  },
+  {
+    value: 'bilinear',
+    get label() {
+      return t('design.bilinear');
+    },
+  },
+  {
+    value: 'nearest',
+    get label() {
+      return t('design.nearestNeighbor');
+    },
+  },
 ] as const;
 
 export function ImageSizeDialog(props: {
@@ -125,13 +141,13 @@ export function ImageSizeDialog(props: {
   const ratio = props.width / Math.max(1, props.height);
   return (
     <DialogShell
-      title="Image Size"
+      title={t('design.imageSize')}
       testId="psd-image-size"
       onCancel={props.onCancel}
       onOk={() => props.onApply(width(), height(), interpolation())}
     >
       <NumberField
-        label="Width"
+        label={t('design.width')}
         value={width()}
         min={1}
         max={300000}
@@ -143,7 +159,7 @@ export function ImageSizeDialog(props: {
         }}
       />
       <NumberField
-        label="Height"
+        label={t('design.height')}
         value={height()}
         min={1}
         max={300000}
@@ -155,12 +171,12 @@ export function ImageSizeDialog(props: {
         }}
       />
       <CheckField
-        label="Constrain proportions"
+        label={t('design.constrainProportions')}
         checked={keep()}
         onChange={setKeep}
       />
       <SelectField
-        label="Resample"
+        label={t('design.resample')}
         value={interpolation()}
         options={INTERPOLATIONS}
         onChange={setInterpolation}
@@ -180,13 +196,13 @@ export function CanvasSizeDialog(props: {
   const [anchor, setAnchor] = createSignal<[number, number]>([0.5, 0.5]);
   return (
     <DialogShell
-      title="Canvas Size"
+      title={t('design.canvasSize')}
       testId="psd-canvas-size"
       onCancel={props.onCancel}
       onOk={() => props.onApply(width(), height(), anchor())}
     >
       <NumberField
-        label="Width"
+        label={t('design.width')}
         value={width()}
         min={1}
         max={300000}
@@ -195,7 +211,7 @@ export function CanvasSizeDialog(props: {
         onChange={(w) => setWidth(Math.round(w))}
       />
       <NumberField
-        label="Height"
+        label={t('design.height')}
         value={height()}
         min={1}
         max={300000}
@@ -204,7 +220,7 @@ export function CanvasSizeDialog(props: {
         onChange={(h) => setHeight(Math.round(h))}
       />
       <div class="flex items-center gap-3 text-ink-muted text-xs">
-        <span>Anchor</span>
+        <span>{t('design.anchor')}</span>
         <div class="grid grid-cols-3 gap-0.5">
           <For each={[0, 0.5, 1]}>
             {(y) => (
@@ -212,7 +228,7 @@ export function CanvasSizeDialog(props: {
                 {(x) => (
                   <button
                     type="button"
-                    aria-label={`Anchor ${x}, ${y}`}
+                    aria-label={t('design.anchorXY', { x, y })}
                     aria-pressed={anchor()[0] === x && anchor()[1] === y}
                     class="size-5 rounded-sm border border-edge-muted"
                     classList={{
@@ -273,7 +289,7 @@ export function FilterDialog(props: {
       <Switch>
         <Match when={spec().type === 'gaussianBlur'}>
           <SliderField
-            label="Radius"
+            label={t('design.radius')}
             value={s<'gaussianBlur'>().radius}
             min={0.1}
             max={250}
@@ -285,7 +301,7 @@ export function FilterDialog(props: {
         </Match>
         <Match when={spec().type === 'unsharpMask'}>
           <SliderField
-            label="Amount"
+            label={t('design.amount')}
             value={Math.round(s<'unsharpMask'>().amount * 100)}
             min={1}
             max={500}
@@ -293,7 +309,7 @@ export function FilterDialog(props: {
             onChange={(v) => update({ ...s<'unsharpMask'>(), amount: v / 100 })}
           />
           <SliderField
-            label="Radius"
+            label={t('design.radius')}
             value={s<'unsharpMask'>().radius}
             min={0.1}
             max={250}
@@ -302,7 +318,7 @@ export function FilterDialog(props: {
             onChange={(radius) => update({ ...s<'unsharpMask'>(), radius })}
           />
           <SliderField
-            label="Threshold"
+            label={t('design.threshold')}
             value={s<'unsharpMask'>().threshold}
             min={0}
             max={255}
@@ -316,7 +332,7 @@ export function FilterDialog(props: {
         </Match>
         <Match when={spec().type === 'addNoise'}>
           <SliderField
-            label="Amount"
+            label={t('design.amount')}
             value={Math.round(s<'addNoise'>().amount * 1000) / 10}
             min={0.1}
             max={400}
@@ -325,12 +341,12 @@ export function FilterDialog(props: {
             onChange={(v) => update({ ...s<'addNoise'>(), amount: v / 100 })}
           />
           <CheckField
-            label="Gaussian"
+            label={t('design.gaussian')}
             checked={s<'addNoise'>().gaussian}
             onChange={(gaussian) => update({ ...s<'addNoise'>(), gaussian })}
           />
           <CheckField
-            label="Monochromatic"
+            label={t('design.monochromatic')}
             checked={s<'addNoise'>().monochrome}
             onChange={(monochrome) =>
               update({ ...s<'addNoise'>(), monochrome })
@@ -339,7 +355,7 @@ export function FilterDialog(props: {
         </Match>
         <Match when={spec().type === 'mosaic'}>
           <SliderField
-            label="Cell Size"
+            label={t('design.cellSize')}
             value={s<'mosaic'>().cell}
             min={2}
             max={200}
@@ -351,7 +367,7 @@ export function FilterDialog(props: {
         </Match>
         <Match when={spec().type === 'motionBlur'}>
           <SliderField
-            label="Angle"
+            label={t('design.angle')}
             value={s<'motionBlur'>().angle}
             min={-90}
             max={90}
@@ -359,7 +375,7 @@ export function FilterDialog(props: {
             onChange={(angle) => update({ ...s<'motionBlur'>(), angle })}
           />
           <SliderField
-            label="Distance"
+            label={t('design.distance')}
             value={s<'motionBlur'>().distance}
             min={1}
             max={2000}
@@ -369,7 +385,7 @@ export function FilterDialog(props: {
         </Match>
       </Switch>
       <CheckField
-        label="Preview"
+        label={t('design.preview')}
         checked={preview()}
         testId="psd-filter-preview"
         onChange={(on) => {
@@ -416,7 +432,7 @@ export function AdjustDialog(props: {
         }}
       />
       <CheckField
-        label="Preview"
+        label={t('design.preview')}
         checked={preview()}
         onChange={(on) => {
           setPreview(on);
@@ -466,16 +482,16 @@ export function ShortcutsDialog(props: { mac: boolean; onClose: () => void }) {
   return (
     <div
       role="dialog"
-      aria-label="Keyboard shortcuts"
+      aria-label={t('design.keyboardShortcuts')}
       data-testid="psd-shortcuts"
       class="menu-surface absolute inset-x-4 bottom-10 z-30 mx-auto max-h-[70%] max-w-3xl overflow-y-auto p-4 text-xs"
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="font-semibold text-sm">Keyboard shortcuts</h2>
+        <h2 class="font-semibold text-sm">{t('design.keyboardShortcuts')}</h2>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={t('design.close')}
           class="rounded p-1 text-ink-muted hover:text-ink"
           onClick={() => props.onClose()}
         >

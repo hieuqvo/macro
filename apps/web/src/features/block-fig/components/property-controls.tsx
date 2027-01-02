@@ -5,6 +5,7 @@
  * sections.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   NodeRef,
   PropertyKind,
@@ -70,7 +71,7 @@ export function PropertyValueControl(props: {
       </Match>
       <Match when={props.kind === 'INSTANCE_SWAP' && !props.disabled}>
         <ComponentPicker
-          label="Choose an instance"
+          label={t('design.chooseAnInstance')}
           testId={props.testId}
           class="flex w-full min-w-0 items-center gap-1 rounded-md bg-inset px-2 py-0.5 text-left text-ink"
           components={props.components}
@@ -79,7 +80,7 @@ export function PropertyValueControl(props: {
           onPick={(c) => props.onChange({ component: c.id })}
         >
           <span class="min-w-0 flex-1 truncate">
-            {props.value.component?.name ?? 'None'}
+            {props.value.component?.name ?? t('design.none')}
           </span>
           <CaretDown class="size-3 shrink-0 text-ink-muted" />
         </ComponentPicker>

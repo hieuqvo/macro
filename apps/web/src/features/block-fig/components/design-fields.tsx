@@ -4,6 +4,7 @@
  * field, parsed values, and choices. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import { createSignal, For, type JSX } from 'solid-js';
 import { evaluate } from '../core/arith';
 import { formatMeasure } from '../core/measure';
@@ -32,7 +33,7 @@ export function NumberField(props: {
 }) {
   const shown = () =>
     props.mixed
-      ? 'Mixed'
+      ? t('design.mixed')
       : props.percent
         ? `${Math.round(props.value * 100)}%`
         : formatMeasure(props.value);

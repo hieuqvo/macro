@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Insert ▸ Link (PowerPoint's Insert Hyperlink dialog): link text, cells,
  * or shapes to a web page, to a place in this presentation (a slide, or
@@ -17,6 +16,7 @@ import { Dialog } from '@ui/components/Dialog';
 import { Input } from '@ui/components/Input';
 import { createSignal, For, type JSX, onMount, Show } from 'solid-js';
 import type { PresentationEngine } from '../context/pptx-editor-context';
+import { deckLabel } from '../core/deck-text';
 import {
   emailLink,
   JUMPS,

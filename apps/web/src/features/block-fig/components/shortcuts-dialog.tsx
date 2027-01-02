@@ -1,5 +1,6 @@
 /** The keyboard shortcuts panel (Ctrl ⇧ ?). */
 
+import { t } from '@app/lib/i18n';
 import XIcon from '@icon/system/regular/x.svg';
 import { For } from 'solid-js';
 import { SHORTCUT_GROUPS } from '../core/shortcuts';
@@ -9,16 +10,16 @@ export function ShortcutsDialog(props: { mac: boolean; onClose: () => void }) {
   return (
     <div
       role="dialog"
-      aria-label="Keyboard shortcuts"
+      aria-label={t('design.keyboardShortcuts')}
       data-testid="fig-shortcuts"
       class="menu-surface absolute inset-x-4 bottom-16 z-20 mx-auto max-h-[70%] max-w-3xl overflow-y-auto p-4 text-xs"
       onPointerDown={(e) => e.stopPropagation()}
     >
       <div class="mb-3 flex items-center justify-between">
-        <h2 class="font-semibold text-sm">Keyboard shortcuts</h2>
+        <h2 class="font-semibold text-sm">{t('design.keyboardShortcuts')}</h2>
         <button
           type="button"
-          aria-label="Close"
+          aria-label={t('design.close')}
           class="rounded p-1 text-ink-muted hover:text-ink"
           onClick={props.onClose}
         >

@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Edit Data for a chart, as PowerPoint does it: the chart's workbook in a
  * spreadsheet grid docked under the slide, the cells the chart reads
@@ -42,6 +41,7 @@ import {
   chartRangeRoles,
   type SheetCell,
 } from '../core/chart-sheet';
+import { deckLabel } from '../core/deck-text';
 import { createChartSheetSync } from '../primitives/create-chart-sheet-sync';
 
 /** Cell menu actions that don't apply to a chart's data. */

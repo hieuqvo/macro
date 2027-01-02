@@ -4,6 +4,7 @@
  * saved. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import Info from '@icon/system/regular/info.svg';
 import WarningCircle from '@icon/system/regular/warning-circle.svg';
 import XIcon from '@icon/system/regular/x.svg';
@@ -60,7 +61,7 @@ export function FileNotice(props: {
       </div>
       <button
         type="button"
-        aria-label="Dismiss"
+        aria-label={t('design.dismiss')}
         data-testid={`${props.testId}-dismiss`}
         class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
         onClick={() => props.onDismiss()}

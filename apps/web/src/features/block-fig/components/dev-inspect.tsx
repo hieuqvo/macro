@@ -6,6 +6,7 @@
  * Presentational.
  */
 
+import { t as translate } from '@app/lib/i18n';
 import type { DesignInfo } from '@core/fig-engine/design-types';
 import type { Exportable, ExportSetting } from '@core/fig-engine/handoff-types';
 import type { NodeInfo, PaintInfo } from '@core/fig-engine/types';
@@ -18,6 +19,7 @@ import {
   codeFor,
 } from '../core/code-snippets';
 import { cssColor } from '../core/css';
+import { designLabel } from '../core/design-text';
 import { CopyIconButton } from './copy-icon-button';
 
 /**
@@ -63,7 +65,7 @@ function Row(props: {
       <button
         type="button"
         class="min-w-0 truncate rounded px-1 text-left font-mono text-ink hover:bg-hover"
-        title={`Copy ${props.value}`}
+        title={translate('design.copyValue', { value: props.value })}
         data-testid={props.testId}
         onClick={() => props.onCopy(props.value)}
       >
@@ -93,7 +95,7 @@ function ColorRow(props: {
     const p = props.paint;
     if (p.type === 'SOLID' && p.color)
       return cssColor(p.color, (p.alpha ?? 1) * p.opacity);
-    return title(p.type);
+    return designLabel(title(p.type));
   };
   const swatch = () =>
     props.paint.color ? `#${props.paint.color}` : 'var(--color-inset)';
@@ -145,7 +147,7 @@ function PaddingBox(props: {
       <span />
       {cell(props.left)}
       <span class="rounded bg-inset px-1.5 py-0.5 text-ink-muted">
-        gap {fmt(props.gap)}
+        {translate('design.gap2')} {fmt(props.gap)}
       </span>
       {cell(props.right)}
       <span />
@@ -175,24 +177,32 @@ export function DevInspect(props: {
     props.design?.styles.stroke?.name;
   return (
     <div data-testid="fig-dev-inspect">
-      <Section title="Inspect">
+      <Section title={translate('design.inspect')}>
         <Row
-          label="Width"
+          label={translate('design.width')}
           value={`${fmt(info().width)}px`}
           testId="fig-dev-width"
           onCopy={props.onCopy}
         />
         <Row
-          label="Height"
+          label={translate('design.height')}
           value={`${fmt(info().height)}px`}
           testId="fig-dev-height"
           onCopy={props.onCopy}
         />
-        <Row label="Left" value={`${fmt(info().x)}px`} onCopy={props.onCopy} />
-        <Row label="Top" value={`${fmt(info().y)}px`} onCopy={props.onCopy} />
+        <Row
+          label={translate('design.left')}
+          value={`${fmt(info().x)}px`}
+          onCopy={props.onCopy}
+        />
+        <Row
+          label={translate('design.top')}
+          value={`${fmt(info().y)}px`}
+          onCopy={props.onCopy}
+        />
         <Show when={Math.abs(info().rotation) > 0.01}>
           <Row
-            label="Rotation"
+            label={translate('design.rotation')}
             value={`${fmt(info().rotation)}°`}
             onCopy={props.onCopy}
           />
@@ -200,7 +210,7 @@ export function DevInspect(props: {
         <Show when={info().cornerRadius}>
           {(r) => (
             <Row
-              label="Radius"
+              label={translate('design.radius')}
               value={radiusValue([
                 r().top_left,
                 r().top_right,
@@ -213,7 +223,7 @@ export function DevInspect(props: {
         </Show>
         <Show when={info().opacity < 0.999}>
           <Row
-            label="Opacity"
+            label={translate('design.opacity')}
             value={`${Math.round(info().opacity * 100)}%`}
             onCopy={props.onCopy}
           />
@@ -221,10 +231,10 @@ export function DevInspect(props: {
       </Section>
       <Show when={info().autoLayout}>
         {(al) => (
-          <Section title="Auto layout">
+          <Section title={translate('design.autoLayout')}>
             <Row
-              label="Direction"
-              value={title(al().mode)}
+              label={translate('design.direction')}
+              value={designLabel(title(al().mode))}
               onCopy={props.onCopy}
             />
             <PaddingBox
@@ -239,11 +249,11 @@ export function DevInspect(props: {
       </Show>
       <Show when={info().text}>
         {(t) => (
-          <Section title="Typography">
+          <Section title={translate('design.typography')}>
             <Show when={props.design?.styles.text}>
               {(s) => (
                 <Row
-                  label="Style"
+                  label={translate('design.style')}
                   value={s().name}
                   testId="fig-dev-text-style"
                   onCopy={props.onCopy}
@@ -253,7 +263,7 @@ export function DevInspect(props: {
             <Show when={t().fontFamily}>
               {(f) => (
                 <Row
-                  label="Font"
+                  label={translate('design.font')}
                   value={f()}
                   testId="fig-dev-font"
                   onCopy={props.onCopy}
@@ -261,37 +271,47 @@ export function DevInspect(props: {
               )}
             </Show>
             <Show when={t().fontStyle}>
-              {(s) => <Row label="Weight" value={s()} onCopy={props.onCopy} />}
+              {(s) => (
+                <Row
+                  label={translate('design.weight')}
+                  value={s()}
+                  onCopy={props.onCopy}
+                />
+              )}
             </Show>
             <Show when={t().fontSize}>
               {(s) => (
                 <Row
-                  label="Size"
+                  label={translate('design.size')}
                   value={`${fmt(s())}px`}
                   onCopy={props.onCopy}
                 />
               )}
             </Show>
             <Row
-              label="Line height"
+              label={translate('design.lineHeight')}
               value={formatLineHeight(t().lineHeight)}
               onCopy={props.onCopy}
             />
             <Row
-              label="Letter spacing"
+              label={translate('design.letterSpacing')}
               value={formatLetterSpacing(t().letterSpacing)}
               onCopy={props.onCopy}
             />
             <Show when={t().alignHorizontal}>
               {(a) => (
-                <Row label="Align" value={title(a())} onCopy={props.onCopy} />
+                <Row
+                  label={translate('design.align')}
+                  value={designLabel(title(a()))}
+                  onCopy={props.onCopy}
+                />
               )}
             </Show>
           </Section>
         )}
       </Show>
       <Show when={fills().length > 0 || strokes().length > 0}>
-        <Section title="Colors" testId="fig-dev-colors">
+        <Section title={translate('design.colors')} testId="fig-dev-colors">
           <For each={info().fills}>
             {(p, k) => (
               <Show when={p.visible}>
@@ -317,16 +337,20 @@ export function DevInspect(props: {
         </Section>
       </Show>
       <Show when={info().effects.some((e) => e.visible)}>
-        <Section title="Effects">
+        <Section title={translate('design.effects')}>
           <Show when={props.design?.styles.effect}>
             {(s) => (
-              <Row label="Style" value={s().name} onCopy={props.onCopy} />
+              <Row
+                label={translate('design.style')}
+                value={s().name}
+                onCopy={props.onCopy}
+              />
             )}
           </Show>
           <For each={info().effects.filter((e) => e.visible)}>
             {(e) => (
               <Row
-                label={title(e.type)}
+                label={designLabel(title(e.type))}
                 value={
                   e.type === 'DROP_SHADOW' || e.type === 'INNER_SHADOW'
                     ? `${fmt(e.x)} ${fmt(e.y)} ${fmt(e.radius)} ${fmt(e.spread)} ${cssColor(e.color, e.alpha)}`
@@ -339,12 +363,12 @@ export function DevInspect(props: {
         </Section>
       </Show>
       <Section
-        title="Code"
+        title={translate('design.code')}
         testId="fig-dev-code"
         actions={
           <CopyButton
             text={code()}
-            label="Copy code"
+            label={translate('design.copyCode')}
             testId="fig-code-copy"
             onCopy={props.onCopy}
           />
@@ -375,7 +399,7 @@ export function DevInspect(props: {
         </pre>
       </Section>
       <Show when={(props.assets?.length ?? 0) > 0 && props.onDownload}>
-        <Section title="Assets" testId="fig-dev-assets">
+        <Section title={translate('design.assets')} testId="fig-dev-assets">
           <For each={props.assets}>
             {(a) => (
               <For each={a.settings}>

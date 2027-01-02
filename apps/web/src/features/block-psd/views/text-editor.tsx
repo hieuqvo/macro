@@ -8,6 +8,7 @@
  */
 
 import { type Point, pageToScreen } from '@app/features/block-fig/core/camera';
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { Op, TextLayer } from '@core/psd-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -159,7 +160,7 @@ export function TextEditor(props: {
       <textarea
         ref={input}
         class="h-20 w-full resize-none rounded border border-edge-muted bg-input p-1.5 text-ink text-sm outline-none focus:border-edge-focus"
-        placeholder="Type…"
+        placeholder={t('design.type2')}
         value={value()}
         data-testid="psd-text-input"
         onInput={(e) => update(e.currentTarget.value)}
@@ -174,10 +175,10 @@ export function TextEditor(props: {
         onBlur={() => fireAndForget(finish(), 'psd-editor')}
       />
       <div class="mt-1 flex items-center justify-between text-[11px] text-ink-muted">
-        <Show when={editing()} fallback={<span>New text</span>}>
-          <span>Editing text</span>
+        <Show when={editing()} fallback={<span>{t('design.newText')}</span>}>
+          <span>{t('design.editingText')}</span>
         </Show>
-        <span>Esc or {IS_MAC ? '⌘' : 'Ctrl'}↵ to finish</span>
+        <span>{t('design.finishHint', { key: IS_MAC ? '⌘' : 'Ctrl' })}</span>
       </div>
     </div>
   );

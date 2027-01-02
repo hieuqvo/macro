@@ -4,6 +4,7 @@
  * search field. Opens beside the design panel.
  */
 
+import { t } from '@app/lib/i18n';
 import type { NodeRef } from '@core/fig-engine/design-types';
 import type { ComponentInfo } from '@core/fig-engine/types';
 import DiamondsFour from '@icon/system/regular/diamonds-four.svg';
@@ -83,7 +84,7 @@ export function ComponentPicker(props: {
           >
             <input
               class="mb-2 rounded-md bg-input px-2 py-1 text-ink outline-none placeholder:text-ink-placeholder"
-              placeholder="Search components"
+              placeholder={t('design.searchComponents')}
               data-testid="fig-component-search"
               value={query()}
               onInput={(e) => setQuery(e.currentTarget.value)}
@@ -91,7 +92,7 @@ export function ComponentPicker(props: {
             <div class="min-h-0 flex-1 overflow-y-auto">
               <Show when={choices().preferred.length > 0}>
                 <div class="px-2 py-1 font-semibold text-ink-muted">
-                  Preferred
+                  {t('design.preferred')}
                 </div>
                 <For each={choices().preferred}>
                   {(c) => (
@@ -103,13 +104,15 @@ export function ComponentPicker(props: {
                   )}
                 </For>
                 <div class="px-2 py-1 font-semibold text-ink-muted">
-                  All components
+                  {t('design.allComponents')}
                 </div>
               </Show>
               <For
                 each={choices().others}
                 fallback={
-                  <p class="px-2 py-1 text-ink-muted">No components found.</p>
+                  <p class="px-2 py-1 text-ink-muted">
+                    {t('design.noComponentsFound')}
+                  </p>
                 }
               >
                 {(c) => (

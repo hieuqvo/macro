@@ -5,6 +5,7 @@
  */
 
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { reloadApp } from '@app/observability/reload';
 import { useBlockId } from '@core/block';
 import { DocumentBlockContainer } from '@core/component/DocumentBlockContainer';
@@ -91,7 +92,7 @@ function PsdHost(props: {
       ? {
           message:
             'This document was replaced by a newer file (an upload or an AI edit). Reload to edit the latest version.',
-          action: 'Reload',
+          action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }
       : props.notice;
@@ -140,7 +141,7 @@ function PsdHost(props: {
       <Match when={failure()}>
         {(message) => (
           <div class="flex size-full items-center justify-center p-6 text-center text-ink-muted text-sm">
-            This document could not be opened: {message()}
+            {t('design.documentNotOpened', { error: message() })}
           </div>
         )}
       </Match>
@@ -175,11 +176,11 @@ function PsdHost(props: {
 
 const displayName = (userId: string | undefined) =>
   getDisplayName(tryMacroId(userId ?? ''), { emailFallback: 'local-part' }) ||
-  'Someone';
+  t('design.someone');
 
 /** Why a session that failed leaves the document read-only. */
 const unavailable = (message: string) =>
-  `${message} Live editing is unavailable, so the document is open read-only; editing offline could overwrite other people's changes.`;
+  t('design.messageLiveEditingUnavailableSo2', { message });
 
 /**
  * The document as everyone with access edits it live: changes since the
@@ -244,7 +245,7 @@ function PsdSession(props: {
               props.canEdit()
                 ? {
                     message: unavailable(message()),
-                    action: 'Retry',
+                    action: t('design.retry'),
                     onAction: props.retry,
                   }
                 : undefined
@@ -269,10 +270,10 @@ function PsdSession(props: {
 function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
   return (
     <div class="flex size-full flex-col items-center justify-center gap-3 p-6 text-ink-muted text-sm">
-      Photoshop files can't be opened here yet.
+      {t('design.photoshopFilesCanTOpened')}
       <Button variant="secondary" size="sm" onClick={props.onDownload}>
         <DownloadSimple class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-        Download
+        {t('design.download')}
       </Button>
     </div>
   );
@@ -281,7 +282,7 @@ function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
 export default function PsdBlock(props: { share?: string }) {
   useBlockEntityCommands();
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Image');
+  const name = useBlockDocumentName(t('design.image'));
   const downloadName = useBlockDocumentDownloadName();
   const permissions = useGetPermissions();
   const canEdit = useCanEdit();
@@ -311,7 +312,7 @@ export default function PsdBlock(props: { share?: string }) {
       const response = await fetch(url);
       await downloadFile(await response.blob(), downloadName());
     } catch {
-      toast.failure('Error downloading file');
+      toast.failure(t('design.errorDownloadingFile'));
     }
   };
 
@@ -338,7 +339,7 @@ export default function PsdBlock(props: { share?: string }) {
                 {(bytes) => (
                   <CollaborativePsdHost
                     bytes={bytes()}
-                    fileName={() => name() ?? 'Image'}
+                    fileName={() => name() ?? t('design.image')}
                     documentId={documentId}
                     canEdit={canEdit}
                   />

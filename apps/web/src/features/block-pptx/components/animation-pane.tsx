@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * The Animation Pane, the numbered tags beside animated shapes on the
  * slide, and the in-place animation preview.
@@ -27,6 +26,7 @@ import {
   clickSteps,
   groupLength,
 } from '../core/animation-timeline';
+import { deckLabel } from '../core/deck-text';
 import { AnimationIcon } from './ribbon/animations-tab';
 import type { RibbonEnv } from './ribbon/ribbon';
 import { ShowCanvas } from './show-canvas';

@@ -7,6 +7,7 @@
  * maps and presence.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
@@ -244,14 +245,13 @@ export function createAiCollabSession(
     if (disposed) return;
     const version = documentFormat(manager.doc);
     if (version === undefined) {
-      setState({ t: 'error', message: 'This document is empty.' });
+      setState({ t: 'error', message: t('design.thisDocumentIsEmpty') });
       return;
     }
     if (version > AI_FORMAT_VERSION) {
       setState({
         t: 'error',
-        message:
-          'This document was edited by a newer version of Macro. Reload to open it.',
+        message: t('design.documentWasEditedByNewer'),
       });
       return;
     }
@@ -275,7 +275,7 @@ export function createAiCollabSession(
       : await manager.initializeFromSnapshot(initial.snapshot);
     if (disposed) return;
     if (result.isErr()) {
-      setState({ t: 'error', message: 'This document could not be shared.' });
+      setState({ t: 'error', message: t('design.documentCouldNotShared') });
       return;
     }
     if (!started) await start();
@@ -326,7 +326,7 @@ export function createAiCollabSession(
       if (!started)
         setState({
           t: 'error',
-          message: 'Unable to connect to this document.',
+          message: t('design.unableConnectDocument'),
         });
       return;
     }
@@ -341,7 +341,7 @@ export function createAiCollabSession(
     } catch (cause) {
       console.error('[ai] collaboration failed to resync', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'This document could not be shared.' });
+        setState({ t: 'error', message: t('design.documentCouldNotShared') });
     }
   }
 
@@ -351,7 +351,7 @@ export function createAiCollabSession(
     } catch (cause) {
       console.error('[ai] collaboration failed to open', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'Unable to share this document.' });
+        setState({ t: 'error', message: t('design.unableShareDocument') });
     }
   }
   fireAndForget(open(), 'ai-collab');

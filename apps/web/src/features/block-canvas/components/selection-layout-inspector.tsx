@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowClockwise from '@icon/system/regular/arrow-clockwise.svg';
 import ArrowsHorizontal from '@icon/system/regular/arrows-horizontal.svg';
 import ArrowsVertical from '@icon/system/regular/arrows-vertical.svg';
@@ -26,7 +27,7 @@ export function SelectionLayoutInspector(props: {
 }) {
   return (
     <fieldset disabled={props.count === 0} class="min-w-0">
-      <InspectorSection title="Position">
+      <InspectorSection title={t('canvas.position')}>
         <CanvasAlignmentControls
           count={props.count}
           onAlign={props.onAlign}
@@ -35,7 +36,7 @@ export function SelectionLayoutInspector(props: {
         <div class="grid grid-cols-2 gap-2">
           <InspectorNumberField
             disabled={props.count === 0}
-            label="Position X"
+            label={t('canvas.positionX')}
             icon={<span>X</span>}
             value={props.value('x')}
             min={-Infinity}
@@ -45,7 +46,7 @@ export function SelectionLayoutInspector(props: {
           />
           <InspectorNumberField
             disabled={props.count === 0}
-            label="Position Y"
+            label={t('canvas.positionY')}
             icon={<span>Y</span>}
             value={props.value('y')}
             min={-Infinity}
@@ -54,11 +55,11 @@ export function SelectionLayoutInspector(props: {
             onScrub={() => props.onScrub('y')}
           />
         </div>
-        <p class="text-[10px] text-ink-muted">Rotation</p>
+        <p class="text-[10px] text-ink-muted">{t('canvas.rotation')}</p>
         <div class="grid grid-cols-2 items-center gap-2">
           <InspectorNumberField
             disabled={props.count === 0}
-            label="Rotation"
+            label={t('canvas.rotation')}
             icon={<ArrowClockwise class="size-4" />}
             value={props.value('rotation')}
             min={-Infinity}
@@ -74,24 +75,24 @@ export function SelectionLayoutInspector(props: {
             class="w-full data-[orientation=horizontal]:rounded-lg"
           >
             <ButtonGroup.Button
-              aria-label="Rotate 90°"
-              tooltip="Rotate 90°"
+              aria-label={t('canvas.rotate90Degrees')}
+              tooltip={t('canvas.rotate90Degrees')}
               fullWidth
               onClick={() => props.onTransform('rotate90')}
             >
               <ArrowClockwise class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
             </ButtonGroup.Button>
             <ButtonGroup.Button
-              aria-label="Flip horizontal"
-              tooltip="Flip horizontal"
+              aria-label={t('canvas.flipHorizontal')}
+              tooltip={t('canvas.flipHorizontal')}
               fullWidth
               onClick={() => props.onTransform('flipX')}
             >
               <ArrowsHorizontal class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
             </ButtonGroup.Button>
             <ButtonGroup.Button
-              aria-label="Flip vertical"
-              tooltip="Flip vertical"
+              aria-label={t('canvas.flipVertical')}
+              tooltip={t('canvas.flipVertical')}
               fullWidth
               onClick={() => props.onTransform('flipY')}
             >
@@ -100,12 +101,12 @@ export function SelectionLayoutInspector(props: {
           </ButtonGroup>
         </div>
       </InspectorSection>
-      <InspectorSection title="Layout">
-        <p class="text-[10px] text-ink-muted">Dimensions</p>
+      <InspectorSection title={t('canvas.layout')}>
+        <p class="text-[10px] text-ink-muted">{t('canvas.dimensions')}</p>
         <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2">
           <InspectorNumberField
             disabled={props.count === 0}
-            label="Width"
+            label={t('canvas.width')}
             icon={<span>W</span>}
             value={props.value('width')}
             min={props.snapUnit ?? 0}
@@ -115,7 +116,7 @@ export function SelectionLayoutInspector(props: {
           />
           <InspectorNumberField
             disabled={props.count === 0}
-            label="Height"
+            label={t('canvas.height')}
             icon={<span>H</span>}
             value={props.value('height')}
             min={props.snapUnit ?? 0}
@@ -125,8 +126,8 @@ export function SelectionLayoutInspector(props: {
           />
           <Button
             variant="ghost"
-            aria-label="Lock aspect ratio"
-            tooltip="Lock aspect ratio"
+            aria-label={t('canvas.lockAspectRatio')}
+            tooltip={t('canvas.lockAspectRatio')}
             size="icon-sm"
             aria-pressed={props.lockAspectRatio}
             class="aria-pressed:bg-active aria-pressed:text-ink"
@@ -143,11 +144,11 @@ export function SelectionLayoutInspector(props: {
           </Button>
         </div>
         <Show when={props.count > 1}>
-          <p class="text-[10px] text-ink-muted">Spacing</p>
+          <p class="text-[10px] text-ink-muted">{t('canvas.spacing')}</p>
           <div class="grid grid-cols-2 gap-2">
             <InspectorNumberField
               disabled={props.count === 0}
-              label="Horizontal spacing"
+              label={t('canvas.horizontalSpacing')}
               icon={<ArrowsHorizontal class="size-4" />}
               value={props.value('gapX')}
               min={-Infinity}
@@ -157,7 +158,7 @@ export function SelectionLayoutInspector(props: {
             />
             <InspectorNumberField
               disabled={props.count === 0}
-              label="Vertical spacing"
+              label={t('canvas.verticalSpacing')}
               icon={<ArrowsVertical class="size-4" />}
               value={props.value('gapY')}
               min={-Infinity}

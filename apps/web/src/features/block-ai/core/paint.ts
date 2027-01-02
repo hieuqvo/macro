@@ -5,6 +5,7 @@
  * stroke new objects get, as Illustrator's toolbar holds them.
  */
 
+import { t } from '@app/lib/i18n';
 import type { Matrix, Point } from './geometry';
 
 export type Color =
@@ -89,7 +90,7 @@ export function colorLabel(c: Color): string {
   const pct = (v: number) => Math.round(clamp01(v) * 100);
   switch (c.space) {
     case 'gray':
-      return `Gray ${100 - pct(c.g)}%`;
+      return t('design.grayPercentPercent', { percent: 100 - pct(c.g) });
     case 'rgb':
       return `#${colorHex(c)}`;
     case 'cmyk':
@@ -135,9 +136,11 @@ export function paintCss(p: Paint | null | undefined): string {
 
 /** A paint's kind as the panel names it. */
 export function paintKind(p: Paint | null | undefined): string {
-  if (!p) return 'None';
+  if (!p) return t('design.none');
   if (p.type === 'solid') return colorLabel(p.color);
-  return p.gradient.radial ? 'Radial gradient' : 'Linear gradient';
+  return p.gradient.radial
+    ? t('design.radialGradient')
+    : t('design.linearGradient');
 }
 
 export const BLACK: Paint = { type: 'solid', color: { space: 'gray', g: 0 } };
@@ -190,4 +193,4 @@ export function parseDash(text: string): number[] | undefined {
 }
 
 export const formatDash = (dash: readonly number[]) =>
-  dash.length === 0 ? 'None' : dash.join(', ');
+  dash.length === 0 ? t('design.none') : dash.join(', ');

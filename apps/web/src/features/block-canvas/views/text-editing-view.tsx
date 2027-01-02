@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MarkdownShell } from '@core/component/LexicalMarkdown/builder/MarkdownShell';
 import {
   cssMatrix,
@@ -82,7 +83,9 @@ export function TextEditingView(props: {
           element.setAttribute('role', 'textbox');
           element.setAttribute(
             'aria-label',
-            props.text.isLabel() ? 'Shape label' : 'Canvas text'
+            props.text.isLabel()
+              ? t('canvas.shapeLabel')
+              : t('canvas.canvasText')
           );
         }}
         onConnect={() => {

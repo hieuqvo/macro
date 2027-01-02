@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * PowerPoint's color picker: theme grid, standard colors, recent colors,
  * none, custom, and the Eyedropper.
@@ -12,6 +11,7 @@ import {
 import { fireAndForget } from '@core/util/fireAndForget';
 import Eyedropper from '@icon/system/regular/eyedropper.svg';
 import { createSignal, For, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import type { Swatch } from '../../core/palette';
 
 /** The browser's screen color picker (Chromium), where there is one. */

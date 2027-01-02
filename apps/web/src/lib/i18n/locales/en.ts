@@ -45,6 +45,7 @@ import calendarExtras from './en/calendar-extras';
 import calendarPrompt from './en/calendar-prompt';
 import calls from './en/calls';
 import callsView from './en/calls-view';
+import canvas from './en/canvas';
 import channel from './en/channel';
 import channelBots from './en/channel-bots';
 import channelComposer from './en/channel-composer';
@@ -80,6 +81,7 @@ import dateLabels from './en/date-labels';
 import deck from './en/deck';
 import deckShape from './en/deck-shape';
 import deckText from './en/deck-text';
+import design from './en/design';
 import dictation from './en/dictation';
 import diffView from './en/diff-view';
 import documentLoading from './en/document-loading';
@@ -356,6 +358,8 @@ export default {
   deck,
   deckText,
   deckShape,
+  canvas,
+  design,
   setup,
   setupPlan,
   agentCreator,

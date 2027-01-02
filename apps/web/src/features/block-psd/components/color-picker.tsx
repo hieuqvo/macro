@@ -5,6 +5,7 @@
  * Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { Rgb } from '@core/psd-engine/types';
 import { cn } from '@ui';
 import { createSignal, For } from 'solid-js';
@@ -245,11 +246,11 @@ export function ColorTargetSwitch(props: {
   return (
     <div
       role="radiogroup"
-      aria-label="Color to edit"
+      aria-label={t('design.colorToEdit')}
       class="flex gap-1 rounded-md border border-edge-muted p-0.5"
     >
-      {option('foreground', 'Foreground', props.foreground)}
-      {option('background', 'Background', props.background)}
+      {option('foreground', t('design.foreground'), props.foreground)}
+      {option('background', t('design.background'), props.background)}
     </div>
   );
 }

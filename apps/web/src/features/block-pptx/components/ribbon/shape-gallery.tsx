@@ -1,4 +1,3 @@
-import { deckLabel, shapeLabel } from '../../core/deck-text';
 /**
  * PowerPoint's shape gallery: preset shapes by category, each drawn from the
  * engine's own preset geometry.
@@ -7,6 +6,7 @@ import { deckLabel, shapeLabel } from '../../core/deck-text';
 import { t } from '@app/lib/i18n';
 import type { PresetPath } from '@core/pptx-engine/types';
 import { For, Show } from 'solid-js';
+import { deckLabel, shapeLabel } from '../../core/deck-text';
 import { createSettledResource } from '../../primitives/create-settled-resource';
 
 export const SHAPE_CATEGORIES: { label: string; presets: string[] }[] = [

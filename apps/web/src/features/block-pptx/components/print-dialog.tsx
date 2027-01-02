@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Print and Save as PDF (PowerPoint's Print pane): full page slides, notes
  * pages, or handouts, for all slides, the current one, or a range. Pages
@@ -17,6 +16,7 @@ import { Dialog } from '@ui/components/Dialog';
 import { Input } from '@ui/components/Input';
 import { createSignal, For, Show } from 'solid-js';
 import type { PresentationEngine } from '../context/pptx-editor-context';
+import { deckLabel } from '../core/deck-text';
 import { buildImagePdf, type PdfPage } from '../core/pdf';
 import {
   defaultPaper,

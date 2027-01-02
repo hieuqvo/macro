@@ -1,4 +1,3 @@
-import { englishLabel } from '../../core/deck-text';
 /**
  * PowerPoint's KeyTips on the ribbon (Windows and Linux; PowerPoint for Mac
  * has none): tap Alt (or press F10) and each tab
@@ -12,6 +11,7 @@ import { createSolidMachine } from '@macro-inc/machine/solid';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import { Portal } from 'solid-js/web';
 import { match } from 'ts-pattern';
+import { englishLabel } from '../../core/deck-text';
 import {
   assignKeyTips,
   type KeyTipLevel,

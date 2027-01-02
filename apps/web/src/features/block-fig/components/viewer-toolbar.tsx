@@ -1,4 +1,5 @@
 /** Figma's compact, grouped drawing tools in a single floating strip. */
+import { t } from '@app/lib/i18n';
 import ArrowUpRight from '@icon/system/regular/arrow-up-right.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import Circle from '@icon/system/regular/circle.svg';
@@ -27,39 +28,123 @@ interface ToolButton {
 
 const GROUPS: { label: string; edit?: boolean; tools: ToolButton[] }[] = [
   {
-    label: 'Move tools',
+    get label() {
+      return t('design.moveTools');
+    },
     tools: [
-      { tool: 'move', label: 'Move', key: 'V', icon: NavigationArrow },
-      { tool: 'hand', label: 'Hand tool', key: 'H', icon: Hand },
+      {
+        tool: 'move',
+        get label() {
+          return t('design.move');
+        },
+        key: 'V',
+        icon: NavigationArrow,
+      },
+      {
+        tool: 'hand',
+        get label() {
+          return t('design.handTool');
+        },
+        key: 'H',
+        icon: Hand,
+      },
     ],
   },
   {
-    label: 'Frame tools',
-    edit: true,
-    tools: [{ tool: 'frame', label: 'Frame', key: 'F', icon: Hash }],
-  },
-  {
-    label: 'Shape tools',
+    get label() {
+      return t('design.frameTools');
+    },
     edit: true,
     tools: [
-      { tool: 'rectangle', label: 'Rectangle', key: 'R', icon: Square },
-      { tool: 'line', label: 'Line', key: 'L', icon: LineSegment },
-      { tool: 'arrow', label: 'Arrow', key: '⇧L', icon: ArrowUpRight },
-      { tool: 'ellipse', label: 'Ellipse', key: 'O', icon: Circle },
+      {
+        tool: 'frame',
+        get label() {
+          return t('design.frame');
+        },
+        key: 'F',
+        icon: Hash,
+      },
     ],
   },
   {
-    label: 'Drawing tools',
+    get label() {
+      return t('design.shapeTools');
+    },
     edit: true,
     tools: [
-      { tool: 'pen', label: 'Pen', key: 'P', icon: PenNib },
-      { tool: 'pencil', label: 'Pencil', key: '⇧P', icon: PencilSimple },
+      {
+        tool: 'rectangle',
+        get label() {
+          return t('design.rectangle');
+        },
+        key: 'R',
+        icon: Square,
+      },
+      {
+        tool: 'line',
+        get label() {
+          return t('design.line');
+        },
+        key: 'L',
+        icon: LineSegment,
+      },
+      {
+        tool: 'arrow',
+        get label() {
+          return t('design.arrow');
+        },
+        key: '⇧L',
+        icon: ArrowUpRight,
+      },
+      {
+        tool: 'ellipse',
+        get label() {
+          return t('design.ellipse');
+        },
+        key: 'O',
+        icon: Circle,
+      },
     ],
   },
   {
-    label: 'Text tools',
+    get label() {
+      return t('design.drawingTools');
+    },
     edit: true,
-    tools: [{ tool: 'text', label: 'Text', key: 'T', icon: TextT }],
+    tools: [
+      {
+        tool: 'pen',
+        get label() {
+          return t('design.pen');
+        },
+        key: 'P',
+        icon: PenNib,
+      },
+      {
+        tool: 'pencil',
+        get label() {
+          return t('design.pencil');
+        },
+        key: '⇧P',
+        icon: PencilSimple,
+      },
+    ],
+  },
+  {
+    get label() {
+      return t('design.textTools');
+    },
+    edit: true,
+    tools: [
+      {
+        tool: 'text',
+        get label() {
+          return t('design.text');
+        },
+        key: 'T',
+        icon: TextT,
+      },
+    ],
   },
 ];
 
@@ -123,7 +208,7 @@ export function ViewerToolbar(props: {
     <div
       class="menu-surface -translate-x-1/2 absolute bottom-4 left-1/2 z-10 flex w-max max-w-[calc(100%-1rem)] items-center gap-1 rounded-2xl p-2"
       data-testid="fig-toolbar"
-      aria-label="Drawing tools"
+      aria-label={t('design.drawingTools')}
       role="toolbar"
       onPointerDown={(e) => e.stopPropagation()}
     >
@@ -136,8 +221,8 @@ export function ViewerToolbar(props: {
       <button
         type="button"
         class="flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-muted hover:bg-hover focus-visible:ring-2 focus-visible:ring-accent"
-        aria-label="Actions"
-        title="Actions · ⌘/ / Ctrl+/"
+        aria-label={t('design.actions2')}
+        title={t('design.actionsCmdCtrl')}
         data-testid="fig-actions-button"
         onClick={props.onActions}
       >
@@ -146,9 +231,9 @@ export function ViewerToolbar(props: {
       <div aria-hidden="true" class="mx-1 h-5 w-px shrink-0 bg-edge-muted" />
       <button
         type="button"
-        aria-label="Dev Mode"
+        aria-label={t('design.devMode')}
         aria-pressed={props.devMode}
-        title="Dev Mode"
+        title={t('design.devMode')}
         data-testid="fig-panel-tab-code"
         class="flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-inset px-2 text-ink-muted hover:bg-hover focus-visible:ring-2 focus-visible:ring-accent aria-pressed:bg-success aria-pressed:text-accent-contrast"
         onClick={props.onDevMode}

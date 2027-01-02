@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * The editable Type section: family, weight and italic, size, line height,
  * letter spacing and alignment, with less-used controls in Type settings. With characters selected in
@@ -6,6 +5,7 @@ import { InspectorSelect } from './inspector-select';
  * Presentational.
  */
 
+import { t as translate } from '@app/lib/i18n';
 import type { TextInfo } from '@core/fig-engine/types';
 import AlignBottomSimple from '@icon/system/regular/align-bottom-simple.svg';
 import AlignCenterVerticalSimple from '@icon/system/regular/align-center-vertical-simple.svg';
@@ -14,7 +14,6 @@ import TextAlignCenter from '@icon/system/regular/text-align-center.svg';
 import TextAlignJustify from '@icon/system/regular/text-align-justify.svg';
 import TextAlignLeft from '@icon/system/regular/text-align-left.svg';
 import TextAlignRight from '@icon/system/regular/text-align-right.svg';
-
 import type { MixedTextField } from '../core/rich-text';
 import {
   formatLetterSpacing,
@@ -28,27 +27,36 @@ import {
 import type { Patch } from '../primitives/create-fig-editor';
 import { ChoiceRow, NumberField, ParsedField } from './design-fields';
 import { FontPicker } from './font-picker';
+import { InspectorSelect } from './inspector-select';
 import { TypeSettings } from './type-settings';
 
 const H_ALIGN = [
   {
     value: 'LEFT',
-    label: 'Align left',
+    get label() {
+      return translate('design.alignLeft');
+    },
     icon: <TextAlignLeft class="size-3.5" />,
   },
   {
     value: 'CENTER',
-    label: 'Align center',
+    get label() {
+      return translate('design.alignCenter');
+    },
     icon: <TextAlignCenter class="size-3.5" />,
   },
   {
     value: 'RIGHT',
-    label: 'Align right',
+    get label() {
+      return translate('design.alignRight');
+    },
     icon: <TextAlignRight class="size-3.5" />,
   },
   {
     value: 'JUSTIFIED',
-    label: 'Justify',
+    get label() {
+      return translate('design.justify');
+    },
     icon: <TextAlignJustify class="size-3.5" />,
   },
 ] as const;
@@ -56,17 +64,23 @@ const H_ALIGN = [
 const V_ALIGN = [
   {
     value: 'TOP',
-    label: 'Align top',
+    get label() {
+      return translate('design.alignTop');
+    },
     icon: <AlignTopSimple class="size-3.5" />,
   },
   {
     value: 'CENTER',
-    label: 'Align middle',
+    get label() {
+      return translate('design.alignMiddle');
+    },
     icon: <AlignCenterVerticalSimple class="size-3.5" />,
   },
   {
     value: 'BOTTOM',
-    label: 'Align bottom',
+    get label() {
+      return translate('design.alignBottom');
+    },
     icon: <AlignBottomSimple class="size-3.5" />,
   },
 ] as const;
@@ -116,12 +130,18 @@ export function TypeControls(props: {
       />
       <div class="grid grid-cols-2 gap-2">
         <InspectorSelect
-          label="Weight"
+          label={translate('design.weight')}
           testId="fig-font-weight"
           value={isMixed('fontStyle') ? 'mixed' : String(style().weight)}
           options={[
             ...(isMixed('fontStyle')
-              ? [{ value: 'mixed', label: 'Mixed', disabled: true }]
+              ? [
+                  {
+                    value: 'mixed',
+                    label: translate('design.mixed'),
+                    disabled: true,
+                  },
+                ]
               : []),
             ...weights().map(([weight, label]) => ({
               value: String(weight),
@@ -137,7 +157,7 @@ export function TypeControls(props: {
         />
         <NumberField
           label="T"
-          ariaLabel="Font size"
+          ariaLabel={translate('design.fontSize')}
           value={t().fontSize ?? 12}
           mixed={isMixed('fontSize')}
           min={1}
@@ -146,13 +166,19 @@ export function TypeControls(props: {
         />
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <span class="text-ink-muted text-[11px]">Line height</span>
-        <span class="text-ink-muted text-[11px]">Letter spacing</span>
+        <span class="text-ink-muted text-[11px]">
+          {translate('design.lineHeight')}
+        </span>
+        <span class="text-ink-muted text-[11px]">
+          {translate('design.letterSpacing')}
+        </span>
         <ParsedField
           label="↕"
-          ariaLabel="Line height"
+          ariaLabel={translate('design.lineHeight')}
           shown={
-            isMixed('lineHeight') ? 'Mixed' : formatLineHeight(t().lineHeight)
+            isMixed('lineHeight')
+              ? translate('design.mixed')
+              : formatLineHeight(t().lineHeight)
           }
           parse={parseLineHeight}
           testId="fig-field-line-height"
@@ -160,10 +186,10 @@ export function TypeControls(props: {
         />
         <ParsedField
           label="↔"
-          ariaLabel="Letter spacing"
+          ariaLabel={translate('design.letterSpacing')}
           shown={
             isMixed('letterSpacing')
-              ? 'Mixed'
+              ? translate('design.mixed')
               : formatLetterSpacing(t().letterSpacing)
           }
           parse={parseLetterSpacing}
@@ -172,7 +198,9 @@ export function TypeControls(props: {
         />
       </div>
       <div ref={settingsAnchor} class="flex items-center justify-between">
-        <span class="text-ink-muted text-[11px]">Alignment</span>
+        <span class="text-ink-muted text-[11px]">
+          {translate('design.alignment')}
+        </span>
         <TypeSettings
           anchor={() => settingsAnchor}
           text={t()}

@@ -3,6 +3,7 @@
  * built from what the editor can do now.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import type { MenuDefinition, MenuEntry } from '../components/menu-bar';
 import { ADJUSTMENT_LABELS, ADJUSTMENT_TYPES } from '../core/adjustments';
@@ -27,23 +28,23 @@ export function buildMenus(args: {
 
   const file: MenuEntry[] = [
     {
-      label: 'Download .psd',
+      label: t('design.downloadPsd'),
       onSelect: r.downloadPsd,
       testId: 'psd-menu-download',
     },
     'divider',
     {
-      label: 'Export as PNG',
+      label: t('design.exportAsPng2'),
       onSelect: r.exportPng,
       testId: 'psd-menu-export-png',
     },
     {
-      label: 'Export as JPEG',
+      label: t('design.exportAsJpeg'),
       onSelect: r.exportJpeg,
       testId: 'psd-menu-export-jpeg',
     },
     {
-      label: 'Export Layer as PNG',
+      label: t('design.exportLayerAsPng'),
       disabled: !can.layer(),
       onSelect: r.exportLayer,
       testId: 'psd-menu-export-layer',
@@ -52,14 +53,14 @@ export function buildMenus(args: {
 
   const editMenu: MenuEntry[] = [
     {
-      label: 'Undo',
+      label: t('design.undo'),
       shortcut: mod('Z'),
       disabled: !edit || !editor.canUndo(),
       onSelect: r.undo,
       testId: 'psd-menu-undo',
     },
     {
-      label: 'Redo',
+      label: t('design.redo'),
       shortcut: shiftMod('Z'),
       disabled: !edit || !editor.canRedo(),
       onSelect: r.redo,
@@ -67,21 +68,25 @@ export function buildMenus(args: {
     },
     'divider',
     {
-      label: 'Cut',
+      label: t('design.cut'),
       shortcut: mod('X'),
       disabled: !edit || !can.selection(),
       onSelect: r.cut,
     },
     {
-      label: 'Copy',
+      label: t('design.copy'),
       shortcut: mod('C'),
       disabled: !can.layer(),
       onSelect: r.copy,
       testId: 'psd-menu-copy',
     },
-    { label: 'Copy Merged', shortcut: shiftMod('C'), onSelect: r.copyMerged },
     {
-      label: 'Paste',
+      label: t('design.copyMerged'),
+      shortcut: shiftMod('C'),
+      onSelect: r.copyMerged,
+    },
+    {
+      label: t('design.paste'),
       shortcut: mod('V'),
       disabled: !edit,
       onSelect: r.paste,
@@ -89,56 +94,65 @@ export function buildMenus(args: {
     },
     'divider',
     {
-      label: 'Fill with Foreground',
+      label: t('design.fillWithForeground'),
       shortcut: k('⌥⌫', 'Alt+⌫'),
       disabled: !edit || !can.pixels(),
       onSelect: r.fillForeground,
       testId: 'psd-menu-fill',
     },
     {
-      label: 'Fill with Background',
+      label: t('design.fillWithBackground'),
       shortcut: mod('⌫'),
       disabled: !edit || !can.pixels(),
       onSelect: r.fillBackground,
     },
     {
-      label: 'Clear',
+      label: t('design.clear'),
       shortcut: '⌫',
       disabled: !edit || !can.selection(),
       onSelect: r.delete,
     },
     'divider',
     {
-      label: 'Free Transform',
+      label: t('design.freeTransform'),
       shortcut: mod('T'),
       disabled: !edit || !can.layer(),
       onSelect: r.freeTransform,
       testId: 'psd-menu-free-transform',
     },
     {
-      label: 'Transform',
+      label: t('design.transform'),
       disabled: !edit || !can.layer(),
       items: [
-        { label: 'Rotate 180°', onSelect: () => r.rotateLayer(2) },
-        { label: 'Rotate 90° Clockwise', onSelect: () => r.rotateLayer(1) },
         {
-          label: 'Rotate 90° Counter Clockwise',
+          label: t('design.rotate180Degrees'),
+          onSelect: () => r.rotateLayer(2),
+        },
+        {
+          label: t('design.rotate90DegreesClockwise'),
+          onSelect: () => r.rotateLayer(1),
+        },
+        {
+          label: t('design.rotate90DegreesCounterClockwise'),
           onSelect: () => r.rotateLayer(3),
         },
         'divider',
         {
-          label: 'Flip Horizontal',
+          label: t('design.flipHorizontal2'),
           onSelect: () => r.flipLayer(true),
           testId: 'psd-menu-flip-layer-h',
         },
-        { label: 'Flip Vertical', onSelect: () => r.flipLayer(false) },
+        {
+          label: t('design.flipVertical2'),
+          onSelect: () => r.flipLayer(false),
+        },
       ],
     },
   ];
 
   const image: MenuEntry[] = [
     {
-      label: 'Mode',
+      label: t('design.mode'),
       items: [
         {
           label: 'RGB Color',
@@ -151,7 +165,7 @@ export function buildMenus(args: {
       ],
     },
     {
-      label: 'Adjustments',
+      label: t('design.adjustments'),
       disabled: !edit || !can.pixels(),
       items: [
         ...ADJUSTMENT_TYPES.map((type) => ({
@@ -160,29 +174,29 @@ export function buildMenus(args: {
           onSelect: () => r.openAdjust(type),
         })),
         'divider' as const,
-        { label: 'Desaturate', onSelect: r.desaturate },
+        { label: t('design.desaturate'), onSelect: r.desaturate },
       ],
     },
     'divider',
     {
-      label: 'Image Size…',
+      label: t('design.imageSize2'),
       disabled: !edit,
       onSelect: () => r.openDialog({ kind: 'imageSize' }),
       testId: 'psd-menu-image-size',
     },
     {
-      label: 'Canvas Size…',
+      label: t('design.canvasSize2'),
       disabled: !edit,
       onSelect: () => r.openDialog({ kind: 'canvasSize' }),
       testId: 'psd-menu-canvas-size',
     },
     {
-      label: 'Resolution…',
+      label: t('design.resolution2'),
       disabled: !edit,
       onSelect: () => r.openDialog({ kind: 'resolution' }),
     },
     {
-      label: 'Image Rotation',
+      label: t('design.imageRotation'),
       disabled: !edit,
       items: [
         { label: '180°', onSelect: () => r.rotateCanvas(2) },
@@ -193,19 +207,25 @@ export function buildMenus(args: {
         },
         { label: '90° Counter Clockwise', onSelect: () => r.rotateCanvas(3) },
         'divider',
-        { label: 'Flip Canvas Horizontal', onSelect: () => r.flipCanvas(true) },
-        { label: 'Flip Canvas Vertical', onSelect: () => r.flipCanvas(false) },
+        {
+          label: t('design.flipCanvasHorizontal'),
+          onSelect: () => r.flipCanvas(true),
+        },
+        {
+          label: t('design.flipCanvasVertical'),
+          onSelect: () => r.flipCanvas(false),
+        },
       ],
     },
     {
-      label: 'Crop to Selection',
+      label: t('design.cropToSelection'),
       disabled: !edit || !can.selection(),
       onSelect: r.cropToSelection,
       testId: 'psd-menu-crop-selection',
     },
     'divider',
     {
-      label: 'Flatten Image',
+      label: t('design.flattenImage'),
       disabled: !edit,
       onSelect: r.flatten,
       testId: 'psd-menu-flatten',
@@ -214,29 +234,29 @@ export function buildMenus(args: {
 
   const layer: MenuEntry[] = [
     {
-      label: 'New Layer',
+      label: t('design.newLayer2'),
       shortcut: shiftMod('N'),
       disabled: !edit,
       onSelect: r.newLayer,
       testId: 'psd-menu-new-layer',
     },
-    { label: 'New Group', disabled: !edit, onSelect: r.newGroup },
+    { label: t('design.newGroup2'), disabled: !edit, onSelect: r.newGroup },
     {
-      label: 'New Fill Layer',
+      label: t('design.newFillLayer'),
       disabled: !edit,
       items: [
         {
-          label: 'Solid Color',
+          label: t('design.solidColor'),
           onSelect: () => fireAndForget(r.newFill('solid'), 'psd-editor'),
         },
         {
-          label: 'Gradient',
+          label: t('design.gradient'),
           onSelect: () => fireAndForget(r.newFill('gradient'), 'psd-editor'),
         },
       ],
     },
     {
-      label: 'New Adjustment Layer',
+      label: t('design.newAdjustmentLayer'),
       disabled: !edit,
       items: ADJUSTMENT_TYPES.map((type) => ({
         label: ADJUSTMENT_LABELS[type],
@@ -245,128 +265,142 @@ export function buildMenus(args: {
     },
     'divider',
     {
-      label: 'Duplicate Layer',
+      label: t('design.duplicateLayer'),
       disabled: !edit || !can.layer(),
       onSelect: r.duplicate,
     },
     {
-      label: 'Delete Layer',
+      label: t('design.deleteLayer'),
       disabled: !edit || !can.layer(),
       onSelect: r.deleteLayers,
     },
     {
-      label: 'Layer via Copy',
+      label: t('design.layerViaCopy'),
       shortcut: mod('J'),
       disabled: !edit || !can.pixels(),
       onSelect: r.layerViaCopy,
     },
     {
-      label: 'Layer via Cut',
+      label: t('design.layerViaCut'),
       shortcut: shiftMod('J'),
       disabled: !edit || !can.pixels(),
       onSelect: r.layerViaCut,
     },
     'divider',
     {
-      label: 'Layer Mask',
+      label: t('design.layerMask2'),
       disabled: !edit || !can.layer(),
       items: can.mask()
         ? [
-            { label: 'Disable / Enable', onSelect: r.toggleMask },
-            { label: 'Apply', onSelect: () => r.deleteMask(true) },
-            { label: 'Delete', onSelect: () => r.deleteMask(false) },
+            { label: t('design.disableEnable'), onSelect: r.toggleMask },
+            { label: t('design.apply'), onSelect: () => r.deleteMask(true) },
+            {
+              label: t('design.deleteLabel'),
+              onSelect: () => r.deleteMask(false),
+            },
           ]
         : [
             {
-              label: 'Reveal All',
+              label: t('design.revealAll'),
               onSelect: () => r.addMask('revealAll'),
               testId: 'psd-menu-mask-reveal-all',
             },
-            { label: 'Hide All', onSelect: () => r.addMask('hideAll') },
             {
-              label: 'Reveal Selection',
+              label: t('design.hideAll'),
+              onSelect: () => r.addMask('hideAll'),
+            },
+            {
+              label: t('design.revealSelection'),
               disabled: !can.selection(),
               onSelect: () => r.addMask('revealSelection'),
             },
             {
-              label: 'Hide Selection',
+              label: t('design.hideSelection'),
               disabled: !can.selection(),
               onSelect: () => r.addMask('hideSelection'),
             },
           ],
     },
     {
-      label: 'Create / Release Clipping Mask',
+      label: t('design.createReleaseClippingMask'),
       shortcut: k('⌥⌘G', 'Ctrl+Alt+G'),
       disabled: !edit || !can.layer(),
       onSelect: r.clippingMask,
     },
     'divider',
     {
-      label: 'Group Layers',
+      label: t('design.groupLayers'),
       shortcut: mod('G'),
       disabled: !edit || !can.layer(),
       onSelect: r.group,
       testId: 'psd-menu-group',
     },
     {
-      label: 'Ungroup Layers',
+      label: t('design.ungroupLayers'),
       shortcut: shiftMod('G'),
       disabled: !edit || !can.group(),
       onSelect: r.ungroup,
     },
     {
-      label: 'Rasterize',
+      label: t('design.rasterize'),
       disabled: !edit || !can.layer(),
       onSelect: r.rasterize,
     },
     'divider',
     {
-      label: 'Merge Down',
+      label: t('design.mergeDown'),
       shortcut: mod('E'),
       disabled: !edit || !can.mergeDown(),
       onSelect: r.mergeDown,
       testId: 'psd-menu-merge-down',
     },
-    { label: 'Merge Visible', disabled: !edit, onSelect: r.mergeVisible },
-    { label: 'Flatten Image', disabled: !edit, onSelect: r.flatten },
+    {
+      label: t('design.mergeVisible'),
+      disabled: !edit,
+      onSelect: r.mergeVisible,
+    },
+    { label: t('design.flattenImage'), disabled: !edit, onSelect: r.flatten },
   ];
 
   const select: MenuEntry[] = [
     {
-      label: 'All',
+      label: t('design.all'),
       shortcut: mod('A'),
       onSelect: r.selectAll,
       testId: 'psd-menu-select-all',
     },
     {
-      label: 'Deselect',
+      label: t('design.deselect'),
       shortcut: mod('D'),
       disabled: !can.selection(),
       onSelect: r.deselect,
       testId: 'psd-menu-deselect',
     },
-    { label: 'Inverse', shortcut: shiftMod('I'), onSelect: r.invertSelection },
+    {
+      label: t('design.inverse'),
+      shortcut: shiftMod('I'),
+      onSelect: r.invertSelection,
+    },
     'divider',
     {
-      label: 'Feather…',
+      label: t('design.feather2'),
       shortcut: '⇧F6',
       disabled: !can.selection(),
       onSelect: () => r.openDialog({ kind: 'feather' }),
     },
     {
-      label: 'Expand…',
+      label: t('design.expand2'),
       disabled: !can.selection(),
       onSelect: () => r.openDialog({ kind: 'expand', contract: false }),
     },
     {
-      label: 'Contract…',
+      label: t('design.contract'),
       disabled: !can.selection(),
       onSelect: () => r.openDialog({ kind: 'expand', contract: true }),
     },
     'divider',
     {
-      label: 'Load Layer Transparency',
+      label: t('design.loadLayerTransparency'),
       disabled: !can.layer(),
       onSelect: r.loadTransparency,
     },
@@ -382,10 +416,10 @@ export function buildMenus(args: {
   ];
 
   const viewMenu: MenuEntry[] = [
-    { label: 'Zoom In', shortcut: mod('+'), onSelect: r.zoomIn },
-    { label: 'Zoom Out', shortcut: mod('−'), onSelect: r.zoomOut },
+    { label: t('design.zoomIn2'), shortcut: mod('+'), onSelect: r.zoomIn },
+    { label: t('design.zoomOut2'), shortcut: mod('−'), onSelect: r.zoomOut },
     {
-      label: 'Fit on Screen',
+      label: t('design.fitOnScreen'),
       shortcut: mod('0'),
       onSelect: r.zoomFit,
       testId: 'psd-menu-fit',
@@ -398,19 +432,19 @@ export function buildMenus(args: {
     },
     'divider',
     {
-      label: 'Pixel Grid',
+      label: t('design.pixelGrid2'),
       checked: view.pixelGrid(),
       onSelect: r.togglePixelGrid,
     },
   ];
 
   return [
-    { title: 'File', testId: 'psd-menu-file', items: file },
-    { title: 'Edit', testId: 'psd-menu-edit', items: editMenu },
-    { title: 'Image', testId: 'psd-menu-image', items: image },
-    { title: 'Layer', testId: 'psd-menu-layer', items: layer },
-    { title: 'Select', testId: 'psd-menu-select', items: select },
-    { title: 'Filter', testId: 'psd-menu-filter', items: filter },
-    { title: 'View', testId: 'psd-menu-view', items: viewMenu },
+    { title: t('design.file'), testId: 'psd-menu-file', items: file },
+    { title: t('design.edit'), testId: 'psd-menu-edit', items: editMenu },
+    { title: t('design.image'), testId: 'psd-menu-image', items: image },
+    { title: t('design.layer'), testId: 'psd-menu-layer', items: layer },
+    { title: t('design.select'), testId: 'psd-menu-select', items: select },
+    { title: t('design.filter'), testId: 'psd-menu-filter', items: filter },
+    { title: t('design.view'), testId: 'psd-menu-view', items: viewMenu },
   ];
 }

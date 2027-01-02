@@ -1,4 +1,3 @@
-import { deckLabel } from './deck-text';
 /**
  * What the editor tells screen readers: the stage's name and the live
  * announcement of the selection (or, with nothing selected, the slide).
@@ -7,6 +6,7 @@ import { deckLabel } from './deck-text';
 import { t } from '@app/lib/i18n';
 import type { ShapeKind, ShapeOutline } from '@core/pptx-engine/types';
 import { match } from 'ts-pattern';
+import { deckLabel } from './deck-text';
 
 /** How a shape kind is spoken. */
 export function kindName(kind: ShapeKind): string {

@@ -4,6 +4,7 @@
  * turned on or off for this file. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   LibraryCopy,
   LibraryRef,
@@ -60,12 +61,12 @@ export function LibrariesDialog(props: {
   const note = (id: string) => {
     const l = props.loaded.get(id);
     if (!l || l.state === 'loading') return '';
-    if (l.state === 'failed') return 'Unavailable';
+    if (l.state === 'failed') return t('design.unavailable');
     const n = l.published.assets.filter(
       (a) => a.kind !== 'COMPONENT_SET'
     ).length;
-    if (!l.published.published) return 'Not published';
-    return n === 1 ? '1 asset' : `${n} assets`;
+    if (!l.published.published) return t('design.notPublished');
+    return n === 1 ? '1 asset' : t('design.numberAssets', { number: n });
   };
   const changes = () => props.status?.changes.length ?? 0;
   return (
@@ -82,11 +83,11 @@ export function LibrariesDialog(props: {
           >
             <div class="flex items-center justify-between gap-4">
               <Dialog.Title class="font-semibold text-base text-ink">
-                Libraries
+                {t('design.libraries')}
               </Dialog.Title>
               <Dialog.CloseButton
-                aria-label="Close"
-                tooltip="Close"
+                aria-label={t('design.close')}
+                tooltip={t('design.close')}
                 as={Button}
                 variant="ghost"
                 size="icon-sm"
@@ -96,7 +97,9 @@ export function LibrariesDialog(props: {
               </Dialog.CloseButton>
             </div>
             <section class="flex flex-col gap-2">
-              <h3 class="font-medium text-ink-muted text-xs">This file</h3>
+              <h3 class="font-medium text-ink-muted text-xs">
+                {t('design.thisFile')}
+              </h3>
               <div class="flex items-center gap-3 rounded-lg border border-edge-muted p-3">
                 <BookOpen class="size-4 shrink-0 text-accent" />
                 <div class="min-w-0 flex-1">
@@ -108,10 +111,12 @@ export function LibrariesDialog(props: {
                     {!props.status
                       ? ' '
                       : !props.status.published
-                        ? `${props.status.assets} assets, not published`
+                        ? t('design.numberAssetsNotPublished', {
+                            number: props.status.assets,
+                          })
                         : changes() > 0
-                          ? `${changes()} ${changes() === 1 ? 'change' : 'changes'} to publish`
-                          : 'Published, no changes'}
+                          ? t('design.changesToPublish', { count: changes() })
+                          : t('design.publishedNoChanges')}
                   </div>
                 </div>
                 <Show when={props.canEdit}>
@@ -126,18 +131,20 @@ export function LibrariesDialog(props: {
                     }
                     onClick={() => props.onPublish()}
                   >
-                    Publish…
+                    {t('design.publish2')}
                   </Button>
                 </Show>
               </div>
             </section>
             <section class="flex flex-col gap-2">
-              <h3 class="font-medium text-ink-muted text-xs">Designs</h3>
+              <h3 class="font-medium text-ink-muted text-xs">
+                {t('design.designs')}
+              </h3>
               <label class="flex items-center gap-2 rounded-md bg-input px-2 py-1 text-xs">
                 <MagnifyingGlass class="size-3.5 text-ink-muted" />
                 <input
                   class="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-placeholder"
-                  placeholder="Search designs"
+                  placeholder={t('design.searchDesigns')}
                   data-testid="fig-libraries-search"
                   value={query()}
                   onInput={(e) => setQuery(e.currentTarget.value)}
@@ -145,14 +152,16 @@ export function LibrariesDialog(props: {
               </label>
               <Show
                 when={props.documents}
-                fallback={<Skeleton.List label="Loading designs" count={4} />}
+                fallback={
+                  <Skeleton.List label={t('design.loadingDesigns')} count={4} />
+                }
               >
                 <ul class="flex flex-col">
                   <For
                     each={rows()}
                     fallback={
                       <li class="py-2 text-ink-muted text-xs">
-                        No other designs found.
+                        {t('design.noOtherDesignsFound')}
                       </li>
                     }
                   >
@@ -169,7 +178,7 @@ export function LibrariesDialog(props: {
                         <Show
                           when={!noteLoading(d.id)}
                           fallback={
-                            <Skeleton.Root label="Loading library">
+                            <Skeleton.Root label={t('design.loadingLibrary')}>
                               <Skeleton.Line size="xs" width={48} />
                             </Skeleton.Root>
                           }
@@ -182,7 +191,11 @@ export function LibrariesDialog(props: {
                           <ToggleSwitch
                             checked={isOn(d.id)}
                             disabled={!props.canEdit}
-                            label={<span class="sr-only">Use {d.name}</span>}
+                            label={
+                              <span class="sr-only">
+                                {t('design.use')} {d.name}
+                              </span>
+                            }
                             onChange={(on) =>
                               props.onToggle({ id: d.id, name: d.name }, on)
                             }
@@ -199,10 +212,11 @@ export function LibrariesDialog(props: {
                 class="flex flex-col gap-1"
                 data-testid="fig-library-detached"
               >
-                <h3 class="font-medium text-ink-muted text-xs">Not updated</h3>
+                <h3 class="font-medium text-ink-muted text-xs">
+                  {t('design.notUpdated')}
+                </h3>
                 <p class="text-ink-muted text-xs">
-                  These came from libraries this file no longer uses, or that no
-                  longer publish them. They stay as they are.
+                  {t('design.theseCameFromLibrariesFile')}
                 </p>
                 <p class="truncate text-ink text-xs">
                   {props.detached.map((c) => c.name).join(', ')}

@@ -1,5 +1,3 @@
-import { t } from '@app/lib/i18n';
-import type { CrmQueryDependencies } from './dependencies';
 /**
  * CRM saved views: named snapshots of the Customers view state.
  *
@@ -12,6 +10,7 @@ import type { CrmQueryDependencies } from './dependencies';
  *   team can open it (the link carries only view state, never data).
  */
 
+import { t } from '@app/lib/i18n';
 import { throwOnErr } from '@core/util/result';
 import type { View } from '@service-storage/generated/schemas/view';
 import { queryOptions, useMutation, useQuery } from '@tanstack/solid-query';
@@ -20,6 +19,7 @@ import { createMemo } from 'solid-js';
 import type { TeamConfigSource } from '../context/crm-sources';
 import { type CrmViewConfig, isCrmViewConfig } from '../core/saved-view';
 import type { TeamCrmSavedView } from '../core/team-config';
+import type { CrmQueryDependencies } from './dependencies';
 import { crmKeys } from './keys';
 
 export { type CrmViewConfig, isCrmViewConfig } from '../core/saved-view';

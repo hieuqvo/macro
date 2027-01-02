@@ -6,6 +6,7 @@
  * Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { ExportSetting } from '@core/fig-engine/handoff-types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretDown from '@icon/system/regular/caret-down.svg';
@@ -88,7 +89,7 @@ function ExportRow(props: {
         >
           <DraftInput
             class="w-16 tabular-nums"
-            ariaLabel="Size"
+            ariaLabel={t('design.size')}
             list="fig-export-sizes"
             testId={`fig-export-size-${k()}`}
             value={sizeLabel(s())}
@@ -100,7 +101,7 @@ function ExportRow(props: {
         </Show>
         <InspectorSelect
           class="min-w-0 flex-1"
-          label="Export file type"
+          label={t('design.exportFileType')}
           testId={`fig-export-format-${k()}`}
           value={s().format}
           options={EXPORT_FORMATS.map((f) => ({
@@ -118,7 +119,7 @@ function ExportRow(props: {
 
         <button
           type="button"
-          aria-label="Export settings"
+          aria-label={t('design.exportSettings')}
           aria-expanded={open()}
           class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink aria-expanded:bg-hover"
           data-testid={`fig-export-options-${k()}`}
@@ -128,7 +129,7 @@ function ExportRow(props: {
         </button>
         <button
           type="button"
-          aria-label="Remove export setting"
+          aria-label={t('design.removeExportSetting')}
           class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
           data-testid={`fig-export-remove-${k()}`}
           onClick={props.onRemove}
@@ -138,11 +139,11 @@ function ExportRow(props: {
       </div>
       <Show when={open()}>
         <label class="flex items-center gap-2 text-ink-muted">
-          Suffix
+          {t('design.suffix')}
           <DraftInput
             class="w-0 flex-1"
-            ariaLabel="Suffix"
-            placeholder="Suffix"
+            ariaLabel={t('design.suffix')}
+            placeholder={t('design.suffix')}
             testId={`fig-export-suffix-${k()}`}
             value={s().suffix}
             onCommit={(suffix) => props.onChange({ ...s(), suffix })}
@@ -163,7 +164,7 @@ function ExportRow(props: {
                 })
               }
             />
-            Outline text
+            {t('design.outlineText')}
           </label>
           <label class="flex items-center gap-2">
             <input
@@ -177,13 +178,13 @@ function ExportRow(props: {
                 })
               }
             />
-            Include "id" attribute
+            {t('design.includeIdAttribute')}
           </label>
         </div>
       </Show>
       <Show when={open() && s().format === 'JPEG'}>
         <label class="flex items-center gap-2 rounded-md bg-inset px-2 py-1.5 text-ink-muted">
-          Quality
+          {t('design.quality')}
           <input
             type="range"
             min={1}
@@ -243,23 +244,25 @@ export function ExportSection(props: {
     setPreviewUrl(url);
   };
   const label = () =>
-    props.count > 1 ? `${props.count} layers` : props.name || 'layer';
+    props.count > 1
+      ? t('design.numberLayers', { number: props.count })
+      : props.name || 'layer';
   return (
     <Section
-      title="Export"
+      title={t('design.export')}
       testId="fig-export"
       onAdd={() => update([...settings(), nextSetting(settings())])}
       actions={
         <EditorMenu
-          label="Copy as"
+          label={t('design.copyAs')}
           items={[
             {
-              label: 'Copy as PNG',
+              label: t('design.copyAsPng'),
               icon: <Copy class="size-3.5" />,
               onSelect: props.onCopyPng,
             },
             {
-              label: 'Copy as SVG',
+              label: t('design.copyAsSvg'),
               icon: <Copy class="size-3.5" />,
               onSelect: props.onCopySvg,
               testId: 'fig-copy-svg',
@@ -299,7 +302,7 @@ export function ExportSection(props: {
           }
           onClick={() => props.onExport(settings())}
         >
-          Export {label()}
+          {t('design.export')} {label()}
         </button>
         <Show when={props.preview && props.count === 1}>
           <button
@@ -313,14 +316,14 @@ export function ExportSection(props: {
               class="size-3 transition-transform"
               classList={{ '-rotate-90': !previewOpen() }}
             />
-            Preview
+            {t('design.preview')}
           </button>
           <Show when={previewOpen() && previewUrl()}>
             {(url) => (
               <div class="flex max-h-48 items-center justify-center rounded-md bg-inset p-2">
                 <img
                   src={url()}
-                  alt={`Preview of ${props.name}`}
+                  alt={t('design.previewOfName', { name: props.name })}
                   class="max-h-44 max-w-full object-contain"
                   data-testid="fig-export-preview"
                 />

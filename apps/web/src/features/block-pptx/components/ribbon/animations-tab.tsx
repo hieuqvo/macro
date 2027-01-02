@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Animations tab: PowerPoint's animation gallery (entrance, emphasis,
  * exit, and motion path effects), effect options, Add Animation, the
@@ -35,6 +34,7 @@ import {
   effectInfo,
   effectLabel,
 } from '../../core/animation-catalog';
+import { deckLabel } from '../../core/deck-text';
 import { useRibbon } from './ribbon';
 
 const CLASS_COLORS: Record<string, string> = {

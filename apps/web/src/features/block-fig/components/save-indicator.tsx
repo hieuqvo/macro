@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CloudArrowUp from '@icon/system/regular/cloud-arrow-up.svg';
 import CloudCheck from '@icon/system/regular/cloud-check.svg';
 import WarningCircle from '@icon/system/regular/warning-circle.svg';
@@ -7,10 +8,10 @@ import type { SaveState } from '../primitives/create-fig-editor';
 export function SaveIndicator(props: { state: SaveState }) {
   const label = () =>
     match(props.state)
-      .with('saved', () => 'All changes saved')
-      .with('unsaved', () => 'Unsaved changes')
-      .with('saving', () => 'Saving…')
-      .with('error', () => 'Save failed')
+      .with('saved', () => t('design.allChangesSaved'))
+      .with('unsaved', () => t('design.unsavedChanges'))
+      .with('saving', () => t('design.saving'))
+      .with('error', () => t('design.saveFailed'))
       .exhaustive();
   return (
     <span

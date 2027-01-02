@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * PowerPoint's effect galleries: Shape Effects (and Picture Effects) with
  * Shadow, Reflection, Glow, and Soft Edges flyouts, and the WordArt Text
@@ -18,6 +17,7 @@ import type {
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretRight from '@icon/system/regular/caret-right.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   GLOW_COLORS,
   GLOW_SIZES,

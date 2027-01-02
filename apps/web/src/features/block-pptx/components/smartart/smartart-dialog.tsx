@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * Insert ▸ SmartArt: PowerPoint's Choose a SmartArt Graphic dialog. Pick a
  * category on the left and a layout in the middle; the right side shows it
@@ -16,6 +15,7 @@ import { Button } from '@ui/components/Button';
 import { Dialog } from '@ui/components/Dialog';
 import { Tooltip } from '@ui/components/Tooltip';
 import { createSignal, For, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   CATEGORIES,
   LAYOUT_DESCRIPTIONS,

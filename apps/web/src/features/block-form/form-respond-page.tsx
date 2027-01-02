@@ -1,4 +1,3 @@
-import { RichMessage } from '@app/components/RichMessage';
 /**
  * The respond route (RFC 02 §4): `/app/form/:id/respond`. One page, two
  * shells: signed-in visitors see it inside the app shell (sidebar, command
@@ -7,6 +6,8 @@ import { RichMessage } from '@app/components/RichMessage';
  * redirect (`withFormRespondShell` in `routes/shells.tsx`). The form itself is the shared
  * `RespondView`.
  */
+
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { TraceFlow, usePending } from '@app/observability/flow';
 import { useUserId } from '@core/context/user';

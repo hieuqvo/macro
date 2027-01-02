@@ -5,6 +5,7 @@
  * local styles shown when nothing is selected.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PropertyKind } from '@core/fig-engine/design-types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { type JSX, Show } from 'solid-js';
@@ -104,7 +105,7 @@ export function DesignSystemSections(props: {
                             kind === 'INSTANCE_SWAP'
                               ? someComponent(owner())
                               : kind === 'VARIANT'
-                                ? { text: 'Default' }
+                                ? { text: t('design.default') }
                                 : undefined
                           ),
                           'fig-design-system'

@@ -5,6 +5,7 @@
  * The thread and the composer inside the cards are the comment store's.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CheckCircle from '@icon/system/regular/check-circle.svg';
 import X from '@icon/system/regular/x.svg';
@@ -227,7 +228,9 @@ export function CommentPins(props: {
                 >
                   <div class="flex h-9 shrink-0 items-center gap-1 border-edge-muted border-b pr-1 pl-3">
                     <span class="flex-1 text-[11px] text-ink-muted">
-                      {thread()?.resolved ? 'Resolved' : 'Comment'}
+                      {thread()?.resolved
+                        ? t('design.resolved')
+                        : t('design.comment')}
                     </span>
                     <Show when={store.canComment()}>
                       <button
@@ -246,13 +249,15 @@ export function CommentPins(props: {
                         }
                       >
                         <CheckCircle class="size-3.5" />
-                        {thread()?.resolved ? 'Reopen' : 'Resolve'}
+                        {thread()?.resolved
+                          ? t('design.reopen')
+                          : t('design.resolve')}
                       </button>
                     </Show>
                     <button
                       type="button"
                       class="flex size-6 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink"
-                      aria-label="Close comment"
+                      aria-label={t('design.closeComment')}
                       data-testid="fig-comment-close"
                       onClick={close}
                     >

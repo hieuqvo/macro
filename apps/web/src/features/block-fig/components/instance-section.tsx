@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * The instance section of the design panel, as Figma shows it for a
  * selected instance: its main component (with "Go to main component"),
@@ -8,6 +7,7 @@ import { InspectorSelect } from './inspector-select';
  * instances. Presentational: data and actions come in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   InstanceInfo,
   InstanceProperties,
@@ -21,6 +21,7 @@ import { TruncatedText } from '@ui';
 import { For, Show } from 'solid-js';
 import type { PropertyInput } from '../core/design-system';
 import { ComponentPicker } from './component-picker';
+import { InspectorSelect } from './inspector-select';
 import { Section } from './panel-section';
 import { PropertyRow, PropertyValueControl } from './property-controls';
 
@@ -66,8 +67,8 @@ function Properties(props: {
                 {(reset) => (
                   <button
                     type="button"
-                    aria-label={`Reset ${p.name}`}
-                    title={`Reset ${p.name}`}
+                    aria-label={t('design.resetName', { name: p.name })}
+                    title={t('design.resetName', { name: p.name })}
                     class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
                     data-testid={`fig-prop-reset-${slug(p.name)}`}
                     onClick={() => reset()(id(), p.id)}
@@ -101,9 +102,9 @@ export function InstanceSection(props: {
 }) {
   const i = () => props.instance;
   const mainLabel = () =>
-    i().set?.name ?? i().main?.name ?? 'Missing component';
+    i().set?.name ?? i().main?.name ?? t('design.missingComponent');
   return (
-    <Section title="Instance" testId="fig-instance-section">
+    <Section title={t('design.instance')} testId="fig-instance-section">
       <div class="flex min-w-0 items-center gap-1">
         <DiamondsFour class="size-3.5 shrink-0 text-accent" />
         <span class="min-w-0 flex-1" data-testid="fig-main-component">
@@ -115,8 +116,8 @@ export function InstanceSection(props: {
         <Show when={i().main && i().mainPage !== null}>
           <button
             type="button"
-            aria-label="Go to main component"
-            title="Go to main component"
+            aria-label={t('design.goToMainComponent')}
+            title={t('design.goToMainComponent')}
             class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
             data-testid="fig-go-to-main"
             onClick={() => props.actions.onGoToMain()}
@@ -127,7 +128,7 @@ export function InstanceSection(props: {
         <Show when={props.actions.onSwap}>
           {(swap) => (
             <ComponentPicker
-              label="Swap instance"
+              label={t('design.swapInstance')}
               testId="fig-swap-instance"
               class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
               components={props.components}
@@ -142,8 +143,8 @@ export function InstanceSection(props: {
           {(reset) => (
             <button
               type="button"
-              aria-label="Reset all changes"
-              title="Reset all changes"
+              aria-label={t('design.resetAllChanges')}
+              title={t('design.resetAllChanges')}
               class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink disabled:opacity-40"
               disabled={!i().changed}
               data-testid="fig-reset-instance"

@@ -1,14 +1,9 @@
-import { t } from '@app/lib/i18n';
-import {
-  type Span,
-  Telemetry,
-  type TraceContext,
-} from '@macro-inc/observability';
 /** Document-storage mutations used by entity surfaces. */
 
 import { databaseEntityMessage } from '@app/features/database/core/write-failure';
 import { scheduledActionKeys } from '@app/features/routines/queries/keys';
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import { trashDatabase } from '@block-database/queries/trash-database';
 import {
   canDuplicateItemType,
@@ -17,6 +12,11 @@ import {
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { throwOnErr } from '@core/util/result';
+import {
+  type Span,
+  Telemetry,
+  type TraceContext,
+} from '@macro-inc/observability';
 import { deleteAgentSession } from '@queries/agent-session/entity-mutations';
 import {
   currentQueryAccount,

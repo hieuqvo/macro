@@ -14,6 +14,7 @@ import {
 import { FontPicker } from '@app/features/block-fig/components/font-picker';
 import { Section } from '@app/features/block-fig/components/panel-section';
 import type { Alignment } from '@app/features/block-fig/core/align';
+import { t } from '@app/lib/i18n';
 import AlignBottom from '@icon/system/regular/align-bottom.svg';
 import AlignCenterHorizontal from '@icon/system/regular/align-center-horizontal.svg';
 import AlignCenterVertical from '@icon/system/regular/align-center-vertical.svg';
@@ -50,22 +51,54 @@ import { PaintSwatch } from './paint-swatch';
 type Icon = Component<JSX.SvgSVGAttributes<SVGSVGElement>>;
 
 const BLEND_LABELS: Record<string, string> = {
-  normal: 'Normal',
-  multiply: 'Multiply',
-  screen: 'Screen',
-  overlay: 'Overlay',
-  darken: 'Darken',
-  lighten: 'Lighten',
-  colorDodge: 'Color Dodge',
-  colorBurn: 'Color Burn',
-  hardLight: 'Hard Light',
-  softLight: 'Soft Light',
-  difference: 'Difference',
-  exclusion: 'Exclusion',
-  hue: 'Hue',
-  saturation: 'Saturation',
-  color: 'Color',
-  luminosity: 'Luminosity',
+  get normal() {
+    return t('design.normal');
+  },
+  get multiply() {
+    return t('design.multiply');
+  },
+  get screen() {
+    return t('design.screen');
+  },
+  get overlay() {
+    return t('design.overlay');
+  },
+  get darken() {
+    return t('design.darken');
+  },
+  get lighten() {
+    return t('design.lighten');
+  },
+  get colorDodge() {
+    return t('design.colorDodge');
+  },
+  get colorBurn() {
+    return t('design.colorBurn');
+  },
+  get hardLight() {
+    return t('design.hardLight');
+  },
+  get softLight() {
+    return t('design.softLight');
+  },
+  get difference() {
+    return t('design.difference');
+  },
+  get exclusion() {
+    return t('design.exclusion');
+  },
+  get hue() {
+    return t('design.hue');
+  },
+  get saturation() {
+    return t('design.saturation');
+  },
+  get color() {
+    return t('design.color');
+  },
+  get luminosity() {
+    return t('design.luminosity');
+  },
 };
 
 /** A paint as the panel shows it. */
@@ -204,7 +237,11 @@ function PaintRow(props: {
         hex={props.paint.hex}
         none={props.paint.none}
         ring={props.name === 'stroke'}
-        label={props.name === 'fill' ? 'Fill color' : 'Stroke color'}
+        label={
+          props.name === 'fill'
+            ? t('design.fillColor')
+            : t('design.strokeColor')
+        }
         testId={`ai-${props.name}-swatch`}
         disabled={!props.editable}
         onChange={props.onChange}
@@ -217,7 +254,7 @@ function PaintRow(props: {
             data-testid={`ai-${props.name}-label`}
             title={props.paint.label}
           >
-            {props.paint.mixed ? 'Mixed' : props.paint.label}
+            {props.paint.mixed ? t('design.mixed') : props.paint.label}
           </span>
         }
       >
@@ -228,9 +265,9 @@ function PaintRow(props: {
           <TextField
             value={
               props.paint.mixed
-                ? 'Mixed'
+                ? t('design.mixed')
                 : props.paint.none
-                  ? 'None'
+                  ? t('design.none')
                   : props.paint.hex
             }
             class="font-mono uppercase"
@@ -248,16 +285,48 @@ function PaintRow(props: {
 }
 
 const ALIGN: { how: Alignment; label: string; icon: Icon }[] = [
-  { how: 'left', label: 'Align left', icon: AlignLeft },
+  {
+    how: 'left',
+    get label() {
+      return t('design.alignLeft');
+    },
+    icon: AlignLeft,
+  },
   {
     how: 'center',
-    label: 'Align horizontal center',
+    get label() {
+      return t('design.alignHorizontalCenter');
+    },
     icon: AlignCenterHorizontal,
   },
-  { how: 'right', label: 'Align right', icon: AlignRight },
-  { how: 'top', label: 'Align top', icon: AlignTop },
-  { how: 'middle', label: 'Align vertical center', icon: AlignCenterVertical },
-  { how: 'bottom', label: 'Align bottom', icon: AlignBottom },
+  {
+    how: 'right',
+    get label() {
+      return t('design.alignRight');
+    },
+    icon: AlignRight,
+  },
+  {
+    how: 'top',
+    get label() {
+      return t('design.alignTop');
+    },
+    icon: AlignTop,
+  },
+  {
+    how: 'middle',
+    get label() {
+      return t('design.alignVerticalCenter');
+    },
+    icon: AlignCenterVertical,
+  },
+  {
+    how: 'bottom',
+    get label() {
+      return t('design.alignBottom');
+    },
+    icon: AlignBottom,
+  },
 ];
 
 const PATHFINDER: {
@@ -265,17 +334,65 @@ const PATHFINDER: {
   label: string;
   icon: Icon;
 }[] = [
-  { mode: 'unite', label: 'Unite', icon: Unite },
-  { mode: 'subtract', label: 'Minus front', icon: Subtract },
-  { mode: 'intersect', label: 'Intersect', icon: Intersect },
-  { mode: 'exclude', label: 'Exclude', icon: Exclude },
+  {
+    mode: 'unite',
+    get label() {
+      return t('design.unite');
+    },
+    icon: Unite,
+  },
+  {
+    mode: 'subtract',
+    get label() {
+      return t('design.minusFront');
+    },
+    icon: Subtract,
+  },
+  {
+    mode: 'intersect',
+    get label() {
+      return t('design.intersect');
+    },
+    icon: Intersect,
+  },
+  {
+    mode: 'exclude',
+    get label() {
+      return t('design.exclude');
+    },
+    icon: Exclude,
+  },
 ];
 
 const ARRANGE: { how: Arrangement; label: string; icon: Icon }[] = [
-  { how: 'front', label: 'Bring to front (⇧⌘])', icon: ArrowFatLineUp },
-  { how: 'forward', label: 'Bring forward (⌘])', icon: ArrowFatUp },
-  { how: 'backward', label: 'Send backward (⌘[)', icon: ArrowFatDown },
-  { how: 'back', label: 'Send to back (⇧⌘[)', icon: ArrowFatLineDown },
+  {
+    how: 'front',
+    get label() {
+      return t('design.bringFrontShiftCmd');
+    },
+    icon: ArrowFatLineUp,
+  },
+  {
+    how: 'forward',
+    get label() {
+      return t('design.bringForwardCmd');
+    },
+    icon: ArrowFatUp,
+  },
+  {
+    how: 'backward',
+    get label() {
+      return t('design.sendBackwardCmd');
+    },
+    icon: ArrowFatDown,
+  },
+  {
+    how: 'back',
+    get label() {
+      return t('design.sendBackShiftCmd');
+    },
+    icon: ArrowFatLineDown,
+  },
 ];
 
 const round = (v: number) => Math.round(v * 100) / 100;
@@ -298,7 +415,7 @@ function TransformSection(props: {
     />
   );
   return (
-    <Section title="Transform" testId="ai-transform">
+    <Section title={t('design.transform')} testId="ai-transform">
       <div class="grid grid-cols-2 gap-1.5">
         {field('X', 'x')}
         {field('Y', 'y')}
@@ -317,14 +434,14 @@ function TransformSection(props: {
           />
         </div>
         <IconButton
-          label="Flip horizontal"
+          label={t('design.flipHorizontal')}
           icon={FlipHorizontal}
           testId="ai-flip-horizontal"
           disabled={!props.editable}
           onClick={() => props.actions.onFlip(false)}
         />
         <IconButton
-          label="Flip vertical"
+          label={t('design.flipVertical')}
           icon={FlipVertical}
           testId="ai-flip-vertical"
           disabled={!props.editable}
@@ -349,18 +466,18 @@ function StrokeDetails(props: {
           options={[
             {
               value: 'butt',
-              label: 'Butt cap',
-              icon: <span class="text-[10px]">Butt</span>,
+              label: t('design.buttCap'),
+              icon: <span class="text-[10px]">{t('design.butt')}</span>,
             },
             {
               value: 'round',
-              label: 'Round cap',
-              icon: <span class="text-[10px]">Round</span>,
+              label: t('design.roundCap'),
+              icon: <span class="text-[10px]">{t('design.round')}</span>,
             },
             {
               value: 'square',
-              label: 'Projecting cap',
-              icon: <span class="text-[10px]">Proj</span>,
+              label: t('design.projectingCap'),
+              icon: <span class="text-[10px]">{t('design.proj')}</span>,
             },
           ]}
           onChange={(cap) =>
@@ -373,18 +490,18 @@ function StrokeDetails(props: {
           options={[
             {
               value: 'miter',
-              label: 'Miter join',
-              icon: <span class="text-[10px]">Miter</span>,
+              label: t('design.miterJoin'),
+              icon: <span class="text-[10px]">{t('design.miter')}</span>,
             },
             {
               value: 'round',
-              label: 'Round join',
-              icon: <span class="text-[10px]">Round</span>,
+              label: t('design.roundJoin'),
+              icon: <span class="text-[10px]">{t('design.round')}</span>,
             },
             {
               value: 'bevel',
-              label: 'Bevel join',
-              icon: <span class="text-[10px]">Bevel</span>,
+              label: t('design.bevelJoin'),
+              icon: <span class="text-[10px]">{t('design.bevel')}</span>,
             },
           ]}
           onChange={(join) =>
@@ -393,7 +510,7 @@ function StrokeDetails(props: {
         />
       </div>
       <label class="flex min-w-0 items-center gap-2 rounded-md bg-inset px-2 py-1">
-        <span class="shrink-0 text-ink-muted">Dash</span>
+        <span class="shrink-0 text-ink-muted">{t('design.dash')}</span>
         <TextField
           value={formatDash(props.stroke.dash)}
           testId="ai-field-dash"
@@ -416,7 +533,7 @@ function TextSections(props: {
 }) {
   return (
     <>
-      <Section title="Character" testId="ai-character">
+      <Section title={t('design.character')} testId="ai-character">
         <FontPicker
           value={props.text.family}
           documentFamilies={props.fonts.documentFamilies}
@@ -430,7 +547,7 @@ function TextSections(props: {
         />
         <div class="grid grid-cols-2 gap-1.5">
           <select
-            aria-label="Font style"
+            aria-label={t('design.fontStyle')}
             data-testid="ai-font-style"
             class="min-w-0 rounded-md bg-inset px-1.5 py-1 text-ink outline-none"
             value={props.text.style}
@@ -479,28 +596,28 @@ function TextSections(props: {
         </div>
         <Show when={props.text.fromFile}>
           <p class="text-ink-muted" data-testid="ai-text-from-file">
-            Shown as the file set it; changing it lays it out again.
+            {t('design.shownAsFileSetChanging')}
           </p>
         </Show>
       </Section>
-      <Section title="Paragraph" testId="ai-paragraph">
+      <Section title={t('design.paragraph')} testId="ai-paragraph">
         <ChoiceRow
           value={props.text.align}
           testId="ai-text-align"
           options={[
             {
               value: 'left',
-              label: 'Align left',
+              label: t('design.alignLeft'),
               icon: <TextAlignLeft class="size-3.5" />,
             },
             {
               value: 'center',
-              label: 'Align center',
+              label: t('design.alignCenter'),
               icon: <TextAlignCenter class="size-3.5" />,
             },
             {
               value: 'right',
-              label: 'Align right',
+              label: t('design.alignRight'),
               icon: <TextAlignRight class="size-3.5" />,
             },
           ]}
@@ -531,7 +648,7 @@ export function PropertiesPanel(props: {
       </div>
       <Show when={m().count === 0 && m().artboard}>
         {(board) => (
-          <Section title="Artboard" testId="ai-artboard-section">
+          <Section title={t('design.artboard')} testId="ai-artboard-section">
             <div class="flex items-center rounded-md bg-inset px-1">
               <TextField
                 value={board().name}
@@ -569,7 +686,7 @@ export function PropertiesPanel(props: {
         )}
       </Show>
       <Show when={m().count > 0}>
-        <Section title="Appearance" testId="ai-appearance">
+        <Section title={t('design.appearance')} testId="ai-appearance">
           <Show when={m().fill}>
             {(fill) => (
               <PaintRow
@@ -614,7 +731,7 @@ export function PropertiesPanel(props: {
             {(opacity) => (
               <div class="grid grid-cols-2 gap-1.5">
                 <NumberField
-                  label="Opacity"
+                  label={t('design.opacity')}
                   value={opacity().value}
                   percent
                   min={0}
@@ -624,7 +741,7 @@ export function PropertiesPanel(props: {
                   onChange={(v, live) => props.editable && a.onOpacity(v, live)}
                 />
                 <select
-                  aria-label="Blending mode"
+                  aria-label={t('design.blendingMode')}
                   data-testid="ai-blend"
                   class="min-w-0 rounded-md bg-inset px-1.5 py-1 text-ink outline-none"
                   value={m().blend ?? 'normal'}
@@ -651,7 +768,7 @@ export function PropertiesPanel(props: {
         )}
       </Show>
       <Show when={m().count > 0 && props.editable}>
-        <Section title="Align" testId="ai-align">
+        <Section title={t('design.align')} testId="ai-align">
           <div class="flex flex-wrap items-center gap-0.5">
             <For each={ALIGN}>
               {(item) => (
@@ -664,14 +781,14 @@ export function PropertiesPanel(props: {
               )}
             </For>
             <IconButton
-              label="Distribute horizontal spacing"
+              label={t('design.distributeHorizontalSpacing')}
               icon={ArrowsLeftRight}
               testId="ai-distribute-horizontal"
               disabled={!m().can.distribute}
               onClick={() => a.onDistribute('horizontal')}
             />
             <IconButton
-              label="Distribute vertical spacing"
+              label={t('design.distributeVerticalSpacing')}
               icon={ArrowsDownUp}
               testId="ai-distribute-vertical"
               disabled={!m().can.distribute}
@@ -680,7 +797,7 @@ export function PropertiesPanel(props: {
           </div>
         </Section>
         <Show when={m().can.pathfinder}>
-          <Section title="Pathfinder" testId="ai-pathfinder">
+          <Section title={t('design.pathfinder')} testId="ai-pathfinder">
             <div class="flex items-center gap-0.5">
               <For each={PATHFINDER}>
                 {(item) => (
@@ -695,7 +812,7 @@ export function PropertiesPanel(props: {
             </div>
           </Section>
         </Show>
-        <Section title="Quick actions" testId="ai-quick-actions">
+        <Section title={t('design.quickActions')} testId="ai-quick-actions">
           <div class="flex items-center gap-0.5">
             <For each={ARRANGE}>
               {(item) => (
@@ -716,7 +833,7 @@ export function PropertiesPanel(props: {
                 data-testid="ai-action-group"
                 onClick={() => a.onGroup()}
               >
-                Group
+                {t('design.group')}
               </Button>
             </Show>
             <Show when={m().can.ungroup}>
@@ -726,7 +843,7 @@ export function PropertiesPanel(props: {
                 data-testid="ai-action-ungroup"
                 onClick={() => a.onUngroup()}
               >
-                Ungroup
+                {t('design.ungroup')}
               </Button>
             </Show>
             <Show when={m().can.clip}>
@@ -736,7 +853,7 @@ export function PropertiesPanel(props: {
                 data-testid="ai-action-clip"
                 onClick={() => a.onClip()}
               >
-                Make clipping mask
+                {t('design.makeClippingMask')}
               </Button>
             </Show>
             <Show when={m().can.release}>
@@ -746,7 +863,7 @@ export function PropertiesPanel(props: {
                 data-testid="ai-action-release"
                 onClick={() => a.onRelease()}
               >
-                Release clipping mask
+                {t('design.releaseClippingMask2')}
               </Button>
             </Show>
             <Show when={m().can.outline}>
@@ -756,7 +873,7 @@ export function PropertiesPanel(props: {
                 data-testid="ai-action-outline"
                 onClick={() => a.onOutline()}
               >
-                Create outlines
+                {t('design.createOutlines')}
               </Button>
             </Show>
           </div>

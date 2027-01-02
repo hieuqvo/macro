@@ -6,6 +6,7 @@
  */
 
 import { ColorPicker } from '@app/features/block-fig/components/color-picker';
+import { t } from '@app/lib/i18n';
 import { Popover } from '@kobalte/core/popover';
 import { Layer } from '@ui';
 import { Button } from '@ui/components/Button';
@@ -102,7 +103,7 @@ export function PaintSwatch(props: {
               data-testid={props.testId ? `${props.testId}-none` : undefined}
               onClick={() => props.onChange?.(null, false)}
             >
-              None
+              {t('design.none')}
             </Button>
             {props.children}
           </Popover.Content>

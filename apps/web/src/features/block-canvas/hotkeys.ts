@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { createHotkeyGroup, registerHotkey } from '@core/hotkey/hotkeys';
 import { TOKENS } from '@core/hotkey/tokens';
 import type { HotkeyRegistrationOptions } from '@core/hotkey/types';
@@ -41,51 +42,51 @@ export function registerCanvasNextHotkeys(
   };
   register(
     'v',
-    'Selection tool',
+    t('canvas.selectionTool'),
     () => state.chooseTool('select'),
     TOKENS.canvas.selectTool
   );
   register(
     'r',
-    'Rectangle tool',
+    t('canvas.rectangleTool'),
     () => state.chooseTool('rectangle'),
     TOKENS.canvas.shapeTool
   );
-  register('a', 'Arrow tool', () => state.chooseTool('arrow'));
-  register('l', 'Line tool', () => state.chooseTool('line'));
-  register('e', 'Eraser tool', () => state.chooseTool('eraser'));
-  register('t', 'Text tool', () => state.chooseTool('text'));
-  if (onInsert) register('i', 'Insert', onInsert);
-  register('enter', 'Edit selected text', () => {
+  register('a', t('canvas.arrowTool'), () => state.chooseTool('arrow'));
+  register('l', t('canvas.lineTool'), () => state.chooseTool('line'));
+  register('e', t('canvas.eraserTool'), () => state.chooseTool('eraser'));
+  register('t', t('canvas.textTool'), () => state.chooseTool('text'));
+  if (onInsert) register('i', t('canvas.insert'), onInsert);
+  register('enter', t('canvas.editSelectedText'), () => {
     const id = editor.getSession().selectedId;
     if (id) state.text.edit(id);
   });
-  register('o', 'Ellipse tool', () => state.chooseTool('ellipse'));
+  register('o', t('canvas.ellipseTool'), () => state.chooseTool('ellipse'));
   register(
     'p',
-    'Pencil tool',
+    t('canvas.pencilTool'),
     () => state.chooseTool('pencil'),
     TOKENS.canvas.pencilTool
   );
   register(
     'h',
-    'Hand tool',
+    t('canvas.handTool'),
     () => state.chooseTool('pan'),
     TOKENS.canvas.handTool
   );
   register(
     'cmd+a',
-    'Select all',
+    t('canvas.selectAll'),
     () => {
       state.chooseTool('select');
       editor.execute(selectAllCommand, undefined);
     },
     TOKENS.canvas.selectAll
   );
-  register('cmd+d', 'Duplicate selection', state.duplicate);
+  register('cmd+d', t('canvas.duplicateSelection'), state.duplicate);
   register(
     'cmd+c',
-    'Copy selection',
+    t('canvas.copySelection'),
     () => {
       fireAndForget(clipboard.copy(), 'canvas-clipboard');
     },
@@ -94,7 +95,7 @@ export function registerCanvasNextHotkeys(
   );
   register(
     'cmd+x',
-    'Cut selection',
+    t('canvas.cutSelection'),
     () => {
       fireAndForget(clipboard.cut(), 'canvas-clipboard');
     },
@@ -103,74 +104,84 @@ export function registerCanvasNextHotkeys(
   );
   register(
     'cmd+v',
-    'Paste shapes',
+    t('canvas.pasteShapes'),
     () => {
       fireAndForget(clipboard.paste(), 'canvas-clipboard');
     },
     TOKENS.canvas.paste,
     true
   );
-  register('cmd+z', 'Undo', editor.undo, TOKENS.canvas.undo);
+  register('cmd+z', t('canvas.undo'), editor.undo, TOKENS.canvas.undo);
   register(
     'shift+cmd+v',
-    'Paste in place',
+    t('canvas.pasteInPlace'),
     () => {
       fireAndForget(clipboard.paste(true), 'canvas-clipboard');
     },
     undefined,
     true
   );
-  register(['shift+cmd+z', 'cmd+y'], 'Redo', editor.redo, TOKENS.canvas.redo);
+  register(
+    ['shift+cmd+z', 'cmd+y'],
+    t('canvas.redo'),
+    editor.redo,
+    TOKENS.canvas.redo
+  );
   register(
     ['delete', 'backspace'],
-    'Delete selection',
+    t('canvas.deleteSelection'),
     editor.deleteSelection,
     TOKENS.canvas.delete
   );
-  register('cmd+g', 'Group selection', state.group, TOKENS.canvas.group);
+  register(
+    'cmd+g',
+    t('canvas.groupSelection'),
+    state.group,
+    TOKENS.canvas.group
+  );
   register(
     'shift+cmd+g',
-    'Ungroup selection',
+    t('canvas.ungroupSelection'),
     state.ungroup,
     TOKENS.canvas.ungroup
   );
   register(
     ']',
-    'Bring to front',
+    t('canvas.bringToFront'),
     () => editor.reorderSelection('front'),
     TOKENS.canvas.bringToFront
   );
   register(
     '[',
-    'Send to back',
+    t('canvas.sendToBack'),
     () => editor.reorderSelection('back'),
     TOKENS.canvas.sendToBack
   );
   register(
     'opt+]',
-    'Bring forward',
+    t('canvas.bringForward'),
     () => editor.reorderSelection('forward'),
     TOKENS.canvas.bringForward
   );
   register(
     'opt+[',
-    'Send backward',
+    t('canvas.sendBackward'),
     () => editor.reorderSelection('backward'),
     TOKENS.canvas.sendBackward
   );
-  for (const [key, x, y] of [
-    ['arrowleft', -1, 0],
-    ['arrowright', 1, 0],
-    ['arrowup', 0, -1],
-    ['arrowdown', 0, 1],
+  for (const [key, x, y, name] of [
+    ['arrowleft', -1, 0, 'nudgeLeft'],
+    ['arrowright', 1, 0, 'nudgeRight'],
+    ['arrowup', 0, -1, 'nudgeUp'],
+    ['arrowdown', 0, 1, 'nudgeDown'],
   ] as const) {
-    register(key, `Nudge ${key.slice(5)}`, () =>
+    register(key, t(`canvas.${name}`), () =>
       editor.execute(nudgeCommand, {
         x: x * (editor.getSnapUnit() ?? 1),
         y: y * (editor.getSnapUnit() ?? 1),
       })
     );
-    register(`shift+${key}`, `Nudge ${key.slice(5)} by 10`, () =>
+    register(`shift+${key}`, t(`canvas.${name}By10`), () =>
       editor.execute(nudgeCommand, {
         x: x * 10 * (editor.getSnapUnit() ?? 1),
         y: y * 10 * (editor.getSnapUnit() ?? 1),
@@ -179,7 +190,7 @@ export function registerCanvasNextHotkeys(
   }
   register(
     'escape',
-    'Clear selection / cancel',
+    t('canvas.clearSelectionCancel'),
     () => {
       state.chooseTool('select');
       editor.select();
@@ -198,8 +209,8 @@ export function registerCanvasZoomHotkeys(
 ) {
   const group = createHotkeyGroup();
   for (const [hotkey, description, factor, token] of [
-    ['cmd+=', 'Zoom In', 1.2, TOKENS.canvas.zoomIn],
-    ['cmd+-', 'Zoom Out', 1 / 1.2, TOKENS.canvas.zoomOut],
+    ['cmd+=', t('canvas.zoomIn'), 1.2, TOKENS.canvas.zoomIn],
+    ['cmd+-', t('canvas.zoomOut'), 1 / 1.2, TOKENS.canvas.zoomOut],
   ] as const) {
     group.add(
       registerHotkey({
@@ -219,7 +230,7 @@ export function registerCanvasZoomHotkeys(
     registerHotkey({
       scopeId,
       hotkey: '.',
-      description: 'Zoom to fit',
+      description: t('canvas.zoomToFit'),
       hotkeyToken: TOKENS.canvas.zoomFit,
       keyDownHandler: () => {
         if (state.text.draft() || state.embeds.active()) return false;

@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * Shape Format ▸ Insert Shapes: Edit Shape (Change Shape, Edit Points) and
  * Merge Shapes (Union, Combine, Fragment, Intersect, Subtract), as in
@@ -16,6 +15,7 @@ import { fireAndForget } from '@core/util/fireAndForget';
 import PencilSimple from '@icon/system/regular/pencil-simple.svg';
 import ShapesIcon from '@icon/system/regular/shapes.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { canEditPoints as pointsOf } from '../../primitives/create-edit-points';
 import { useRibbon } from './ribbon';
 import { ShapeGallery } from './shape-gallery';

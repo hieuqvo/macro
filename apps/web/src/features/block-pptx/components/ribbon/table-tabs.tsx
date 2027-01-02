@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * Contextual tabs for tables: Table Design (styles, shading, borders) and
  * Layout (rows, columns, merging, sizes, alignment).
@@ -27,6 +26,7 @@ import TextAlignLeft from '@icon/system/regular/text-align-left.svg';
 import TextAlignRight from '@icon/system/regular/text-align-right.svg';
 import Trash from '@icon/system/regular/trash.svg';
 import { For, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { ColorPicker } from './color-picker';
 import { useRibbon } from './ribbon';
 import { TextDirectionMenu } from './text-direction';

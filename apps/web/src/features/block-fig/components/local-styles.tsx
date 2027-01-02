@@ -6,6 +6,7 @@
  * as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type { StyleInfo, StyleType } from '@core/fig-engine/design-types';
 import CaretRight from '@icon/system/regular/caret-right.svg';
 import Trash from '@icon/system/regular/trash.svg';
@@ -86,7 +87,7 @@ function StyleRow(props: {
                     <div class="flex items-center gap-2">
                       <SwatchPopover
                         swatch={`#${hex()}`}
-                        label="Style color"
+                        label={t('design.styleColor')}
                         testId="fig-local-style-color"
                       >
                         <ColorPicker
@@ -112,7 +113,7 @@ function StyleRow(props: {
                           .join(' ')}
                       </span>
                       <NumberField
-                        label="Size"
+                        label={t('design.size')}
                         value={text().fontSize ?? 12}
                         min={1}
                         testId="fig-local-style-size"
@@ -130,7 +131,7 @@ function StyleRow(props: {
                   onClick={() => actions().onDelete(s().id)}
                 >
                   <Trash class="size-3" />
-                  Delete style
+                  {t('design.deleteStyle')}
                 </button>
               </>
             )}

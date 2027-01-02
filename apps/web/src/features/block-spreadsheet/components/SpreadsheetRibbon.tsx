@@ -1,4 +1,3 @@
-import { sheetLabel } from '../core/display-text';
 /**
  * The spreadsheet's ribbon: Excel's Home, Insert, Data, Review and View tabs
  * on the shared office ribbon (`@core/component/OfficeRibbon`). Each command
@@ -48,6 +47,7 @@ import TextAa from '@icon/system/regular/text-aa.svg';
 import TextAlignLeft from '@icon/system/regular/text-align-left.svg';
 import { createSignal, For, mergeProps, Show } from 'solid-js';
 import { CHART_TYPES, type ChartTypeId } from '../core/chart-builder';
+import { sheetLabel } from '../core/display-text';
 import {
   SPREADSHEET_FUNCTIONS,
   SPREADSHEET_ZOOM_LEVELS,

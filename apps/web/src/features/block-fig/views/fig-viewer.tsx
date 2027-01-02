@@ -3,6 +3,7 @@
  * design panel on the right, Figma's keyboard shortcuts throughout.
  */
 
+import { t } from '@app/lib/i18n';
 import '../components/editor-theme.css';
 import { IS_MAC } from '@core/constant/isMac';
 import type { NodeInfo, Rect } from '@core/fig-engine/types';
@@ -356,7 +357,9 @@ export function FigViewer() {
       return (await engine.addImage(await file.arrayBuffer())).hash;
     } catch (e) {
       context.notifyError(
-        e instanceof Error ? e.message : `${file.name} could not be added`
+        e instanceof Error
+          ? e.message
+          : t('design.nameCouldNotAdded', { name: file.name })
       );
       return undefined;
     }
@@ -371,7 +374,7 @@ export function FigViewer() {
   const copyPng = async (options: { silent?: boolean } = {}) => {
     const id = viewer.selected()[0]?.id;
     if (!id) {
-      context.notifyHint('Select a layer to copy');
+      context.notifyHint(t('design.selectLayerCopy'));
       return false;
     }
     try {
@@ -379,10 +382,10 @@ export function FigViewer() {
       await navigator.clipboard.write([
         new ClipboardItem({ 'image/png': png }),
       ]);
-      if (!options.silent) context.notifyInfo('Copied as PNG');
+      if (!options.silent) context.notifyInfo(t('design.copiedAsPng'));
       return true;
     } catch {
-      context.notifyError('Could not copy the image');
+      context.notifyError(t('design.couldNotCopyImage'));
       return false;
     }
   };
@@ -393,7 +396,7 @@ export function FigViewer() {
   > => {
     const id = viewer.selected()[0]?.id;
     if (!id) {
-      context.notifyHint('Select a layer to export');
+      context.notifyHint(t('design.selectLayerExport'));
       return undefined;
     }
     const name = info()?.id === id ? info()?.name : undefined;
@@ -414,7 +417,7 @@ export function FigViewer() {
       await navigator.clipboard.writeText(out.svg);
       return true;
     } catch {
-      context.notifyError('Could not copy the SVG');
+      context.notifyError(t('design.couldNotCopySvg'));
       return false;
     }
   };
@@ -426,10 +429,10 @@ export function FigViewer() {
   const copyText = async (text: string, options: { silent?: boolean } = {}) => {
     try {
       await navigator.clipboard.writeText(text);
-      if (!options.silent) context.notifyInfo('Copied');
+      if (!options.silent) context.notifyInfo(t('design.copied'));
       return true;
     } catch {
-      context.notifyError('Could not copy');
+      context.notifyError(t('design.couldNotCopy'));
       return false;
     }
   };
@@ -984,61 +987,61 @@ export function FigViewer() {
 
   const zoomItems = () => [
     {
-      label: 'Zoom in',
+      label: t('design.zoomIn'),
       shortcut: IS_MAC ? '⌘+' : 'Ctrl++',
       onSelect: () => run('zoom-in'),
     },
     {
-      label: 'Zoom out',
+      label: t('design.zoomOut'),
       shortcut: IS_MAC ? '⌘-' : 'Ctrl+-',
       onSelect: () => run('zoom-out'),
     },
     {
-      label: 'Zoom to fit',
+      label: t('design.zoomToFit'),
       shortcut: '⇧1',
       onSelect: () => run('zoom-fit'),
       testId: 'fig-zoom-fit',
     },
     {
-      label: 'Zoom to selection',
+      label: t('design.zoomToSelection'),
       shortcut: '⇧2',
       onSelect: () => run('zoom-selection'),
     },
     {
-      label: 'Zoom to 100%',
+      label: t('design.zoomTo100Percent'),
       shortcut: '⇧0',
       onSelect: () => run('zoom-100'),
       testId: 'fig-zoom-100',
     },
     'divider' as const,
     {
-      label: 'Pixel grid',
+      label: t('design.pixelGrid'),
       shortcut: "⇧'",
       checked: viewer.pixelGrid(),
       onSelect: () => run('toggle-pixel-grid'),
     },
     {
-      label: 'Layout grids',
+      label: t('design.layoutGrids'),
       shortcut: IS_MAC ? '⌃G' : 'Ctrl+⇧4',
       checked: aids.grids(),
       onSelect: () => run('toggle-layout-grids'),
       testId: 'fig-layout-grids-toggle',
     },
     {
-      label: 'Rulers',
+      label: t('design.rulers'),
       shortcut: '⇧R',
       checked: viewer.rulers(),
       onSelect: () => run('toggle-rulers'),
     },
     {
-      label: 'Outline view',
+      label: t('design.outlineView'),
       shortcut: IS_MAC ? '⌘Y' : 'Ctrl+Y',
       checked: viewer.outlineView(),
       onSelect: () => run('toggle-outline'),
       testId: 'fig-outline-toggle',
     },
     {
-      label: 'Show UI',
+      label: t('design.showUi'),
       shortcut: IS_MAC ? '⌘\\' : 'Ctrl+\\',
       checked: !viewer.uiHidden(),
       onSelect: () => run('toggle-ui'),
@@ -1061,7 +1064,7 @@ export function FigViewer() {
       <Show when={showLayers()}>
         <ResizablePanel
           side="left"
-          label="Pages and layers"
+          label={t('design.pagesAndLayers')}
           width={leftWidth()}
           onResize={setLeftWidth}
           onContextMenu={contextMenu.onLayers}
@@ -1098,20 +1101,20 @@ export function FigViewer() {
             </div>
             <Tabs.List
               class="flex h-10 shrink-0 items-center gap-1 border-edge-frame border-b px-3 text-xs"
-              aria-label="File navigation"
+              aria-label={t('design.fileNavigation')}
             >
               <For each={['layers', 'assets'] as const}>
-                {(t) => (
+                {(tab) => (
                   <Tabs.Trigger
-                    value={t}
+                    value={tab}
                     class="rounded-md px-2 py-1 font-medium"
                     classList={{
-                      'bg-hover text-ink': leftTab() === t,
-                      'text-ink-muted': leftTab() !== t,
+                      'bg-hover text-ink': leftTab() === tab,
+                      'text-ink-muted': leftTab() !== tab,
                     }}
-                    data-testid={`fig-tab-${t}`}
+                    data-testid={`fig-tab-${tab}`}
                   >
-                    {t === 'layers' ? 'File' : 'Assets'}
+                    {tab === 'layers' ? t('design.file') : t('design.assets')}
                   </Tabs.Trigger>
                 )}
               </For>
@@ -1326,7 +1329,7 @@ export function FigViewer() {
         {(c) => (
           <ResizablePanel
             side="right"
-            label="Comments"
+            label={t('design.comments')}
             width={rightWidth()}
             onResize={setRightWidth}
           >
@@ -1361,7 +1364,7 @@ export function FigViewer() {
       <Show when={showDesign() && !review.comments?.active()}>
         <ResizablePanel
           side="right"
-          label="Properties"
+          label={t('design.properties')}
           width={rightWidth()}
           onResize={setRightWidth}
         >

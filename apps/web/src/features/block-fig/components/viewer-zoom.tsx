@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import { EditorMenu, type EditorMenuItem } from './editor-menu';
 
@@ -7,7 +8,7 @@ export function ViewerZoom(props: {
 }) {
   return (
     <EditorMenu
-      label="Zoom and view options"
+      label={t('design.zoomAndViewOptions')}
       testId="fig-zoom-menu"
       items={props.items}
     >

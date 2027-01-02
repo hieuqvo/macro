@@ -4,6 +4,7 @@
  * (click to apply to the selection). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PublishedAsset } from '@core/fig-engine/library-types';
 import BookOpen from '@icon/system/regular/book-open.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
@@ -49,21 +50,27 @@ export function LibraryAssets(props: {
           when={!props.failed}
           fallback={
             <p class="px-3 py-1 text-ink-muted">
-              This library is unavailable: {props.failed}
+              {t('design.libraryUnavailable', { reason: props.failed ?? '' })}
             </p>
           }
         >
           <Show
             when={props.groups}
             fallback={
-              <Skeleton.List label="Loading assets" count={3} class="px-1" />
+              <Skeleton.List
+                label={t('design.loadingAssets')}
+                count={3}
+                class="px-1"
+              />
             }
           >
             {(groups) => (
               <For
                 each={groups()}
                 fallback={
-                  <p class="px-3 py-1 text-ink-muted">No matching assets.</p>
+                  <p class="px-3 py-1 text-ink-muted">
+                    {t('design.noMatchingAssets')}
+                  </p>
                 }
               >
                 {(g) => (
@@ -82,8 +89,8 @@ export function LibraryAssets(props: {
                               data-testid="fig-library-asset"
                               title={
                                 props.hasSelection
-                                  ? 'Apply to the selection'
-                                  : 'Select layers to apply it'
+                                  ? t('design.applyToTheSelection')
+                                  : t('design.selectLayersApply')
                               }
                               disabled={!props.canEdit || !props.hasSelection}
                               onClick={() => props.onApply(a)}

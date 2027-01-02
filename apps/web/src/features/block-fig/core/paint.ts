@@ -4,6 +4,7 @@
  * dragged, removed), the order of a layer's paints, and stroke dashes.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PaintInfo, StopInfo } from '@core/fig-engine/types';
 import { hexToRgba, rgbaToHex } from './color';
 
@@ -16,12 +17,42 @@ export type PaintType =
   | 'IMAGE';
 
 export const PAINT_TYPES: readonly { value: PaintType; label: string }[] = [
-  { value: 'SOLID', label: 'Solid' },
-  { value: 'GRADIENT_LINEAR', label: 'Linear' },
-  { value: 'GRADIENT_RADIAL', label: 'Radial' },
-  { value: 'GRADIENT_ANGULAR', label: 'Angular' },
-  { value: 'GRADIENT_DIAMOND', label: 'Diamond' },
-  { value: 'IMAGE', label: 'Image' },
+  {
+    value: 'SOLID',
+    get label() {
+      return t('design.solid');
+    },
+  },
+  {
+    value: 'GRADIENT_LINEAR',
+    get label() {
+      return t('design.linear');
+    },
+  },
+  {
+    value: 'GRADIENT_RADIAL',
+    get label() {
+      return t('design.radial');
+    },
+  },
+  {
+    value: 'GRADIENT_ANGULAR',
+    get label() {
+      return t('design.angular');
+    },
+  },
+  {
+    value: 'GRADIENT_DIAMOND',
+    get label() {
+      return t('design.diamond');
+    },
+  },
+  {
+    value: 'IMAGE',
+    get label() {
+      return t('design.image');
+    },
+  },
 ];
 
 export const isGradient = (type: string) => type.startsWith('GRADIENT_');

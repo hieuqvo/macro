@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { BlockToolbar } from '@components/app/block-toolbar';
 import {
   SplitHeaderLeft,
@@ -17,7 +18,7 @@ import { type FigHeaderProps, figHeaderTools } from './shared/fig-header-parts';
 /** The fig block's header on desktop. */
 export function FigHeader(props: FigHeaderProps) {
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Design');
+  const name = useBlockDocumentName(t('design.design'));
   const { ops, actions } = figHeaderTools(props);
 
   return (

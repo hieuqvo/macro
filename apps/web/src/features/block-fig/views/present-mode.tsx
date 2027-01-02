@@ -7,6 +7,7 @@
  * engine's export path at the scale they are shown at.
  */
 
+import { t } from '@app/lib/i18n';
 import type { FigEngine } from '@core/fig-engine/client';
 import type {
   PrototypeFrame,
@@ -562,7 +563,7 @@ export function PresentMode(props: {
         class="fixed inset-0 z-[1000] flex flex-col bg-panel text-ink"
         data-testid="fig-present"
         role="dialog"
-        aria-label="Presentation"
+        aria-label={t('design.presentation')}
       >
         <div
           ref={stage}
@@ -598,7 +599,7 @@ export function PresentMode(props: {
             <button
               type="button"
               class="rounded-md p-1.5 hover:bg-hover"
-              aria-label="Previous frame"
+              aria-label={t('design.previousFrame')}
               data-testid="fig-present-previous"
               onClick={() => step(-1)}
             >
@@ -607,7 +608,7 @@ export function PresentMode(props: {
             <button
               type="button"
               class="rounded-md p-1.5 hover:bg-hover"
-              aria-label="Next frame"
+              aria-label={t('design.nextFrame')}
               data-testid="fig-present-next"
               onClick={() => step(1)}
             >
@@ -621,14 +622,14 @@ export function PresentMode(props: {
                   icon={<LinkIcon class="size-4" />}
                   onCopy={() => copy()(state().screen)}
                 >
-                  Copy link to frame
+                  {t('design.copyLinkToFrame')}
                 </CopyIconButton>
               )}
             </Show>
             <button
               type="button"
               class="rounded-md p-1.5 hover:bg-hover"
-              aria-label="Exit presentation"
+              aria-label={t('design.exitPresentation')}
               data-testid="fig-present-exit"
               onClick={() => props.onExit()}
             >

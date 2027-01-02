@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Equation tab (contextual, while an equation is written or selected):
  * built-in equations, the Symbols gallery, and the Structures galleries.
@@ -17,6 +16,7 @@ import MathOperations from '@icon/system/regular/math-operations.svg';
 import TextAa from '@icon/system/regular/text-aa.svg';
 import TextAlignCenter from '@icon/system/regular/text-align-center.svg';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   BUILT_IN_EQUATIONS,
   type BuiltInEquation,

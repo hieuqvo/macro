@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Skeleton, type SkeletonWidth } from '@ui';
 import { For } from 'solid-js';
 
@@ -9,7 +10,7 @@ export function AiSkeleton() {
   return (
     <div class="size-full bg-page" data-testid="ai-opening">
       <Skeleton.EditorFrame
-        label="Opening Illustrator file"
+        label={t('design.openingIllustratorFile')}
         top={
           <For each={TOOLS}>
             {() => <Skeleton.Box radius="sm" class="size-7" />}

@@ -1,5 +1,6 @@
 /** A titled section of the design panel, with optional "+" and "−". */
 
+import { t } from '@app/lib/i18n';
 import Minus from '@icon/system/regular/minus.svg';
 import Plus from '@icon/system/regular/plus.svg';
 import { type JSX, Show } from 'solid-js';
@@ -28,7 +29,10 @@ export function Section(props: {
           {(add) => (
             <button
               type="button"
-              aria-label={props.addLabel ?? `Add ${props.title.toLowerCase()}`}
+              aria-label={
+                props.addLabel ??
+                t('design.addName', { name: props.title.toLowerCase() })
+              }
               class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
               onClick={() => add()()}
             >
@@ -40,7 +44,9 @@ export function Section(props: {
           {(remove) => (
             <button
               type="button"
-              aria-label={`Remove ${props.title.toLowerCase()}`}
+              aria-label={t('design.removeName', {
+                name: props.title.toLowerCase(),
+              })}
               class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
               onClick={() => remove()()}
             >

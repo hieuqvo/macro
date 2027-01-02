@@ -23,6 +23,7 @@ import {
   verticalMove,
   wordAt,
 } from '@app/features/block-fig/core/caret';
+import { t } from '@app/lib/i18n';
 import type { Info, TextGeometry } from '@core/ai-engine/types';
 import { IS_MAC } from '@core/constant/isMac';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -472,7 +473,7 @@ export function TextEditor(props: {
       <textarea
         ref={area}
         data-testid="ai-text-input"
-        aria-label="Text"
+        aria-label={t('design.text')}
         spellcheck={false}
         autocomplete="off"
         class="absolute m-0 size-px resize-none overflow-hidden border-0 p-0 opacity-0"

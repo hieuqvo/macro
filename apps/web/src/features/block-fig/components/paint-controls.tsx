@@ -7,6 +7,7 @@
  * move one, Delete to remove it). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PaintInfo, StopInfo } from '@core/fig-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import DotsSixVertical from '@icon/system/regular/dots-six-vertical.svg';
@@ -16,6 +17,7 @@ import Minus from '@icon/system/regular/minus.svg';
 import { createSignal, For, Index, Show } from 'solid-js';
 import { cssHex, hexToRgba, normalizeHex, rgbaToHex } from '../core/color';
 import { cssColor } from '../core/css';
+import { designLabel } from '../core/design-text';
 import {
   addStop,
   editPaint,
@@ -60,10 +62,14 @@ export function paintSwatch(p: PaintInfo): string {
 /** How a paint row names a paint that is not a plain color. */
 export function paintLabel(p: PaintInfo): string {
   if (p.type === 'SOLID' && p.color) return p.color;
-  if (p.type === 'IMAGE') return `Image · ${title(p.scaleMode ?? 'FILL')}`;
+  if (p.type === 'IMAGE')
+    return t('design.imageMode', {
+      mode: designLabel(title(p.scaleMode ?? 'FILL')),
+    });
   // Figma names gradients by kind alone: "Linear", "Radial"…
-  if (isGradient(p.type)) return title(p.type.replace('GRADIENT_', ''));
-  return title(p.type);
+  if (isGradient(p.type))
+    return designLabel(title(p.type.replace('GRADIENT_', '')));
+  return designLabel(title(p.type));
 }
 
 /** A solid paint's color as the picker shows it: alpha is the opacity. */
@@ -122,7 +128,7 @@ function GradientBar(props: {
       ref={bar}
       // Focused with its active stop, which Delete removes.
       tabIndex={0}
-      aria-label="Gradient stops"
+      aria-label={t('design.gradientStops')}
       class="relative mx-2 h-6 touch-none rounded outline-none"
       data-testid="fig-gradient-bar"
       onKeyDown={(e) => {
@@ -144,7 +150,9 @@ function GradientBar(props: {
         {(stop, i) => (
           <button
             type="button"
-            aria-label={`Stop at ${Math.round(stop.position * 100)}%`}
+            aria-label={t('design.stopAtPercentPercent', {
+              percent: Math.round(stop.position * 100),
+            })}
             aria-pressed={props.active === i()}
             data-testid="fig-gradient-stop"
             class="-translate-x-1/2 absolute top-1/2 size-4 -translate-y-1/2 rounded-sm border-2 border-[white] shadow-[0_0_0_1px_rgba(0,0,0,0.35)] outline-none aria-pressed:shadow-[0_0_0_2px_var(--color-accent)]"
@@ -212,7 +220,7 @@ function PaintEditor(props: {
   return (
     <div class="flex flex-col gap-3" data-testid="fig-paint-popover">
       <InspectorSelect
-        label="Paint type"
+        label={t('design.paintType')}
         testId="fig-paint-type"
         value={p().type}
         options={PAINT_TYPES.map((type) => ({
@@ -279,7 +287,7 @@ function PaintEditor(props: {
               class="rounded-md bg-inset px-2 py-1 text-ink hover:bg-hover"
               onClick={() => fileInput.click()}
             >
-              Choose image…
+              {t('design.chooseImage')}
             </button>
           </Show>
         </div>
@@ -370,7 +378,7 @@ export function PaintList(props: {
             <div class="flex h-6 min-w-0 flex-1 items-center gap-1 rounded-md bg-inset pl-1">
               <SwatchPopover
                 swatch={paintSwatch(paint())}
-                label={`Edit ${props.kind}`}
+                label={designLabel(`Edit ${props.kind}`)}
                 testId={`${testId()}-swatch`}
                 onOpenChange={(open) => {
                   if (open) props.onPickerOpen?.();
@@ -427,7 +435,7 @@ export function PaintList(props: {
             </div>
             <button
               type="button"
-              aria-label={paint().visible ? 'Hide' : 'Show'}
+              aria-label={paint().visible ? t('design.hide') : t('design.show')}
               data-testid={`${testId()}-visibility`}
               class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
               onClick={() =>
@@ -443,7 +451,7 @@ export function PaintList(props: {
             </button>
             <button
               type="button"
-              aria-label="Remove"
+              aria-label={t('design.remove')}
               data-testid={`${testId()}-remove`}
               class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
               onClick={() => change(index(), () => null)}

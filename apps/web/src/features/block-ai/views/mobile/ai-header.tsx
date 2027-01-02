@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileBlockHeader } from '@components/app/mobile-header/mobile-block-header';
 import { SplitPermissionsBadge } from '@components/app/split-layout/components/SplitLabel';
 import { useBlockAliasedName, useBlockId } from '@core/block';
@@ -16,7 +17,7 @@ export function MobileAiHeader(props: AiHeaderProps) {
   const permissions = useGetPermissions();
   const documentId = useBlockId();
   const title = useBlockDocumentName();
-  const name = useBlockDocumentName('Illustration');
+  const name = useBlockDocumentName(t('design.illustration'));
   const { ops, actions } = aiHeaderTools(props);
 
   return (

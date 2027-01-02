@@ -6,6 +6,7 @@
  * Free Transform and Crop. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { GradientKind, GradientMethod } from '@core/psd-engine/types';
 import Check from '@icon/system/regular/check.svg';
 import X from '@icon/system/regular/x.svg';
@@ -69,8 +70,8 @@ export function OptionsBar(props: {
             </Show>
             <button
               type="button"
-              aria-label="Cancel"
-              title="Cancel · Esc"
+              aria-label={t('design.cancel')}
+              title={t('design.cancelEsc')}
               data-testid="psd-options-cancel"
               class="flex size-7 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink"
               onClick={() => props.onCancel()}
@@ -79,8 +80,8 @@ export function OptionsBar(props: {
             </button>
             <button
               type="button"
-              aria-label="Commit"
-              title="Commit · Enter"
+              aria-label={t('design.commit')}
+              title={t('design.commitEnter')}
               data-testid="psd-options-commit"
               class="flex size-7 items-center justify-center rounded-md text-accent hover:bg-hover"
               onClick={() => props.onCommit()}
@@ -93,7 +94,7 @@ export function OptionsBar(props: {
         <Switch>
           <Match when={painting()}>
             <NumberField
-              label="Size"
+              label={t('design.size')}
               value={props.brush.size}
               min={1}
               max={5000}
@@ -104,7 +105,7 @@ export function OptionsBar(props: {
             />
             <Show when={props.tool !== 'pencil'}>
               <NumberField
-                label="Hardness"
+                label={t('design.hardness')}
                 value={percent(props.brush.hardness)}
                 min={0}
                 max={100}
@@ -115,7 +116,7 @@ export function OptionsBar(props: {
               />
             </Show>
             <NumberField
-              label="Opacity"
+              label={t('design.opacity')}
               value={percent(props.brush.opacity)}
               min={1}
               max={100}
@@ -126,7 +127,7 @@ export function OptionsBar(props: {
             />
             <Show when={props.tool !== 'pencil'}>
               <NumberField
-                label="Flow"
+                label={t('design.brushFlow')}
                 value={percent(props.brush.flow)}
                 min={1}
                 max={100}
@@ -137,7 +138,7 @@ export function OptionsBar(props: {
               />
             </Show>
             <NumberField
-              label="Spacing"
+              label={t('design.spacing')}
               value={percent(props.brush.spacing)}
               min={1}
               max={1000}
@@ -147,32 +148,32 @@ export function OptionsBar(props: {
               onChange={(v) => props.onBrush({ spacing: v / 100 })}
             />
             <CheckField
-              label="Pressure size"
+              label={t('design.pressureSize')}
               checked={props.brush.pressureSize}
               onChange={(pressureSize) => props.onBrush({ pressureSize })}
             />
             <CheckField
-              label="Pressure flow"
+              label={t('design.pressureFlow')}
               checked={props.brush.pressureOpacity}
               onChange={(pressureOpacity) => props.onBrush({ pressureOpacity })}
             />
           </Match>
           <Match when={props.tool === 'move'}>
             <CheckField
-              label="Auto-Select layer"
+              label={t('design.autoSelectLayer')}
               checked={props.options.autoSelect}
               testId="psd-move-auto-select"
               onChange={(autoSelect) => props.onOptions({ autoSelect })}
             />
             <span class="text-ink-muted text-xs">
-              Drag to move · ⌥ drag copies · arrows nudge · ⌘T transforms
+              {t('design.dragMoveDragCopiesArrows')}
             </span>
           </Match>
           <Match
             when={SELECTION_TOOLS.has(props.tool) && props.tool !== 'wand'}
           >
             <NumberField
-              label="Feather"
+              label={t('design.feather')}
               value={props.options.feather}
               min={0}
               max={1000}
@@ -183,17 +184,17 @@ export function OptionsBar(props: {
               onChange={(feather) => props.onOptions({ feather })}
             />
             <CheckField
-              label="Anti-alias"
+              label={t('design.antiAlias')}
               checked={props.options.antialias}
               onChange={(antialias) => props.onOptions({ antialias })}
             />
             <span class="text-ink-muted text-xs">
-              ⇧ adds · ⌥ subtracts · ⇧⌥ intersects
+              {t('design.shiftAddsSubtractsShiftIntersects')}
             </span>
           </Match>
           <Match when={props.tool === 'wand' || props.tool === 'bucket'}>
             <NumberField
-              label="Tolerance"
+              label={t('design.tolerance')}
               value={props.options.tolerance}
               min={0}
               max={255}
@@ -204,44 +205,44 @@ export function OptionsBar(props: {
               }
             />
             <CheckField
-              label="Anti-alias"
+              label={t('design.antiAlias')}
               checked={props.options.antialias}
               onChange={(antialias) => props.onOptions({ antialias })}
             />
             <CheckField
-              label="Contiguous"
+              label={t('design.contiguous')}
               checked={props.options.contiguous}
               testId="psd-contiguous"
               onChange={(contiguous) => props.onOptions({ contiguous })}
             />
             <CheckField
-              label="Sample All Layers"
+              label={t('design.sampleAllLayers')}
               checked={props.options.sampleAll}
               onChange={(sampleAll) => props.onOptions({ sampleAll })}
             />
           </Match>
           <Match when={props.tool === 'gradient'}>
             <SelectField
-              label="Style"
+              label={t('design.style')}
               value={props.options.gradient}
               options={GRADIENT_KINDS}
               testId="psd-gradient-style"
               onChange={(gradient) => props.onOptions({ gradient })}
             />
             <SelectField
-              label="Method"
+              label={t('design.method')}
               value={props.options.gradientMethod}
               options={GRADIENT_METHODS}
               testId="psd-gradient-tool-method"
               onChange={(gradientMethod) => props.onOptions({ gradientMethod })}
             />
             <span class="text-ink-muted text-xs">
-              Foreground to background · ⇧ snaps to 45°
+              {t('design.foregroundBackgroundShiftSnaps45')}
             </span>
           </Match>
           <Match when={props.tool === 'type'}>
             <NumberField
-              label="Size"
+              label={t('design.size')}
               value={props.options.fontSize}
               min={1}
               max={1296}
@@ -251,28 +252,27 @@ export function OptionsBar(props: {
               onChange={(fontSize) => props.onOptions({ fontSize })}
             />
             <span class="text-ink-muted text-xs">
-              Click to place text, or click text to edit it
+              {t('design.clickPlaceTextClickText')}
             </span>
           </Match>
           <Match when={props.tool === 'rectangle' || props.tool === 'ellipse'}>
             <span class="text-ink-muted text-xs">
-              Drag to draw a shape layer in the foreground color · ⇧ keeps it
-              even · ⌥ from the center
+              {t('design.dragDrawShapeLayerForeground')}
             </span>
           </Match>
           <Match when={props.tool === 'crop'}>
             <span class="text-ink-muted text-xs">
-              Drag the box or its handles · Enter crops
+              {t('design.dragBoxItsHandlesEnter')}
             </span>
           </Match>
           <Match when={props.tool === 'eyedropper'}>
             <span class="text-ink-muted text-xs">
-              Click picks the foreground color · ⌥ the background
+              {t('design.clickPicksForegroundColorBackground')}
             </span>
           </Match>
           <Match when={props.tool === 'zoom'}>
             <span class="text-ink-muted text-xs">
-              Click zooms in · ⌥ click zooms out
+              {t('design.clickZoomsClickZoomsOut')}
             </span>
           </Match>
         </Switch>

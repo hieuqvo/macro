@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Everything the editor can do, as named commands shared by the ribbon,
  * context menus, and keyboard shortcuts. Each command reads the current
@@ -46,6 +45,7 @@ import { createSignal, onCleanup } from 'solid-js';
 import type { PptxEditorContext } from '../context/pptx-editor-context';
 import { effectInfo, specOf } from '../core/animation-catalog';
 import { orderRange, textInRange } from '../core/caret';
+import { deckLabel } from '../core/deck-text';
 import { backgroundFill } from '../core/fill';
 import { formatState, stepFontSize } from '../core/formatting';
 import { linkSpan } from '../core/links';

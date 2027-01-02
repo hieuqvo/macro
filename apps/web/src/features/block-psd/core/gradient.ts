@@ -4,6 +4,7 @@
  * names of the styles and color-mixing methods.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   Gradient,
   GradientKind,
@@ -13,18 +14,63 @@ import type {
 import { BLACK, WHITE } from './color';
 
 export const GRADIENT_KINDS: { value: GradientKind; label: string }[] = [
-  { value: 'linear', label: 'Linear' },
-  { value: 'radial', label: 'Radial' },
-  { value: 'angle', label: 'Angle' },
-  { value: 'reflected', label: 'Reflected' },
-  { value: 'diamond', label: 'Diamond' },
+  {
+    value: 'linear',
+    get label() {
+      return t('design.linear');
+    },
+  },
+  {
+    value: 'radial',
+    get label() {
+      return t('design.radial');
+    },
+  },
+  {
+    value: 'angle',
+    get label() {
+      return t('design.angle');
+    },
+  },
+  {
+    value: 'reflected',
+    get label() {
+      return t('design.reflected');
+    },
+  },
+  {
+    value: 'diamond',
+    get label() {
+      return t('design.diamond');
+    },
+  },
 ];
 
 export const GRADIENT_METHODS: { value: GradientMethod; label: string }[] = [
-  { value: 'perceptual', label: 'Perceptual' },
-  { value: 'linear', label: 'Linear' },
-  { value: 'classic', label: 'Classic' },
-  { value: 'smooth', label: 'Smooth' },
+  {
+    value: 'perceptual',
+    get label() {
+      return t('design.perceptual');
+    },
+  },
+  {
+    value: 'linear',
+    get label() {
+      return t('design.linear');
+    },
+  },
+  {
+    value: 'classic',
+    get label() {
+      return t('design.classic');
+    },
+  },
+  {
+    value: 'smooth',
+    get label() {
+      return t('design.smooth');
+    },
+  },
 ];
 
 /** New gradients mix colors as Photoshop's do now. */

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { type Camera, type Point, worldToScreen } from '@macro-inc/graphics';
 import { For } from 'solid-js';
 import type { LocalMediaPreview } from '../core/assets';
@@ -15,7 +16,9 @@ export function MediaUploadPreviews(props: {
         return (
           <div
             data-canvas-upload-preview
-            aria-label={`Uploading ${preview.media.geometry.name ?? 'media'}`}
+            aria-label={t('canvas.uploadingName', {
+              name: preview.media.geometry.name ?? 'media',
+            })}
             class="pointer-events-none absolute"
             style={{
               left: `${point().x}px`,

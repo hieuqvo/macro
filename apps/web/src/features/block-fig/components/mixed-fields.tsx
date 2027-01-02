@@ -4,6 +4,7 @@
  * in Figma. Mixed fills or strokes are replaced with "+". Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PaintInfo } from '@core/fig-engine/types';
 import { type JSX, Show } from 'solid-js';
 import type { Alignment } from '../core/align';
@@ -54,7 +55,7 @@ function MixedPaints(props: {
     >
       <Show
         when={props.paints !== MIXED && props.paints}
-        fallback={<MixedRow>Mixed · click + to replace</MixedRow>}
+        fallback={<MixedRow>{t('design.mixedClickToReplace')}</MixedRow>}
       >
         {(paints) => (
           <PaintList
@@ -82,13 +83,13 @@ export function MixedFields(props: {
 }) {
   const m = () => props.mixed;
   const shown = (v: Mixed<number> | undefined) =>
-    v === MIXED ? 'Mixed' : v === undefined ? '' : formatMeasure(v);
+    v === MIXED ? t('design.mixed') : v === undefined ? '' : formatMeasure(v);
   return (
     <div data-testid="fig-mixed">
       <Show
         when={props.onPatch}
         fallback={
-          <Section title="Layout">
+          <Section title={t('design.layout')}>
             <div class="grid grid-cols-2 gap-1.5 text-ink-muted">
               <span>X {shown(m().x)}</span>
               <span>Y {shown(m().y)}</span>
@@ -101,16 +102,23 @@ export function MixedFields(props: {
         {(patch) => (
           <>
             <Show when={!m().inInstance}>
-              <Section title="Position" testId="fig-position-section">
+              <Section
+                title={t('design.position')}
+                testId="fig-position-section"
+              >
                 <Show when={props.onAlign}>
                   {(align) => (
                     <>
-                      <span class="text-ink-muted text-[11px]">Alignment</span>
+                      <span class="text-ink-muted text-[11px]">
+                        {t('design.alignment')}
+                      </span>
                       <AlignRow onAlign={align()} />
                     </>
                   )}
                 </Show>
-                <span class="mt-1 text-ink-muted text-[11px]">Position</span>
+                <span class="mt-1 text-ink-muted text-[11px]">
+                  {t('design.position')}
+                </span>
                 <div class="grid grid-cols-2 gap-2">
                   <NumberField
                     label="X"
@@ -127,7 +135,7 @@ export function MixedFields(props: {
                     onChange={(y, live) => patch()({ y }, live)}
                   />
                   <span class="col-span-2 text-ink-muted text-[11px]">
-                    Rotation
+                    {t('design.rotation')}
                   </span>
                   <NumberField
                     label="↻"
@@ -138,8 +146,13 @@ export function MixedFields(props: {
                   />
                 </div>
               </Section>
-              <Section title="Layout" testId="fig-auto-layout-section">
-                <span class="text-ink-muted text-[11px]">Dimensions</span>
+              <Section
+                title={t('design.layout')}
+                testId="fig-auto-layout-section"
+              >
+                <span class="text-ink-muted text-[11px]">
+                  {t('design.dimensions')}
+                </span>
                 <div class="grid grid-cols-2 gap-2">
                   <NumberField
                     label="W"
@@ -160,12 +173,14 @@ export function MixedFields(props: {
                 </div>
               </Section>
             </Show>
-            <Section title="Appearance">
+            <Section title={t('design.appearance')}>
               <div class="grid grid-cols-2 gap-1.5">
-                <span class="text-ink-muted text-[11px]">Opacity</span>
+                <span class="text-ink-muted text-[11px]">
+                  {t('design.opacity')}
+                </span>
                 <span class="text-ink-muted text-[11px]">
                   {!m().inInstance && m().radius !== undefined
-                    ? 'Corner radius'
+                    ? t('design.cornerRadius')
                     : ''}
                 </span>
                 <NumberField
@@ -193,7 +208,7 @@ export function MixedFields(props: {
               </div>
             </Section>
             <MixedPaints
-              title="Fill"
+              title={t('design.fill')}
               kind="fill"
               paints={m().fills}
               swatches={props.swatches}
@@ -202,7 +217,7 @@ export function MixedFields(props: {
               onPatch={patch()}
             />
             <MixedPaints
-              title="Stroke"
+              title={t('design.stroke')}
               kind="stroke"
               paints={m().strokes}
               swatches={props.swatches}

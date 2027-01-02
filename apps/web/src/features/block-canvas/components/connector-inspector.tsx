@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ConnectorStyle } from '@macro-inc/graphics';
 import { For } from 'solid-js';
 import {
@@ -13,16 +14,16 @@ export function ConnectorInspector(props: {
   onChange: (patch: Partial<ConnectorStyle>) => void;
 }) {
   return (
-    <InspectorSection title="Connection">
-      <InspectorField label="Route">
+    <InspectorSection title={t('canvas.connection')}>
+      <InspectorField label={t('canvas.route')}>
         <InspectorSelect
-          label="Connector route"
+          label={t('canvas.connectorRoute')}
           value={props.value.route}
           renderIcon={(route) => <ConnectorRouteIcon route={route} />}
           options={[
-            { value: 'straight', label: 'Straight' },
-            { value: 'stepped', label: 'Elbow' },
-            { value: 'smooth', label: 'Smooth' },
+            { value: 'straight', label: t('canvas.straight') },
+            { value: 'stepped', label: t('canvas.elbow') },
+            { value: 'smooth', label: t('canvas.smooth') },
           ]}
           onChange={(route) => props.onChange({ route })}
         />
@@ -30,12 +31,14 @@ export function ConnectorInspector(props: {
       <div class="grid grid-cols-2 gap-2">
         <For each={['startHead', 'endHead'] as const}>
           {(key) => (
-            <InspectorField label={key === 'startHead' ? 'Start' : 'End'}>
+            <InspectorField
+              label={key === 'startHead' ? t('canvas.start') : t('canvas.end')}
+            >
               <InspectorSelect
                 label={
                   key === 'startHead'
-                    ? 'Connector start style'
-                    : 'Connector end style'
+                    ? t('canvas.connectorStartStyle')
+                    : t('canvas.connectorEndStyle')
                 }
                 value={props.value[key]}
                 renderIcon={(head) => (
@@ -45,11 +48,11 @@ export function ConnectorInspector(props: {
                   />
                 )}
                 options={[
-                  { value: 'none', label: 'None' },
-                  { value: 'arrow', label: 'Arrow' },
-                  { value: 'arrow-filled', label: 'Filled arrow' },
-                  { value: 'circle', label: 'Dot' },
-                  { value: 'circle-small', label: 'Small dot' },
+                  { value: 'none', label: t('canvas.none') },
+                  { value: 'arrow', label: t('canvas.arrow') },
+                  { value: 'arrow-filled', label: t('canvas.filledArrow') },
+                  { value: 'circle', label: t('canvas.dot') },
+                  { value: 'circle-small', label: t('canvas.smallDot') },
                 ]}
                 onChange={(value) => props.onChange({ [key]: value })}
               />

@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * The format pane's Effects section (shadow, reflection, glow, and soft
  * edges, each with its preset gallery and numeric options) and, for
@@ -18,6 +17,7 @@ import CaretDown from '@icon/system/regular/caret-down.svg';
 import { Popover } from '@kobalte/core/popover';
 import { Button } from '@ui/components/Button';
 import { createMemo, createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 import { shadowPreset } from '../core/effects';
 import { swatchCss } from '../core/palette';
 import { NO_CROP, RECOLOR_ROWS, recolorLabel } from '../core/picture';

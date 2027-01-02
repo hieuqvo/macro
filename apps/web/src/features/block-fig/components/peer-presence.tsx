@@ -4,6 +4,7 @@
  * follow that person's view). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import { For, Show } from 'solid-js';
 import { type Camera, pageToScreen } from '../core/camera';
 import { type FigPeer, initials, type PeerOverlay } from '../core/presence';
@@ -73,7 +74,9 @@ export function PeerAvatars(props: {
     >
       <Show when={props.status !== 'connected'}>
         <span class="rounded-full bg-menu px-2 py-0.5 text-ink-muted text-xs shadow">
-          {props.status === 'offline' ? 'Offline' : 'Connecting…'}
+          {props.status === 'offline'
+            ? t('design.offline')
+            : t('design.connecting')}
         </span>
       </Show>
       <div class="-space-x-1 flex">
@@ -85,8 +88,8 @@ export function PeerAvatars(props: {
               data-peer={peer.name}
               title={
                 props.following === peer.peerId
-                  ? `Following ${peer.name}`
-                  : `${peer.name}: click to follow`
+                  ? t('design.followingName', { name: peer.name })
+                  : t('design.nameClickToFollow', { name: peer.name })
               }
               aria-pressed={props.following === peer.peerId}
               class="flex size-7 items-center justify-center rounded-full font-medium text-[11px] text-surface ring-2"
@@ -124,7 +127,9 @@ export function FollowFrame(props: { peer: FigPeer; onStop: () => void }) {
         style={{ 'background-color': tint(props.peer.color) }}
         onClick={() => props.onStop()}
       >
-        Following {props.peer.name} · Stop
+        {t('design.stopFollowing', {
+          following: t('design.followingName', { name: props.peer.name }),
+        })}
       </button>
     </div>
   );

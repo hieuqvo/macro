@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /** Illustrator's tools, as the toolbar lists them. */
 
 export type Tool =
@@ -28,19 +30,108 @@ export interface ToolInfo {
 }
 
 export const TOOLS: readonly ToolInfo[] = [
-  { tool: 'select', label: 'Selection', key: 'V', edit: false },
-  { tool: 'direct', label: 'Direct Selection', key: 'A', edit: false },
-  { tool: 'pen', label: 'Pen', key: 'P', edit: true },
-  { tool: 'type', label: 'Type', key: 'T', edit: true },
-  { tool: 'line', label: 'Line Segment', key: '\\', edit: true },
-  { tool: 'rectangle', label: 'Rectangle', key: 'M', edit: true },
-  { tool: 'ellipse', label: 'Ellipse', key: 'L', edit: true },
-  { tool: 'polygon', label: 'Polygon', edit: true },
-  { tool: 'star', label: 'Star', edit: true },
-  { tool: 'eyedropper', label: 'Eyedropper', key: 'I', edit: true },
-  { tool: 'artboard', label: 'Artboard', key: '⇧O', edit: true },
-  { tool: 'hand', label: 'Hand', key: 'H', edit: false },
-  { tool: 'zoom', label: 'Zoom', key: 'Z', edit: false },
+  {
+    tool: 'select',
+    get label() {
+      return t('design.selection');
+    },
+    key: 'V',
+    edit: false,
+  },
+  {
+    tool: 'direct',
+    get label() {
+      return t('design.directSelection');
+    },
+    key: 'A',
+    edit: false,
+  },
+  {
+    tool: 'pen',
+    get label() {
+      return t('design.pen');
+    },
+    key: 'P',
+    edit: true,
+  },
+  {
+    tool: 'type',
+    get label() {
+      return t('design.typeTool');
+    },
+    key: 'T',
+    edit: true,
+  },
+  {
+    tool: 'line',
+    get label() {
+      return t('design.lineSegment');
+    },
+    key: '\\',
+    edit: true,
+  },
+  {
+    tool: 'rectangle',
+    get label() {
+      return t('design.rectangle');
+    },
+    key: 'M',
+    edit: true,
+  },
+  {
+    tool: 'ellipse',
+    get label() {
+      return t('design.ellipse');
+    },
+    key: 'L',
+    edit: true,
+  },
+  {
+    tool: 'polygon',
+    get label() {
+      return t('design.polygon');
+    },
+    edit: true,
+  },
+  {
+    tool: 'star',
+    get label() {
+      return t('design.star');
+    },
+    edit: true,
+  },
+  {
+    tool: 'eyedropper',
+    get label() {
+      return t('design.eyedropper');
+    },
+    key: 'I',
+    edit: true,
+  },
+  {
+    tool: 'artboard',
+    get label() {
+      return t('design.artboard');
+    },
+    key: '⇧O',
+    edit: true,
+  },
+  {
+    tool: 'hand',
+    get label() {
+      return t('design.hand');
+    },
+    key: 'H',
+    edit: false,
+  },
+  {
+    tool: 'zoom',
+    get label() {
+      return t('design.zoom');
+    },
+    key: 'Z',
+    edit: false,
+  },
 ];
 
 export function isShapeTool(tool: Tool): tool is ShapeTool {

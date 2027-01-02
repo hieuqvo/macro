@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Slide Master tab Slide Master view shows first, as in PowerPoint:
  * Edit Master (Insert Layout, Delete, Rename), Master Layout (Insert
@@ -28,6 +27,7 @@ import Trash from '@icon/system/regular/trash.svg';
 import TreeStructure from '@icon/system/regular/tree-structure.svg';
 import XCircle from '@icon/system/regular/x-circle.svg';
 import { For, type JSX } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   backgroundStylePreview,
   PLACEHOLDER_CHOICES,

@@ -1,4 +1,5 @@
 import SidebarSimple from '@icon/system/regular/sidebar-simple.svg';
+import { designLabel } from '../core/design-text';
 
 export function PanelToggle(props: {
   side: 'left' | 'right';
@@ -6,7 +7,9 @@ export function PanelToggle(props: {
   onClick: () => void;
 }) {
   const label = () =>
-    `${props.open ? 'Hide' : 'Show'} ${props.side === 'left' ? 'layers' : 'properties'}`;
+    designLabel(
+      `${props.open ? 'Hide' : 'Show'} ${props.side === 'left' ? 'layers' : 'properties'}`
+    );
   return (
     <button
       type="button"

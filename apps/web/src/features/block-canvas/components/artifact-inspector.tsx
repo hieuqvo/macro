@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ArtifactContent, ArtifactItem } from '@macro-inc/graphics';
 import { Button, Input } from '@ui';
 import { InspectorField } from './inspector-field';
@@ -12,11 +13,11 @@ export function ArtifactInspector(props: {
   onPresent: () => void;
 }) {
   return (
-    <InspectorSection title="Artifact">
-      <InspectorField label="Title">
+    <InspectorSection title={t('canvas.artifact')}>
+      <InspectorField label={t('canvas.title')}>
         <Input
           size="sm"
-          aria-label="Artifact title"
+          aria-label={t('canvas.artifactTitle')}
           value={props.item.geometry.title}
           onChange={(event) =>
             props.onChange({ title: event.currentTarget.value })
@@ -24,9 +25,14 @@ export function ArtifactInspector(props: {
         />
       </InspectorField>
       <Button variant="ghost" size="sm" onClick={props.onPresent}>
-        Present
+        {t('canvas.present')}
       </Button>
-      <InspectorField label={`Presented ${props.position} of ${props.count}`}>
+      <InspectorField
+        label={t('canvas.presentedPositionOfCount', {
+          position: props.position,
+          count: props.count,
+        })}
+      >
         <div class="flex gap-1">
           <Button
             variant="ghost"
@@ -34,7 +40,7 @@ export function ArtifactInspector(props: {
             disabled={props.position <= 1}
             onClick={() => props.onMove(-1)}
           >
-            Earlier
+            {t('canvas.earlier')}
           </Button>
           <Button
             variant="ghost"
@@ -42,7 +48,7 @@ export function ArtifactInspector(props: {
             disabled={props.position >= props.count}
             onClick={() => props.onMove(1)}
           >
-            Later
+            {t('canvas.later')}
           </Button>
         </div>
       </InspectorField>

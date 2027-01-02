@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * The layouts a new slide can start from. Each is plain slide markup: the
  * deck's own style sets its type, and the layout only arranges the boxes, so a
@@ -15,13 +17,27 @@ export const SLIDE_LAYOUTS = [
 export type SlideLayout = (typeof SLIDE_LAYOUTS)[number];
 
 export const SLIDE_LAYOUT_LABELS: Record<SlideLayout, string> = {
-  title: 'Title',
-  'title-content': 'Title and text',
-  section: 'Section',
-  'two-columns': 'Two columns',
-  quote: 'Quote',
-  'big-number': 'Big number',
-  blank: 'Blank',
+  get title() {
+    return t('canvas.title');
+  },
+  get 'title-content'() {
+    return t('canvas.titleAndText');
+  },
+  get section() {
+    return t('canvas.section');
+  },
+  get 'two-columns'() {
+    return t('canvas.twoColumns');
+  },
+  get quote() {
+    return t('canvas.quote');
+  },
+  get 'big-number'() {
+    return t('canvas.bigNumber');
+  },
+  get blank() {
+    return t('canvas.blank');
+  },
 };
 
 const PADDED = 'padding: 120px 160px; display: flex; flex-direction: column';

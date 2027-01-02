@@ -7,6 +7,7 @@
  * `storesFile`) stores it.
  */
 
+import { t } from '@app/lib/i18n';
 import type { AiEngine } from '@core/ai-engine/client';
 import type { EdgeRect, EditResult, Op } from '@core/ai-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -100,7 +101,7 @@ export function createEditSteps(options: EditStepsOptions) {
       dirtySinceSave = true;
       setSaveState('error');
       options.notifyError(
-        e instanceof Error ? e.message : 'The document could not be saved'
+        e instanceof Error ? e.message : t('design.documentCouldNotSaved')
       );
     }
   };

@@ -5,6 +5,7 @@
  * `.fig` stays the base every person opens.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
@@ -233,14 +234,13 @@ export function createDesignCollabSession(
     if (disposed) return;
     const version = designFormat(manager.doc);
     if (version === undefined) {
-      setState({ t: 'error', message: 'This design is empty.' });
+      setState({ t: 'error', message: t('design.thisDesignIsEmpty') });
       return;
     }
     if (version > FIG_FORMAT_VERSION) {
       setState({
         t: 'error',
-        message:
-          'This design was edited by a newer version of Macro. Reload to open it.',
+        message: t('design.designWasEditedByNewer'),
       });
       return;
     }
@@ -264,7 +264,7 @@ export function createDesignCollabSession(
       : await manager.initializeFromSnapshot(initial.snapshot);
     if (disposed) return;
     if (result.isErr()) {
-      setState({ t: 'error', message: 'This design could not be shared.' });
+      setState({ t: 'error', message: t('design.designCouldNotShared') });
       return;
     }
     if (!started) await start();
@@ -307,7 +307,7 @@ export function createDesignCollabSession(
     if (disposed) return;
     if (initial.isErr()) {
       if (!started)
-        setState({ t: 'error', message: 'Unable to connect to this design.' });
+        setState({ t: 'error', message: t('design.unableConnectDesign') });
       return;
     }
     await accept(initial.value);
@@ -321,7 +321,7 @@ export function createDesignCollabSession(
     } catch (cause) {
       console.error('[fig] collaboration failed to resync', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'This design could not be shared.' });
+        setState({ t: 'error', message: t('design.designCouldNotShared') });
     }
   }
 
@@ -331,7 +331,7 @@ export function createDesignCollabSession(
     } catch (cause) {
       console.error('[fig] collaboration failed to open', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'Unable to share this design.' });
+        setState({ t: 'error', message: t('design.unableShareDesign') });
     }
   }
   fireAndForget(open(), 'fig-collab');

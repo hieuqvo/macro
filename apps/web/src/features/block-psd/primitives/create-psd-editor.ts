@@ -13,6 +13,7 @@
  * a pause in editing, when the tab is hidden, and on close.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PsdEngine } from '@core/psd-engine/client';
 import type {
   EditResult,
@@ -221,7 +222,7 @@ export function createPsdEditor(options: PsdEditorOptions) {
       } catch (e) {
         dirtySinceSave = true;
         setSaveState('error');
-        options.notifyError(message(e) || 'The document could not be saved');
+        options.notifyError(message(e) || t('design.documentCouldNotSaved'));
       }
     };
     saving = run();

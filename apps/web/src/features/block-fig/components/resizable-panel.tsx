@@ -1,4 +1,5 @@
 /** A panel edge that resizes with the pointer or arrow keys. */
+import { t } from '@app/lib/i18n';
 import type { JSX } from 'solid-js';
 
 export function ResizablePanel(props: {
@@ -30,7 +31,7 @@ export function ResizablePanel(props: {
       <div
         role="separator"
         tabIndex={0}
-        aria-label={`Resize ${props.label.toLowerCase()}`}
+        aria-label={t('design.resizeName', { name: props.label.toLowerCase() })}
         aria-orientation="vertical"
         aria-valuemin={min}
         aria-valuemax={max}

@@ -6,6 +6,7 @@
  * other groups and layers, the layer's color, and new and deleted layers.
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import { fireAndForget } from '@core/util/fireAndForget';
 import Plus from '@icon/system/regular/plus.svg';
@@ -179,13 +180,14 @@ export function LayersPanel(props: { viewer: AiViewer; editor: AiEditor }) {
     >
       <div class="flex h-8 shrink-0 items-center gap-1 border-edge-muted border-b px-2">
         <span class="flex-1 text-ink-muted">
-          {viewer.rows().filter((r) => r.depth === 0).length} layers
+          {viewer.rows().filter((r) => r.depth === 0).length}{' '}
+          {t('design.layers2')}
         </span>
         <Button
-          aria-label="New layer"
+          aria-label={t('design.newLayer')}
           variant="ghost"
           size="icon-sm"
-          tooltip="New layer"
+          tooltip={t('design.newLayer')}
           data-testid="ai-layer-new"
           disabled={!editor.enabled()}
           onClick={() => fireAndForget(editor.newLayer(), 'ai-editor')}
@@ -193,10 +195,10 @@ export function LayersPanel(props: { viewer: AiViewer; editor: AiEditor }) {
           <Plus class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
         </Button>
         <Button
-          aria-label="Delete selection"
+          aria-label={t('design.deleteSelection')}
           variant="ghost"
           size="icon-sm"
-          tooltip="Delete selection"
+          tooltip={t('design.deleteSelection')}
           data-testid="ai-layer-delete"
           disabled={!editor.enabled() || viewer.selected().length === 0}
           onClick={deleteSelected}
@@ -205,7 +207,7 @@ export function LayersPanel(props: { viewer: AiViewer; editor: AiEditor }) {
         </Button>
       </div>
       <div
-        aria-label="Layers"
+        aria-label={t('design.layers')}
         role="tree"
         data-testid="ai-layer-tree"
         class="relative min-h-0 flex-1"

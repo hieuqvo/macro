@@ -5,6 +5,7 @@
  * out again.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   BLEND_MODES,
   type BlendMode,
@@ -30,13 +31,27 @@ import type { AiViewer } from '../primitives/create-ai-viewer';
 import type { FontLoader } from '../primitives/create-font-loader';
 
 const TITLES: Record<string, string> = {
-  layer: 'Layer',
-  group: 'Group',
-  clipGroup: 'Clip Group',
-  path: 'Path',
-  text: 'Text',
-  image: 'Image',
-  artwork: 'Artwork',
+  get layer() {
+    return t('design.layer');
+  },
+  get group() {
+    return t('design.group');
+  },
+  get clipGroup() {
+    return t('design.clipGroup');
+  },
+  get path() {
+    return t('design.path');
+  },
+  get text() {
+    return t('design.text');
+  },
+  get image() {
+    return t('design.image');
+  },
+  get artwork() {
+    return t('design.artwork');
+  },
 };
 
 const same = (a: unknown, b: unknown) =>
@@ -84,7 +99,7 @@ export function PropertiesView(props: {
     if (infos.length === 0) {
       const art = viewer.activeArtboard();
       return {
-        title: art ? art.name : 'No selection',
+        title: art ? art.name : t('design.noSelection'),
         count: 0,
         artboard: art ? { name: art.name, rect: toRect(art.rect) } : undefined,
         can: none,
@@ -99,8 +114,8 @@ export function PropertiesView(props: {
     return {
       title:
         infos.length === 1
-          ? (TITLES[first.kind] ?? 'Object')
-          : `${infos.length} Objects`,
+          ? (TITLES[first.kind] ?? t('design.object'))
+          : t('design.numberObjects', { number: infos.length }),
       count: infos.length,
       bounds: viewer.selectionBounds(),
       rotation: rotationOf(first.transform),

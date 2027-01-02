@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Presentation-specific rows for the right-side format panes: a label column
  * and a fixed-width control column, with sliders filling the row between their
@@ -17,6 +16,7 @@ import {
   selectTriggerClasses,
 } from '@ui/components/Select';
 import { createSignal, type JSX, onCleanup, Show } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 import { type Swatch, swatchCss } from '../core/palette';
 import { ColorPicker } from './ribbon/color-picker';
 

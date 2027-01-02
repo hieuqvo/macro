@@ -5,6 +5,8 @@
  * dragging). Presentational.
  */
 
+import { designLabel } from '@app/features/block-fig/core/design-text';
+import { t as translate } from '@app/lib/i18n';
 import type { Adjustment, LevelsChannel, Rgb } from '@core/psd-engine/types';
 import { createSignal, For, Match, Show, Switch } from 'solid-js';
 import { IDENTITY_LEVELS } from '../core/adjustments';
@@ -17,9 +19,24 @@ type Of<T extends Adjustment['type']> = Extract<Adjustment, { type: T }>;
 
 const CHANNELS = [
   { value: '0', label: 'RGB' },
-  { value: '1', label: 'Red' },
-  { value: '2', label: 'Green' },
-  { value: '3', label: 'Blue' },
+  {
+    value: '1',
+    get label() {
+      return translate('design.red');
+    },
+  },
+  {
+    value: '2',
+    get label() {
+      return translate('design.green');
+    },
+  },
+  {
+    value: '3',
+    get label() {
+      return translate('design.blue');
+    },
+  },
 ] as const;
 
 const BW_LABELS = ['Reds', 'Yellows', 'Greens', 'Cyans', 'Blues', 'Magentas'];
@@ -62,8 +79,7 @@ export function AdjustmentControls(props: {
       <Switch
         fallback={
           <p class="text-ink-muted text-xs">
-            This adjustment is kept as it is, but its settings can't be changed
-            here.
+            {translate('design.adjustmentKeptAsButIts')}
           </p>
         }
       >
@@ -75,16 +91,28 @@ export function AdjustmentControls(props: {
         >
           {(b) => (
             <>
-              {slider('Brightness', b().brightness, -150, 150, (v) => ({
-                ...b(),
-                brightness: Math.round(v),
-              }))}
-              {slider('Contrast', b().contrast, -50, 100, (v) => ({
-                ...b(),
-                contrast: Math.round(v),
-              }))}
+              {slider(
+                translate('design.brightness'),
+                b().brightness,
+                -150,
+                150,
+                (v) => ({
+                  ...b(),
+                  brightness: Math.round(v),
+                })
+              )}
+              {slider(
+                translate('design.contrast'),
+                b().contrast,
+                -50,
+                100,
+                (v) => ({
+                  ...b(),
+                  contrast: Math.round(v),
+                })
+              )}
               <CheckField
-                label="Use Legacy"
+                label={translate('design.useLegacy')}
                 checked={b().legacy}
                 disabled={props.disabled}
                 onChange={(legacy) => emit({ ...b(), legacy }, true)}
@@ -106,32 +134,50 @@ export function AdjustmentControls(props: {
             return (
               <>
                 <SelectField
-                  label="Channel"
+                  label={translate('design.channel')}
                   value={
                     String(channel()) as (typeof CHANNELS)[number]['value']
                   }
                   options={CHANNELS}
                   onChange={(v) => setChannel(Number(v))}
                 />
-                {slider('Input black', ch().inBlack, 0, 253, (v) =>
-                  set({ inBlack: Math.min(Math.round(v), ch().inWhite - 2) })
+                {slider(
+                  translate('design.inputBlack'),
+                  ch().inBlack,
+                  0,
+                  253,
+                  (v) =>
+                    set({ inBlack: Math.min(Math.round(v), ch().inWhite - 2) })
                 )}
                 {slider(
-                  'Gamma',
+                  translate('design.gamma'),
                   ch().gamma,
                   0.1,
                   9.99,
                   (v) => set({ gamma: v }),
                   0.01
                 )}
-                {slider('Input white', ch().inWhite, 2, 255, (v) =>
-                  set({ inWhite: Math.max(Math.round(v), ch().inBlack + 2) })
+                {slider(
+                  translate('design.inputWhite'),
+                  ch().inWhite,
+                  2,
+                  255,
+                  (v) =>
+                    set({ inWhite: Math.max(Math.round(v), ch().inBlack + 2) })
                 )}
-                {slider('Output black', ch().outBlack, 0, 255, (v) =>
-                  set({ outBlack: Math.round(v) })
+                {slider(
+                  translate('design.outputBlack'),
+                  ch().outBlack,
+                  0,
+                  255,
+                  (v) => set({ outBlack: Math.round(v) })
                 )}
-                {slider('Output white', ch().outWhite, 0, 255, (v) =>
-                  set({ outWhite: Math.round(v) })
+                {slider(
+                  translate('design.outputWhite'),
+                  ch().outWhite,
+                  0,
+                  255,
+                  (v) => set({ outWhite: Math.round(v) })
                 )}
               </>
             );
@@ -147,7 +193,7 @@ export function AdjustmentControls(props: {
             return (
               <>
                 <SelectField
-                  label="Channel"
+                  label={translate('design.channel')}
                   value={
                     String(channel()) as (typeof CHANNELS)[number]['value']
                   }
@@ -175,7 +221,7 @@ export function AdjustmentControls(props: {
           {(x) => (
             <>
               {slider(
-                'Exposure',
+                translate('design.exposure'),
                 x().exposure,
                 -20,
                 20,
@@ -183,7 +229,7 @@ export function AdjustmentControls(props: {
                 0.01
               )}
               {slider(
-                'Offset',
+                translate('design.offset'),
                 x().offset,
                 -0.5,
                 0.5,
@@ -191,7 +237,7 @@ export function AdjustmentControls(props: {
                 0.0001
               )}
               {slider(
-                'Gamma',
+                translate('design.gamma'),
                 x().gamma,
                 0.01,
                 9.99,
@@ -204,14 +250,26 @@ export function AdjustmentControls(props: {
         <Match when={a().type === 'vibrance' && (a() as Of<'vibrance'>)}>
           {(v) => (
             <>
-              {slider('Vibrance', v().vibrance, -100, 100, (n) => ({
-                ...v(),
-                vibrance: Math.round(n),
-              }))}
-              {slider('Saturation', v().saturation, -100, 100, (n) => ({
-                ...v(),
-                saturation: Math.round(n),
-              }))}
+              {slider(
+                translate('design.vibrance'),
+                v().vibrance,
+                -100,
+                100,
+                (n) => ({
+                  ...v(),
+                  vibrance: Math.round(n),
+                })
+              )}
+              {slider(
+                translate('design.saturation'),
+                v().saturation,
+                -100,
+                100,
+                (n) => ({
+                  ...v(),
+                  saturation: Math.round(n),
+                })
+              )}
             </>
           )}
         </Match>
@@ -230,22 +288,28 @@ export function AdjustmentControls(props: {
             return (
               <>
                 {slider(
-                  'Hue',
+                  translate('design.hue'),
                   hsl()[0],
                   h().colorize ? 0 : -180,
                   h().colorize ? 360 : 180,
                   (v) => set(0, v)
                 )}
                 {slider(
-                  'Saturation',
+                  translate('design.saturation'),
                   hsl()[1],
                   h().colorize ? 0 : -100,
                   100,
                   (v) => set(1, v)
                 )}
-                {slider('Lightness', hsl()[2], -100, 100, (v) => set(2, v))}
+                {slider(
+                  translate('design.lightness'),
+                  hsl()[2],
+                  -100,
+                  100,
+                  (v) => set(2, v)
+                )}
                 <CheckField
-                  label="Colorize"
+                  label={translate('design.colorize')}
                   checked={h().colorize}
                   disabled={props.disabled}
                   testId="psd-adjust-colorize"
@@ -268,24 +332,41 @@ export function AdjustmentControls(props: {
             return (
               <>
                 <SelectField
-                  label="Tone"
+                  label={translate('design.tone')}
                   value={tone()}
                   options={[
-                    { value: 'shadows', label: 'Shadows' },
-                    { value: 'midtones', label: 'Midtones' },
-                    { value: 'highlights', label: 'Highlights' },
+                    { value: 'shadows', label: translate('design.shadows') },
+                    { value: 'midtones', label: translate('design.midtones') },
+                    {
+                      value: 'highlights',
+                      label: translate('design.highlights'),
+                    },
                   ]}
                   onChange={setTone}
                 />
-                {slider('Cyan–Red', values()[0], -100, 100, (v) => set(0, v))}
-                {slider('Magenta–Green', values()[1], -100, 100, (v) =>
-                  set(1, v)
+                {slider(
+                  translate('design.cyanRed'),
+                  values()[0],
+                  -100,
+                  100,
+                  (v) => set(0, v)
                 )}
-                {slider('Yellow–Blue', values()[2], -100, 100, (v) =>
-                  set(2, v)
+                {slider(
+                  translate('design.magentaGreen'),
+                  values()[1],
+                  -100,
+                  100,
+                  (v) => set(1, v)
+                )}
+                {slider(
+                  translate('design.yellowBlue'),
+                  values()[2],
+                  -100,
+                  100,
+                  (v) => set(2, v)
                 )}
                 <CheckField
-                  label="Preserve Luminosity"
+                  label={translate('design.preserveLuminosity')}
                   checked={b().preserveLuminosity}
                   disabled={props.disabled}
                   onChange={(preserveLuminosity) =>
@@ -299,7 +380,7 @@ export function AdjustmentControls(props: {
         <Match when={a().type === 'blackWhite' && (a() as Of<'blackWhite'>)}>
           {(b) => (
             <>
-              <For each={BW_LABELS}>
+              <For each={BW_LABELS.map(designLabel)}>
                 {(label, i) =>
                   slider(
                     label,
@@ -319,7 +400,7 @@ export function AdjustmentControls(props: {
                 }
               </For>
               <CheckField
-                label="Tint"
+                label={translate('design.tint')}
                 checked={!!b().tint}
                 disabled={props.disabled}
                 onChange={(on) =>
@@ -332,7 +413,7 @@ export function AdjustmentControls(props: {
               <Show when={b().tint}>
                 {(tint) => (
                   <ColorSwatch
-                    label="Tint color"
+                    label={translate('design.tintColor')}
                     color={tint()}
                     disabled={props.disabled}
                     onChange={(c, done) => emit({ ...b(), tint: c }, done)}
@@ -346,14 +427,14 @@ export function AdjustmentControls(props: {
           {(p) => (
             <>
               <ColorSwatch
-                label="Color"
+                label={translate('design.color')}
                 color={p().color}
                 disabled={props.disabled}
                 testId="psd-adjust-photo-filter-color"
                 onChange={(color: Rgb, done) => emit({ ...p(), color }, done)}
               />
               {slider(
-                'Density',
+                translate('design.density'),
                 Math.round(p().density * 100),
                 0,
                 100,
@@ -362,7 +443,7 @@ export function AdjustmentControls(props: {
                 '%'
               )}
               <CheckField
-                label="Preserve Luminosity"
+                label={translate('design.preserveLuminosity')}
                 checked={p().preserveLuminosity}
                 disabled={props.disabled}
                 onChange={(preserveLuminosity) =>
@@ -388,20 +469,44 @@ export function AdjustmentControls(props: {
             return (
               <>
                 <SelectField
-                  label="Output"
+                  label={translate('design.output')}
                   value={String(Math.max(1, channel())) as '1' | '2' | '3'}
                   options={[
-                    { value: '1', label: 'Red' },
-                    { value: '2', label: 'Green' },
-                    { value: '3', label: 'Blue' },
+                    { value: '1', label: translate('design.red') },
+                    { value: '2', label: translate('design.green') },
+                    { value: '3', label: translate('design.blue') },
                   ]}
                   onChange={(v) => setChannel(Number(v))}
                 />
-                {slider('Red', row()[0], -200, 200, (v) => set(0, v), 1, '%')}
-                {slider('Green', row()[1], -200, 200, (v) => set(1, v), 1, '%')}
-                {slider('Blue', row()[2], -200, 200, (v) => set(2, v), 1, '%')}
                 {slider(
-                  'Constant',
+                  translate('design.red'),
+                  row()[0],
+                  -200,
+                  200,
+                  (v) => set(0, v),
+                  1,
+                  '%'
+                )}
+                {slider(
+                  translate('design.green'),
+                  row()[1],
+                  -200,
+                  200,
+                  (v) => set(1, v),
+                  1,
+                  '%'
+                )}
+                {slider(
+                  translate('design.blue'),
+                  row()[2],
+                  -200,
+                  200,
+                  (v) => set(2, v),
+                  1,
+                  '%'
+                )}
+                {slider(
+                  translate('design.constant'),
                   row()[3],
                   -200,
                   200,
@@ -410,7 +515,7 @@ export function AdjustmentControls(props: {
                   '%'
                 )}
                 <CheckField
-                  label="Monochrome"
+                  label={translate('design.monochrome')}
                   checked={m().monochrome}
                   disabled={props.disabled}
                   onChange={(monochrome) => emit({ ...m(), monochrome }, true)}
@@ -420,11 +525,13 @@ export function AdjustmentControls(props: {
           }}
         </Match>
         <Match when={a().type === 'invert'}>
-          <p class="text-ink-muted text-xs">Inverts the colors below.</p>
+          <p class="text-ink-muted text-xs">
+            {translate('design.invertsTheColorsBelow')}
+          </p>
         </Match>
         <Match when={a().type === 'posterize' && (a() as Of<'posterize'>)}>
           {(p) =>
-            slider('Levels', p().levels, 2, 255, (v) => ({
+            slider(translate('design.levels'), p().levels, 2, 255, (v) => ({
               ...p(),
               levels: Math.round(v),
             }))
@@ -432,7 +539,7 @@ export function AdjustmentControls(props: {
         </Match>
         <Match when={a().type === 'threshold' && (a() as Of<'threshold'>)}>
           {(t) =>
-            slider('Threshold', t().level, 1, 255, (v) => ({
+            slider(translate('design.threshold'), t().level, 1, 255, (v) => ({
               ...t(),
               level: Math.round(v),
             }))
@@ -442,7 +549,7 @@ export function AdjustmentControls(props: {
           {(g) => (
             <>
               <ColorSwatch
-                label="Shadows"
+                label={translate('design.shadows')}
                 color={endColor(g().gradient, 'first')}
                 disabled={props.disabled}
                 onChange={(c, done) =>
@@ -453,7 +560,7 @@ export function AdjustmentControls(props: {
                 }
               />
               <ColorSwatch
-                label="Highlights"
+                label={translate('design.highlights')}
                 color={endColor(g().gradient, 'last')}
                 disabled={props.disabled}
                 onChange={(c, done) =>
@@ -464,7 +571,7 @@ export function AdjustmentControls(props: {
                 }
               />
               <SelectField
-                label="Method"
+                label={translate('design.method')}
                 value={g().gradient.method ?? 'classic'}
                 options={GRADIENT_METHODS}
                 disabled={props.disabled}
@@ -473,7 +580,7 @@ export function AdjustmentControls(props: {
                 }
               />
               <CheckField
-                label="Reverse"
+                label={translate('design.reverse')}
                 checked={g().reverse}
                 disabled={props.disabled}
                 onChange={(reverse) => emit({ ...g(), reverse }, true)}

@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The SmartArt Design contextual tab, shown while a SmartArt graphic is
  * selected: Create Graphic (Add Shape, Text Pane, Promote, Demote, Move Up
@@ -32,6 +31,7 @@ import TextIndent from '@icon/system/regular/text-indent.svg';
 import TextOutdent from '@icon/system/regular/text-outdent.svg';
 import TreeStructure from '@icon/system/regular/tree-structure.svg';
 import { For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   canDemote,
   canPromote,

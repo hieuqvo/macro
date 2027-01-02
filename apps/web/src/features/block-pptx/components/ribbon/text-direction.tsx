@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * Text Direction (Home ▸ Paragraph and the table Layout tab): PowerPoint's
  * Horizontal, Rotate all text 90°, Rotate all text 270°, and Stacked, each
@@ -12,6 +11,7 @@ import {
 } from '@core/component/OfficeRibbon/controls';
 import type { TextDirection, TextDirectionName } from '@core/pptx-engine/types';
 import { For, Match, Switch } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { TEXT_DIRECTIONS } from '../../core/text-direction';
 
 const LETTERS = {

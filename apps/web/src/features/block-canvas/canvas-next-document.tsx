@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useFlow, usePending } from '@app/observability/flow';
 import { ENABLE_MENTION_TRACKING } from '@core/constant/featureFlags';
 import { useUserId } from '@core/context/user';
@@ -136,7 +137,7 @@ function CanvasDocumentSession(
             displayName={(userId) =>
               getDisplayName(tryMacroId(userId ?? ''), {
                 emailFallback: 'local-part',
-              }) || 'Someone'
+              }) || t('canvas.someone')
             }
             canEdit={!!doc && canEdit()}
             isEmbedded={props.isNested}
@@ -230,12 +231,12 @@ function CanvasDocumentSession(
                     fireAndForget(session.retrySave(), 'canvas-session')
                   }
                 >
-                  Retry saving
+                  {t('canvas.retrySaving')}
                 </button>
               }
             >
               <button type="button" class="underline" onClick={props.retry}>
-                Retry
+                {t('canvas.retry')}
               </button>
             </Show>
           </div>

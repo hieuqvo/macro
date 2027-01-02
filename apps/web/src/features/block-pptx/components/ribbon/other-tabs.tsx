@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Design, Slide Show, View, and Shape Format tabs.
  */
@@ -43,6 +42,7 @@ import ShapesIcon from '@icon/system/regular/shapes.svg';
 import SquaresFour from '@icon/system/regular/squares-four.svg';
 import Stack from '@icon/system/regular/stack.svg';
 import { For, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { boxOf } from '../../core/geometry';
 import { swatchCss } from '../../core/palette';
 import { GRID_SPACINGS } from '../../core/rulers';

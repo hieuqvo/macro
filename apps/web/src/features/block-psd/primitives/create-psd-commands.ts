@@ -5,6 +5,7 @@
  * whether it is available now.
  */
 
+import { t as translate } from '@app/lib/i18n';
 import type {
   Adjustment,
   FilterSpec,
@@ -100,7 +101,7 @@ export function createPsdCommands(options: PsdCommandsOptions) {
   const cut = async () => {
     const t = pixelTarget();
     if (!t || !editor.hasSelection()) {
-      options.notifyError('Select the pixels to cut first.');
+      options.notifyError(translate('design.selectPixelsCutFirst'));
       return;
     }
     await copy(false);
@@ -130,7 +131,7 @@ export function createPsdCommands(options: PsdCommandsOptions) {
     const blob =
       image ?? clipboard ?? (ask ? await readClipboardImage() : undefined);
     if (!blob) {
-      options.notifyHint('There is no image to paste.');
+      options.notifyHint(translate('design.thereNoImagePaste'));
       return;
     }
     let bytes: ArrayBuffer;
@@ -138,7 +139,7 @@ export function createPsdCommands(options: PsdCommandsOptions) {
       bytes = await blob.arrayBuffer();
     } catch (error) {
       Telemetry.error(error, { surface: 'psd-editor' });
-      options.notifyError('The image could not be pasted.');
+      options.notifyError(translate('design.imageCouldNotPasted'));
       return;
     }
     const camera = view.camera();
@@ -190,7 +191,7 @@ export function createPsdCommands(options: PsdCommandsOptions) {
     const row = active();
     if (!row) return;
     if (row.background) {
-      options.notifyError('The Background layer cannot have a mask.');
+      options.notifyError(translate('design.backgroundLayerCannotHaveMask'));
       return;
     }
     if (row.hasMask) return;
@@ -209,7 +210,7 @@ export function createPsdCommands(options: PsdCommandsOptions) {
     if (!row) return false;
     if (target === 'mask' ? !row.hasMask : row.kind !== 'pixel') {
       options.notifyError(
-        `Rasterize "${row.name}" first: filters change pixels.`
+        translate('design.rasterizeNameFirstFiltersChange', { name: row.name })
       );
       return false;
     }

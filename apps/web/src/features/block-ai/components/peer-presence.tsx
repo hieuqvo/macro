@@ -4,6 +4,7 @@
  */
 
 import { type Camera, pageToScreen } from '@app/features/block-fig/core/camera';
+import { t } from '@app/lib/i18n';
 import { For, Show } from 'solid-js';
 import { type AiPeer, initials, type PeerOverlay } from '../core/presence';
 
@@ -71,7 +72,9 @@ export function PeerAvatars(props: {
     >
       <Show when={props.status !== 'connected'}>
         <span class="rounded-full bg-menu px-2 py-0.5 text-ink-muted text-xs shadow">
-          {props.status === 'offline' ? 'Offline' : 'Connecting…'}
+          {props.status === 'offline'
+            ? t('design.offline')
+            : t('design.connecting')}
         </span>
       </Show>
       <div class="-space-x-1 flex">
@@ -81,7 +84,7 @@ export function PeerAvatars(props: {
               type="button"
               data-testid="ai-collaborator"
               data-peer={peer.name}
-              title={`${peer.name}: click to see their view`}
+              title={t('design.nameClickSeeTheirView', { name: peer.name })}
               class="flex size-7 items-center justify-center rounded-full font-medium text-[11px] text-surface ring-2 ring-surface"
               style={{ 'background-color': tint(peer.color) }}
               onPointerDown={(e) => e.stopPropagation()}

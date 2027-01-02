@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Chart editing: the chart type gallery, the data editor (a small
  * spreadsheet of categories and series), and the Chart Design tab.
@@ -30,6 +29,7 @@ import X from '@icon/system/regular/x.svg';
 import { Button } from '@ui/components/Button';
 import { Dialog } from '@ui/components/Dialog';
 import { createSignal, For, Index, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 import { modulate } from '../core/palette';
 import { useRibbon } from './ribbon/ribbon';
 

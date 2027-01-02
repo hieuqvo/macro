@@ -1,4 +1,3 @@
-import { deckLabel } from '../../core/deck-text';
 /**
  * The Picture Format contextual tab, shown while pictures are selected:
  * Corrections, Color, and Transparency galleries previewing the picture
@@ -35,6 +34,7 @@ import { Popover } from '@kobalte/core/popover';
 import { cn } from '@ui';
 import { Button } from '@ui/components/Button';
 import { createSignal, For, type JSX, onMount, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   ASPECT_RATIOS,
   CORRECTION_STEPS,

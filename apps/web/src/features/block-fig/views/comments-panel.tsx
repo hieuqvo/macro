@@ -3,6 +3,7 @@
  * canvas, with the design's discussion (comments pinned nowhere) below.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import FunnelSimple from '@icon/system/regular/funnel-simple.svg';
 import MagnifyingGlass from '@icon/system/regular/magnifying-glass.svg';
@@ -31,9 +32,24 @@ function Avatar(props: { person: FigPerson }) {
 }
 
 const FILTERS: { value: CommentFilter; label: string }[] = [
-  { value: 'open', label: 'Open comments' },
-  { value: 'resolved', label: 'Resolved comments' },
-  { value: 'all', label: 'All comments' },
+  {
+    value: 'open',
+    get label() {
+      return t('design.openComments');
+    },
+  },
+  {
+    value: 'resolved',
+    get label() {
+      return t('design.resolvedComments');
+    },
+  },
+  {
+    value: 'all',
+    get label() {
+      return t('design.allComments');
+    },
+  },
 ];
 
 export function CommentsPanel(props: {
@@ -68,7 +84,7 @@ export function CommentsPanel(props: {
         {props.headerActions}
       </div>
       <div class="flex h-10 shrink-0 items-center justify-between border-edge-frame border-b px-3">
-        <h3 class="font-medium">Comments</h3>
+        <h3 class="font-medium">{t('design.comments')}</h3>
         {props.zoom}
       </div>
       <div class="flex shrink-0 items-center gap-1 border-edge-frame border-b px-3 py-2">
@@ -76,8 +92,8 @@ export function CommentsPanel(props: {
           <MagnifyingGlass class="size-3.5 shrink-0 text-ink-muted" />
           <input
             type="search"
-            aria-label="Search comments"
-            placeholder="Search"
+            aria-label={t('design.searchComments')}
+            placeholder={t('design.search')}
             data-testid="fig-comments-search"
             class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-placeholder"
             value={query()}
@@ -88,7 +104,7 @@ export function CommentsPanel(props: {
         <Show when={query()}>
           <button
             type="button"
-            aria-label="Clear comment search"
+            aria-label={t('design.clearCommentSearch')}
             class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover"
             onClick={() => setQuery('')}
           >
@@ -96,7 +112,7 @@ export function CommentsPanel(props: {
           </button>
         </Show>
         <EditorMenu
-          label="Filter comments"
+          label={t('design.filterComments')}
           testId="fig-comments-filter"
           items={FILTERS.map((filter) => ({
             label: filter.label,
@@ -113,7 +129,7 @@ export function CommentsPanel(props: {
           when={!c.store.loading?.()}
           fallback={
             <Skeleton.List
-              label="Loading comments"
+              label={t('design.loadingComments')}
               variant="message"
               count={3}
             />
@@ -127,12 +143,12 @@ export function CommentsPanel(props: {
                 data-testid="fig-comments-empty"
               >
                 {query()
-                  ? 'No matching comments.'
+                  ? t('design.noMatchingComments')
                   : c.filter() === 'resolved'
-                    ? 'No resolved comments.'
+                    ? t('design.noResolvedComments')
                     : c.store.canComment()
-                      ? 'No comments on the canvas yet. Click it to add one.'
-                      : 'No comments on the canvas yet.'}
+                      ? t('design.noCommentsCanvasYetClick')
+                      : t('design.noCommentsCanvasYet')}
               </p>
             }
           >
@@ -169,7 +185,7 @@ export function CommentsPanel(props: {
                       <Show when={c.isUnread(thread)}>
                         <span
                           class="ml-auto size-1.5 rounded-full bg-accent"
-                          aria-label="Unread"
+                          aria-label={t('design.unread')}
                         />
                       </Show>
                     </div>
@@ -201,7 +217,9 @@ export function CommentsPanel(props: {
                         </span>
                       </Show>
                       <Show when={thread.resolved}>
-                        <span class="text-ink-muted">Resolved</span>
+                        <span class="text-ink-muted">
+                          {t('design.resolved')}
+                        </span>
                       </Show>
                     </div>
                   </button>

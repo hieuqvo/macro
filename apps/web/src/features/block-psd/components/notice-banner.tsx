@@ -4,6 +4,7 @@
  * with the conversion that makes them editable. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import WarningCircle from '@icon/system/regular/warning-circle.svg';
 import X from '@icon/system/regular/x.svg';
 import { Button } from '@ui/components/Button';
@@ -41,8 +42,10 @@ export function NoticeBanner(props: {
               onClick={() => setExpanded((e) => !e)}
             >
               {props.warnings.length === 1
-                ? 'One part of this file could not be read'
-                : `${props.warnings.length} parts of this file could not be read`}
+                ? t('design.onePartFileCouldNot')
+                : t('design.numberPartsFileCouldNot', {
+                    number: props.warnings.length,
+                  })}
               {expanded() ? ' (hide)' : ' (details)'}
             </button>
             <Show when={expanded()}>
@@ -59,12 +62,12 @@ export function NoticeBanner(props: {
             data-testid="psd-notice-convert"
             onClick={() => props.onConvert?.()}
           >
-            Convert to RGB
+            {t('design.convertToRgb')}
           </Button>
         </Show>
         <button
           type="button"
-          aria-label="Dismiss"
+          aria-label={t('design.dismiss')}
           class="rounded p-0.5 text-ink-muted hover:text-ink"
           data-testid="psd-notice-dismiss"
           onClick={() => setDismissed(true)}

@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * The presentation editor's dialog controls (Print, Export as pictures,
  * Header & Footer, Slide Size), built from the design system's checkbox,
@@ -13,6 +12,7 @@ import { RadioGroup } from '@ui/components/RadioGroup';
 import { Select, SelectFieldTrigger } from '@ui/components/Select';
 import { cn } from '@ui/utils/classname';
 import type { JSX } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 
 export function DialogCheckbox(props: {
   label: JSX.Element;

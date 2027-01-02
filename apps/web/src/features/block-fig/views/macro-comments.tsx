@@ -5,6 +5,7 @@
  * attachments, and copied links). A `comment_id` link opens its comment.
  */
 
+import { t } from '@app/lib/i18n';
 import { ChannelInput } from '@channel/Input';
 import { StaticMarkdownContext } from '@core/component/LexicalMarkdown/component/core/StaticMarkdown';
 import {
@@ -88,10 +89,10 @@ export function useMacroComments(options: {
       <ChannelInput
         parent={source.parent()}
         flat
-        input={{ mode: 'reply', placeholder: 'Add a comment...' }}
+        input={{ mode: 'reply', placeholder: t('design.addAComment') }}
         onClose={() => props.onCancel()}
         onEscape={() => props.onCancel()}
-        onSendError={() => toast.failure('Could not post the comment')}
+        onSendError={() => toast.failure(t('design.couldNotPostComment'))}
         onSend={async (snapshot) => {
           props.onPosted(await source.post(props.anchor, snapshot));
         }}
@@ -107,7 +108,7 @@ export function useMacroComments(options: {
         canModerate={options.canModerate()}
         link={entity}
         targetId={targetIn(null)}
-        label="Discussion"
+        label={t('design.discussion')}
       />
     </StaticMarkdownContext>
   );

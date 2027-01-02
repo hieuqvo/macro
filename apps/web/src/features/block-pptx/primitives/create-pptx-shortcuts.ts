@@ -1,4 +1,3 @@
-import { deckLabel } from '../core/deck-text';
 /**
  * Runs the shortcut table (`core/shortcuts.ts`): registered with the app's
  * hotkey system on the editor's scope, and dispatched from the editor's own
@@ -15,6 +14,7 @@ import {
   isScopeInActiveBranch,
   normalizeEventKeyPress,
 } from '@core/hotkey/utils';
+import { deckLabel } from '../core/deck-text';
 import {
   type PptxShortcut,
   type PptxShortcutId,

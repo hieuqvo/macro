@@ -4,6 +4,7 @@
  * Delete or Escape do not reach the canvas), except ⌘/Ctrl shortcuts.
  */
 
+import { t } from '@app/lib/i18n';
 import X from '@icon/system/regular/x.svg';
 import { Popover } from '@kobalte/core/popover';
 import { Layer } from '@ui';
@@ -52,7 +53,9 @@ export function SwatchPopover(props: {
             <div class="mb-3 flex items-center justify-between gap-3 text-ink text-xs">
               <Popover.Title class="font-medium">{props.label}</Popover.Title>
               <Popover.CloseButton
-                aria-label={`Close ${props.label.toLowerCase()}`}
+                aria-label={t('design.closeName', {
+                  name: props.label.toLowerCase(),
+                })}
                 class="flex size-6 items-center justify-center rounded hover:bg-hover"
               >
                 <X class="size-3.5" />

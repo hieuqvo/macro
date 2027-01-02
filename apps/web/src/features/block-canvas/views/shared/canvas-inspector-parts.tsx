@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Copy from '@icon/system/regular/copy.svg';
 import DownloadSimple from '@icon/system/regular/download-simple.svg';
 import {
@@ -102,11 +103,11 @@ export function CanvasInspectorSections(sectionProps: {
   };
   const title = () => {
     if (state.selection().length > 1)
-      return `${state.selection().length} selected`;
+      return t('canvas.numberSelected', { number: state.selection().length });
     const type = selectedItem()?.type;
     if (type) return type;
     return state.tool() === 'select' || state.tool() === 'pan'
-      ? 'Canvas'
+      ? t('canvas.canvas')
       : state.tool();
   };
 
@@ -256,7 +257,7 @@ export function CanvasInspectorSections(sectionProps: {
                 <Copy class="size-3 touch:size-6 shrink-0 pointer-events-none" />
               }
             >
-              Copy image
+              {t('canvas.copyImage')}
             </CopyButton>
             <Button
               variant="ghost"
@@ -265,7 +266,7 @@ export function CanvasInspectorSections(sectionProps: {
               onClick={() => actions().onSave()}
             >
               <DownloadSimple class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-              Save image
+              {t('canvas.saveImage')}
             </Button>
           </div>
         )}
@@ -277,8 +278,8 @@ export function CanvasInspectorSections(sectionProps: {
           onClick={() => props.assets.togglePlayback(state.selection()[0]!)}
         >
           {props.assets.playing() === state.selection()[0]
-            ? 'Pause video'
-            : 'Play video'}
+            ? t('canvas.pauseVideo')
+            : t('canvas.playVideo')}
         </button>
       </Show>
       <Show when={selectedDocument()}>
@@ -291,8 +292,8 @@ export function CanvasInspectorSections(sectionProps: {
             >
               {item().geometry.entityType !== undefined &&
               item().geometry.entityType !== 'document'
-                ? 'Open item'
-                : 'Open document'}
+                ? t('canvas.openItem')
+                : t('canvas.openDocument')}
             </button>
             <Show when={item().geometry.display === 'embed'}>
               <button
@@ -306,7 +307,7 @@ export function CanvasInspectorSections(sectionProps: {
                   });
                 }}
               >
-                Use preview card
+                {t('canvas.usePreviewCard')}
               </button>
             </Show>
           </>
