@@ -1292,7 +1292,7 @@ function ExternalChatMention(props: DocumentMentionProps) {
         <EntityMentionLink
           documentId={props.documentId}
           blockName="external_chat"
-          name={name() || 'External chat'}
+          name={name() || t('leftovers.externalChat')}
           icon={
             <EntityIcon
               targetType="external_chat"

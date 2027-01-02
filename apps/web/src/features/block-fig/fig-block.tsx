@@ -117,8 +117,7 @@ function FigHost(props: {
   const notice = () =>
     replaced()
       ? {
-          message:
-            'This design was replaced by a newer file (an upload or an AI edit). Reload to edit the latest version.',
+          message: t('leftovers.designWasReplacedByNewer'),
           action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }

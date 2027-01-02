@@ -300,7 +300,9 @@ function TransparencyGallery(props: {
               }}
               size={56}
               checker
-              label={`Transparency: ${Math.round(transparency * 100)}%`}
+              label={t('leftovers.transparencyPercentPercent', {
+                percent: Math.round(transparency * 100),
+              })}
               testId={`pptx-picture-transparency-${Math.round(transparency * 100)}`}
               active={near(props.picture.picture?.transparency, transparency)}
               onClick={() => {

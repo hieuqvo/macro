@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { URL_PARAMS as CHANNEL_PARAMS } from '@block-channel/constants';
 import { useGlobalBlockOrchestrator } from '@components/app/GlobalAppState';
 import { useSplitLayout } from '@components/app/split-layout/layout';
@@ -126,7 +127,7 @@ export function useSendMessageToPeople() {
             });
       return result.channel_id;
     } catch (err) {
-      toast.failure('Failed to send message to people');
+      toast.failure(t('leftovers.failedSendMessagePeople'));
       console.error('failed to create new channel to forward', err);
       return undefined;
     }

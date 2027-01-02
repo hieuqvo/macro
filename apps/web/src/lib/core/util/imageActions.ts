@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { exportAndroidFileWithProgress } from '@core/mobile/exportAndroidFileWithProgress';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -50,7 +51,7 @@ async function toPng(blob: Blob): Promise<Blob> {
 
 /** The control checks in place, but what landed is a link, not the image. */
 function noteUrlFallback() {
-  toast.alert('Copied the image link instead of the image');
+  toast.alert(t('leftovers.copiedImageLinkInsteadImage'));
 }
 
 /**
@@ -96,7 +97,7 @@ export async function copyImageToClipboard(
           noteUrlFallback();
           return true;
         } catch {
-          toast.failure('Failed to copy image');
+          toast.failure(t('leftovers.failedToCopyImage'));
           return false;
         }
       }
@@ -124,7 +125,7 @@ export async function copyImageToClipboard(
       noteUrlFallback();
       return true;
     } catch {
-      toast.failure('Failed to copy image');
+      toast.failure(t('leftovers.failedToCopyImage'));
       return false;
     }
   }
@@ -171,9 +172,9 @@ export async function downloadImage(
     document.body.removeChild(a);
     URL.revokeObjectURL(blobUrl);
     // A browser shows its own download; the desktop app shows nothing else.
-    if (isPlatform('desktop')) toast.success('Downloaded image');
+    if (isPlatform('desktop')) toast.success(t('leftovers.downloadedImage'));
   } catch (err) {
     console.error('Download failed:', err);
-    toast.failure('Failed to download image');
+    toast.failure(t('leftovers.failedToDownloadImage'));
   }
 }

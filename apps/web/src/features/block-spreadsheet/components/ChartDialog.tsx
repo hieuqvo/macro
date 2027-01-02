@@ -190,7 +190,7 @@ function ChartForm(props: {
       </Show>
       <div class="mt-5 flex justify-end gap-2">
         <Button variant="ghost" size="sm" type="button" onClick={props.onClose}>
-          Cancel
+          {t('common.cancel')}
         </Button>
         <Button size="sm" variant="primary" type="submit">
           {t('sheet.apply')}

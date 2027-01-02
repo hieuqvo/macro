@@ -90,8 +90,7 @@ function PsdHost(props: {
   const notice = (): Notice | undefined =>
     replaced()
       ? {
-          message:
-            'This document was replaced by a newer file (an upload or an AI edit). Reload to edit the latest version.',
+          message: t('leftovers.documentWasReplacedByNewer'),
           action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }

@@ -302,10 +302,9 @@ export function EmailMessageView(props: EmailMessageViewProps) {
                       <details class="group border-t border-edge-muted">
                         <summary class={DISCLOSURE_SUMMARY}>
                           <CaretRight class={DISCLOSURE_CARET} />
-                          View {group().related.length} related{' '}
-                          {group().related.length === 1
-                            ? 'occurrence'
-                            : 'occurrences'}
+                          {t('leftovers.viewRelated', {
+                            count: group().related.length,
+                          })}
                         </summary>
                         <Key each={group().related} by={(invite) => invite.id}>
                           {(invite) => renderInvitation(invite())}

@@ -26,7 +26,8 @@ import { transcriptFileOperations } from './transcript-operations';
  */
 export function useCallRecordingHeaderTools(record: () => CallRecord) {
   const blockId = useBlockId();
-  const callName = () => record().customName ?? record().channelName ?? 'Call';
+  const callName = () =>
+    record().customName ?? record().channelName ?? t('notificationEvents.call');
   const permissions = useGetPermissions();
   const openShare = useShareModal(() => ({
     id: blockId,

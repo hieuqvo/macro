@@ -205,7 +205,7 @@ function HeaderTopRow(props: {
           <span class="text-ink font-medium">{props.senderName}</span>
         </EmailUserTooltip>
         <span class="text-ink-extra-muted/60 truncate">
-          to{' '}
+          {t('leftovers.toRecipients')}{' '}
           <CollapsedRecipientList
             recipients={allRecipients()}
             currentUserEmail={props.currentUserEmail}

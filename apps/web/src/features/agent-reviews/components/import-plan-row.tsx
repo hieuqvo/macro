@@ -186,7 +186,7 @@ function RowStatus(props: { node: ImportPlanNode; excluded: boolean }) {
       {(error) => (
         <span
           class="shrink-0 text-xs text-failure"
-          aria-label={`Failed: ${error()}`}
+          aria-label={t('leftovers.failedError', { error: error() })}
         >
           {t('importPlan.failed')}
         </span>

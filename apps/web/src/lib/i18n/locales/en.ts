@@ -115,6 +115,7 @@ import importUnits from './en/import-units';
 import inboxDialogs from './en/inbox-dialogs';
 import inviteOffer from './en/invite-offer';
 import inviteWelcome from './en/invite-welcome';
+import leftovers from './en/leftovers';
 import linearImport from './en/linear-import';
 import listEmpty from './en/list-empty';
 import listHotkeys from './en/list-hotkeys';
@@ -362,6 +363,7 @@ export default {
   canvas,
   design,
   sharedParts,
+  leftovers,
   setup,
   setupPlan,
   agentCreator,

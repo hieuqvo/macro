@@ -244,7 +244,7 @@ export function OfficeRibbon(props: {
         <div
           ref={setTablist}
           role="tablist"
-          aria-label="Ribbon"
+          aria-label={t('leftovers.ribbon')}
           class="flex min-w-0 items-center overflow-x-auto [scrollbar-width:none]"
         >
           <For each={props.tabs}>

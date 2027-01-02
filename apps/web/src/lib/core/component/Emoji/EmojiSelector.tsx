@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { cn } from '@ui';
 import type { JSX } from 'solid-js';
 import {
@@ -193,7 +194,7 @@ export function EmojiSelector(props: EmojiPickerProps): JSX.Element {
       class="overscroll-none [overflow-anchor:none]"
       style={{ width: '100%', height: '100%' }}
       role="listbox"
-      aria-label="Emoji Selector"
+      aria-label={t('leftovers.emojiSelector')}
     >
       {(row): JSX.Element => (
         <Switch>

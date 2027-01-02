@@ -196,8 +196,9 @@ export function createViewControls(props: DatabaseToolbarProps) {
   const revealSelectedView = () => {
     const rail = viewRail();
     const selected =
-      rail?.querySelector<HTMLElement>('input[aria-label="View name"]') ??
-      rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      rail?.querySelector<HTMLElement>(
+        `input[aria-label="${t('databaseGrid.viewName')}"]`
+      ) ?? rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (!rail || !selected) return;
 
     setSelectedTab(selected);

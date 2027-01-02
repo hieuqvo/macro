@@ -624,7 +624,7 @@ function LoadedReplyInputView(
             }}
           >
             <DotsThree class="size-3.5 shrink-0 pointer-events-none" />
-            Show {quotedContent()}
+            {t('leftovers.showQuoted', { content: quotedContent() })}
           </Button>
         </div>
       </Show>

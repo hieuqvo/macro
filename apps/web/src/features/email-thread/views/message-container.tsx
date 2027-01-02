@@ -1,5 +1,6 @@
 import type { EmailMessage } from '@app/features/email-message/core/email-message';
 import { createReadReceiptOpenRecorder } from '@app/features/email-message/core/read-receipt';
+import { t } from '@app/lib/i18n';
 import { beginInteraction } from '@app/observability/flow';
 import { FloatingInputLoader } from '@core/component/FloatingInputLoader';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -331,7 +332,7 @@ export function MessageContainer(props: MessageContainerProps) {
               <Show when={props.isLastMessage && !isTouchDevice()}>
                 <FloatingInputLoader
                   isLoading={context.query.isFetching}
-                  loadingText="Loading messages"
+                  loadingText={t('leftovers.loadingMessages')}
                 />
               </Show>
               <div class="px-4">

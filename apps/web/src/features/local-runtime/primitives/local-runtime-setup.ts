@@ -222,7 +222,7 @@ export function createLocalRuntimeSetup(
       caps.createAgent({
         name,
         handle: agentHandle(name),
-        description: `Runs ${name} on this computer with your own login.`,
+        description: t('leftovers.runsNameComputerWithYour', { name }),
         harnessId,
         defaultModel,
         autoAcceptPermissions: choices.fullAccess,

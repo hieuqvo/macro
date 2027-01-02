@@ -431,7 +431,9 @@ function BuilderCanvas(
     );
     question?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     question
-      ?.querySelector<HTMLInputElement>('input[aria-label="Question"]')
+      ?.querySelector<HTMLInputElement>(
+        `input[aria-label="${t('formBuilder.question')}"]`
+      )
       ?.focus({ preventScroll: true });
   }
 

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { EmailFocus, EntityData } from '@entity';
 import { Badge, cn, TagDot, Tooltip } from '@ui';
 import { For, Show } from 'solid-js';
@@ -47,7 +48,9 @@ const importanceDirection = (trend: EmailFocus['importanceTrend']) =>
 function ImportanceMeter(props: { focus: EmailFocus }) {
   const direction = () => importanceDirection(props.focus.importanceTrend);
   const label = () => {
-    const score = `Importance ${props.focus.importance} of 100`;
+    const score = t('leftovers.importanceScoreOf100', {
+      score: props.focus.importance,
+    });
     return direction() ? `${score}, ${direction()}` : score;
   };
   const level = () =>

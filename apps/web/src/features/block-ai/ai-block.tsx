@@ -85,8 +85,7 @@ function AiHost(props: {
   const notice = () =>
     replaced()
       ? {
-          message:
-            'This file was replaced by a newer version (an upload or an AI edit). Reload to edit the latest version.',
+          message: t('leftovers.fileWasReplacedByNewer'),
           action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }

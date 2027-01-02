@@ -268,7 +268,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
         label: t('databaseGrid.renameColumn'),
         icon: PencilIcon,
         group: 'edit',
-        focuses: 'input[aria-label="Column name"]',
+        focuses: `input[aria-label="${t('databaseGrid.columnName')}"]`,
         run: rename,
       },
     ];

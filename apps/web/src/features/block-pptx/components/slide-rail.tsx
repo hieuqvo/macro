@@ -446,7 +446,11 @@ export function SlideRail(props: SlideRailProps) {
                         slide.transition && slide.transition.kind !== 'none'
                       }
                     >
-                      <span title={`Transition: ${slide.transition?.kind}`}>
+                      <span
+                        title={t('leftovers.transitionKind', {
+                          kind: slide.transition?.kind ?? '',
+                        })}
+                      >
                         ★
                       </span>
                     </Show>

@@ -102,7 +102,7 @@ export function OfficeCommandSheet(props: {
     >
       <div class="shrink-0 px-3 pb-2">
         <Tabs
-          aria-label="Ribbon"
+          aria-label={t('leftovers.ribbon')}
           variant="pills"
           wrap
           size="sm"

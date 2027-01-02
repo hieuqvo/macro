@@ -299,7 +299,7 @@ function AgentActivityItemRow(props: {
     }
     if (props.item.entityType === 'user') return Boolean(display.name());
     if (props.item.entityType === 'channel') {
-      return display.name() !== 'Channel';
+      return display.name() !== t('taskProperties.typeChannel');
     }
     if (props.item.entityType === 'initiative') {
       return Boolean(display.nativeProjectId?.());

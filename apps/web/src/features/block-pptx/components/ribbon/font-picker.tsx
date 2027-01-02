@@ -162,7 +162,7 @@ export function FontPicker(props: {
       <Combobox.Control>
         <Combobox.Trigger
           type="button"
-          aria-label={`Font: ${shown() || 'none'}`}
+          aria-label={t('leftovers.fontName', { name: shown() || 'none' })}
           data-testid="pptx-font-family"
           tabIndex={0}
           onKeyDown={(event: KeyboardEvent) => {

@@ -177,8 +177,9 @@ export function TableNavigation(props: {
   const revealSelectedTable = () => {
     const rail = tabRail();
     const selected =
-      rail?.querySelector<HTMLElement>('input[aria-label="Table name"]') ??
-      rail?.querySelector<HTMLElement>('[data-selected]');
+      rail?.querySelector<HTMLElement>(
+        `input[aria-label="${t('databaseGrid.tableName')}"]`
+      ) ?? rail?.querySelector<HTMLElement>('[data-selected]');
     if (rail && selected) revealInRail(rail, selected);
   };
   createResizeObserver(tabRail, revealSelectedTable);

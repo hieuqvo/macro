@@ -613,7 +613,7 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     }
     if (!linkId) {
       trackOutcome('missing_link_id');
-      toast.failure('Missing link id in callback URL');
+      toast.failure(t('leftovers.missingLinkIdCallbackUrl'));
       navigateToSuccess();
       return;
     }

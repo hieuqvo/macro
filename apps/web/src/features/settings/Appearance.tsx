@@ -488,7 +488,7 @@ function InterfaceThemeSelect(props: {
       <Show when={current()}>
         <ThemePillActions
           themeId={props.value()}
-          name={current()?.name ?? 'Theme'}
+          name={current()?.name ?? t('settingsAppearance.theme')}
           onEdit={() =>
             props.editorOpen?.()
               ? props.onCloseEditor?.()

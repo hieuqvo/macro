@@ -96,7 +96,7 @@ export function MobileDatabaseToolbar(
                               // iOS raises the keyboard only for a focus
                               // inside the tap; the field mounts after it.
                               triggerFocusNewElement(
-                                'input[aria-label="View name"]',
+                                `input[aria-label="${t('databaseGrid.viewName')}"]`,
                                 { touchOnly: true }
                               );
                               const view = selected();

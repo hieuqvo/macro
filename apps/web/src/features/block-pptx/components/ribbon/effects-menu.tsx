@@ -470,7 +470,10 @@ export function GlowGallery(props: {
             <For each={GLOW_COLORS}>
               {(slot) => (
                 <GalleryTile
-                  label={`Glow: ${size} pt; ${ACCENT_NAMES[slot]}`}
+                  label={t('leftovers.glowSizePtColor', {
+                    size,
+                    color: ACCENT_NAMES[slot],
+                  })}
                   size={42}
                   testId={`${props.testPrefix}-${slot}-${size}`}
                   active={

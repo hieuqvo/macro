@@ -60,7 +60,12 @@ export function QueryDatabasePicker(props: {
       >
         <Popover.Trigger
           disabled={props.disabled}
-          aria-label={`Database: ${name() ?? ''}${!props.value && props.resolvedName ? ' (automatic)' : ''}`}
+          aria-label={t(
+            !props.value && props.resolvedName
+              ? 'leftovers.databaseAutomatic'
+              : 'leftovers.databaseNamed',
+            { name: name() ?? '' }
+          )}
           class="flex h-7 min-w-0 max-w-full items-center gap-1.5 rounded-md px-1.5 text-xs text-ink-muted outline-none hover:bg-hover hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/50 disabled:opacity-40 data-expanded:bg-hover"
         >
           <Show

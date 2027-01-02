@@ -562,7 +562,7 @@ export function SpreadsheetEditor(props: {
       const editor = editorElement.querySelector<HTMLElement>(
         // The input, or the mention editor a text draft uses; not the View
         // tab's toggle of the same name.
-        '[aria-label="Formula bar"]:not(button)'
+        `[aria-label="${t('sheet.formulaBar')}"]:not(button)`
       );
       editor?.focus({ preventScroll: true });
       if (editor instanceof HTMLTextAreaElement)
@@ -947,7 +947,7 @@ export function SpreadsheetEditor(props: {
       command('find');
       queueMicrotask(() => {
         const input = editorElement.querySelector<HTMLInputElement>(
-          '[aria-label="Find in sheet"]'
+          `[aria-label="${t('sheet.findInSheet')}"]`
         );
         input?.focus();
         input?.select();
