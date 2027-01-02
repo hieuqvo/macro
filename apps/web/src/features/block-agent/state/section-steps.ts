@@ -4,6 +4,7 @@
  * single live line to cycle through (`ActivityLine`).
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   ActivityRow,
   ActivityStatus,
@@ -22,14 +23,18 @@ export type SectionStep = {
 /** The tail thought is still streaming. */
 const THINKING: SectionStep = {
   id: 'thinking',
-  label: 'Thinking',
+  get label() {
+    return t('agentSession.thinking');
+  },
   status: 'running',
 };
 
 /** Nothing in the run names itself yet: a call's arguments are on the way. */
 const WORKING: SectionStep = {
   id: 'working',
-  label: 'Working',
+  get label() {
+    return t('agentSession.working');
+  },
   status: 'running',
 };
 

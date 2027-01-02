@@ -36,6 +36,7 @@
  * like one.
  */
 
+import { type TranslationKey, t } from '@app/lib/i18n';
 import type {
   FoldedMessage,
   MessagePart,
@@ -79,21 +80,24 @@ function taskStatus(word: string | undefined): TaskStatus | null {
     .otherwise(() => null);
 }
 
-const OUTCOME: Record<TaskStatus, string> = {
-  completed: 'finished',
-  failed: 'failed',
-  stopped: 'was stopped',
-};
+const OUTCOME = {
+  completed: 'agentSessionParts.taskFinished',
+  failed: 'agentSessionParts.taskFailed',
+  stopped: 'agentSessionParts.taskStopped',
+} as const satisfies Record<TaskStatus, TranslationKey>;
 
 function taskRow(fields: Record<string, string>): MessagePart {
   const status = taskStatus(fields.status);
-  const subject = fields.kind === 'subagent' ? 'Subagent' : 'Background task';
+  const subject =
+    fields.kind === 'subagent'
+      ? t('agentSession.subagent')
+      : t('agentSession.backgroundTask');
   const title = fields.title ? ` "${fields.title}"` : '';
-  const outcome = status ? OUTCOME[status] : 'reported back';
+  const outcome = status ? OUTCOME[status] : 'agentSessionParts.taskReported';
   return {
     kind: 'task_notification',
     status,
-    summary: `${subject}${title} ${outcome}`,
+    summary: t(outcome, { task: `${subject}${title}` }),
     event: null,
   };
 }

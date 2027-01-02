@@ -43,7 +43,7 @@ import {
   onMount,
   Show,
 } from 'solid-js';
-import { IMAGE_INPUT_WARNING } from '../../block-agent/state/image-input';
+import { imageInputWarning } from '../../block-agent/state/image-input';
 import { AgentComposerAddMenu } from '../../block-agent/ui/AgentComposerAddMenu';
 import { openComposerTypeahead } from '../../block-agent/ui/open-composer-typeahead';
 import { createComposerExpansion } from '../primitives/composer-expansion';
@@ -102,7 +102,7 @@ export function ChatComposer(props: {
       props.supportsImages === false
         ? files.filter((file) => getAttachmentKindFromFile(file) !== 'image')
         : files;
-    if (accepted.length !== files.length) toast.failure(IMAGE_INPUT_WARNING);
+    if (accepted.length !== files.length) toast.failure(imageInputWarning());
     if (accepted.length) props.onAttachFiles?.(accepted);
   };
   const [isDraggedOver, setIsDraggedOver] = createSignal(false);

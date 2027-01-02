@@ -1,4 +1,5 @@
 import { PERMISSION_HOLD_SLUG } from '@app/features/agent-permissions/queries/wire';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import type { ToolApprovalAnswerDto } from '@service-agent-harness/generated/schemas';
 import { Show } from 'solid-js';
@@ -35,13 +36,16 @@ function HeldToolCallRequest(props: { request: HeldToolApproval }) {
   const name = (userId: string | null | undefined) =>
     userId ? (session?.displayName(userId) ?? userId) : undefined;
   const approvals = () => session?.toolApprovals;
-  const owner = () => name(session?.session()?.ownerId) ?? 'the session owner';
+  const owner = () =>
+    name(session?.session()?.ownerId) ?? t('toolApproval.sessionOwner');
   const server = () => ({
     slug: props.request.serverSlug,
     name: props.request.serverName,
   });
   const whose = () =>
-    approvals()?.canApprove(props.request) ? 'your' : possessive(owner());
+    approvals()?.canApprove(props.request)
+      ? t('toolApproval.yours')
+      : possessive(owner());
   const action = () =>
     describeToolCall(server(), props.request.toolName, whose());
   // Only a person can be remembered, not a bot acting on nobody's behalf.

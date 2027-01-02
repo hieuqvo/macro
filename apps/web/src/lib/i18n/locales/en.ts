@@ -13,7 +13,9 @@ import agentPermissions from './en/agent-permissions';
 import agentPermissionsChat from './en/agent-permissions-chat';
 import agentRequests from './en/agent-requests';
 import agentScreen from './en/agent-screen';
+import agentSession from './en/agent-session';
 import agentSessionLoad from './en/agent-session-load';
+import agentSessionParts from './en/agent-session-parts';
 import agentSetup from './en/agent-setup';
 import agentStrips from './en/agent-strips';
 import agentUpdates from './en/agent-updates';
@@ -99,6 +101,7 @@ import planRaise from './en/plan-raise';
 import plans from './en/plans';
 import prPage from './en/pr-page';
 import promptBlock from './en/prompt-block';
+import promptOrigin from './en/prompt-origin';
 import propertyPopover from './en/property-popover';
 import relativeTime from './en/relative-time';
 import reviewsView from './en/reviews-view';
@@ -162,6 +165,7 @@ import teamMembers from './en/team-members';
 import teammatePeople from './en/teammate-people';
 import teammateSidebar from './en/teammate-sidebar';
 import timeTracking from './en/time-tracking';
+import toolApproval from './en/tool-approval';
 import tours from './en/tours';
 import tutorials from './en/tutorials';
 import universalInput from './en/universal-input';
@@ -244,6 +248,10 @@ export default {
   aiTools,
   aiToolCounts,
   aiToolSentences,
+  toolApproval,
+  agentSession,
+  agentSessionParts,
+  promptOrigin,
   setup,
   setupPlan,
   agentCreator,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, type ExtractLoadType, LoadErrors } from '@core/block';
 import { ok } from 'neverthrow';
 import Block from './component/Block';
@@ -6,7 +7,9 @@ import { AgentSessionBlockSkeleton } from './ui/TranscriptSkeleton';
 export const definition = defineBlock({
   loading: AgentSessionBlockSkeleton,
   name: 'agent',
-  description: 'View an agent session',
+  get description() {
+    return t('agentSession.viewSession');
+  },
   component: Block,
   liveTrackingEnabled: false,
   async load(source, _intent) {

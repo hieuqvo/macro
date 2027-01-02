@@ -36,9 +36,9 @@ export function ToolApprovalPart(props: {
   };
   const owner = () => {
     const ownerId = session?.session()?.ownerId;
-    if (!ownerId) return "the owner's";
+    if (!ownerId) return t('toolApproval.owners');
     return ownerId === session?.userId()
-      ? 'your'
+      ? t('toolApproval.yours')
       : possessive(session?.displayName(ownerId) ?? ownerId);
   };
   // "Read your email", from "read your email".
@@ -52,14 +52,28 @@ export function ToolApprovalPart(props: {
   };
   const outcome = () =>
     match(props.part.status)
-      .with('pending', () => 'Waiting for approval')
+      .with('pending', () => t('agentSession.waitingForApproval'))
       .with('approved', () => {
-        const approved = props.part.remembered ? 'Always allowed' : 'Approved';
-        return by() ? `${approved} by ${by()}` : approved;
+        const name = by();
+        if (props.part.remembered)
+          return name
+            ? t('agentSessionParts.alwaysAllowedBy', { name })
+            : t('agentSession.alwaysAllowed');
+        return name
+          ? t('agentSessionParts.approvedBy', { name })
+          : t('agentSession.approved');
       })
-      .with('denied', () => (by() ? `Declined by ${by()}` : 'Declined'))
-      .with('cancelled', () => (by() ? `Cancelled by ${by()}` : 'Cancelled'))
-      .with('expired', () => 'Not approved in time')
+      .with('denied', () =>
+        by()
+          ? t('agentSession.declinedBy', { name: by() ?? '' })
+          : t('agentSession.declined')
+      )
+      .with('cancelled', () =>
+        by()
+          ? t('agentSession.cancelledBy', { name: by() ?? '' })
+          : t('agentSession.cancelled')
+      )
+      .with('expired', () => t('agentSession.expired'))
       .exhaustive();
 
   const hold = () =>

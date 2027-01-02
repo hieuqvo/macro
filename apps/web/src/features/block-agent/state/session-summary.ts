@@ -4,6 +4,7 @@
  * `FoldedMessage[]`; the Solid layer wraps calls in memos.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   FoldedMessage,
   MessagePart,
@@ -75,17 +76,32 @@ export function activityCounts(messages: FoldedMessage[]): CountItem[] {
     {
       key: 'edit',
       count: counts.edit,
-      one: 'file edited',
-      other: 'files edited',
+      one: t('agentSessionParts.fileEdited'),
+      other: t('agentSessionParts.filesEdited'),
     },
-    { key: 'read', count: counts.read, one: 'file read', other: 'files read' },
-    { key: 'search', count: counts.search, one: 'search', other: 'searches' },
+    {
+      key: 'read',
+      count: counts.read,
+      one: t('agentSessionParts.fileRead'),
+      other: t('agentSessionParts.filesRead'),
+    },
+    {
+      key: 'search',
+      count: counts.search,
+      one: t('agentSessionParts.search'),
+      other: t('agentSessionParts.searches'),
+    },
     {
       key: 'terminal',
       count: counts.terminal,
-      one: 'command',
-      other: 'commands',
+      one: t('agentSessionParts.command'),
+      other: t('agentSessionParts.commands'),
     },
-    { key: 'fetch', count: counts.fetch, one: 'fetch', other: 'fetches' },
+    {
+      key: 'fetch',
+      count: counts.fetch,
+      one: t('agentSessionParts.fetch'),
+      other: t('agentSessionParts.fetches'),
+    },
   ];
 }

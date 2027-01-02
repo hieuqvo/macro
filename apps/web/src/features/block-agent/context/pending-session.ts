@@ -24,6 +24,7 @@
 
 import { handleAiUsageLimitError } from '@app/features/paywall/ai-usage-limit-handling';
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import { AgentSession } from '@core/agent-session/AgentSession';
 import {
   type PromptSubmitSurface,
@@ -274,7 +275,7 @@ export function startPendingSession(
               handleAiUsageLimitError(result.error);
               fail(
                 result.error.map((error) => error.message).join(' ') ||
-                  'The agent session could not be created.'
+                  t('agentSession.createFailed')
               );
               return;
             }
@@ -351,7 +352,7 @@ export function startPendingSession(
                   if (delivered.isErr()) {
                     fail(
                       delivered.error.map((error) => error.message).join(' ') ||
-                        'The first message could not be sent.'
+                        t('agentSession.firstMessageFailed')
                     );
                   } else {
                     options.onDelivered?.();
@@ -361,7 +362,7 @@ export function startPendingSession(
                 fail(
                   error instanceof Error
                     ? error.message
-                    : 'The selected settings could not be applied.',
+                    : t('agentSession.applySettingsFailed'),
                   error
                 );
               } finally {
@@ -371,12 +372,7 @@ export function startPendingSession(
               setSessionId(created);
             }
           })
-          .catch((error: unknown) =>
-            fail(
-              'Could not reach the agent service. Check your connection and try again.',
-              error
-            )
-          )
+          .catch((error: unknown) => fail(t('agentSession.unreachable'), error))
       ),
       'agent-session'
     );

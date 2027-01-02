@@ -6,6 +6,7 @@
  * to go to see it.
  */
 
+import { t } from '@app/lib/i18n';
 import { Result } from 'neverthrow';
 import { match, P } from 'ts-pattern';
 
@@ -120,7 +121,9 @@ function readDiscussion(discussion: Element): Discussion | undefined {
   const id = attribute(surface, 'id') ?? '';
   const name = attribute(surface, 'name');
   const commentOn = (place: string | undefined) =>
-    place ? `a comment on ${place}` : 'a comment';
+    place
+      ? t('promptOrigin.commentOnPlace', { place })
+      : t('promptOrigin.comment');
 
   return match(surface.tagName)
     .with('channel', () => {
@@ -132,8 +135,8 @@ function readDiscussion(discussion: Element): Discussion | undefined {
         place: name
           ? `#${name}`
           : sender
-            ? `a DM with ${sender}`
-            : 'a direct message',
+            ? t('promptOrigin.dmWith', { name: sender })
+            : t('promptOrigin.dm'),
         destination: {
           kind: 'channel_message' as const,
           channelId: id,
@@ -175,7 +178,9 @@ function readDiscussion(discussion: Element): Discussion | undefined {
       },
     }))
     .with('call', () => ({
-      place: `${attribute(surface, 'title') ?? 'a call'} call chat`,
+      place: t('promptOrigin.callChat', {
+        call: attribute(surface, 'title') ?? t('promptOrigin.call'),
+      }),
       destination: { kind: 'call' as const, callId: id },
     }))
     .otherwise(() => undefined);
@@ -198,26 +203,29 @@ function readFiring(trigger: Element): Firing {
   if (scheduled) {
     const schedule = attribute(scheduled, 'schedule');
     return {
-      tail: schedule ? `· ${lowerFirst(schedule)}` : undefined,
+      tail: schedule
+        ? t('promptOrigin.what', { what: lowerFirst(schedule) })
+        : undefined,
       destination: undefined,
     };
   }
   const manual = child(trigger, 'manual');
   if (manual)
     return {
-      tail: '· run by hand',
+      tail: t('promptOrigin.byHand'),
       destination: undefined,
     };
   const event = child(trigger, 'event');
   if (!event) return { tail: undefined, destination: undefined };
 
   const task = child(event, 'task');
-  const taskTitle = attribute(task, 'title') ?? 'a task';
+  const taskTitle = attribute(task, 'title') ?? t('promptOrigin.task');
   const taskDestination = task
     ? { kind: 'task' as const, taskId: attribute(task, 'id') ?? '' }
     : undefined;
   const document = child(event, 'document');
-  const documentName = attribute(document, 'name') ?? 'a document';
+  const documentName =
+    attribute(document, 'name') ?? t('promptOrigin.document');
   const documentDestination = document
     ? {
         kind: 'document' as const,
@@ -231,7 +239,7 @@ function readFiring(trigger: Element): Firing {
     ? attribute(child(discussion, 'sender'), 'name')
     : undefined;
   const call = child(event, 'call');
-  const callTitle = attribute(call, 'title') ?? 'A call';
+  const callTitle = attribute(call, 'title') ?? t('promptOrigin.aCall');
   const callDestination = call
     ? { kind: 'call' as const, callId: attribute(call, 'id') ?? '' }
     : undefined;
@@ -240,47 +248,55 @@ function readFiring(trigger: Element): Firing {
 
   return match(attribute(event, 'type'))
     .with('document_created', () => ({
-      tail: `· ${documentName} created`,
+      tail: t('promptOrigin.itemCreated', { name: documentName }),
       destination: documentDestination,
     }))
     .with('document_updated', () => ({
-      tail: `· ${documentName} edited`,
+      tail: t('promptOrigin.itemEdited', { name: documentName }),
       destination: documentDestination,
     }))
     .with('document_deleted', () => ({
-      tail: `· ${documentName} deleted`,
+      tail: t('promptOrigin.itemDeleted', { name: documentName }),
       destination: undefined,
     }))
     .with('task_created', () => ({
-      tail: `· ${taskTitle} created`,
+      tail: t('promptOrigin.itemCreated', { name: taskTitle }),
       destination: taskDestination,
     }))
     .with(P.union('task_status_changed', 'task_priority_changed'), () => {
       const to = attribute(child(event, 'change'), 'to');
       return {
-        tail: to ? `· ${taskTitle} moved to ${to}` : `· ${taskTitle} changed`,
+        tail: to
+          ? t('promptOrigin.movedTo', { name: taskTitle, status: to })
+          : t('promptOrigin.changed', { name: taskTitle }),
         destination: taskDestination,
       };
     })
     .with('task_property_changed', () => ({
-      tail: `· ${taskTitle} changed`,
+      tail: t('promptOrigin.changed', { name: taskTitle }),
       destination: taskDestination,
     }))
     .with('task_due', () => ({
-      tail: `· ${taskTitle} is due`,
+      tail: t('promptOrigin.isDue', { name: taskTitle }),
       destination: taskDestination,
     }))
     .with('task_starting', () => ({
-      tail: `· ${taskTitle} starts`,
+      tail: t('promptOrigin.starts', { name: taskTitle }),
       destination: taskDestination,
     }))
     .with(P.union('email_received', 'email_labeled'), (type) => {
       const from = attribute(email, 'from');
       const labeled = type === 'email_labeled';
-      const fallback = labeled ? '· email labeled' : '· email received';
-      const what = labeled ? 'labeled email' : 'email';
+      const fallback = labeled
+        ? t('promptOrigin.emailLabeled')
+        : t('promptOrigin.emailReceived');
+      const what = labeled
+        ? t('promptOrigin.labeledEmail')
+        : t('promptOrigin.email');
       return {
-        tail: from ? `· ${what} from ${senderName(from)}` : fallback,
+        tail: from
+          ? t('promptOrigin.from', { what, name: senderName(from) })
+          : fallback,
         destination: email
           ? {
               kind: 'email_thread' as const,
@@ -292,7 +308,9 @@ function readFiring(trigger: Element): Firing {
     .with('channel_created', () => {
       const name = attribute(channel, 'name');
       return {
-        tail: name ? `· #${name} created` : '· channel created',
+        tail: name
+          ? t('promptOrigin.channelNamedCreated', { name })
+          : t('promptOrigin.channelCreated'),
         destination: channel
           ? {
               kind: 'channel_message' as const,
@@ -311,26 +329,30 @@ function readFiring(trigger: Element): Firing {
       ),
       (type) => {
         const what = match(type)
-          .with('channel_message_posted', () => 'message')
-          .with('channel_mentioned', () => 'mention')
-          .with('channel_message_patched', () => 'edit')
+          .with('channel_message_posted', () => t('promptOrigin.message'))
+          .with('channel_mentioned', () => t('promptOrigin.mention'))
+          .with('channel_message_patched', () => t('promptOrigin.edit'))
           .exhaustive();
         return {
-          tail: read ? `· ${what} in ${read.place}` : `· ${what}`,
+          tail: read
+            ? t('promptOrigin.inPlace', { what, place: read.place })
+            : t('promptOrigin.what', { what }),
           destination: read?.destination,
         };
       }
     )
     .with('channel_message_attachment_created', () => ({
-      tail: sender ? `· file from ${sender}` : '· file shared',
+      tail: sender
+        ? t('promptOrigin.fileFrom', { name: sender })
+        : t('promptOrigin.fileShared'),
       destination: read?.destination,
     }))
     .with('call_started', () => ({
-      tail: `· ${callTitle} started`,
+      tail: t('promptOrigin.callStarted', { name: callTitle }),
       destination: callDestination,
     }))
     .with('call_ended', () => ({
-      tail: `· ${callTitle} ended`,
+      tail: t('promptOrigin.callEnded', { name: callTitle }),
       destination: callDestination,
     }))
     .with('github', () => {
@@ -341,8 +363,8 @@ function readFiring(trigger: Element): Firing {
       const repository = attribute(delivery, 'repository');
       return {
         tail: repository
-          ? `· GitHub ${name} in ${repository}`
-          : `· GitHub ${name}`,
+          ? t('promptOrigin.gitHubIn', { event: name, repository })
+          : t('promptOrigin.gitHub', { event: name }),
         destination: undefined,
       };
     })
@@ -388,32 +410,38 @@ export function promptOrigin(contextText: string): PromptOrigin | undefined {
   const person = attribute(request && child(request, 'on_behalf_of'), 'name');
   const agentLead =
     request && asker && person
-      ? (verb: string) => `${verb} by ${asker} for ${person} in`
+      ? (verb: 'startedFor' | 'askedFor') =>
+          t(`promptOrigin.${verb}`, { asker, person })
       : undefined;
 
   return match(attribute(trigger, 'kind'))
     .with('mentioned', () =>
-      fromDiscussion(agentLead?.('Started') ?? 'via @mention in')
+      fromDiscussion(agentLead?.('startedFor') ?? t('promptOrigin.viaMention'))
     )
     .with('follow_up', () =>
       agentLead
-        ? fromDiscussion(agentLead('Asked'))
+        ? fromDiscussion(agentLead('askedFor'))
         : match(attribute(trigger, 'addressed_by'))
-            .with('explicit_reply', () => fromDiscussion('via reply in'))
-            .with('inferred', () =>
-              fromDiscussion('via message in', '(inferred)')
+            .with('explicit_reply', () =>
+              fromDiscussion(t('promptOrigin.viaReply'))
             )
-            .otherwise(() => fromDiscussion('via @mention in'))
+            .with('inferred', () =>
+              fromDiscussion(
+                t('promptOrigin.viaMessage'),
+                t('promptOrigin.inferred')
+              )
+            )
+            .otherwise(() => fromDiscussion(t('promptOrigin.viaMention')))
     )
-    .with('conversation', () => fromDiscussion('via message in'))
+    .with('conversation', () => fromDiscussion(t('promptOrigin.viaMessage')))
     .with('task_assigned', () => {
       const task = child(trigger, 'task');
       const assigned = child(trigger, 'assigned');
       const by = attribute(assigned, 'by');
       return {
-        lead: 'via task',
+        lead: t('promptOrigin.viaTask'),
         place: attribute(task, 'title'),
-        tail: by ? `from ${by}` : undefined,
+        tail: by ? t('promptOrigin.fromName', { name: by }) : undefined,
         destination: task
           ? { kind: 'task' as const, taskId: attribute(task, 'id') ?? '' }
           : undefined,
@@ -423,7 +451,9 @@ export function promptOrigin(contextText: string): PromptOrigin | undefined {
       const requested = child(trigger, 'requested');
       const repo = attribute(requested, 'repo');
       return {
-        lead: repo ? 'via composer in' : 'via composer',
+        lead: repo
+          ? t('promptOrigin.viaComposerIn')
+          : t('promptOrigin.viaComposer'),
         place: repo ? repoName(repo) : undefined,
         tail: undefined,
         destination: repo
@@ -436,9 +466,9 @@ export function promptOrigin(contextText: string): PromptOrigin | undefined {
       const by = attribute(dispatched, 'by');
       const session = attribute(dispatched, 'from_session');
       return {
-        lead: 'via handoff from',
-        place: 'another agent',
-        tail: by ? `for ${by}` : undefined,
+        lead: t('promptOrigin.viaHandoff'),
+        place: t('promptOrigin.anotherAgent'),
+        tail: by ? t('promptOrigin.forName', { name: by }) : undefined,
         destination: session
           ? { kind: 'agent_session' as const, sessionId: session }
           : undefined,
@@ -449,7 +479,7 @@ export function promptOrigin(contextText: string): PromptOrigin | undefined {
       const firing = readFiring(trigger);
       const routineId = attribute(routine, 'id');
       return {
-        lead: 'via routine',
+        lead: t('promptOrigin.viaRoutine'),
         place: attribute(routine, 'name'),
         tail: firing.tail,
         destination:

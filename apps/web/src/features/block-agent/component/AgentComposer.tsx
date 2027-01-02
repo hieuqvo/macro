@@ -1,5 +1,6 @@
 import { ChatSessionInput } from '@app/features/agents-view/components/ChatComposer';
 import { UnifiedModelSelector } from '@app/features/agents-view/model-selector';
+import { t } from '@app/lib/i18n';
 import {
   resolveSelection,
   selectionForModel,
@@ -130,7 +131,7 @@ export function AgentComposer(props: {
       toast.failure(
         error instanceof Error
           ? error.message
-          : 'The model settings could not be changed'
+          : t('agentSession.settingsFailed')
       );
       return false;
     } finally {
@@ -265,7 +266,7 @@ export function AgentComposer(props: {
         await selectModel(meta.model, { configId: tiers.id, value: tier });
       } catch {
         persistedDraft.setDraft(markdown);
-        toast.failure('The speed setting could not be applied. Please retry.');
+        toast.failure(t('agentSession.speedFailed'));
         return;
       } finally {
         setConfiguring(false);
@@ -283,7 +284,7 @@ export function AgentComposer(props: {
       .filter((part) => part.length > 0)
       .join('\n\n');
     fireAndForget(
-      act(promptActionOf(prompt, attachments), 'The message could not be sent'),
+      act(promptActionOf(prompt, attachments), t('agentSession.messageFailed')),
       'agent-composer'
     );
     attachmentTracker.clearAttachments();
@@ -331,7 +332,9 @@ export function AgentComposer(props: {
       <Show when={queuedItems().length > 0}>
         <div class="pb-1.5">
           <div class="mb-1 px-1 text-xs text-ink-muted">
-            {queuedItems().length} queued
+            {t('agentSessionParts.queuedCount', {
+              count: queuedItems().length,
+            })}
           </div>
           <div class="max-h-[25dvh] overflow-y-auto overscroll-contain">
             <QueuedPrompts
@@ -355,14 +358,14 @@ export function AgentComposer(props: {
       </Show>
       {usage.notice()}
       <Show when={resuming()}>
-        <ComposerNotice text="Waking the agent's sandbox…" active />
+        <ComposerNotice text={t('agentSession.wakingSandbox')} active />
       </Show>
       <Show when={pendingElicitation()}>
         <ComposerNotice
           text={
             interactions.canAnswer()
-              ? 'The agent is waiting for your answer above; Skip lets it continue without one. Messages sent now are queued.'
-              : 'The agent is waiting for an editor to answer above. Messages sent now are queued.'
+              ? t('agentSession.waitingForAnswer')
+              : t('agentSession.waitingForEditorAnswer')
           }
         />
       </Show>
@@ -394,9 +397,7 @@ export function AgentComposer(props: {
         draft={persistedDraft.draft()}
         onDraftChange={persistedDraft.setDraft}
         // Otherwise the composer's own hint, the same as Home's.
-        {...(readOnly()
-          ? { placeholder: 'You have view-only access to this agent session' }
-          : {})}
+        {...(readOnly() ? { placeholder: t('agentSession.viewOnly') } : {})}
         readOnly={readOnly()}
         autofocus={props.autofocus}
         busy={busy()}
@@ -411,7 +412,7 @@ export function AgentComposer(props: {
         onEnterEmpty={steerTopRow()}
         onStop={() =>
           fireAndForget(
-            act({ type: 'stop' }, 'The agent could not be stopped'),
+            act({ type: 'stop' }, t('agentSession.agentStopFailed')),
             'agent-composer'
           )
         }
