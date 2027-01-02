@@ -86,11 +86,19 @@ export function TeamStep(props: {
     const ready = seed();
     return team.state().t === 'create' && ready !== undefined && ready.personal;
   };
+  // Someone who already has paid access has no plan left to choose.
+  const subtitle = () => {
+    if (referring()) return t('setup.friendsSubtitle');
+    const viewer = context.viewer();
+    return viewer.t === 'signed-in' && viewer.viewer.licensed
+      ? t('setup.teamSubtitleLicensed')
+      : undefined;
+  };
 
   return (
     <TeamSetup
       title={referring() ? t('setup.friendsTitle') : undefined}
-      subtitle={referring() ? t('setup.friendsSubtitle') : undefined}
+      subtitle={subtitle()}
     >
       <Switch>
         <Match when={team.state().t === 'error'}>

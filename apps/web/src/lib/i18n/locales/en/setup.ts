@@ -32,6 +32,7 @@ export default {
   teamTitle: 'Built for teams.',
   teamSubtitle:
     'Bring your team into one workspace. Choose Free or upgrade for more AI and storage.',
+  teamSubtitleLicensed: 'Bring your team into one workspace.',
   friendsTitle: 'Invite friends.',
   friendsSubtitle: 'Get $10 of AI credit for each person who signs up.',
   teamLoading: 'Loading your team',
