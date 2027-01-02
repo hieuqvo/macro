@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { modelLabel } from '@core/component/AI/constant/model-label';
 import type { MagicChipStatus } from '@macro-inc/lexical-core';
 import { markdownToPlainText } from '@macro-inc/lexical-core/utils/parsers';
@@ -85,6 +86,26 @@ export type MagicChipPresentationInput = {
   response?: FoldedMessage;
 };
 
+/** What became of something the agent drafted for the user to send. */
+function userToolLabel(
+  tool: string,
+  outcome: Extract<
+    Extract<MessagePart, { kind: 'tool_use' }>['detail'],
+    { kind: 'user_tool' }
+  >['outcome']['kind']
+): string {
+  return match(outcome)
+    .with('pending', () => t('agentChip.drafted', { tool }))
+    .with('edited', () => t('agentChip.toolEdited', { tool }))
+    .with('sent', () => t('agentChip.toolSent', { tool }))
+    .with('draft', () => t('agentChip.toolDraft', { tool }))
+    .with('completed', () => t('agentChip.toolCompleted', { tool }))
+    .with('rejected', () => t('agentChip.toolRejected', { tool }))
+    .with('failed', () => t('agentChip.toolFailed', { tool }))
+    .with('unrecognized', () => t('agentChip.toolUnrecognized', { tool }))
+    .exhaustive();
+}
+
 function toolActivity(
   part: Extract<MessagePart, { kind: 'tool_use' }>
 ): MagicChipActivity {
@@ -94,24 +115,28 @@ function toolActivity(
   return match(part.detail)
     .with({ kind: 'terminal' }, (detail) => ({
       label: failed
-        ? 'Command failed'
+        ? t('agentChip.commandFailed')
         : busy
-          ? 'Running command'
-          : 'Command finished',
+          ? t('agentChip.runningCommand')
+          : t('agentChip.commandFinished'),
       detail: detail.command ?? label,
       busy,
     }))
     .with({ kind: 'edit' }, (detail) => ({
-      label: failed ? 'Edit failed' : busy ? 'Editing files' : 'Files updated',
+      label: failed
+        ? t('agentChip.editFailed')
+        : busy
+          ? t('agentChip.editing')
+          : t('agentChip.edited'),
       detail: detail.diffs.at(-1)?.path ?? label,
       busy,
     }))
     .with({ kind: 'read' }, (detail) => ({
       label: failed
-        ? 'Read failed'
+        ? t('agentChip.readFailed')
         : busy
-          ? 'Reading files'
-          : 'Finished reading',
+          ? t('agentChip.reading')
+          : t('agentChip.readFinished'),
       detail: detail.paths.at(-1) ?? label,
       busy,
     }))
@@ -120,24 +145,25 @@ function toolActivity(
       { kind: 'move' },
       { kind: 'search' },
       (detail) => ({
-        label: failed ? `${label} failed` : label,
+        label: failed ? t('agentChip.toolFailed', { tool: label }) : label,
         detail: detail.paths.at(-1) ?? label,
         busy,
       })
     )
     .with({ kind: 'fetch' }, { kind: 'think' }, { kind: 'other' }, () => ({
-      label: failed ? `${label} failed` : label,
+      label: failed ? t('agentChip.toolFailed', { tool: label }) : label,
       busy,
     }))
     .with({ kind: 'macro' }, { kind: 'view' }, () => ({
-      label: failed ? `${label} failed` : busy ? `Using ${label}` : label,
+      label: failed
+        ? t('agentChip.toolFailed', { tool: label })
+        : busy
+          ? t('agentChip.usingTool', { tool: label })
+          : label,
       busy,
     }))
     .with({ kind: 'user_tool' }, (detail) => ({
-      label:
-        detail.outcome.kind === 'pending'
-          ? `${label} drafted`
-          : `${label} ${detail.outcome.kind.replace('_', ' ')}`,
+      label: userToolLabel(label, detail.outcome.kind),
       busy: false,
     }))
     .with({ kind: 'subagent' }, (detail) => {
@@ -150,10 +176,10 @@ function toolActivity(
       if (busy && child?.kind === 'tool_use') return toolActivity(child);
       return {
         label: failed
-          ? 'Subagent failed'
+          ? t('agentChip.subagentFailed')
           : busy
-            ? 'Delegating work'
-            : 'Subagent finished',
+            ? t('agentChip.delegating')
+            : t('agentChip.subagentFinished'),
         detail: detail.title,
         busy,
       };
@@ -165,17 +191,17 @@ function partActivity(part: MessagePart): MagicChipActivity {
   return (
     match(part)
       .with({ kind: 'text' }, () => ({
-        label: 'Writing response',
+        label: t('agentChip.writingResponse'),
         busy: false,
       }))
       // A user's part, never an agent's; here only so the match stays total.
       .with({ kind: 'attachment' }, ({ name }) => ({
-        label: 'File attached',
+        label: t('agentChip.fileAttached'),
         detail: name,
         busy: false,
       }))
       .with({ kind: 'thought' }, ({ text }) => ({
-        label: 'Thinking',
+        label: t('agentChip.thinking'),
         detail: text.trim() || undefined,
         busy: true,
       }))
@@ -184,33 +210,33 @@ function partActivity(part: MessagePart): MagicChipActivity {
         tone: 'tool' as const,
       }))
       .with({ kind: 'permission', outcome: { kind: 'cancelled' } }, () => ({
-        label: 'Permission cancelled',
+        label: t('agentChip.permissionCancelled'),
         busy: false,
       }))
       .with({ kind: 'permission', outcome: { kind: 'selected' } }, () => ({
-        label: 'Resuming work',
+        label: t('agentChip.resuming'),
         busy: true,
       }))
       .with({ kind: 'permission', outcome: { kind: 'pending' } }, () => ({
-        label: 'Permission needed',
+        label: t('agentChip.permissionNeeded'),
         busy: false,
         tone: 'attention' as const,
       }))
       .with({ kind: 'permission', outcome: { kind: 'errored' } }, () => ({
-        label: 'Permission failed',
+        label: t('agentChip.permissionFailed'),
         busy: false,
       }))
       .with({ kind: 'permission', outcome: { kind: 'unrecognized' } }, () => ({
-        label: 'Permission unavailable',
+        label: t('agentChip.permissionUnavailable'),
         busy: false,
       }))
       .with({ kind: 'tool_approval', status: 'pending' }, () => ({
-        label: 'Waiting for approval',
+        label: t('agentChip.waitingApproval'),
         busy: false,
         tone: 'attention' as const,
       }))
       .with({ kind: 'tool_approval', status: 'approved' }, () => ({
-        label: 'Resuming work',
+        label: t('agentChip.resuming'),
         busy: true,
       }))
       .with(
@@ -218,15 +244,15 @@ function partActivity(part: MessagePart): MagicChipActivity {
           kind: 'tool_approval',
           status: P.union('denied', 'cancelled', 'expired'),
         },
-        () => ({ label: 'Tool call not approved', busy: true })
+        () => ({ label: t('agentChip.notApproved'), busy: true })
       )
       .with({ kind: 'control', control: { kind: 'set_model' } }, (part) => ({
-        label: 'Model changed',
+        label: t('agentChip.modelChanged'),
         detail: modelLabel(part.control.model),
         busy: false,
       }))
       .with({ kind: 'control', control: { kind: 'compact' } }, () => ({
-        label: 'Context compacted',
+        label: t('agentChip.compacted'),
         busy: false,
       }))
       .with(
@@ -234,52 +260,52 @@ function partActivity(part: MessagePart): MagicChipActivity {
         ({ outcome }) => ({
           label:
             outcome.kind === 'rejected'
-              ? 'Setting rejected'
+              ? t('agentChip.settingRejected')
               : outcome.kind === 'pending'
-                ? 'Changing setting'
-                : 'Setting changed',
+                ? t('agentChip.changingSetting')
+                : t('agentChip.settingChanged'),
           busy: false,
         })
       )
       .with({ kind: 'control', control: { kind: 'stop' } }, () => ({
-        label: 'Stop requested',
+        label: t('agentChip.stopRequested'),
         busy: false,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'pending' } }, () => ({
-        label: 'Waiting for your input',
+        label: t('agentChip.waitingInput'),
         busy: false,
         tone: 'attention' as const,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'accepted' } }, () => ({
-        label: 'Resuming work',
+        label: t('agentChip.resuming'),
         busy: true,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'completed' } }, () => ({
-        label: 'Resuming work',
+        label: t('agentChip.resuming'),
         busy: true,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'declined' } }, () => ({
-        label: 'Question skipped',
+        label: t('agentChip.questionSkipped'),
         busy: true,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'cancelled' } }, () => ({
-        label: 'Question cancelled',
+        label: t('agentChip.questionCancelled'),
         busy: false,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'errored' } }, () => ({
-        label: 'Question refused',
+        label: t('agentChip.questionRefused'),
         busy: false,
       }))
       .with({ kind: 'elicitation', outcome: { kind: 'unrecognized' } }, () => ({
-        label: 'Question answered',
+        label: t('agentChip.questionAnswered'),
         busy: true,
       }))
       // The agent wakes to answer a background task's report.
       .with({ kind: 'task_notification' }, (part) => ({
         label:
           part.status === 'failed'
-            ? 'Background task failed'
-            : 'Background task update',
+            ? t('agentChip.taskFailed')
+            : t('agentChip.taskUpdate'),
         detail: part.summary || undefined,
         busy: true,
       }))
@@ -289,7 +315,10 @@ function partActivity(part: MessagePart): MagicChipActivity {
         ).length;
         const current = entries.find((entry) => entry.status === 'in_progress');
         return {
-          label: `Todos ${completed}/${entries.length}`,
+          label: t('agentChip.todos', {
+            done: completed,
+            total: entries.length,
+          }),
           detail: current?.content,
           busy: completed < entries.length,
         };
@@ -308,20 +337,23 @@ function turnEndedActivity(
     .with({ kind: 'end_turn' }, () => ({
       // A clean end with prose settles before activity is consulted, so
       // reaching this arm means the agent closed the turn empty-handed.
-      label: 'Agent finished without a response',
+      label: t('agentChip.noResponse'),
       busy: false,
     }))
-    .with({ kind: 'cancelled' }, () => ({ label: 'Stopped', busy: false }))
+    .with({ kind: 'cancelled' }, () => ({
+      label: t('agentChip.stopped'),
+      busy: false,
+    }))
     .with({ kind: 'refusal' }, () => ({
-      label: 'Request refused',
+      label: t('agentChip.requestRefused'),
       busy: false,
     }))
     .with({ kind: 'max_tokens' }, () => ({
-      label: 'Response limit reached',
+      label: t('agentChip.responseLimit'),
       busy: false,
     }))
     .with({ kind: 'max_turn_requests' }, () => ({
-      label: 'Turn limit reached',
+      label: t('agentChip.turnLimit'),
       busy: false,
     }))
     .with({ kind: 'other' }, ({ reason }) => ({ label: reason, busy: false }))
@@ -337,7 +369,7 @@ function turnEndedActivity(
     // runtime's own message goes in the detail line, because some of these
     // are the user's to act on — a repository Cursor cannot reach, say.
     .with({ kind: 'failed' }, ({ message }) => ({
-      label: "Agent couldn't answer",
+      label: t('agentChip.couldNotAnswer'),
       detail: message,
       busy: false,
     }))
@@ -381,24 +413,30 @@ function turnInFlightActivity(
 function statusActivity(status: MagicChipStatus): MagicChipActivity {
   return match(status)
     .with('no_messages', () => ({
-      label: 'Queued',
+      label: t('agentChip.queued'),
       busy: false,
       tone: 'neutral' as const,
     }))
     .with('booting', () => ({
-      label: 'Booting agent',
-      detail: 'Preparing workspace',
+      label: t('agentChip.booting'),
+      detail: t('agentChip.preparing'),
       busy: true,
     }))
-    .with('acp_ready', () => ({ label: 'Waiting for harness', busy: true }))
-    .with('shutting_down', () => ({ label: 'Wrapping up', busy: false }))
+    .with('acp_ready', () => ({
+      label: t('agentChip.waitingHarness'),
+      busy: true,
+    }))
+    .with('shutting_down', () => ({
+      label: t('agentChip.wrappingUp'),
+      busy: false,
+    }))
     .with('disconnected', () => ({
-      label: 'Session disconnected',
+      label: t('agentChip.disconnected'),
       busy: false,
       tone: 'stopped' as const,
     }))
     .exhaustive(() => ({
-      label: 'Queued',
+      label: t('agentChip.queued'),
       busy: false,
       tone: 'neutral' as const,
     }));
@@ -479,7 +517,7 @@ export function presentationLine(
     const asked =
       request.kind === 'elicitation'
         ? request.message
-        : action || 'Open session to respond';
+        : action || t('agentChip.openToRespond');
     return asked || undefined;
   }
   if (presentation.kind === 'working') return undefined;
@@ -493,15 +531,18 @@ export function presentationStatus(
     .with({ kind: 'working' }, { kind: 'answering' }, (p) => p.activity)
     .with({ kind: 'asking' }, ({ asking }) => ({
       label: asking.answering
-        ? 'Sending answer'
+        ? t('agentChip.sendingAnswer')
         : asking.request.kind === 'tool_approval'
-          ? 'Waiting for approval'
+          ? t('agentChip.waitingApproval')
           : asking.canAnswer
-            ? 'Waiting for you'
-            : 'Waiting for an editor',
+            ? t('agentChip.waitingForYou')
+            : t('agentChip.waitingForEditor'),
       busy: false,
     }))
-    .with({ kind: 'settled' }, () => ({ label: 'Done', busy: false }))
+    .with({ kind: 'settled' }, () => ({
+      label: t('agentChip.done'),
+      busy: false,
+    }))
     .exhaustive();
 }
 
@@ -529,7 +570,11 @@ export function deriveMagicChipPresentation(
     liveEventActivity(latestEvent, 'disconnected') ??
     turnInFlightActivity(response) ??
     (prompt
-      ? { label: 'Waiting for agent', busy: true, tone: 'neutral' as const }
+      ? {
+          label: t('agentChip.waitingForAgent'),
+          busy: true,
+          tone: 'neutral' as const,
+        }
       : undefined) ??
     liveEventActivity(latestEvent, 'acp_ready') ??
     statusActivity(persistedStatus);

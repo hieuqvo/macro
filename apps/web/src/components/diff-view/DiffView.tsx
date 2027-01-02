@@ -6,6 +6,7 @@
  * host puts them inside `Root`.
  */
 
+import { t } from '@app/lib/i18n';
 import { createRenderQueue } from '@app/lib/utils/create-render-queue';
 import {
   startUiOperation,
@@ -204,7 +205,7 @@ function DiffNote(props: { children: JSX.Element }) {
 function BodySkeleton(props: { path: string }) {
   return (
     <Skeleton.Root
-      label={`Loading diff for ${props.path}`}
+      label={t('diffView.loadingPath', { path: props.path })}
       class="h-40 px-4 py-3"
     >
       <Skeleton.Text
@@ -517,7 +518,7 @@ function Stack(props: DiffListProps) {
       aria-busy={!view.ready()}
     >
       <Show when={!view.ready()}>
-        <Skeleton.Root label="Loading the diff" class="h-40 px-4 py-3">
+        <Skeleton.Root label={t('diffView.loading')} class="h-40 px-4 py-3">
           <Skeleton.Text
             lines={6}
             size="xs"
@@ -610,7 +611,9 @@ function Stack(props: DiffListProps) {
                             <div style={{ height: `${height()}px` }}>
                               <Show when={diffReveal.near(path())}>
                                 <Skeleton.Root
-                                  label={`Loading diff for ${path()}`}
+                                  label={t('diffView.loadingPath', {
+                                    path: path(),
+                                  })}
                                   class="h-full overflow-hidden px-4 py-3"
                                 >
                                   <Skeleton.Text
@@ -714,8 +717,10 @@ function CollapseButton() {
       variant="ghost"
       size="icon-sm"
       aria-expanded={!collapsed()}
-      aria-label={`${collapsed() ? 'Show' : 'Hide'} ${base()}`}
-      tooltip={collapsed() ? 'Show this diff' : 'Hide this diff'}
+      aria-label={t(collapsed() ? 'diffView.show' : 'diffView.hide', {
+        name: base(),
+      })}
+      tooltip={collapsed() ? t('diffView.showThis') : t('diffView.hideThis')}
       onClick={() => collapse.toggle(entry.file.path)}
     >
       <CaretRightIcon
@@ -781,13 +786,17 @@ function CollapseAll(props: { iconOnly?: boolean }) {
   const { collapse } = useDiffView();
   return (
     <Button
-      aria-label={collapse.anyExpanded() ? 'Collapse all' : 'Expand all'}
+      aria-label={
+        collapse.anyExpanded()
+          ? t('diffView.collapseAll')
+          : t('diffView.expandAll')
+      }
       variant="ghost"
       size={props.iconOnly ? 'icon-sm' : 'sm'}
       tooltip={
         collapse.anyExpanded()
-          ? 'Hide every diff, keeping just the file headers'
-          : 'Show every diff again'
+          ? t('diffView.hideEvery')
+          : t('diffView.showEvery')
       }
       onClick={() => collapse.toggleAll()}
     >
@@ -797,7 +806,11 @@ function CollapseAll(props: { iconOnly?: boolean }) {
         <ArrowsOutIcon class="size-4 touch:size-6 shrink-0 pointer-events-none" />
       )}
       <Show when={!props.iconOnly}>
-        <span>{collapse.anyExpanded() ? 'Collapse all' : 'Expand all'}</span>
+        <span>
+          {collapse.anyExpanded()
+            ? t('diffView.collapseAll')
+            : t('diffView.expandAll')}
+        </span>
       </Show>
     </Button>
   );
@@ -814,11 +827,15 @@ function StyleToggle(props: {
     <Tabs
       touch="segmented"
       size="sm"
-      aria-label="Diff layout"
+      aria-label={t('diffView.layout')}
       value={props.value}
       options={[
-        { value: 'unified', label: 'Unified' },
-        { value: 'split', label: 'Split', disabled: props.splitDisabled },
+        { value: 'unified', label: t('diffView.unified') },
+        {
+          value: 'split',
+          label: t('diffView.split'),
+          disabled: props.splitDisabled,
+        },
       ]}
       onChange={props.onChange}
       class={props.class}

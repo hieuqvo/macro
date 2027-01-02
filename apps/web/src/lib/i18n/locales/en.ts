@@ -5,6 +5,7 @@ import agentActivity from './en/agent-activity';
 import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
 import agentCards from './en/agent-cards';
+import agentChip from './en/agent-chip';
 import agentControls from './en/agent-controls';
 import agentConversations from './en/agent-conversations';
 import agentCreator from './en/agent-creator';
@@ -62,6 +63,7 @@ import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
 import dateLabels from './en/date-labels';
 import dictation from './en/dictation';
+import diffView from './en/diff-view';
 import documentLoading from './en/document-loading';
 import documentPreview from './en/document-preview';
 import drive from './en/drive';
@@ -260,6 +262,8 @@ export default {
   importUnits,
   agentActivity,
   sessionChanges,
+  agentChip,
+  diffView,
   setup,
   setupPlan,
   agentCreator,
