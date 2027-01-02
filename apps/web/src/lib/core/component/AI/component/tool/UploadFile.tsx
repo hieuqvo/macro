@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { ItemPreview } from '@core/component/ItemPreview';
 import FileArrowUp from '@icon/system/regular/file-arrow-up.svg';
 import { createSignal, Show, Suspense } from 'solid-js';
@@ -21,8 +22,12 @@ export const uploadFileHandler = createToolRenderer({
                 <Suspense fallback={<span>{result().fileName}</span>}>
                   <ItemPreview id={result().documentId} type="document" />
                 </Suspense>
-                <div>{result().sizeBytes.toLocaleString()} bytes uploaded</div>
-                <div>Preview and indexing may still be processing.</div>
+                <div>
+                  {t('aiToolSentences.bytesUploaded', {
+                    bytes: result().sizeBytes.toLocaleString(formatLocale()),
+                  })}
+                </div>
+                <div>{t('aiTools.previewPending')}</div>
               </div>
             )}
           </Show>
@@ -30,13 +35,14 @@ export const uploadFileHandler = createToolRenderer({
       >
         <div class="flex items-center justify-between gap-2">
           <span class="min-w-0 break-all">
-            Upload <span class="text-ink">{ctx.tool.data.fileName}</span>
+            {t('aiTools.upload')}{' '}
+            <span class="text-ink">{ctx.tool.data.fileName}</span>
           </span>
           <Show when={ctx.response}>
             <Tool.ResultToggle
               expanded={isExpanded()}
               onToggle={() => setIsExpanded((value) => !value)}
-              status="Uploaded"
+              status={t('aiTools.uploaded')}
             />
           </Show>
         </div>

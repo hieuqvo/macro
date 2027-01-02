@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Tag from '@icon/system/regular/tag.svg';
 import { TagDot } from '@property/tags/TagDot';
 import type { NamedTool } from '@service-cognition/generated/tools/tool';
@@ -39,9 +40,9 @@ const handler = createToolRenderer({
     const hasResults = () => tagCount() > 0;
     const statusText = () => {
       if (!ctx.response) return undefined;
-      if (tagCount() === 0) return 'No Tags';
-      if (tagCount() === 1) return '1 tag';
-      return `${tagCount()} tags`;
+      if (tagCount() === 0) return t('aiTools.noTags');
+
+      return t('aiToolCounts.tags', { count: tagCount() });
     };
 
     return (
@@ -56,7 +57,7 @@ const handler = createToolRenderer({
         }
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
-          <span class="min-w-0 truncate">List available tags</span>
+          <span class="min-w-0 truncate">{t('aiTools.listAvailableTags')}</span>
           <Tool.ResultToggle
             expanded={isExpanded()}
             onToggle={() => setIsExpanded((expanded) => !expanded)}

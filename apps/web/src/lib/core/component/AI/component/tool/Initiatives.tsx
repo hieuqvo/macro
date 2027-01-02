@@ -5,6 +5,7 @@ import type { ProjectSection } from '@app/features/projects/core/project';
 import { projectActivityEvent } from '@app/features/projects/core/project-activity';
 import { openProject } from '@app/features/projects/open-project';
 import { refreshProjectQueries } from '@app/features/projects/queries/project-revalidation';
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { StaticMarkdownContext } from '@core/component/LexicalMarkdown/component/core/StaticMarkdown';
 import ProjectIcon from '@icon/system/regular/cube.svg';
@@ -28,10 +29,6 @@ async function refreshAfterProjectDelete(): Promise<void> {
   await refreshProjectQueries(null);
 }
 
-function resultCount(count: number, noun: string, more = false): string {
-  return `${count}${more ? '+' : ''} ${noun}${count === 1 && !more ? '' : 's'}`;
-}
-
 function ProjectLink(props: {
   id: string;
   name?: string;
@@ -43,7 +40,7 @@ function ProjectLink(props: {
       reference={{
         state: 'visible',
         id: props.id,
-        name: props.name ?? 'Project',
+        name: props.name ?? t('aiTools.project'),
       }}
       onOpen={(id, event) =>
         openProject(layout, id, {
@@ -79,7 +76,7 @@ function ProjectToolCard(props: {
               {props.children}
               <details class="text-xs">
                 <summary class="select-none text-ink-muted">
-                  Result data
+                  {t('aiTools.resultData')}
                 </summary>
                 <pre class="mt-2 whitespace-pre-wrap break-all rounded-md bg-surface-2 p-2 text-ink-muted">
                   {JSON.stringify(props.result, null, 2)}
@@ -101,7 +98,9 @@ function ProjectToolCard(props: {
           expanded={expanded()}
           onToggle={() => setExpanded((value) => !value)}
           showToggle={props.hasResult}
-          status={props.hasResult ? (props.status ?? 'Done') : undefined}
+          status={
+            props.hasResult ? (props.status ?? t('aiTools.done')) : undefined
+          }
         />
       </div>
     </BaseTool>
@@ -113,14 +112,19 @@ function ProjectDetailsResult(props: { project: ProjectDetails }) {
     <div class="space-y-2">
       <ProjectLink id={props.project.initiativeId} name={props.project.name} />
       <p class="text-xs text-ink-muted">
-        {props.project.taskCount} tasks · {props.project.memberIds.length}{' '}
-        members · {props.project.access} access
+        {t('aiToolSentences.projectStats', {
+          tasks: props.project.taskCount,
+          members: props.project.memberIds.length,
+          access: props.project.access,
+        })}
       </p>
       <p class="text-xs text-ink-muted">
-        Team sharing: {props.project.teamAccess ?? 'off'} · Link sharing:{' '}
-        {props.project.linkScope
-          ? `${props.project.linkScope.toLowerCase()} (${props.project.linkAccess ?? 'view'})`
-          : 'off'}
+        {t('aiToolSentences.projectSharing', {
+          team: props.project.teamAccess ?? t('aiToolSentences.off'),
+          link: props.project.linkScope
+            ? `${props.project.linkScope.toLowerCase()} (${props.project.linkAccess ?? 'view'})`
+            : t('aiToolSentences.off'),
+        })}
       </p>
     </div>
   );
@@ -131,19 +135,24 @@ export const initiativeToolHandlers = {
     name: 'ListInitiatives',
     render: (ctx) => (
       <ProjectToolCard
-        label="Find projects"
+        label={t('aiTools.findProjects')}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
-        status={resultCount(
-          ctx.response?.data.projects.length ?? 0,
-          'project',
+        status={t(
           ctx.response?.data.truncated
+            ? 'aiToolCounts.projectsMore'
+            : 'aiToolCounts.projects',
+          { count: ctx.response?.data.projects.length ?? 0 }
         )}
       >
         <Show
           when={ctx.response?.data.projects.length}
-          fallback={<p class="text-xs text-ink-muted">No matching projects.</p>}
+          fallback={
+            <p class="text-xs text-ink-muted">
+              {t('aiTools.noMatchingProjects')}
+            </p>
+          }
         >
           <Tool.List>
             <For each={ctx.response?.data.projects}>
@@ -155,8 +164,10 @@ export const initiativeToolHandlers = {
                       name={project.name}
                     />
                     <span class="shrink-0 text-ink-muted">
-                      {project.completedTaskCount}/{project.taskCount} tasks
-                      done
+                      {t('aiToolSentences.tasksDone', {
+                        done: project.completedTaskCount,
+                        total: project.taskCount,
+                      })}
                     </span>
                   </div>
                 </Tool.ListItem>
@@ -171,7 +182,7 @@ export const initiativeToolHandlers = {
     name: 'ReadInitiative',
     render: (ctx) => (
       <ProjectToolCard
-        label="Read project"
+        label={t('aiTools.readProject')}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
@@ -188,7 +199,7 @@ export const initiativeToolHandlers = {
     handleResponse: refreshWrittenProject,
     render: (ctx) => (
       <ProjectToolCard
-        label={`Create project ${ctx.tool.data.name}`}
+        label={t('aiTools.createProject', { name: ctx.tool.data.name })}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
@@ -204,7 +215,7 @@ export const initiativeToolHandlers = {
     handleResponse: refreshWrittenProject,
     render: (ctx) => (
       <ProjectToolCard
-        label="Update project"
+        label={t('aiTools.updateProject')}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
@@ -221,22 +232,22 @@ export const initiativeToolHandlers = {
     handleResponse: refreshAfterProjectDelete,
     render: (ctx) => (
       <ProjectToolCard
-        label="Delete project"
+        label={t('aiTools.deleteProject')}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
         status={
           ctx.response
             ? ctx.response.data.success
-              ? 'Deleted'
-              : 'Not deleted'
+              ? t('aiTools.deleted')
+              : t('aiTools.notDeleted')
             : undefined
         }
       >
         <p class="text-xs text-ink-muted">
           {ctx.response?.data.success
-            ? 'Project deleted.'
-            : 'Project could not be deleted.'}
+            ? t('aiTools.projectDeleted')
+            : t('aiTools.projectNotDeleted')}
         </p>
       </ProjectToolCard>
     ),
@@ -246,7 +257,7 @@ export const initiativeToolHandlers = {
     handleResponse: refreshWrittenProject,
     render: (ctx) => (
       <ProjectToolCard
-        label="Update project sharing"
+        label={t('aiTools.updateProjectSharing')}
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
@@ -262,21 +273,26 @@ export const initiativeToolHandlers = {
     name: 'ReadInitiativeActivity',
     render: (ctx) => (
       <ProjectToolCard
-        label="Read project activity"
+        label={t('aiTools.readProjectActivity')}
         section="overview"
         renderContext={ctx.renderContext}
         hasResult={!!ctx.response}
         result={ctx.response?.data}
         projectId={ctx.tool.data.initiativeId}
-        status={resultCount(
-          ctx.response?.data.records.length ?? 0,
-          'change',
+        status={t(
           ctx.response?.data.truncated
+            ? 'aiToolCounts.changesMore'
+            : 'aiToolCounts.changes',
+          { count: ctx.response?.data.records.length ?? 0 }
         )}
       >
         <Show
           when={ctx.response?.data.records.length}
-          fallback={<p class="text-xs text-ink-muted">No matching activity.</p>}
+          fallback={
+            <p class="text-xs text-ink-muted">
+              {t('aiTools.noMatchingActivity')}
+            </p>
+          }
         >
           <For each={ctx.response?.data.records}>
             {(record) => (

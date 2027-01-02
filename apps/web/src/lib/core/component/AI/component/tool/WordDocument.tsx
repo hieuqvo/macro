@@ -13,10 +13,6 @@ export function describedBlockCount(content: string): number | undefined {
   return match ? Number(match[1]) : undefined;
 }
 
-function plural(count: number, noun: string) {
-  return `${count} ${noun}${count === 1 ? '' : 's'}`;
-}
-
 function WordDocumentToolRow(props: {
   verb: string;
   documentId: string;
@@ -42,7 +38,7 @@ function WordDocumentToolRow(props: {
     >
       <div class="flex items-center gap-2">
         <div class="min-w-0 flex-1">
-          {props.verb} <span class="text-ink">Word document</span>{' '}
+          {props.verb} <span class="text-ink">{t('aiTools.wordDocument')}</span>{' '}
           <span class="text-ink-placeholder">·</span>{' '}
           <Suspense
             fallback={<Skeleton.Chip label={t('documentLoading.preview')} />}
@@ -75,11 +71,13 @@ export const readWordDocumentHandler = createToolRenderer({
       const text = content();
       if (text === undefined) return undefined;
       const count = describedBlockCount(text);
-      return count === undefined ? 'Read' : plural(count, 'block');
+      return count === undefined
+        ? t('aiTools.read')
+        : t('aiToolCounts.blocks', { count: count });
     };
     return (
       <WordDocumentToolRow
-        verb="Read"
+        verb={t('aiTools.read')}
         documentId={ctx.tool.data.documentId}
         summary={summary()}
         details={content()}
@@ -95,11 +93,13 @@ export const editWordDocumentHandler = createToolRenderer({
   render: (ctx) => {
     const summary = () =>
       ctx.response
-        ? `${plural(ctx.tool.data.operations.length, 'change')} applied`
+        ? t('aiToolCounts.changesApplied', {
+            count: ctx.tool.data.operations.length,
+          })
         : undefined;
     return (
       <WordDocumentToolRow
-        verb="Edit"
+        verb={t('aiTools.edit')}
         documentId={ctx.tool.data.documentId}
         summary={summary()}
         details={ctx.response?.data.content}

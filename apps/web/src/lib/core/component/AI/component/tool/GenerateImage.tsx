@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { constrainImageDimensions } from '@macro-inc/lexical-core/utils/media';
 import { Spinner } from '@ui/components/Spinner';
 import { createSignal, Show } from 'solid-js';
@@ -33,13 +34,13 @@ function GeneratedImage(props: {
             role="status"
             class="flex h-full items-center justify-center text-sm text-ink-muted"
           >
-            Preview unavailable
+            {t('aiTools.previewUnavailable')}
           </div>
         }
       >
         <img
           src={props.url}
-          alt="Generated image"
+          alt={t('aiTools.generatedImage')}
           width={dimensions()?.width}
           height={dimensions()?.height}
           class="block h-auto max-h-96 w-auto max-w-full rounded-xl"
@@ -71,12 +72,12 @@ export const generateImageHandler = createToolRenderer({
               when={!error()}
               fallback={
                 error()?.kind === 'stopped'
-                  ? 'Image generation stopped'
-                  : 'Image generation failed'
+                  ? t('aiTools.imageStopped')
+                  : t('aiTools.imageFailed')
               }
             >
               <Spinner size="sm" decorative />
-              <span>Generating image</span>
+              <span>{t('aiTools.generatingImage')}</span>
             </Show>
           </div>
         }

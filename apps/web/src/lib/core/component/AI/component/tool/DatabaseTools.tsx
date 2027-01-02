@@ -7,6 +7,7 @@
 import { AppAnswerDisplay } from '@app/features/database-query/answer-display';
 import { toolAnswers } from '@app/features/database-query/core/tool-answer';
 import { ToolQueryResults } from '@app/features/database-query/views/tool-query-results';
+import { t } from '@app/lib/i18n';
 import { globalSplitManager } from '@app/signal/splitLayout';
 import { useGlobalBlockOrchestrator } from '@components/app/GlobalAppState';
 import {
@@ -33,12 +34,10 @@ import { createToolRenderer } from './ToolRenderer';
 type DatabaseSchema = NamedTool<'DescribeDatabase', 'response'>['data'];
 type QueryDatabaseResult = NamedTool<'QueryDatabase', 'response'>['data'];
 
-function count(amount: number, noun: string) {
-  return `${amount} ${noun}${amount === 1 ? '' : 's'}`;
-}
-
 function rowCount(amount: number) {
-  return amount === 0 ? 'no rows' : count(amount, 'row');
+  return amount === 0
+    ? t('aiTools.noRows')
+    : t('aiToolCounts.rows', { count: amount });
 }
 
 /** What a QueryDatabase call did, in words, for when SQL is hidden. */
@@ -58,27 +57,22 @@ function describeDatabaseQuery(input: {
             .filter((name): name is string => !!name)
         ),
       ].join(', ');
-      if (read) return `Read ${read}`;
+      if (read) return t('aiTools.dbRead', { tables: read });
       return input.databaseName
-        ? `Queried ${input.databaseName}`
-        : 'Queried database';
+        ? t('aiTools.queriedNamed', { name: input.databaseName })
+        : t('aiTools.queriedDatabase');
     })
-    .with(
-      { kind: 'insert' },
-      ({ tableName }) => `Added ${rowCount(changed)} to ${tableName}`
+    .with({ kind: 'insert' }, ({ tableName }) =>
+      t('aiTools.dbAdded', { rows: rowCount(changed), table: tableName })
     )
-    .with(
-      { kind: 'update' },
-      ({ tableName }) => `Updated ${rowCount(changed)} in ${tableName}`
+    .with({ kind: 'update' }, ({ tableName }) =>
+      t('aiTools.dbUpdated', { rows: rowCount(changed), table: tableName })
     )
-    .with(
-      { kind: 'delete' },
-      ({ tableName }) => `Deleted ${rowCount(changed)} from ${tableName}`
+    .with({ kind: 'delete' }, ({ tableName }) =>
+      t('aiTools.dbDeleted', { rows: rowCount(changed), table: tableName })
     )
-    .with(
-      { kind: 'alterColumnType' },
-      ({ columnName, tableName, to }) =>
-        `Changed ${columnName} in ${tableName} to ${to}`
+    .with({ kind: 'alterColumnType' }, ({ columnName, tableName, to }) =>
+      t('aiTools.dbChanged', { column: columnName, table: tableName, type: to })
     )
     .exhaustive();
 }
@@ -133,14 +127,14 @@ const listDatabasesHandler = createToolRenderer({
         }
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
-          <span class="min-w-0 truncate">Find database tables</span>
+          <span class="min-w-0 truncate">{t('aiTools.findTables')}</span>
           <Tool.ResultToggle
             expanded={expanded()}
             onToggle={() => setExpanded((open) => !open)}
             showToggle={databases().length > 0}
             status={
               ctx.response
-                ? `${databases().length} database${databases().length === 1 ? '' : 's'}`
+                ? t('aiToolCounts.databases', { count: databases().length })
                 : undefined
             }
           />
@@ -159,7 +153,7 @@ const describeDatabaseHandler = createToolRenderer({
       const current = schema();
       if (!current) return undefined;
       const count = current.tables.length;
-      return `${count} table${count === 1 ? '' : 's'}`;
+      return t('aiToolCounts.tables', { count: count });
     };
 
     return (
@@ -175,7 +169,7 @@ const describeDatabaseHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
           <span class="min-w-0 truncate">
-            Read database{' '}
+            {t('aiTools.readDatabase')}{' '}
             <span class="text-ink">
               {schema()?.name ?? ctx.tool.data.databaseId}
             </span>
@@ -209,8 +203,8 @@ const queryDatabaseHandler = createToolRenderer({
     const detail = () => (detailQuery.isSuccess ? detailQuery.data : undefined);
     const title = () => {
       const result = ctx.response?.data;
-      if (!result) return 'Query database';
-      if (showSql) return result.summary || 'Query database';
+      if (!result) return t('aiTools.queryDatabase');
+      if (showSql) return result.summary || t('aiTools.queryDatabase');
       return describeDatabaseQuery({
         result,
         tableName: (tableId) =>
@@ -286,7 +280,7 @@ const saveDatabaseViewHandler = createToolRenderer({
       <BaseTool icon={TableIcon} renderContext={ctx.renderContext} type="call">
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
           <span class="min-w-0 truncate">
-            {ctx.response ? 'Saved' : 'Save'}{' '}
+            {ctx.response ? t('aiTools.saved') : t('aiTools.save')}{' '}
             {ctx.tool.data.layout.kind === 'board' ? 'board' : 'view'}{' '}
             <span class="text-ink">{ctx.tool.data.name}</span>
           </span>
@@ -296,7 +290,7 @@ const saveDatabaseViewHandler = createToolRenderer({
               class="shrink-0 rounded px-2 py-1 text-xs text-ink hover:bg-hover"
               onClick={() => fireAndForget(openView(), 'ai-database-tool')}
             >
-              Open view
+              {t('aiTools.openView')}
             </button>
           </Show>
         </div>
@@ -313,7 +307,7 @@ const deleteDatabaseViewHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={TableIcon} renderContext={ctx.renderContext} type="call">
       <span class="min-w-0 truncate">
-        {ctx.response ? 'Deleted view' : 'Delete view'}
+        {ctx.response ? t('aiTools.deletedView') : t('aiTools.deleteView')}
         <Show when={ctx.response}>
           {(response) => (
             <>
@@ -354,7 +348,8 @@ const saveDatabaseQueryHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
           <span class="min-w-0 truncate">
-            {ctx.response ? 'Saved' : 'Save'} question{' '}
+            {ctx.response ? t('aiTools.saved') : t('aiTools.save')}{' '}
+            {t('aiTools.question')}{' '}
             <span class="text-ink">
               {decodeHtmlEntities(ctx.tool.data.title)}
             </span>

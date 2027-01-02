@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { EntityIcon } from '@core/component/EntityIcon';
 import { fileTypeToBlockName } from '@core/constant/allBlocks';
@@ -26,7 +27,13 @@ const ReadProjectToolResponse = (props: { items: ReadProjectItem[] }) => {
           />
         );
       case 'chat':
-        return <EntityIcon targetType="chat" size="xs" theme="monochrome" />;
+        return (
+          <EntityIcon
+            targetType={t('aiTools.chat')}
+            size="xs"
+            theme="monochrome"
+          />
+        );
       case 'project':
         return <EntityIcon targetType="project" size="xs" theme="monochrome" />;
       default:
@@ -109,9 +116,9 @@ const handler = createToolRenderer({
     const hasResults = () => items().length > 0;
     const statusText = () => {
       if (!ctx.response) return undefined;
-      if (items().length === 0) return 'Empty';
-      if (items().length === 1) return '1 item';
-      return `${items().length} items`;
+      if (items().length === 0) return t('aiTools.empty');
+
+      return t('aiToolCounts.items', { count: items().length });
     };
 
     return (
@@ -128,7 +135,7 @@ const handler = createToolRenderer({
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <div class="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
             <span class="min-w-0 truncate">
-              Read folder{' '}
+              {t('aiTools.readFolder')}{' '}
               <span class="text-ink">
                 {ctx.response?.data.projectName ?? ctx.tool.data.projectId}
               </span>

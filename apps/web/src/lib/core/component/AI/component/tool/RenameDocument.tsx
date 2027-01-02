@@ -11,7 +11,7 @@ const handler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={PencilSimple} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        Rename{' '}
+        {t('aiTools.rename')}{' '}
         <Suspense
           fallback={<Skeleton.Chip label={t('documentLoading.preview')} />}
         >
@@ -21,7 +21,8 @@ const handler = createToolRenderer({
             type="document"
           />
         </Suspense>{' '}
-        to <span class="text-ink">{ctx.tool.data.documentName}</span>
+        {t('aiTools.to')}{' '}
+        <span class="text-ink">{ctx.tool.data.documentName}</span>
       </div>
     </BaseTool>
   ),

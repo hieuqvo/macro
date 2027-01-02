@@ -21,7 +21,10 @@ import agentWork from './en/agent-work';
 import agentsTour from './en/agents-tour';
 import agentsView from './en/agents-view';
 import aiChat from './en/ai-chat';
+import aiToolCounts from './en/ai-tool-counts';
 import aiToolRows from './en/ai-tool-rows';
+import aiToolSentences from './en/ai-tool-sentences';
+import aiTools from './en/ai-tools';
 import aiUsage from './en/ai-usage';
 import apiKeys from './en/api-keys';
 import appearance from './en/appearance';
@@ -238,6 +241,9 @@ export default {
   agentConversations,
   agentsTour,
   aiChat,
+  aiTools,
+  aiToolCounts,
+  aiToolSentences,
   setup,
   setupPlan,
   agentCreator,

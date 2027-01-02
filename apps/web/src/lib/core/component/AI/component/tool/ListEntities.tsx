@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { EntityIcon } from '@core/component/EntityIcon';
 import { fileTypeToBlockName } from '@core/constant/allBlocks';
@@ -31,18 +32,18 @@ const ListEntitiesToolResponse = (props: {
   const getItemTitle = (item: ListEntitiesItem): string => {
     switch (item.type) {
       case 'document':
-        return item.name || 'Document';
+        return item.name || t('aiTools.documentTitle');
       case 'aiChat':
       case 'agentSession':
-        return item.name || 'Agent session';
+        return item.name || t('aiTools.agentSession');
       case 'project':
-        return item.name || 'Project';
+        return item.name || t('aiTools.project');
       case 'email':
-        return item.subject || 'Email';
+        return item.subject || t('aiTools.email');
       case 'channel':
-        return item.name || 'Channel';
+        return item.name || t('aiTools.channel');
       default:
-        return 'Item';
+        return t('aiTools.item');
     }
   };
 
@@ -183,9 +184,9 @@ const handler = createToolRenderer({
     const hasResults = () => dedupedCount() > 0;
     const statusText = () => {
       if (!ctx.response) return undefined;
-      if (dedupedCount() === 0) return 'No Results';
-      if (dedupedCount() === 1) return '1 item';
-      return `${dedupedCount()} items`;
+      if (dedupedCount() === 0) return t('aiTools.noResults');
+
+      return t('aiToolCounts.items', { count: dedupedCount() });
     };
 
     return (
@@ -205,13 +206,13 @@ const handler = createToolRenderer({
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <div class="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
             <span class="min-w-0 truncate">
-              Filter for{' '}
+              {t('aiTools.filterFor')}{' '}
               <span class="text-ink">
                 {ctx.tool.data.includeTypes
                   ? ctx.tool.data.includeTypes.join(', ')
-                  : 'All'}
+                  : t('aiTools.all')}
               </span>{' '}
-              ordered by{' '}
+              {t('aiTools.orderedBy')}{' '}
               <span class="text-ink">
                 {ctx.tool.data.sortBy?.split('_').join(' ') ?? 'default'}
               </span>

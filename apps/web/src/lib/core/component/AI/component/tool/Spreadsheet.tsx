@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import SpreadsheetIcon from '@icon/system/regular/table.svg';
 import type { SpreadsheetResponse } from '@service-cognition/generated/tools/types';
 import { createSignal, For, Match, Show, Switch } from 'solid-js';
@@ -22,7 +23,8 @@ function SpreadsheetResult(props: { result: SpreadsheetResponse }) {
                 <For each={data().sheets}>
                   {(sheet) => (
                     <span>
-                      {sheet.name} · {sheet.usedRange ?? 'Empty sheet'}
+                      {sheet.name} ·{' '}
+                      {sheet.usedRange ?? t('aiTools.emptySheet')}
                     </span>
                   )}
                 </For>
@@ -36,9 +38,9 @@ function SpreadsheetResult(props: { result: SpreadsheetResponse }) {
                     <table class="w-full border-collapse text-left">
                       <thead>
                         <tr class="border-b border-edge-muted text-ink-muted">
-                          <th class="p-1 font-normal">Cell</th>
-                          <th class="p-1 font-normal">Input</th>
-                          <th class="p-1 font-normal">Result</th>
+                          <th class="p-1 font-normal">{t('aiTools.cell')}</th>
+                          <th class="p-1 font-normal">{t('aiTools.input')}</th>
+                          <th class="p-1 font-normal">{t('aiTools.result')}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -64,7 +66,7 @@ function SpreadsheetResult(props: { result: SpreadsheetResponse }) {
                     </table>
                     <Show when={range.truncated}>
                       <p class="mt-1 text-ink-muted">
-                        Showing part of this range.
+                        {t('aiTools.rangePart')}
                       </p>
                     </Show>
                   </div>
@@ -77,7 +79,7 @@ function SpreadsheetResult(props: { result: SpreadsheetResponse }) {
           {(data) => (
             <>
               <p class="mb-2 text-ink-muted">
-                Scratch calculation · workbook unchanged
+                {t('aiTools.scratchCalculation')}
               </p>
               <For each={data().results}>
                 {(result) => (
@@ -102,7 +104,9 @@ function SpreadsheetResult(props: { result: SpreadsheetResponse }) {
           {(data) => (
             <>
               <p class="mb-2 text-ink-muted">
-                {data().applied ? 'Changes saved' : 'No new changes'}
+                {data().applied
+                  ? t('aiTools.changesSaved')
+                  : t('aiTools.noNewChanges')}
               </p>
               <For each={data().changes}>
                 {(change) => (
@@ -132,13 +136,11 @@ function SpreadsheetToolRow(props: {
   const summary = () => {
     const result = props.result;
     if (!result) return '';
-    const [count, noun] =
-      result.action === 'calculate'
-        ? ([result.results.length, 'result'] as const)
-        : result.action === 'edit'
-          ? ([result.changes.length, 'change'] as const)
-          : ([result.sheets.length, 'sheet'] as const);
-    return `${count} ${noun}${count === 1 ? '' : 's'}`;
+    if (result.action === 'calculate')
+      return t('aiToolCounts.results', { count: result.results.length });
+    if (result.action === 'edit')
+      return t('aiToolCounts.changes', { count: result.changes.length });
+    return t('aiToolCounts.sheets', { count: result.sheets.length });
   };
   return (
     <BaseTool
@@ -169,7 +171,7 @@ export const readSpreadsheetHandler = createToolRenderer({
   name: 'ReadSpreadsheet',
   render: (ctx) => (
     <SpreadsheetToolRow
-      label="Read spreadsheet"
+      label={t('aiTools.readSpreadsheet')}
       result={ctx.response?.data}
       renderContext={ctx.renderContext}
     />
@@ -179,7 +181,7 @@ export const calculateSpreadsheetHandler = createToolRenderer({
   name: 'CalculateSpreadsheet',
   render: (ctx) => (
     <SpreadsheetToolRow
-      label="Calculate spreadsheet"
+      label={t('aiTools.calculateSpreadsheet')}
       result={ctx.response?.data}
       renderContext={ctx.renderContext}
     />
@@ -189,7 +191,7 @@ export const editSpreadsheetHandler = createToolRenderer({
   name: 'EditSpreadsheet',
   render: (ctx) => (
     <SpreadsheetToolRow
-      label="Edit spreadsheet"
+      label={t('aiTools.editSpreadsheet')}
       result={ctx.response?.data}
       renderContext={ctx.renderContext}
     />

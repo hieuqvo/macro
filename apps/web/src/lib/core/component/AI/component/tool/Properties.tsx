@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import PencilSimple from '@icon/system/regular/pencil-simple.svg';
 import Sliders from '@icon/system/regular/sliders.svg';
 import { TagDot } from '@property/tags/TagDot';
@@ -93,7 +94,8 @@ function describeLiteralValue(
 ): string | undefined {
   if (data.string_value != null) return data.string_value;
   if (data.number_value != null) return String(data.number_value);
-  if (data.boolean_value != null) return data.boolean_value ? 'Yes' : 'No';
+  if (data.boolean_value != null)
+    return data.boolean_value ? t('aiTools.yes') : t('aiTools.no');
   if (data.date_value != null) return data.date_value.slice(0, 10);
   if (data.link_url != null) return data.link_url;
   if (data.link_urls?.length) return data.link_urls.join(', ');
@@ -155,10 +157,13 @@ function PropertyToolBody(props: {
   const hasChips = () => props.added.length > 0 || props.removed.length > 0;
   const verb = () => {
     if (hasChips()) {
-      if (props.added.length === 0) return props.isTag ? 'Untag' : 'Update';
-      return props.isTag ? 'Tag' : 'Set';
+      if (props.added.length === 0)
+        return props.isTag ? t('aiTools.untag') : t('aiTools.update');
+      return props.isTag ? t('aiTools.tag') : t('aiTools.set');
     }
-    return props.literalValue != null ? 'Set' : 'Update property on';
+    return props.literalValue != null
+      ? t('aiTools.set')
+      : t('aiTools.updatePropertyOn');
   };
 
   return (
@@ -186,7 +191,7 @@ const getHandler = createToolRenderer({
   name: 'GetEntityProperties',
   render: (ctx) => (
     <BaseTool icon={Sliders} renderContext={ctx.renderContext} type="call">
-      Get properties for{' '}
+      {t('aiTools.getPropertiesFor')}{' '}
       <span class="text-ink">{ctx.tool.data.entity_type}</span>
     </BaseTool>
   ),
@@ -239,7 +244,7 @@ const bulkSetHandler = createToolRenderer({
     );
 
     const count = () => ctx.tool.data.entities.length;
-    const scopeLabel = () => `${count()} ${count() === 1 ? 'item' : 'items'}`;
+    const scopeLabel = () => t('aiToolCounts.items', { count: count() });
 
     return (
       <BaseTool

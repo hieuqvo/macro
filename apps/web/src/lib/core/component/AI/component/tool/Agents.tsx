@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import HeadCircuit from '@icon/system/regular/head-circuit.svg';
 import UserGear from '@icon/system/regular/user-gear.svg';
 import type { NamedTool } from '@service-cognition/generated/tools/tool';
@@ -11,7 +12,9 @@ import { createToolRenderer } from './ToolRenderer';
 const HARNESS_NAMES: Record<string, string> = {
   'in-memory': 'Macro',
   cursor: 'Cursor',
-  macrod: 'Self-hosted harness',
+  get macrod() {
+    return t('aiTools.selfHosted');
+  },
 };
 
 function harnessLabel(agent: AgentSummary): string {
@@ -20,42 +23,53 @@ function harnessLabel(agent: AgentSummary): string {
 }
 
 function channelsLabel(agent: AgentSummary): string {
-  if (agent.channelScope === 'all') return 'All channels';
+  if (agent.channelScope === 'all') return t('aiTools.allChannels');
   const count = agent.channelIds.length;
-  return `${count} selected channel${count === 1 ? '' : 's'}`;
+  return t('aiToolCounts.selectedChannels', { count: count });
 }
 
 function appsLabel(agent: AgentSummary): string {
-  if (agent.mcpScope === 'owner_connections') return "Session owner's apps";
-  if (agent.mcpServers.length === 0) return 'None';
+  if (agent.mcpScope === 'owner_connections') return t('aiTools.ownerApps');
+  if (agent.mcpServers.length === 0) return t('aiTools.none');
   return agent.mcpServers.map((server) => server.serverName).join(', ');
 }
 
 function permissionsLabel(agent: AgentSummary): string {
-  return agent.autoAcceptPermissions ? 'Approve automatically' : 'Ask first';
+  return agent.autoAcceptPermissions
+    ? t('aiTools.approveAutomatically')
+    : t('aiTools.askFirst');
 }
 
 function agentDetails(agent: AgentSummary): Detail[] {
   return [
-    { label: 'Agent ID', value: agent.bot.botId, secret: true },
-    { label: 'Handle', value: `@${agent.bot.handle}` },
-    { label: 'Owner', value: ownerLabel(agent.bot.owner) },
-    { label: 'Runs on', value: harnessLabel(agent) },
-    { label: 'Model', value: agent.defaultModel },
-    { label: 'Channels', value: channelsLabel(agent) },
-    { label: 'Connected apps', value: appsLabel(agent) },
-    { label: 'Permissions', value: permissionsLabel(agent) },
-    { label: 'Mode', value: agent.isCoding ? 'Coding agent' : 'Chat agent' },
+    { label: t('aiTools.agentId'), value: agent.bot.botId, secret: true },
+    { label: t('aiTools.handle'), value: `@${agent.bot.handle}` },
+    { label: t('aiTools.owner'), value: ownerLabel(agent.bot.owner) },
+    { label: t('aiTools.runsOn'), value: harnessLabel(agent) },
+    { label: t('aiTools.model'), value: agent.defaultModel },
+    { label: t('aiTools.channels'), value: channelsLabel(agent) },
+    { label: t('aiTools.connectedApps'), value: appsLabel(agent) },
+    { label: t('aiTools.permissions'), value: permissionsLabel(agent) },
+    {
+      label: t('aiTools.mode'),
+      value: agent.isCoding ? t('aiTools.codingAgent') : t('aiTools.chatAgent'),
+    },
   ];
 }
 
 function AgentInstructions(props: { instructions: string }) {
   return (
     <div class="rounded-lg border border-edge-muted bg-ink/[0.02] p-3">
-      <p class="mb-2 text-xs text-ink-extra-muted">Instructions</p>
+      <p class="mb-2 text-xs text-ink-extra-muted">
+        {t('aiTools.instructions')}
+      </p>
       <Show
         when={props.instructions.trim().length > 0}
-        fallback={<p class="text-xs text-ink-muted italic">No instructions</p>}
+        fallback={
+          <p class="text-xs text-ink-muted italic">
+            {t('aiTools.noInstructions')}
+          </p>
+        }
       >
         <pre class="max-h-60 overflow-y-auto whitespace-pre-wrap break-words font-sans text-xs text-ink">
           {props.instructions}
@@ -98,7 +112,8 @@ function AgentList(props: { agents: ListedAgent[] }) {
                   </div>
                 </div>
                 <span class="max-w-44 shrink-0 truncate text-ink-extra-muted">
-                  {agent.isCoding ? 'Coding' : 'Chat'} · {channelsLabel(agent)}
+                  {agent.isCoding ? t('aiTools.coding') : t('aiTools.chatMode')}{' '}
+                  · {channelsLabel(agent)}
                 </span>
               </div>
             </Tool.ListItem>
@@ -116,7 +131,7 @@ const listAgentsHandler = createToolRenderer({
     const agents = () => ctx.response?.data.agents ?? [];
     const status = () => {
       if (!ctx.response) return undefined;
-      return `${agents().length} agent${agents().length === 1 ? '' : 's'}`;
+      return t('aiToolCounts.agents', { count: agents().length });
     };
 
     return (
@@ -131,7 +146,7 @@ const listAgentsHandler = createToolRenderer({
         }
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
-          <span>List manageable agents</span>
+          <span>{t('aiTools.listAgents')}</span>
           <Tool.ResultToggle
             expanded={expanded()}
             onToggle={() => setExpanded((value) => !value)}
@@ -165,7 +180,11 @@ const configureAgentHandler = createToolRenderer({
         }
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
-          <span>{ctx.response ? 'Configured agent' : 'Configure agent'}</span>
+          <span>
+            {ctx.response
+              ? t('aiTools.configuredAgent')
+              : t('aiTools.configureAgent')}
+          </span>
           <Tool.ResultToggle
             expanded={expanded()}
             onToggle={() => setExpanded((value) => !value)}

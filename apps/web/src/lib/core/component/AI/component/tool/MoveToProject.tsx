@@ -24,7 +24,7 @@ const handler = createToolRenderer({
       type="call"
     >
       <div class="min-w-0 flex-1">
-        Move{' '}
+        {t('aiTools.move')}{' '}
         <Suspense
           fallback={<Skeleton.Chip label={t('documentLoading.preview')} />}
         >
@@ -34,10 +34,10 @@ const handler = createToolRenderer({
             type={ITEM_TYPES[ctx.tool.data.entityType]}
           />
         </Suspense>{' '}
-        to{' '}
+        {t('aiTools.moveTo')}{' '}
         <Show
           when={ctx.tool.data.projectId}
-          fallback={<span class="text-ink">top level</span>}
+          fallback={<span class="text-ink">{t('aiTools.topLevel')}</span>}
         >
           {(projectId) => (
             <Suspense

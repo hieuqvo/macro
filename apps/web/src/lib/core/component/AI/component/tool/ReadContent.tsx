@@ -21,7 +21,8 @@ const handler = createToolRenderer({
             when={systemSkills.getSystemSkill(ctx.tool.data.documentId)}
             fallback={
               <>
-                Read <span class="text-ink">document</span>{' '}
+                {t('aiTools.read')}{' '}
+                <span class="text-ink">{t('aiTools.document')}</span>{' '}
                 <span class="text-ink-placeholder">·</span>{' '}
                 <Suspense
                   fallback={
@@ -39,10 +40,11 @@ const handler = createToolRenderer({
           >
             {(skill) => (
               <>
-                Read <span class="text-ink">skill</span>{' '}
+                {t('aiTools.read')}{' '}
+                <span class="text-ink">{t('aiTools.skill')}</span>{' '}
                 <span class="text-ink-placeholder">·</span>{' '}
                 <span class="inline-flex items-center gap-1 align-middle text-ink">
-                  <EntityIcon targetType="skill" size="xs" />
+                  <EntityIcon targetType={t('aiTools.skill')} size="xs" />
                   {skill().name}
                 </span>
               </>
