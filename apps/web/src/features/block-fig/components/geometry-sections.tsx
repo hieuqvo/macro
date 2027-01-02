@@ -1,4 +1,5 @@
 /** Position and layout controls in the same groups as the Figma inspector. */
+import { t } from '@app/lib/i18n';
 import type { NodeInfo } from '@core/fig-engine/types';
 import AlignBottom from '@icon/system/regular/align-bottom.svg';
 import AlignCenterHorizontal from '@icon/system/regular/align-center-horizontal.svg';
@@ -14,6 +15,7 @@ import LockKey from '@icon/system/regular/lock-key.svg';
 import LockKeyOpen from '@icon/system/regular/lock-key-open.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
 import type { Alignment } from '../core/align';
+import { designLabel } from '../core/design-text';
 import { formatMeasure } from '../core/measure';
 import type { Patch } from '../primitives/create-fig-editor';
 import {
@@ -30,16 +32,48 @@ const ALIGNMENTS: {
   label: string;
   icon: (props: { class?: string }) => JSX.Element;
 }[] = [
-  { how: 'left', label: 'Align left', icon: AlignLeft },
+  {
+    how: 'left',
+    get label() {
+      return t('design.alignLeft');
+    },
+    icon: AlignLeft,
+  },
   {
     how: 'center',
-    label: 'Align horizontal centers',
+    get label() {
+      return t('design.alignHorizontalCenters');
+    },
     icon: AlignCenterHorizontal,
   },
-  { how: 'right', label: 'Align right', icon: AlignRight },
-  { how: 'top', label: 'Align top', icon: AlignTop },
-  { how: 'middle', label: 'Align vertical centers', icon: AlignCenterVertical },
-  { how: 'bottom', label: 'Align bottom', icon: AlignBottom },
+  {
+    how: 'right',
+    get label() {
+      return t('design.alignRight');
+    },
+    icon: AlignRight,
+  },
+  {
+    how: 'top',
+    get label() {
+      return t('design.alignTop');
+    },
+    icon: AlignTop,
+  },
+  {
+    how: 'middle',
+    get label() {
+      return t('design.alignVerticalCenters');
+    },
+    icon: AlignCenterVertical,
+  },
+  {
+    how: 'bottom',
+    get label() {
+      return t('design.alignBottom');
+    },
+    icon: AlignBottom,
+  },
 ];
 
 export function AlignRow(props: { onAlign: (how: Alignment) => void }) {
@@ -113,16 +147,20 @@ export function PositionSection(props: {
   onFlip?: (axis: 'horizontal' | 'vertical') => void;
 }) {
   return (
-    <Section title="Position" testId="fig-position-section">
+    <Section title={t('design.position')} testId="fig-position-section">
       <Show when={props.onPatch && props.onAlign}>
         {(align) => (
           <>
-            <span class="text-ink-muted text-[11px]">Alignment</span>
+            <span class="text-ink-muted text-[11px]">
+              {t('design.alignment')}
+            </span>
             <AlignRow onAlign={align()} />
           </>
         )}
       </Show>
-      <span class="mt-1 text-ink-muted text-[11px]">Position</span>
+      <span class="mt-1 text-ink-muted text-[11px]">
+        {t('design.position')}
+      </span>
       <div class="grid grid-cols-2 gap-2">
         <GeometryField
           label="X"
@@ -142,10 +180,12 @@ export function PositionSection(props: {
             props.onPatch && ((y, live) => props.onPatch?.({ y }, live))
           }
         />
-        <span class="col-span-2 text-ink-muted text-[11px]">Rotation</span>
+        <span class="col-span-2 text-ink-muted text-[11px]">
+          {t('design.rotation')}
+        </span>
         <GeometryField
           label={<Angle class="size-3.5" />}
-          name="Rotation"
+          name={t('design.rotation')}
           value={props.info.rotation}
           testId="fig-field-rotation"
           onChange={
@@ -157,8 +197,8 @@ export function PositionSection(props: {
           <div class="flex items-center rounded-md bg-inset">
             <button
               type="button"
-              aria-label="Rotate 90 degrees"
-              title="Rotate 90 degrees"
+              aria-label={t('design.rotate90Degrees')}
+              title={t('design.rotate90Degrees')}
               data-testid="fig-rotate-90"
               class="flex h-6 flex-1 items-center justify-center rounded hover:bg-hover"
               onClick={() =>
@@ -172,8 +212,8 @@ export function PositionSection(props: {
             </button>
             <button
               type="button"
-              aria-label="Flip horizontal"
-              title="Flip horizontal · ⇧H"
+              aria-label={t('design.flipHorizontal')}
+              title={t('design.flipHorizontalShiftH')}
               data-testid="fig-flip-horizontal"
               class="flex h-6 flex-1 items-center justify-center rounded hover:bg-hover"
               onClick={() => props.onFlip?.('horizontal')}
@@ -182,8 +222,8 @@ export function PositionSection(props: {
             </button>
             <button
               type="button"
-              aria-label="Flip vertical"
-              title="Flip vertical · ⇧V"
+              aria-label={t('design.flipVertical')}
+              title={t('design.flipVerticalShiftV')}
               data-testid="fig-flip-vertical"
               class="flex h-6 flex-1 items-center justify-center rounded hover:bg-hover"
               onClick={() => props.onFlip?.('vertical')}
@@ -210,14 +250,17 @@ export function PositionSection(props: {
               )
             }
           />
-          Ignore auto layout
+          {t('design.ignoreAutoLayout')}
         </label>
       </Show>
       <Show when={!props.onPatch && props.info.constraints}>
         {(constraints) => (
           <div class="mt-1 text-ink-muted">
-            Constraints: {constraints()[0].toLowerCase()} ·{' '}
-            {constraints()[1].toLowerCase()}
+            {t('design.constraintsLabel', {
+              constraints: constraints()
+                .map((c) => designLabel(c.toLowerCase()))
+                .join(' · '),
+            })}
           </div>
         )}
       </Show>
@@ -250,18 +293,28 @@ function LayoutDimensions(props: {
     <>
       <Show when={props.info.text && props.onPatch}>
         <span class="text-ink-muted text-[11px]">
-          {props.info.autoLayout ? 'Resizing' : 'Dimensions'}
+          {props.info.autoLayout
+            ? t('design.resizing')
+            : t('design.dimensions')}
         </span>
         <TextResizing text={props.info.text!} onPatch={props.onPatch!} />
       </Show>
       <div class="flex items-center justify-between text-ink-muted text-[11px]">
-        <span>{props.info.autoLayout ? 'Resizing' : 'Dimensions'}</span>
+        <span>
+          {props.info.autoLayout
+            ? t('design.resizing')
+            : t('design.dimensions')}
+        </span>
         <Show when={props.onPatch && !props.info.text}>
           <button
             type="button"
-            aria-label="Lock aspect ratio"
+            aria-label={t('design.lockAspectRatio')}
             aria-pressed={locked()}
-            title={locked() ? 'Unlock aspect ratio' : 'Lock aspect ratio'}
+            title={
+              locked()
+                ? t('design.unlockAspectRatio')
+                : t('design.lockAspectRatio')
+            }
             data-testid="fig-lock-aspect-ratio"
             class="flex size-5 items-center justify-center rounded hover:bg-hover hover:text-ink aria-pressed:bg-hover aria-pressed:text-ink"
             onClick={() => setLocked((value) => !value)}
@@ -275,7 +328,7 @@ function LayoutDimensions(props: {
       <div class="grid grid-cols-2 gap-2">
         <GeometryField
           label="W"
-          name="Width"
+          name={t('design.width')}
           value={props.info.width}
           min={0.01}
           testId="fig-field-w"
@@ -295,7 +348,7 @@ function LayoutDimensions(props: {
         />
         <GeometryField
           label="H"
-          name="Height"
+          name={t('design.height')}
           value={props.info.height}
           min={0.01}
           testId="fig-field-h"
@@ -334,14 +387,16 @@ export function LayoutSection(props: {
   };
   return (
     <Section
-      title={props.info.autoLayout ? 'Auto layout' : 'Layout'}
+      title={
+        props.info.autoLayout ? t('design.autoLayout') : t('design.layout')
+      }
       testId="fig-auto-layout-section"
       onAdd={
         !props.info.autoLayout && ['FRAME', 'SYMBOL'].includes(props.info.type)
           ? props.onAddAutoLayout
           : undefined
       }
-      addLabel="Add auto layout"
+      addLabel={t('design.addAutoLayout')}
       onRemove={
         props.info.autoLayout && props.onPatch
           ? () => props.onPatch?.({ layoutMode: 'NONE' }, false)
@@ -356,16 +411,18 @@ export function LayoutSection(props: {
             <Show when={props.info.autoLayout}>
               {(layout) => (
                 <div class="text-ink-muted">
-                  {layout().mode.toLowerCase()} · Gap{' '}
-                  {formatMeasure(layout().spacing)} · Padding{' '}
-                  {[
-                    layout().paddingTop,
-                    layout().paddingRight,
-                    layout().paddingBottom,
-                    layout().paddingLeft,
-                  ]
-                    .map(formatMeasure)
-                    .join(' ')}
+                  {t('design.layoutSummary', {
+                    mode: designLabel(layout().mode.toLowerCase()),
+                    gap: formatMeasure(layout().spacing),
+                    padding: [
+                      layout().paddingTop,
+                      layout().paddingRight,
+                      layout().paddingBottom,
+                      layout().paddingLeft,
+                    ]
+                      .map(formatMeasure)
+                      .join(' '),
+                  })}
                 </div>
               )}
             </Show>
@@ -392,7 +449,7 @@ export function LayoutSection(props: {
               props.onPatch?.({ clipContent: e.currentTarget.checked }, false)
             }
           />
-          Clip content
+          {t('design.clipContent')}
         </label>
       </Show>
     </Section>

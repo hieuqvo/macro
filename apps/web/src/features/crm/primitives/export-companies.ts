@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { CrmCompanyEntity } from '@entity';
 import { createMemo, createSignal, onCleanup } from 'solid-js';
 import type { ExportDefinitionsSource } from '../context/crm-sources';
@@ -119,9 +120,7 @@ export function createCrmExport(
     } catch (cause) {
       if (!signal.aborted)
         setError(
-          cause instanceof Error
-            ? cause.message
-            : 'Could not prepare the export. Please retry.'
+          cause instanceof Error ? cause.message : t('crmTransfer.exportFailed')
         );
     } finally {
       if (!signal.aborted) setPending(false);

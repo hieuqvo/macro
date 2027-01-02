@@ -282,7 +282,7 @@ export const makeMarkDoneAction = (options: MakeMarkDoneOptions) => {
       else notice.show(message);
     };
     const stackHandle = pushUndo({
-      label: 'Mark Done',
+      label: t('soupList.markDone'),
       undo: async () => {
         context.pendingUndo.requested = true;
         context.operation.applyUndone();
@@ -386,7 +386,7 @@ export const makeMarkDoneAction = (options: MakeMarkDoneOptions) => {
       );
     };
     const stackHandle = pushUndo({
-      label: 'Mark Done',
+      label: t('soupList.markDone'),
       undo: async () => {
         dismiss();
         const committed = context.committed;

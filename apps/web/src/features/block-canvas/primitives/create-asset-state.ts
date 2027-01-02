@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   insertShapesCommand,
   nextPresentOrder,
@@ -69,7 +70,7 @@ export function createAssetState(
     const started = generation;
     const localPreviews = new Set<LocalMediaPreview>();
     setBusy((value) => value + 1);
-    state.setNotice('Loading media…');
+    state.setNotice(t('canvas.loadingMedia2'));
     try {
       const results = await Promise.allSettled(
         tasks.map((task, index) =>
@@ -100,8 +101,11 @@ export function createAssetState(
       ).length;
       state.setNotice(
         failed
-          ? `${media.length} inserted; ${failed} could not be loaded`
-          : `Inserted ${media.length} media item${media.length === 1 ? '' : 's'}`
+          ? t('canvas.numberInsertedFailedCouldNot', {
+              number: media.length,
+              failed,
+            })
+          : t('canvas.insertedMedia', { count: media.length })
       );
     } finally {
       setPreviews((current) =>
@@ -156,7 +160,7 @@ export function createAssetState(
           point: { x: point.x - width / 2, y: point.y - height / 2 },
         },
       ]);
-      state.setNotice('Inserted artifact');
+      state.setNotice(t('canvas.insertedArtifact'));
     },
     document: (
       asset: CanvasAsset,
@@ -187,8 +191,8 @@ export function createAssetState(
       ]);
       state.setNotice(
         display === 'embed'
-          ? 'Inserted full embed — double-click to interact'
-          : 'Inserted document preview'
+          ? t('canvas.insertedFullEmbedDoubleClick')
+          : t('canvas.insertedDocumentPreview')
       );
     },
   };

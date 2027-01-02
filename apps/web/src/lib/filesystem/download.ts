@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { exportAndroidFileWithProgress } from '@core/mobile/exportAndroidFileWithProgress';
 import { isPlatform } from '@core/util/platform';
@@ -21,7 +22,7 @@ export async function downloadFile(
     return { saved: true };
   } catch (error) {
     console.error('Unable to save file', error);
-    toast.failure('Unable to save file');
+    toast.failure(t('leftovers.unableToSaveFile'));
     return { saved: false };
   }
 }

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useQuickAccess } from '@core/context/quickAccess';
 import { type DateValue, formatDate } from '@core/util/date';
 import { OwnerLabel } from '@entity/owner/owner-display';
@@ -39,16 +40,16 @@ function DocumentTitleDetails(props: DocumentTitleProps) {
   const createdAt = () =>
     props.createdAt ?? cached()?.timestamps.createdAt ?? resolved()?.createdAt;
   const timestamp = (value: DateValue | null | undefined) =>
-    value ? formatDate(value, { showTime: true }) : 'Not available';
+    value ? formatDate(value, { showTime: true }) : t('deck.notAvailable');
 
   return (
     <div
       class="w-full text-ink"
       role="group"
-      aria-label={`Details for ${props.name}`}
+      aria-label={t('sharedParts.detailsForName', { name: props.name })}
     >
       <div class="flex min-h-6 min-w-0 items-center pb-3 text-xs">
-        <Show when={ownerId()} fallback="Not available">
+        <Show when={ownerId()} fallback={t('deck.notAvailable')}>
           {(owner) => (
             <OwnerLabel
               ownerId={owner()}
@@ -60,9 +61,9 @@ function DocumentTitleDetails(props: DocumentTitleProps) {
         </Show>
       </div>
       <dl class="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[2em] gap-y-1.5 border-t border-edge-muted pt-2.5">
-        <dt class="text-ink-muted">Created</dt>
+        <dt class="text-ink-muted">{t('databasePage.created')}</dt>
         <dd class="text-left tabular-nums">{timestamp(createdAt())}</dd>
-        <dt class="text-ink-muted">Updated</dt>
+        <dt class="text-ink-muted">{t('soupList.updated')}</dt>
         <dd class="text-left tabular-nums">{timestamp(updatedAt())}</dd>
       </dl>
     </div>

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { throwOnErr } from '@core/util/result';
 import { refreshActiveGraphqlSoupQueries } from '@queries/soup/graphql/active-queries';
 import { soupKeys } from '@queries/soup/keys';
@@ -29,7 +30,7 @@ export function usePatchTeamCrmSettingsMutation(
       },
       onError: (error: Error) => {
         console.error('Failed to update CRM settings', error);
-        deps.feedback.failure('Failed to update CRM settings');
+        deps.feedback.failure(t('crmViews.settingsSaveFailed'));
       },
     }),
     () => deps.client

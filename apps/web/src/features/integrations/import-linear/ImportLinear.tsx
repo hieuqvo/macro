@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import type { IUser } from '@core/user/types';
 import { createTaskForAccount } from '@core/util/create';
@@ -158,7 +159,7 @@ function ImportFile(props: { account: QueryAccount }) {
       setRecords(result.records);
     } catch {
       if (current() && version === revision())
-        setParseError('Could not read the CSV file.');
+        setParseError(t('linearImport.readFailed'));
     }
   };
 
@@ -247,8 +248,9 @@ function ImportFile(props: { account: QueryAccount }) {
 
         setCreatedIds(createdList);
         setProgress({ type: 'done', created, skipped, failed });
-        toast.success(`Imported ${created} tasks`);
-        if (failed > 0) toast.failure(`${failed} tasks failed to import`);
+        toast.success(t('linearImport.imported', { count: created }));
+        if (failed > 0)
+          toast.failure(t('linearImport.importFailed', { count: failed }));
       } finally {
         span.setAttr('import.created', created);
         span.setAttr('import.skipped', skipped);
@@ -262,7 +264,9 @@ function ImportFile(props: { account: QueryAccount }) {
     <div class="flex flex-col size-full">
       <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
         <div class="flex items-center justify-between">
-          <div class="text-lg font-medium text-ink">Import Linear CSV</div>
+          <div class="text-lg font-medium text-ink">
+            {t('linearImport.title')}
+          </div>
           <Button
             variant="secondary"
             disabled={isImporting()}
@@ -270,14 +274,14 @@ function ImportFile(props: { account: QueryAccount }) {
               fireAndForget(handleFileChange(undefined), 'linear-import')
             }
           >
-            Clear
+            {t('linearImport.clear')}
           </Button>
         </div>
 
         <div class="flex flex-col gap-2">
-          <label class="text-sm text-ink-muted">CSV file</label>
+          <label class="text-sm text-ink-muted">{t('linearImport.file')}</label>
           <label class="inline-flex items-center gap-2 px-4 py-2 bg-accent text-accent-contrast font-medium rounded-md hover:bg-accent-hover transition-colors w-fit">
-            <span>Choose File</span>
+            <span>{t('linearImport.choose')}</span>
             <input
               ref={fileInput}
               type="file"
@@ -294,7 +298,8 @@ function ImportFile(props: { account: QueryAccount }) {
           </label>
           <Show when={fileName()}>
             <div class="text-sm text-ink">
-              <span class="text-ink-muted">Loaded:</span> {fileName()}
+              <span class="text-ink-muted">{t('linearImport.loaded')}</span>{' '}
+              {fileName()}
             </div>
           </Show>
           <Show when={parseError()}>
@@ -305,16 +310,17 @@ function ImportFile(props: { account: QueryAccount }) {
         <Show when={records().length > 0}>
           <div class="flex flex-col gap-2">
             <div class="text-sm text-ink-muted">
-              Rows: <span class="text-ink">{records().length}</span>
+              {t('linearImport.rows')}{' '}
+              <span class="text-ink">{records().length}</span>
             </div>
 
             <Show when={uniqueAssignees().length > 0}>
               <div class="flex flex-col gap-2">
-                <div class="text-sm font-medium text-ink">Assignee mapping</div>
+                <div class="text-sm font-medium text-ink">
+                  {t('linearImport.mapping')}
+                </div>
                 <div class="text-xs text-ink-muted">
-                  Unmatched or ambiguous assignees import as unassigned unless
-                  you map them here. If lookup is unavailable, choose an
-                  assignee or explicitly choose Unassigned.
+                  {t('linearImport.mappingHelp')}
                 </div>
 
                 <Show when={unavailable()}>
@@ -326,7 +332,7 @@ function ImportFile(props: { account: QueryAccount }) {
                       fireAndForget(assignees.retry(), 'linear-import')
                     }
                   >
-                    Retry assignee lookup
+                    {t('linearImport.retry')}
                   </Button>
                 </Show>
                 <div class="flex flex-col gap-2 border border-edge rounded-sm p-2">
@@ -357,7 +363,7 @@ function ImportFile(props: { account: QueryAccount }) {
                                     assignees.match(assignee).kind === 'pending'
                                   }
                                 >
-                                  Resolving…
+                                  {t('linearImport.resolving')}
                                 </Match>
                                 <Match
                                   when={
@@ -365,7 +371,7 @@ function ImportFile(props: { account: QueryAccount }) {
                                     'unavailable'
                                   }
                                 >
-                                  Lookup unavailable
+                                  {t('linearImport.unavailable')}
                                 </Match>
                                 <Match
                                   when={
@@ -373,7 +379,7 @@ function ImportFile(props: { account: QueryAccount }) {
                                     'ambiguous'
                                   }
                                 >
-                                  Multiple exact matches
+                                  {t('linearImport.multiple')}
                                 </Match>
                                 <Match
                                   when={
@@ -381,7 +387,7 @@ function ImportFile(props: { account: QueryAccount }) {
                                     'unmatched'
                                   }
                                 >
-                                  No exact match
+                                  {t('linearImport.none')}
                                 </Match>
                               </Switch>
                             </span>
@@ -399,15 +405,15 @@ function ImportFile(props: { account: QueryAccount }) {
         <Show when={records().length > 0}>
           <div class="flex flex-col gap-2">
             <div class="text-sm font-medium text-ink">
-              Preview (first 20 + all rows with warnings)
+              {t('linearImport.preview')}
             </div>
             <div class="border border-edge rounded-sm overflow-hidden">
               <table class="w-full text-sm">
                 <thead class="bg-hover">
                   <tr class="text-left">
-                    <th class="p-2">Row</th>
-                    <th class="p-2">Title</th>
-                    <th class="p-2">Warnings</th>
+                    <th class="p-2">{t('linearImport.row')}</th>
+                    <th class="p-2">{t('linearImport.titleColumn')}</th>
+                    <th class="p-2">{t('linearImport.warnings')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -419,7 +425,7 @@ function ImportFile(props: { account: QueryAccount }) {
                         </td>
                         <td class="p-2 align-top">
                           <div class="text-ink">
-                            {d.title || '(missing title)'}
+                            {d.title || t('linearImport.missingTitle')}
                           </div>
                         </td>
                         <td class="p-2 align-top">
@@ -440,7 +446,9 @@ function ImportFile(props: { account: QueryAccount }) {
 
         <Show when={createdIds().length > 0}>
           <div class="flex flex-col gap-2">
-            <div class="text-sm font-medium text-ink">Created tasks</div>
+            <div class="text-sm font-medium text-ink">
+              {t('linearImport.created')}
+            </div>
             <div class="flex flex-col gap-1">
               <For each={createdIds()}>
                 {(id) => (
@@ -465,20 +473,26 @@ function ImportFile(props: { account: QueryAccount }) {
           onClick={() => fireAndForget(runImport(), 'linear-import')}
           disabled={!canImport()}
         >
-          Import tasks
+          {t('linearImport.import')}
         </Button>
         <Show when={runningProgress()}>
           {(p) => (
             <div class="text-sm text-ink-muted">
-              Importing… {p().done}/{p().total}
+              {t('linearImport.importing', {
+                done: p().done,
+                total: p().total,
+              })}
             </div>
           )}
         </Show>
         <Show when={doneProgress()}>
           {(p) => (
             <div class="text-sm text-ink-muted">
-              Done — created {p().created}, skipped {p().skipped}, failed{' '}
-              {p().failed}
+              {t('linearImport.done', {
+                created: p().created,
+                skipped: p().skipped,
+                failed: p().failed,
+              })}
             </div>
           )}
         </Show>

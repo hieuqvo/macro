@@ -8,7 +8,6 @@ import {
   formatGanttTime,
   formatGanttTimeRange,
 } from '@app/components/gantt/gantt-time';
-import { UNTRANSLATED_LOCALE } from '@property/utils/formatting';
 import type { CellTimeRange } from './cell-date-range';
 import {
   type DatabaseViewColumn,
@@ -29,8 +28,8 @@ import { laneLabel } from './views';
 export function timelineBarTime(range: CellTimeRange): string | undefined {
   if (range.allDay) return undefined;
   return toGanttDay(range.start) === toGanttDay(range.end)
-    ? `${formatGanttTime(range.start, UNTRANSLATED_LOCALE)} – ${formatGanttTime(range.end, UNTRANSLATED_LOCALE)}`
-    : formatGanttTimeRange(range, undefined, UNTRANSLATED_LOCALE);
+    ? `${formatGanttTime(range.start)} – ${formatGanttTime(range.end)}`
+    : formatGanttTimeRange(range);
 }
 
 /** One field a bar shows: its text, and its options' colors when it holds options. */

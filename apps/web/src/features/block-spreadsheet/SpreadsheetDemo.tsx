@@ -2,6 +2,7 @@ import {
   ChatWithAgentIcon,
   openChatWithAgent,
 } from '@app/features/chat/ChatWithAgentButton';
+import { t } from '@app/lib/i18n';
 import {
   SplitHeaderLeft,
   SplitHeaderRight,
@@ -109,8 +110,9 @@ export default function SpreadsheetDemo() {
         referredFrom: 'entity-actions-menu',
       }),
     onSaveFailure: (action) =>
-      toast.failure('Could not save spreadsheet', {
-        subtext: `Your changes are still here. Try ${action === 'share' ? 'sharing' : 'Ask Macro'} again.`,
+      toast.failure(t('sheet.saveFailed'), {
+        subtext:
+          action === 'share' ? t('sheet.retryShare') : t('sheet.retryAsk'),
       }),
   });
 
@@ -123,7 +125,7 @@ export default function SpreadsheetDemo() {
           label={name()}
           iconType="spreadsheet"
           onRename={canRename() ? setName : undefined}
-          renameAriaLabel="Spreadsheet name"
+          renameAriaLabel={t('sheet.spreadsheetName')}
         />
       </SplitHeaderLeft>
       <SplitTitleFileMenu>
@@ -153,7 +155,7 @@ export default function SpreadsheetDemo() {
             onClick={() => fireAndForget(actions.ask(), 'spreadsheet-draft')}
           >
             <ChatWithAgentIcon class="size-3.5" />
-            Ask Macro
+            {t('sheet.askMacro')}
           </Button>
           <Button
             variant="secondary"
@@ -164,7 +166,9 @@ export default function SpreadsheetDemo() {
             onClick={() => fireAndForget(actions.share(), 'spreadsheet-draft')}
           >
             <IconShared class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-            {actions.pending() === 'share' ? 'Saving…' : 'Share'}
+            {actions.pending() === 'share'
+              ? t('sheet.saving')
+              : t('sheet.share')}
           </Button>
         </div>
       </SplitHeaderRight>
@@ -187,13 +191,13 @@ export default function SpreadsheetDemo() {
           }}
         >
           <Dialog.Title class="mb-2 text-sm font-semibold">
-            Rename spreadsheet
+            {t('sheet.renameSpreadsheet')}
           </Dialog.Title>
           <Dialog.Description class="mb-4 text-sm text-ink-muted">
-            Choose a name for this spreadsheet.
+            {t('sheet.renameHint')}
           </Dialog.Description>
           <input
-            aria-label="Spreadsheet name"
+            aria-label={t('sheet.spreadsheetName')}
             class="h-9 w-full rounded-md border border-edge-muted bg-input px-3 text-sm outline-none focus:border-accent"
             value={renameDraft() ?? ''}
             onInput={(event) => setRenameDraft(event.currentTarget.value)}
@@ -205,7 +209,7 @@ export default function SpreadsheetDemo() {
               size="sm"
               onClick={() => setRenameDraft(undefined)}
             >
-              Cancel
+              {t('sheet.cancel')}
             </Button>
             <Button
               size="sm"
@@ -213,7 +217,7 @@ export default function SpreadsheetDemo() {
               type="submit"
               disabled={!renameDraft()?.trim() || !canRename()}
             >
-              Save name
+              {t('sheet.saveName')}
             </Button>
           </div>
         </form>

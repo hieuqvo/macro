@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useMaybeBlockId } from '@core/block';
 import { ScopedPortal } from '@core/component/ScopedPortal';
 import UsersIcon from '@icon/system/regular/users.svg';
@@ -262,7 +263,7 @@ function KeyPropertiesRow(props: {
                           class="@max-2xl/u-list:hidden"
                           fallback={
                             <Property.Empty
-                              label="None"
+                              label={t('entityViews.none')}
                               hideIcon
                               class="@max-2xl/u-list:hidden"
                             />

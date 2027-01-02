@@ -3,6 +3,7 @@
  * loaded lazily as rows expand, with search (⌘F).
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { FigEngine } from '@core/fig-engine/client';
 import type { LayerRow, SearchHit } from '@core/fig-engine/types';
@@ -402,8 +403,8 @@ export function LayersPanel(props: {
           <input
             ref={searchInput}
             type="search"
-            placeholder="Find layers"
-            aria-label="Find layers"
+            placeholder={t('design.findLayers')}
+            aria-label={t('design.findLayers')}
             data-testid="fig-layer-search"
             class="h-7 min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-placeholder"
             value={query()}
@@ -421,7 +422,7 @@ export function LayersPanel(props: {
           />
           <button
             type="button"
-            aria-label="Close search"
+            aria-label={t('design.closeSearch')}
             class="rounded p-0.5 text-ink-muted hover:text-ink"
             onClick={() => {
               fireAndForget(search(''), 'fig-layers-panel');
@@ -445,13 +446,13 @@ export function LayersPanel(props: {
               <Show when={pagesOpen()} fallback={<CaretRight class="size-3" />}>
                 <CaretDown class="size-3" />
               </Show>
-              <span class="flex-1 text-left">Pages</span>
+              <span class="flex-1 text-left">{t('design.pages')}</span>
             </button>
             <button
               ref={searchButton}
               type="button"
-              aria-label="Find layers"
-              title="Find layers · ⌘F / Ctrl+F"
+              aria-label={t('design.findLayers')}
+              title={t('design.findLayersCmdFCtrl')}
               data-testid="fig-search-toggle"
               class="flex size-6 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
               onClick={focusSearch}
@@ -461,7 +462,7 @@ export function LayersPanel(props: {
             <Show when={props.editor?.enabled()}>
               <button
                 type="button"
-                aria-label="Add page"
+                aria-label={t('design.addPage')}
                 data-testid="fig-page-add"
                 class="flex size-6 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
                 onClick={() => fireAndForget(addPage(), 'fig-layers-panel')}
@@ -515,7 +516,9 @@ export function LayersPanel(props: {
                           >
                             <button
                               type="button"
-                              aria-label={`Delete ${p.name}`}
+                              aria-label={t('design.deleteName', {
+                                name: p.name,
+                              })}
                               data-testid="fig-page-delete"
                               class="invisible rounded p-0.5 text-ink-muted hover:text-ink group-hover:visible"
                               onClick={() =>
@@ -559,13 +562,13 @@ export function LayersPanel(props: {
         class="flex h-10 shrink-0 items-center px-3 font-semibold"
         data-testid="fig-layers-heading"
       >
-        {query() ? 'Search results' : 'Layers'}
+        {query() ? t('design.searchResults') : t('design.layers')}
       </div>
       <div
         ref={tree}
         // Takes the keys after a row is clicked (see `onTreeKey`).
         tabIndex={-1}
-        aria-label="Layers"
+        aria-label={t('design.layers')}
         data-testid="fig-layer-tree"
         class="relative min-h-0 flex-1 outline-none"
         onKeyDown={onTreeKey}
@@ -577,7 +580,9 @@ export function LayersPanel(props: {
               <Show
                 when={results().length > 0}
                 fallback={
-                  <div class="px-3 py-2 text-ink-muted">No matching layers</div>
+                  <div class="px-3 py-2 text-ink-muted">
+                    {t('design.noMatchingLayers')}
+                  </div>
                 }
               >
                 <For each={results()}>
@@ -687,7 +692,9 @@ export function LayersPanel(props: {
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label={item.expanded ? 'Collapse' : 'Expand'}
+                  aria-label={
+                    item.expanded ? t('design.collapse') : t('design.expand')
+                  }
                   class="flex size-4 shrink-0 items-center justify-center text-ink-muted"
                   classList={{ invisible: item.row.childCount === 0 }}
                   onClick={(e) => {
@@ -744,7 +751,9 @@ export function LayersPanel(props: {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label={item.row.locked ? 'Unlock' : 'Lock'}
+                    aria-label={
+                      item.row.locked ? t('design.unlock') : t('design.lock')
+                    }
                     class="shrink-0 rounded p-0.5 text-ink-muted hover:text-ink"
                     classList={{
                       'invisible group-hover:visible': !item.row.locked,
@@ -764,7 +773,9 @@ export function LayersPanel(props: {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label={item.row.visible ? 'Hide' : 'Show'}
+                    aria-label={
+                      item.row.visible ? t('design.hide') : t('design.show')
+                    }
                     data-testid="fig-layer-visibility"
                     class="shrink-0 rounded p-0.5 text-ink-muted hover:text-ink"
                     classList={{

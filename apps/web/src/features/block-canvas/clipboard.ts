@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   copyFragment,
   type GraphicsEditor,
@@ -52,7 +53,7 @@ export function createCanvasClipboard(
     inPlace: boolean
   ) => {
     if (!validCanvasTextDocument(fragment.scene)) {
-      notify('Clipboard has invalid Canvas Next text');
+      notify(t('canvas.clipboardHasInvalidCanvasNext'));
       return false;
     }
     let offset: Point = { x: 0, y: 0 };
@@ -93,7 +94,7 @@ export function createCanvasClipboard(
         metadata.sourceCanvasId === canvasId,
         inPlace
       );
-      if (pasted) notify('Pasted selection');
+      if (pasted) notify(t('canvas.pastedSelection'));
       return pasted;
     }
     const excalidraw = importExcalidraw(text);
@@ -104,10 +105,10 @@ export function createCanvasClipboard(
     }
     if (pasteText && text.trim()) {
       pasteText(text, html);
-      notify('Pasted text');
+      notify(t('canvas.pastedText'));
       return true;
     }
-    notify('Clipboard has no Canvas Next shapes');
+    notify(t('canvas.clipboardHasNoCanvasNext'));
     return false;
   };
   /** Resolves to whether the selection reached the clipboard. */
@@ -126,10 +127,10 @@ export function createCanvasClipboard(
         editor.getSession().selectedIds.join('\n') === selection
       )
         editor.deleteSelection();
-      notify(cut ? 'Cut selection' : 'Copied selection');
+      notify(cut ? t('canvas.cutNotice') : t('canvas.copiedSelection'));
       return true;
     } catch {
-      notify('Clipboard permission denied. Use the keyboard shortcut instead.');
+      notify(t('canvas.clipboardPermissionDeniedUseKeyboard'));
       return false;
     }
   }
@@ -166,7 +167,7 @@ export function createCanvasClipboard(
           else paste(text, html, inPlace);
         } else paste(await navigator.clipboard.readText(), undefined, inPlace);
       } catch {
-        notify('Clipboard permission denied. Use the paste keyboard shortcut.');
+        notify(t('canvas.clipboardPermissionDeniedUsePaste'));
       }
     },
     attach(element: HTMLElement) {
@@ -195,7 +196,11 @@ export function createCanvasClipboard(
         pastedText = '';
         pasteCount = 0;
         if (event.type === 'cut') editor.deleteSelection();
-        notify(event.type === 'cut' ? 'Cut selection' : 'Copied selection');
+        notify(
+          event.type === 'cut'
+            ? t('canvas.cutNotice')
+            : t('canvas.copiedSelection')
+        );
       };
       const read = (event: ClipboardEvent) => {
         if (
@@ -245,12 +250,16 @@ export function createCanvasClipboard(
 export type CanvasClipboard = ReturnType<typeof createCanvasClipboard>;
 
 function excalidrawNotice(result: ReturnType<typeof importExcalidraw>): string {
-  if (!result) return 'Pasted selection';
+  if (!result) return t('canvas.pastedSelection');
   const extras: string[] = [];
-  if (result.approximated) extras.push(`${result.approximated} approximated`);
-  if (result.skipped) extras.push(`${result.skipped} unsupported`);
-  const shapes = `${result.imported} Excalidraw ${result.imported === 1 ? 'shape' : 'shapes'}`;
+  if (result.approximated)
+    extras.push(
+      t('canvas.numberApproximated', { number: result.approximated })
+    );
+  if (result.skipped)
+    extras.push(t('canvas.numberUnsupported', { number: result.skipped }));
+  const shapes = t('canvas.excalidrawShapes', { count: result.imported });
   return extras.length
-    ? `Imported ${shapes} (${extras.join(', ')})`
-    : `Imported ${shapes}`;
+    ? t('canvas.importedShapesExtras', { shapes, extras: extras.join(', ') })
+    : t('canvas.importedShapes', { shapes });
 }

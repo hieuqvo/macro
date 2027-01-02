@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ARTIFACT_HTML_MAX_LENGTH } from '@macro-inc/graphics';
 import { ARTIFACT_LIBRARY_ENTRY_MAX_LENGTH } from '@macro-inc/graphics/loro';
 import { err, ok, type Result } from 'neverthrow';
@@ -331,13 +332,13 @@ export function withinCanvasLimits(
   value: ArtifactImport
 ): Result<{ value: ArtifactImport; leftOut: string[] }, ArtifactImportError> {
   if ((value.deckStyle?.length ?? 0) > ARTIFACT_LIBRARY_ENTRY_MAX_LENGTH)
-    return err({ kind: 'too-large', name: "The deck's style" });
+    return err({ kind: 'too-large', name: t('canvas.theDeckSStyle') });
 
   const artifacts = value.artifacts.filter(
     (artifact) => artifact.html.length <= ARTIFACT_HTML_MAX_LENGTH
   );
   if (!artifacts.length)
-    return err({ kind: 'too-large', name: 'Every slide or artboard' });
+    return err({ kind: 'too-large', name: t('canvas.everySlideOrArtboard') });
   const kept = artifacts.map((artifact) => artifact.html);
   return ok({
     value: {

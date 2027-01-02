@@ -154,7 +154,7 @@ export function CalendarTaskDrops(props: {
         }
         if (!current) {
           interaction.span.setAttr('calendar.drop.outcome', 'failed');
-          interaction.span.error('Could not read dropped task dates');
+          interaction.span.error(t('calendarExtras.dropFailed'));
           return;
         }
         await saveDue(current, at, allDay, interaction.span);

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Button } from '@ui/components/Button';
 import { createSignal, createUniqueId, For, Show } from 'solid-js';
 import {
@@ -5,14 +6,40 @@ import {
   type ChartSettings,
   type ChartTypeId,
 } from '../core/chart-builder';
+import { sheetLabel } from '../core/display-text';
 import { SpreadsheetDialog as Dialog } from './SpreadsheetDialog';
 
 const LEGENDS = [
-  { value: 'none', label: 'None' },
-  { value: 'bottom', label: 'Bottom' },
-  { value: 'right', label: 'Right' },
-  { value: 'top', label: 'Top' },
-  { value: 'left', label: 'Left' },
+  {
+    value: 'none',
+    get label() {
+      return t('sheet.none');
+    },
+  },
+  {
+    value: 'bottom',
+    get label() {
+      return t('sheet.bottom');
+    },
+  },
+  {
+    value: 'right',
+    get label() {
+      return t('sheet.right');
+    },
+  },
+  {
+    value: 'top',
+    get label() {
+      return t('sheet.top');
+    },
+  },
+  {
+    value: 'left',
+    get label() {
+      return t('sheet.left');
+    },
+  },
 ] as const;
 
 const FIELD =
@@ -40,14 +67,15 @@ function ChartForm(props: {
         else props.onClose();
       }}
     >
-      <Dialog.Title class="mb-2 text-sm font-semibold">Edit chart</Dialog.Title>
+      <Dialog.Title class="mb-2 text-sm font-semibold">
+        {t('sheet.editChart')}
+      </Dialog.Title>
       <Dialog.Description class="mb-4 text-xs text-ink-muted">
-        Charts redraw as their cells change. Macro writes edited charts in Excel
-        downloads with its own formatting.
+        {t('sheet.editChartHint')}
       </Dialog.Description>
       <div class="grid grid-cols-2 gap-3 text-xs">
         <label class="block">
-          <span class="mb-1.5 block">Type</span>
+          <span class="mb-1.5 block">{t('sheet.type')}</span>
           <select
             class={FIELD}
             value={settings().type ?? ''}
@@ -56,15 +84,17 @@ function ChartForm(props: {
             }
           >
             <Show when={!settings().type}>
-              <option value="">Keep the current type</option>
+              <option value="">{t('sheet.keepType')}</option>
             </Show>
             <For each={CHART_TYPES}>
-              {(type) => <option value={type.id}>{type.label}</option>}
+              {(type) => (
+                <option value={type.id}>{sheetLabel(type.label)}</option>
+              )}
             </For>
           </select>
         </label>
         <label class="block">
-          <span class="mb-1.5 block">Legend</span>
+          <span class="mb-1.5 block">{t('sheet.legend')}</span>
           <select
             class={FIELD}
             value={settings().legend}
@@ -80,17 +110,17 @@ function ChartForm(props: {
           </select>
         </label>
         <label class="col-span-2 block">
-          <span class="mb-1.5 block">Title</span>
+          <span class="mb-1.5 block">{t('sheet.title')}</span>
           <input
             class={FIELD}
             value={settings().title}
             maxLength={1_000}
-            placeholder="No title"
+            placeholder={t('sheet.noTitle')}
             onInput={(event) => change({ title: event.currentTarget.value })}
           />
         </label>
         <label class="col-span-2 block">
-          <span class="mb-1.5 block">Data</span>
+          <span class="mb-1.5 block">{t('sheet.data')}</span>
           <input
             class={FIELD}
             value={settings().range}
@@ -102,11 +132,11 @@ function ChartForm(props: {
             onInput={(event) => change({ range: event.currentTarget.value })}
           />
           <span id={`${id}-range`} class="mt-1 block text-ink-muted">
-            The cells to chart, such as A1:C7 or 'Sales'!A1:C7.
+            {t('sheet.chartRangeHint')}
           </span>
         </label>
         <fieldset class="col-span-2">
-          <legend class="mb-1.5">Series</legend>
+          <legend class="mb-1.5">{t('sheet.series')}</legend>
           <div class="flex gap-4">
             <For each={['columns', 'rows'] as const}>
               {(orientation) => (
@@ -118,7 +148,9 @@ function ChartForm(props: {
                     checked={settings().orientation === orientation}
                     onChange={() => change({ orientation })}
                   />
-                  In {orientation}
+                  {orientation === 'columns'
+                    ? t('sheet.seriesColumns')
+                    : t('sheet.seriesRows')}
                 </label>
               )}
             </For>
@@ -133,8 +165,9 @@ function ChartForm(props: {
               change({ firstRow: event.currentTarget.checked })
             }
           />
-          First row is{' '}
-          {settings().orientation === 'columns' ? 'series names' : 'labels'}
+          {settings().orientation === 'columns'
+            ? t('sheet.firstRowNames')
+            : t('sheet.firstRowLabels')}
         </label>
         <label class="col-span-2 flex items-center gap-2 touch:min-h-[44px]">
           <input
@@ -145,8 +178,9 @@ function ChartForm(props: {
               change({ firstColumn: event.currentTarget.checked })
             }
           />
-          First column is{' '}
-          {settings().orientation === 'columns' ? 'labels' : 'series names'}
+          {settings().orientation === 'columns'
+            ? t('sheet.firstColumnLabels')
+            : t('sheet.firstColumnNames')}
         </label>
       </div>
       <Show when={error()}>
@@ -156,10 +190,10 @@ function ChartForm(props: {
       </Show>
       <div class="mt-5 flex justify-end gap-2">
         <Button variant="ghost" size="sm" type="button" onClick={props.onClose}>
-          Cancel
+          {t('common.cancel')}
         </Button>
         <Button size="sm" variant="primary" type="submit">
-          Apply
+          {t('sheet.apply')}
         </Button>
       </div>
     </form>

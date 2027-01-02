@@ -13,6 +13,7 @@
  * layer left empty is removed.
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { FigEngine } from '@core/fig-engine/client';
 import type { NodeInfo, TextGeometry } from '@core/fig-engine/types';
@@ -521,7 +522,7 @@ export function TextEditor(props: {
       <textarea
         ref={area}
         data-testid="fig-text-editor"
-        aria-label="Text"
+        aria-label={t('design.text')}
         spellcheck={false}
         autocomplete="off"
         class="absolute m-0 size-px resize-none overflow-hidden border-0 p-0 opacity-0"

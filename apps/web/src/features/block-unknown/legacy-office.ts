@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * Legacy binary Office uploads (.doc, .ppt, .xls) are upgraded to OpenXML on
  * the server shortly after upload. While that runs the document still has its
@@ -14,9 +16,15 @@ const UPGRADE_TARGETS: Record<string, UpgradedOfficeType> = {
 };
 
 const UPGRADE_LABELS: Record<UpgradedOfficeType, string> = {
-  docx: 'Word document',
-  pptx: 'PowerPoint presentation',
-  xlsx: 'Excel workbook',
+  get docx() {
+    return t('fileFallback.word');
+  },
+  get pptx() {
+    return t('fileFallback.powerpoint');
+  },
+  get xlsx() {
+    return t('fileFallback.excel');
+  },
 };
 
 /** Documents older than this were uploaded before upgrades or failed them. */

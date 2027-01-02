@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ListIcon from '@icon/system/regular/list-bullets.svg';
@@ -34,13 +35,13 @@ export function CompanyListsSection(props: { companyId: string }) {
         included,
       });
     } catch {
-      setError('Could not update list membership. Please try again.');
+      setError(t('crmViews.membershipFailed'));
     }
   }
   return (
     <SidePanel.Section
       id="company-lists"
-      title="Lists"
+      title={t('crm.lists')}
       order={RECORD_PANEL_ORDER.lists}
       defaultOpen
     >
@@ -50,7 +51,7 @@ export function CompanyListsSection(props: { companyId: string }) {
             role="alert"
             class="flex items-center justify-between gap-2 text-xs text-ink-muted"
           >
-            <span>Could not load lists.</span>
+            <span>{t('crmViews.listsFailed')}</span>
             <Button
               variant="ghost"
               size="xs"
@@ -59,12 +60,15 @@ export function CompanyListsSection(props: { companyId: string }) {
                 fireAndForget(lists.query.refetch(), 'crm');
               }}
             >
-              Retry
+              {t('crm.retryContact')}
             </Button>
           </div>
         </Show>
         <Show when={team.isLoading || (!!teamId() && lists.query.isLoading)}>
-          <Skeleton.Root label="Loading lists" class="flex gap-1.5">
+          <Skeleton.Root
+            label={t('crmViews.loadingLists')}
+            class="flex gap-1.5"
+          >
             <Skeleton.Box radius="full" class="h-6 w-20" />
             <Skeleton.Box radius="full" class="h-6 w-16" />
           </Skeleton.Root>
@@ -73,12 +77,12 @@ export function CompanyListsSection(props: { companyId: string }) {
           <Show
             when={memberships().length}
             fallback={
-              <p class="text-xs text-ink-muted">Not in any lists yet.</p>
+              <p class="text-xs text-ink-muted">{t('crmViews.notInLists')}</p>
             }
           >
             <div
               class="flex flex-wrap gap-1.5"
-              aria-label="Company list memberships"
+              aria-label={t('crmViews.memberships')}
             >
               <For each={memberships()}>
                 {(list) => (
@@ -97,23 +101,21 @@ export function CompanyListsSection(props: { companyId: string }) {
             aria-expanded={editing()}
             onClick={() => setEditing(!editing())}
           >
-            {editing() ? 'Done' : 'Manage lists'}
+            {editing() ? t('crmViews.done') : t('crmViews.manageLists')}
           </Button>
           <Show when={editing()}>
-            <p class="text-xs text-ink-muted">
-              Your personal company lists. Changes save immediately.
-            </p>
+            <p class="text-xs text-ink-muted">{t('crmViews.personalLists')}</p>
             <Show
               when={lists.lists().length}
               fallback={
                 <p class="text-xs text-ink-muted">
-                  Create a list in the CRM sidebar to get started.
+                  {t('crmViews.createListHelp')}
                 </p>
               }
             >
               <input
-                aria-label="Find company lists"
-                placeholder="Find a list…"
+                aria-label={t('crmViews.findLists')}
+                placeholder={t('crmViews.findList')}
                 value={search()}
                 onInput={(event) => setSearch(event.currentTarget.value)}
                 class="w-full rounded-lg border border-edge-muted bg-input px-2.5 py-1.5 text-sm outline-none focus:border-accent"
@@ -147,7 +149,7 @@ export function CompanyListsSection(props: { companyId: string }) {
                 </For>
                 <Show when={!filtered().length}>
                   <p class="px-2 py-2 text-xs text-ink-muted">
-                    No matching lists.
+                    {t('crmViews.noMatchingLists')}
                   </p>
                 </Show>
               </div>
@@ -156,7 +158,7 @@ export function CompanyListsSection(props: { companyId: string }) {
         </Show>
         <Show when={lists.setMembership.isPending}>
           <p role="status" class="text-xs text-ink-muted">
-            Saving…
+            {t('crm.savingContact')}
           </p>
         </Show>
         <Show when={error()}>
@@ -165,9 +167,7 @@ export function CompanyListsSection(props: { companyId: string }) {
           </p>
         </Show>
         <Show when={team.isSuccess && !teamId()}>
-          <p class="text-xs text-ink-muted">
-            Join a team to use company lists.
-          </p>
+          <p class="text-xs text-ink-muted">{t('crmViews.joinForLists')}</p>
         </Show>
       </div>
     </SidePanel.Section>

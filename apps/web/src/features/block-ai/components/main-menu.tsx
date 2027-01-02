@@ -3,6 +3,7 @@
  * an artboard as PNG) and View toggles. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import List from '@icon/system/regular/list.svg';
 import { Button } from '@ui/components/Button';
 import { createSignal, onCleanup, Show } from 'solid-js';
@@ -28,10 +29,10 @@ export function MainMenu(props: { items: (MenuItem | 'divider')[] }) {
       }}
     >
       <Button
-        aria-label="Main menu"
+        aria-label={t('design.mainMenu')}
         variant="ghost"
         size="icon-md"
-        tooltip={open() ? undefined : 'Main menu'}
+        tooltip={open() ? undefined : t('design.mainMenu')}
         aria-haspopup="menu"
         aria-expanded={open()}
         data-testid="ai-main-menu"

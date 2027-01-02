@@ -289,7 +289,7 @@ export function Agenda(props: {
         heading: dayHeading(day.day, day.label),
         rows: day.entries,
         now:
-          day.label === 'Today'
+          day.label === t('agentCards.today')
             ? next === -1
               ? day.entries.length
               : next

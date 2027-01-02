@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * The Prototype tab: the page's flows, the selected frame's flow starting
  * point, and the selected layer's interactions. Editors add, change, and
@@ -8,6 +7,7 @@ import { InspectorSelect } from './inspector-select';
  * Presentational: data and actions come in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   PrototypeAction,
   PrototypeInfo,
@@ -36,18 +36,39 @@ import {
   flowsOf,
   TRANSITIONS,
 } from '../core/prototype';
+import { InspectorSelect } from './inspector-select';
 
 const TRIGGERS: Record<string, string> = {
-  ON_CLICK: 'On click',
-  ON_HOVER: 'While hovering',
-  ON_PRESS: 'While pressing',
-  DRAG: 'On drag',
-  AFTER_TIMEOUT: 'After delay',
-  MOUSE_ENTER: 'Mouse enter',
-  MOUSE_LEAVE: 'Mouse leave',
-  MOUSE_DOWN: 'Mouse down',
-  MOUSE_UP: 'Mouse up',
-  ON_KEY_DOWN: 'Key/Gamepad',
+  get ON_CLICK() {
+    return t('design.onClick');
+  },
+  get ON_HOVER() {
+    return t('design.whileHovering');
+  },
+  get ON_PRESS() {
+    return t('design.whilePressing');
+  },
+  get DRAG() {
+    return t('design.onDrag');
+  },
+  get AFTER_TIMEOUT() {
+    return t('design.afterDelay');
+  },
+  get MOUSE_ENTER() {
+    return t('design.mouseEnter');
+  },
+  get MOUSE_LEAVE() {
+    return t('design.mouseLeave');
+  },
+  get MOUSE_DOWN() {
+    return t('design.mouseDown');
+  },
+  get MOUSE_UP() {
+    return t('design.mouseUp');
+  },
+  get ON_KEY_DOWN() {
+    return t('design.keyGamepad');
+  },
 };
 
 const label = (value: string) =>
@@ -78,7 +99,7 @@ export function PrototypePanel(props: {
   createEffect(on(selectedId, () => setOpenInteraction(undefined)));
   const frames = () => props.info?.frames ?? [];
   const frameName = (id: string | null | undefined) =>
-    frames().find((f) => f.id === id)?.name ?? 'Unknown';
+    frames().find((f) => f.id === id)?.name ?? t('design.unknown');
   const flows = () => (props.info ? flowsOf(props.info) : []);
   const interactions = createMemo((): PrototypeInteraction[] => {
     const id = props.selected?.id;
@@ -100,19 +121,20 @@ export function PrototypePanel(props: {
     ) ?? frames()[0];
 
   const summary = (a: PrototypeAction | undefined) => {
-    if (!a) return 'None';
-    if (a.connection === 'BACK') return 'Back';
-    if (a.connection === 'CLOSE') return 'Close overlay';
-    if (a.connection === 'URL') return `Open ${a.url ?? 'link'}`;
-    if (a.connection !== 'INTERNAL_NODE') return 'None';
+    if (!a) return t('design.none');
+    if (a.connection === 'BACK') return t('design.back');
+    if (a.connection === 'CLOSE') return t('design.closeOverlay');
+    if (a.connection === 'URL')
+      return t('design.openLink', { link: a.url ?? 'link' });
+    if (a.connection !== 'INTERNAL_NODE') return t('design.none');
     const to = frameName(a.destination);
     return (
       {
-        NAVIGATE: `Navigate to ${to}`,
-        OVERLAY: `Open overlay ${to}`,
-        SWAP: `Swap overlay ${to}`,
-        SCROLL_TO: `Scroll to ${to}`,
-        SWAP_STATE: 'Change to variant',
+        NAVIGATE: t('design.navigateToFrame', { frame: to }),
+        OVERLAY: t('design.openOverlayFrame', { frame: to }),
+        SWAP: t('design.swapOverlayFrame', { frame: to }),
+        SCROLL_TO: t('design.scrollToFrame', { frame: to }),
+        SWAP_STATE: t('design.changeToVariant'),
       }[a.navigation] ?? label(a.navigation)
     );
   };
@@ -144,12 +166,12 @@ export function PrototypePanel(props: {
         {(frame) => (
           <section class="flex flex-col gap-2 border-edge-frame border-b px-3 py-3">
             <div class="flex items-center">
-              <span class="font-semibold">Flow starting point</span>
+              <span class="font-semibold">{t('design.flowStartingPoint')}</span>
               <Show when={props.onFlowStart && !flowAt(frame().id)}>
                 <button
                   type="button"
                   class="ml-auto rounded-md p-1 text-ink-muted hover:bg-hover hover:text-ink"
-                  aria-label="Add flow starting point"
+                  aria-label={t('design.addFlowStartingPoint')}
                   data-testid="fig-flow-add"
                   onClick={() =>
                     props.onFlowStart?.(
@@ -172,7 +194,7 @@ export function PrototypePanel(props: {
                     <input
                       class={`w-full ${control}`}
                       value={flow().name}
-                      aria-label="Flow name"
+                      aria-label={t('design.flowName')}
                       data-testid="fig-flow-name"
                       onKeyDown={(e) => {
                         e.stopPropagation();
@@ -186,7 +208,7 @@ export function PrototypePanel(props: {
                     <button
                       type="button"
                       class="rounded-md p-1 text-ink-muted hover:bg-hover hover:text-ink"
-                      aria-label="Remove flow starting point"
+                      aria-label={t('design.removeFlowStartingPoint')}
                       data-testid="fig-flow-remove"
                       onClick={() => props.onFlowStart?.(frame().id, null)}
                     >
@@ -202,12 +224,12 @@ export function PrototypePanel(props: {
       <Show when={props.selected}>
         <section class="flex flex-col gap-2 border-edge-frame border-b px-3 py-3">
           <div class="flex items-center">
-            <span class="font-semibold">Interactions</span>
+            <span class="font-semibold">{t('design.interactions')}</span>
             <Show when={editable() && frames().length > 0}>
               <button
                 type="button"
                 class="ml-auto rounded-md p-1 text-ink-muted hover:bg-hover hover:text-ink"
-                aria-label="Add interaction"
+                aria-label={t('design.addInteraction')}
                 data-testid="fig-proto-add"
                 onClick={() => {
                   const id = props.selected?.id;
@@ -229,7 +251,7 @@ export function PrototypePanel(props: {
             when={interactions().length > 0}
             fallback={
               <span class="text-ink-muted" data-testid="fig-proto-none">
-                No interactions
+                {t('design.noInteractions')}
               </span>
             }
           >
@@ -256,7 +278,14 @@ export function PrototypePanel(props: {
                       <Popover.Trigger
                         class="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md bg-inset px-2 text-left hover:bg-hover focus-visible:ring-1 focus-visible:ring-accent"
                         data-testid="fig-proto-open"
-                        aria-label={`${editsThis() ? 'Edit' : 'View'} interaction: ${TRIGGERS[i().trigger] ?? label(i().trigger)}, ${summary(a())}`}
+                        aria-label={t(
+                          editsThis()
+                            ? 'design.editInteraction'
+                            : 'design.viewInteraction',
+                          {
+                            interaction: `${TRIGGERS[i().trigger] ?? label(i().trigger)}, ${summary(a())}`,
+                          }
+                        )}
                       >
                         <span class="shrink-0">
                           {TRIGGERS[i().trigger] ?? label(i().trigger)}
@@ -277,21 +306,25 @@ export function PrototypePanel(props: {
                         >
                           <div class="mb-3 flex items-center justify-between">
                             <Popover.Title class="font-medium">
-                              Interaction
+                              {t('design.interaction')}
                             </Popover.Title>
                             <Popover.CloseButton
                               class="rounded p-1 hover:bg-hover"
-                              aria-label="Close interaction settings"
+                              aria-label={t('design.closeInteractionSettings')}
                             >
                               <X class="size-3.5" />
                             </Popover.CloseButton>
                           </div>
                           <div class="flex flex-col gap-2">
-                            <span class="text-ink-muted">Trigger</span>
+                            <span class="text-ink-muted">
+                              {t('design.trigger')}
+                            </span>
                             <div class="rounded-md bg-inset px-2 py-1.5">
                               {TRIGGERS[i().trigger] ?? label(i().trigger)}
                             </div>
-                            <span class="mt-1 text-ink-muted">Action</span>
+                            <span class="mt-1 text-ink-muted">
+                              {t('design.action')}
+                            </span>
                             <Show
                               when={editsThis()}
                               fallback={
@@ -304,13 +337,19 @@ export function PrototypePanel(props: {
                               }
                             >
                               <InspectorSelect
-                                label="Action"
+                                label={t('design.action')}
                                 testId="fig-proto-action"
                                 value={kind() ?? 'navigate'}
                                 options={[
-                                  { value: 'navigate', label: 'Navigate to' },
-                                  { value: 'overlay', label: 'Open overlay' },
-                                  { value: 'back', label: 'Back' },
+                                  {
+                                    value: 'navigate',
+                                    label: t('design.navigateTo'),
+                                  },
+                                  {
+                                    value: 'overlay',
+                                    label: t('design.openOverlay'),
+                                  },
+                                  { value: 'back', label: t('design.back') },
                                 ]}
                                 onChange={(value) =>
                                   edit(index, i(), {
@@ -320,10 +359,10 @@ export function PrototypePanel(props: {
                               />
                               <Show when={kind() !== 'back'}>
                                 <span class="mt-1 text-ink-muted">
-                                  Destination
+                                  {t('design.destination')}
                                 </span>
                                 <InspectorSelect
-                                  label="Destination"
+                                  label={t('design.destination')}
                                   testId="fig-proto-destination"
                                   value={a()?.destination ?? ''}
                                   options={frames().map((f) => ({
@@ -336,18 +375,22 @@ export function PrototypePanel(props: {
                                 />
                               </Show>
                               <div class="mt-1 flex gap-1 text-ink-muted">
-                                <span class="flex-1">Animation</span>
+                                <span class="flex-1">
+                                  {t('design.animation')}
+                                </span>
                                 <Show
                                   when={
                                     a()?.transition !== 'INSTANT_TRANSITION'
                                   }
                                 >
-                                  <span class="w-20">Duration (ms)</span>
+                                  <span class="w-20">
+                                    {t('design.durationMs')}
+                                  </span>
                                 </Show>
                               </div>
                               <div class="flex gap-1">
                                 <InspectorSelect
-                                  label="Animation"
+                                  label={t('design.animation')}
                                   testId="fig-proto-transition"
                                   value={
                                     a()?.transition ?? 'INSTANT_TRANSITION'
@@ -383,8 +426,8 @@ export function PrototypePanel(props: {
                                     max="10000"
                                     step="50"
                                     class={`${control} w-20 shrink-0`}
-                                    aria-label="Duration (ms)"
-                                    title="Duration (ms)"
+                                    aria-label={t('design.durationMs')}
+                                    title={t('design.durationMs')}
                                     data-testid="fig-proto-duration"
                                     value={Math.round(
                                       (a()?.duration ?? 0.3) * 1000
@@ -409,7 +452,7 @@ export function PrototypePanel(props: {
                       <button
                         type="button"
                         class="rounded-md p-1 text-ink-muted hover:bg-hover hover:text-ink"
-                        aria-label="Remove interaction"
+                        aria-label={t('design.removeInteraction')}
                         data-testid="fig-proto-remove"
                         onClick={() => {
                           const id = props.selected?.id;
@@ -428,16 +471,16 @@ export function PrototypePanel(props: {
         </section>
       </Show>
       <section class="flex flex-col gap-1.5 px-3 py-3">
-        <span class="font-semibold">Flows</span>
+        <span class="font-semibold">{t('design.flows')}</span>
         <Show
           when={flows().length > 0}
           fallback={
             <span class="text-ink-muted">
               {!props.onFlowStart
-                ? 'No flow starting points.'
+                ? t('design.noFlowStartingPoints')
                 : selectedFrame()
-                  ? 'Add a flow starting point above to present this frame.'
-                  : 'Select a top-level frame to add a starting point.'}
+                  ? t('design.addFlowStartingPointAbove')
+                  : t('design.selectTopLevelFrameAdd')}
             </span>
           }
         >

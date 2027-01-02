@@ -562,7 +562,9 @@ function LoadedReplyInputView(
                   attachment.type === 'local'
                     ? attachment.file.name
                     : attachment.type === 'remote' && attachment.uploadPending
-                      ? `${attachment.fileName} — upload unfinished`
+                      ? t('smallNotices.uploadUnfinished', {
+                          name: attachment.fileName,
+                        })
                       : attachment.fileName,
                 mimeType:
                   attachment.type === 'local'
@@ -622,7 +624,7 @@ function LoadedReplyInputView(
             }}
           >
             <DotsThree class="size-3.5 shrink-0 pointer-events-none" />
-            Show {quotedContent()}
+            {t('leftovers.showQuoted', { content: quotedContent() })}
           </Button>
         </div>
       </Show>

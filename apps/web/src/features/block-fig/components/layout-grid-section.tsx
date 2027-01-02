@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * The design panel's Layout grid section for frames, as in Figma: "+"
  * adds a 10 px grid; each grid is a square grid, columns, or rows, with
@@ -6,6 +5,7 @@ import { InspectorSelect } from './inspector-select';
  * be hidden or removed. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { LayoutGridInfo } from '@core/fig-engine/handoff-types';
 import Eye from '@icon/system/regular/eye.svg';
 import EyeSlash from '@icon/system/regular/eye-slash.svg';
@@ -13,6 +13,7 @@ import Minus from '@icon/system/regular/minus.svg';
 import { createSignal, For, Index, Show } from 'solid-js';
 import { ColorPicker } from './color-picker';
 import { NumberField, ParsedField } from './design-fields';
+import { InspectorSelect } from './inspector-select';
 import { Section } from './panel-section';
 import { SwatchPopover } from './swatch-popover';
 
@@ -75,7 +76,7 @@ function GridRow(props: {
       <div class="flex items-center gap-1">
         <SwatchPopover
           swatch={`#${g().color}`}
-          label="Grid color"
+          label={t('design.gridColor')}
           testId={`fig-grid-color-${k()}`}
           onOpenChange={(o) => {
             if (o) props.onPickerOpen?.();
@@ -99,18 +100,25 @@ function GridRow(props: {
           />
         </SwatchPopover>
         <InspectorSelect
-          label="Grid type"
+          label={t('design.gridType')}
           testId={`fig-grid-type-${k()}`}
           value={kindOf(g())}
           options={[
-            { value: 'GRID', label: `Grid ${g().sectionSize}px` },
+            {
+              value: 'GRID',
+              label: t('design.gridSizePx', { size: g().sectionSize }),
+            },
             {
               value: 'COLUMNS',
-              label: `Columns (${g().count === 0 ? 'Auto' : g().count})`,
+              label: t('design.columnsNumber', {
+                number: g().count === 0 ? t('design.auto') : g().count,
+              }),
             },
             {
               value: 'ROWS',
-              label: `Rows (${g().count === 0 ? 'Auto' : g().count})`,
+              label: t('design.rowsNumber', {
+                number: g().count === 0 ? t('design.auto') : g().count,
+              }),
             },
           ]}
           onChange={(kind) =>
@@ -126,7 +134,7 @@ function GridRow(props: {
         />
         <button
           type="button"
-          aria-label="Grid settings"
+          aria-label={t('design.gridSettings')}
           aria-expanded={open()}
           class="rounded px-1 text-ink-muted hover:bg-hover hover:text-ink aria-expanded:bg-hover"
           data-testid={`fig-grid-settings-${k()}`}
@@ -136,7 +144,7 @@ function GridRow(props: {
         </button>
         <button
           type="button"
-          aria-label={g().visible ? 'Hide grid' : 'Show grid'}
+          aria-label={g().visible ? t('design.hideGrid') : t('design.showGrid')}
           class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
           data-testid={`fig-grid-visible-${k()}`}
           onClick={() => set({ visible: !g().visible })}
@@ -147,7 +155,7 @@ function GridRow(props: {
         </button>
         <button
           type="button"
-          aria-label="Remove grid"
+          aria-label={t('design.removeGrid')}
           class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
           data-testid={`fig-grid-remove-${k()}`}
           onClick={props.onRemove}
@@ -160,7 +168,7 @@ function GridRow(props: {
           when={g().pattern === 'STRIPES'}
           fallback={
             <NumberField
-              label="Size"
+              label={t('design.size')}
               value={g().sectionSize}
               min={1}
               testId={`fig-grid-size-${k()}`}
@@ -170,8 +178,8 @@ function GridRow(props: {
         >
           <div class="grid grid-cols-2 gap-1.5">
             <ParsedField
-              label="Count"
-              shown={g().count === 0 ? 'Auto' : String(g().count)}
+              label={t('design.count')}
+              shown={g().count === 0 ? t('design.auto') : String(g().count)}
               testId={`fig-grid-count-${k()}`}
               parse={(text) => {
                 if (/^\s*auto\s*$/i.test(text)) return 0;
@@ -181,14 +189,20 @@ function GridRow(props: {
               onChange={(count) => set({ count })}
             />
             <InspectorSelect
-              label="Type"
+              label={t('design.type')}
               testId={`fig-grid-align-${k()}`}
               value={g().align}
               options={[
-                { value: 'STRETCH', label: 'Stretch' },
-                { value: 'MIN', label: columns() ? 'Left' : 'Top' },
-                { value: 'CENTER', label: 'Center' },
-                { value: 'MAX', label: columns() ? 'Right' : 'Bottom' },
+                { value: 'STRETCH', label: t('design.stretch') },
+                {
+                  value: 'MIN',
+                  label: columns() ? t('design.left') : t('design.top'),
+                },
+                { value: 'CENTER', label: t('design.center') },
+                {
+                  value: 'MAX',
+                  label: columns() ? t('design.right') : t('design.bottom'),
+                },
               ]}
               onChange={(align) =>
                 set({ align: align as LayoutGridInfo['align'] })
@@ -196,7 +210,7 @@ function GridRow(props: {
             />
             <Show when={g().align !== 'STRETCH'}>
               <NumberField
-                label={columns() ? 'Width' : 'Height'}
+                label={columns() ? t('design.width') : t('design.height')}
                 value={g().sectionSize}
                 min={1}
                 testId={`fig-grid-size-${k()}`}
@@ -205,7 +219,11 @@ function GridRow(props: {
             </Show>
             <Show when={g().align !== 'CENTER'}>
               <NumberField
-                label={g().align === 'STRETCH' ? 'Margin' : 'Offset'}
+                label={
+                  g().align === 'STRETCH'
+                    ? t('design.margin')
+                    : t('design.offset')
+                }
                 value={g().offset}
                 min={0}
                 testId={`fig-grid-offset-${k()}`}
@@ -213,7 +231,7 @@ function GridRow(props: {
               />
             </Show>
             <NumberField
-              label="Gutter"
+              label={t('design.gutter')}
               value={g().gutter}
               min={0}
               testId={`fig-grid-gutter-${k()}`}
@@ -237,7 +255,7 @@ export function LayoutGridSection(props: {
     props.onChange?.(grids, live);
   return (
     <Section
-      title="Layout guide"
+      title={t('design.layoutGuide')}
       testId="fig-layout-grids"
       onAdd={
         props.onChange ? () => update([...props.grids, newGrid()]) : undefined
@@ -250,8 +268,8 @@ export function LayoutGridSection(props: {
             {(g) => (
               <span class="text-ink-muted">
                 {g.pattern === 'GRID'
-                  ? `Grid ${g.sectionSize}px`
-                  : `${g.axis === 'X' ? 'Columns' : 'Rows'} (${g.count === 0 ? 'Auto' : g.count})`}
+                  ? t('design.gridSizePx', { size: g.sectionSize })
+                  : `${g.axis === 'X' ? t('design.columns') : t('design.rows')} (${g.count === 0 ? t('design.auto') : g.count})`}
               </span>
             )}
           </For>

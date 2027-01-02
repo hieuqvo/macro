@@ -206,4 +206,5 @@ export default {
   updatedStart: 'Updated',
   itemUpdated: '{{name}} updated',
   emailSharing: 'Your CRM email sharing',
+  levelOwner: 'owner',
 };

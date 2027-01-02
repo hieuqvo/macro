@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { PlotOptions } from '@observablehq/plot';
 import type { InsightDay, InsightMetric } from '../core/insights';
 import type { InsightPlotModule } from './insight-plot';
@@ -50,7 +51,7 @@ export function trendPlot(
     marginBottom: 42,
     x: {
       type: 'utc',
-      label: 'Booking start date',
+      label: t('bookingsList.startDate'),
       domain:
         domain.length === 1
           ? [

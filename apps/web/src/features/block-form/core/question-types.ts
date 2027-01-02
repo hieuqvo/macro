@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import type {
   FormColumnKind,
@@ -28,10 +29,30 @@ export type QuestionTypeId =
 
 /** Shared categories for the question palette and type menus. */
 export const QUESTION_TYPE_GROUPS = [
-  { id: 'text', label: 'Text & files' },
-  { id: 'choices', label: 'Choices' },
-  { id: 'details', label: 'Numbers & dates' },
-  { id: 'linked', label: 'Linked items' },
+  {
+    id: 'text',
+    get label() {
+      return t('formBuilder.groupText');
+    },
+  },
+  {
+    id: 'choices',
+    get label() {
+      return t('formBuilder.groupChoices');
+    },
+  },
+  {
+    id: 'details',
+    get label() {
+      return t('formBuilder.groupNumbers');
+    },
+  },
+  {
+    id: 'linked',
+    get label() {
+      return t('formBuilder.groupLinked');
+    },
+  },
 ] as const;
 
 /** What a type is stored as: a column kind and how it is asked. */
@@ -48,105 +69,135 @@ export type QuestionTypeChoice = {
 export const QUESTION_TYPE_CHOICES: readonly QuestionTypeChoice[] = [
   {
     id: 'short',
-    label: 'Short answer',
+    get label() {
+      return t('formBuilder.short');
+    },
     group: 'text',
     kind: { type: 'text' },
     widget: 'short',
   },
   {
     id: 'paragraph',
-    label: 'Paragraph',
+    get label() {
+      return t('formBuilder.paragraph');
+    },
     group: 'text',
     kind: { type: 'text' },
     widget: 'paragraph',
   },
   {
     id: 'choice',
-    label: 'Multiple choice',
+    get label() {
+      return t('formBuilder.choice');
+    },
     group: 'choices',
     kind: { type: 'select', multi: false },
     widget: 'choice',
   },
   {
     id: 'checkboxes',
-    label: 'Checkboxes',
+    get label() {
+      return t('formBuilder.checkboxes');
+    },
     group: 'choices',
     kind: { type: 'select', multi: true },
     widget: 'checkboxes',
   },
   {
     id: 'dropdown',
-    label: 'Dropdown',
+    get label() {
+      return t('formBuilder.dropdown');
+    },
     group: 'choices',
     kind: { type: 'select', multi: false },
     widget: 'dropdown',
   },
   {
     id: 'file',
-    label: 'File upload',
+    get label() {
+      return t('formBuilder.fileUpload');
+    },
     group: 'text',
     kind: { type: 'link' },
     widget: 'file',
   },
   {
     id: 'number',
-    label: 'Number',
+    get label() {
+      return t('formBuilder.number');
+    },
     group: 'details',
     kind: { type: 'number' },
     widget: null,
   },
   {
     id: 'datetime',
-    label: 'Date & time',
+    get label() {
+      return t('formBuilder.dateTime');
+    },
     group: 'details',
     kind: { type: 'date' },
     widget: 'datetime',
   },
   {
     id: 'date',
-    label: 'Date',
+    get label() {
+      return t('formBuilder.date');
+    },
     group: 'details',
     kind: { type: 'date' },
     widget: 'date',
   },
   {
     id: 'date-range',
-    label: 'Time range',
+    get label() {
+      return t('formBuilder.timeRange');
+    },
     group: 'details',
     kind: { type: 'date_range' },
     widget: null,
   },
   {
     id: 'url',
-    label: 'Link',
+    get label() {
+      return t('formBuilder.link');
+    },
     group: 'text',
     kind: { type: 'link' },
     widget: 'url',
   },
   {
     id: 'checkbox',
-    label: 'Checkbox',
+    get label() {
+      return t('formBuilder.checkbox');
+    },
     group: 'choices',
     kind: { type: 'boolean' },
     widget: null,
   },
   {
     id: 'person',
-    label: 'Person',
+    get label() {
+      return t('formBuilder.person');
+    },
     group: 'linked',
     kind: { type: 'entity', target: 'USER', multi: false },
     widget: null,
   },
   {
     id: 'document',
-    label: 'Document',
+    get label() {
+      return t('formBuilder.document');
+    },
     group: 'linked',
     kind: { type: 'entity', target: 'DOCUMENT', multi: false },
     widget: null,
   },
   {
     id: 'relation',
-    label: 'Database row',
+    get label() {
+      return t('formBuilder.databaseRow');
+    },
     group: 'linked',
     kind: 'pick-table',
     widget: null,
@@ -193,18 +244,42 @@ export function widgetFits(
 }
 
 const ENTITY_LABELS: Record<FormEntityKind, string> = {
-  USER: 'Person',
-  DOCUMENT: 'Document',
-  TASK: 'Task',
-  COMPANY: 'Company',
-  CONTACT: 'Contact',
-  CALL_RECORD: 'Call',
-  CHANNEL: 'Channel',
-  CHAT: 'Chat',
-  PROJECT: 'Project',
-  THREAD: 'Email thread',
-  CALENDAR_EVENT: 'Calendar event',
-  INITIATIVE: 'Initiative',
+  get USER() {
+    return t('formBuilder.person');
+  },
+  get DOCUMENT() {
+    return t('formBuilder.document');
+  },
+  get TASK() {
+    return t('formBuilder.task');
+  },
+  get COMPANY() {
+    return t('formBuilder.company');
+  },
+  get CONTACT() {
+    return t('formBuilder.contact');
+  },
+  get CALL_RECORD() {
+    return t('formBuilder.call');
+  },
+  get CHANNEL() {
+    return t('formBuilder.channel');
+  },
+  get CHAT() {
+    return t('formBuilder.chat');
+  },
+  get PROJECT() {
+    return t('formBuilder.project');
+  },
+  get THREAD() {
+    return t('formBuilder.emailThread');
+  },
+  get CALENDAR_EVENT() {
+    return t('formBuilder.calendarEvent');
+  },
+  get INITIATIVE() {
+    return t('formBuilder.initiative');
+  },
 };
 
 /** The type a column and widget read as in the builder. */
@@ -249,11 +324,10 @@ export function questionTypeLabel(
   if (listed) return listed.label;
   return (
     match(kind)
-      .with({ type: 'select_number' }, () => 'Number dropdown')
-      .with({ type: 'tag' }, () => 'Tags')
-      .with(
-        { type: 'entity' },
-        ({ target, multi }) => `${ENTITY_LABELS[target]}${multi ? 's' : ''}`
+      .with({ type: 'select_number' }, () => t('formBuilder.numberDropdown'))
+      .with({ type: 'tag' }, () => t('formBuilder.tags'))
+      .with({ type: 'entity' }, ({ target, multi }) =>
+        multi ? t(`formBuilder.${target}`) : ENTITY_LABELS[target]
       )
       // Every other kind has a listed choice for each of its widgets.
       .with(
@@ -265,9 +339,9 @@ export function questionTypeLabel(
         { type: 'link' },
         { type: 'select' },
         { type: 'relation' },
-        () => 'Question'
+        () => t('formBuilder.question')
       )
-      .exhaustive(() => 'Question')
+      .exhaustive(() => t('formBuilder.question'))
   );
 }
 

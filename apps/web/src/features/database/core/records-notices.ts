@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DatabaseRowMutation } from './table';
 import {
   type DatabaseWriteFailure,
@@ -22,16 +23,15 @@ export function saveFailureNotice(
   if (failure.kind === 'outcome-unknown')
     return {
       uncertain: true,
-      title: 'This row may already be saved.',
-      message:
-        'Check the latest rows against your draft, then discard the draft. Refreshing will not submit it again.',
-      actionLabel: 'Refresh',
+      title: t('databaseMessages.maybeSavedTitle'),
+      message: t('databaseMessages.checkThenDiscard'),
+      actionLabel: t('databaseGrid.refresh'),
     };
   return {
     uncertain: false,
-    title: `Could not save ${label}.`,
+    title: t('databaseMessages.couldNotSave', { label }),
     message: databaseWriteMessage(failure),
-    actionLabel: 'Retry',
+    actionLabel: t('databaseGrid.retry'),
   };
 }
 
@@ -42,11 +42,10 @@ export function draftFailureNotice(
 ): { message: string; actionLabel: string } {
   return uncertain
     ? {
-        message:
-          'This row may already be saved. Check the latest rows, then discard this draft.',
-        actionLabel: 'Refresh',
+        message: t('databaseMessages.maybeSavedDiscard'),
+        actionLabel: t('databaseGrid.refresh'),
       }
-    : { message: error ?? '', actionLabel: 'Retry' };
+    : { message: error ?? '', actionLabel: t('databaseGrid.retry') };
 }
 
 /**
@@ -61,20 +60,21 @@ export function hiddenRecordNotice(saved: HiddenSavedRecord | undefined): {
   if (saved?.noEditableColumns)
     return {
       title,
-      message:
-        'This view has no editable columns. Open the record to see its details.',
+      message: t('databaseMessages.noEditableColumns'),
     };
   if (saved?.unloaded)
-    return { title, message: 'Open the record to view or edit it.' };
+    return { title, message: t('databaseMessages.openToEdit') };
   return { title };
 }
 
 function hiddenRecordTitle(saved: HiddenSavedRecord | undefined) {
   if (saved?.created)
     return saved.noEditableColumns || saved.unloaded
-      ? 'Record created'
-      : 'Record created outside this view';
-  return saved?.unloaded ? 'Record saved' : 'Record saved outside this view';
+      ? t('databaseMessages.recordCreated')
+      : t('databaseMessages.createdOutside');
+  return saved?.unloaded
+    ? t('databaseMessages.recordSaved')
+    : t('databaseMessages.savedOutside');
 }
 
 /** A failed change to this record, not to another row the record panel does not show. */
@@ -83,11 +83,13 @@ export function recordSaveError(
   rowId: string
 ): string | undefined {
   return failed?.mutation.kind === 'cell' && failed.mutation.rowId === rowId
-    ? `Your change to ${failed.label} was not saved.`
+    ? t('databaseMessages.changeNotSaved', { label: failed.label })
     : undefined;
 }
 
 /** Why the record panel shows a record the filtered view does not. */
 export function outsideViewReason(canEdit: boolean): string {
-  return `This record doesn’t match your filters. You can ${canEdit ? 'keep editing' : 'view'} it here.`;
+  return canEdit
+    ? t('databaseMessages.outsideKeepEditing')
+    : t('databaseMessages.outsideView');
 }

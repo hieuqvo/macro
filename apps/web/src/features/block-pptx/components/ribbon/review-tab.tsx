@@ -3,6 +3,7 @@
  * Previous, Next, Show Comments), as in PowerPoint.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonGroup,
@@ -38,35 +39,35 @@ export function ReviewTab() {
         const none = () => c().threads().length === 0;
         return (
           <>
-            <RibbonGroup label="Proofing">
+            <RibbonGroup label={t('deck.proofing')}>
               <RibbonTextButton
                 large
-                aria-label="Spelling"
-                tooltip="Spelling (F7)"
+                aria-label={t('deck.spelling')}
+                tooltip={t('deck.spellingF7')}
                 disabled={ro()}
                 data-testid="pptx-review-spelling"
                 onClick={() => review().spelling()}
               >
                 <TextAUnderline class="size-4" />
-                Spelling
+                {t('deck.spelling')}
               </RibbonTextButton>
             </RibbonGroup>
-            <RibbonGroup label="Comments">
+            <RibbonGroup label={t('deck.comments')}>
               <RibbonTextButton
                 large
-                aria-label="New Comment"
-                tooltip="New Comment (Ctrl+Alt+M)"
+                aria-label={t('deck.newComment')}
+                tooltip={t('deck.newCommentCtrlAltM')}
                 disabled={ro()}
                 data-testid="pptx-review-new-comment"
                 onClick={() => c().newComment()}
               >
                 <ChatText class="size-4" />
-                New Comment
+                {t('deck.newComment')}
               </RibbonTextButton>
               <RibbonPopover
                 large
-                label="Delete"
-                text="Delete"
+                label={t('deck.deleteLabel')}
+                text={t('deck.deleteLabel')}
                 icon={<Trash class="size-4" />}
                 disabled={ro() || c().count() === 0}
                 testId="pptx-review-delete"
@@ -74,7 +75,7 @@ export function ReviewTab() {
                 {(close) => (
                   <div class="flex min-w-72 flex-col">
                     <PopoverItem
-                      label="Delete"
+                      label={t('deck.deleteLabel')}
                       testId="pptx-review-delete-comment"
                       disabled={none()}
                       onClick={() => {
@@ -83,7 +84,7 @@ export function ReviewTab() {
                       }}
                     />
                     <PopoverItem
-                      label="Delete All Comments on This Slide"
+                      label={t('deck.deleteAllCommentsSlide')}
                       testId="pptx-review-delete-slide"
                       disabled={none()}
                       onClick={() => {
@@ -92,7 +93,7 @@ export function ReviewTab() {
                       }}
                     />
                     <PopoverItem
-                      label="Delete All Comments in This Presentation"
+                      label={t('deck.deleteAllCommentsPresentation')}
                       testId="pptx-review-delete-all"
                       onClick={() => {
                         close();
@@ -107,40 +108,40 @@ export function ReviewTab() {
               </RibbonPopover>
               <RibbonTextButton
                 large
-                aria-label="Previous"
-                tooltip="Previous comment"
+                aria-label={t('deck.previous')}
+                tooltip={t('deck.previousComment')}
                 disabled={c().count() === 0}
                 data-testid="pptx-review-previous"
                 onClick={() => c().previous()}
               >
                 <ArrowLeft class="size-4" />
-                Previous
+                {t('deck.previous')}
               </RibbonTextButton>
               <RibbonTextButton
                 large
-                aria-label="Next"
-                tooltip="Next comment"
+                aria-label={t('deck.next')}
+                tooltip={t('deck.nextComment')}
                 disabled={c().count() === 0}
                 data-testid="pptx-review-next"
                 onClick={() => c().next()}
               >
                 <ArrowRight class="size-4" />
-                Next
+                {t('deck.next')}
               </RibbonTextButton>
               <RibbonSplitButton
-                label="Show Comments"
+                label={t('deck.showComments')}
                 icon={<Chats />}
-                tooltip="Show the Comments pane"
+                tooltip={t('deck.showTheCommentsPane')}
                 pressed={c().paneOpen()}
                 testId="pptx-review-show-comments"
                 onClick={() => c().togglePane()}
-                menuLabel="Show Comments options"
+                menuLabel={t('deck.showCommentsOptions')}
                 menuTestId="pptx-review-show-menu"
               >
                 {(close) => (
                   <div class="flex min-w-48 flex-col">
                     <PopoverItem
-                      label="Comments Pane"
+                      label={t('deck.commentsPane')}
                       checkbox
                       active={c().paneOpen()}
                       onClick={() => {
@@ -149,7 +150,7 @@ export function ReviewTab() {
                       }}
                     />
                     <PopoverItem
-                      label="Show Markup"
+                      label={t('deck.showMarkup')}
                       testId="pptx-review-show-markup"
                       checkbox
                       active={c().markup()}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { TRACE_PARENT_CONTEXT_KEY } from '@app/lib/urql-solid/trace-parent-exchange';
 import { renameDatabase } from '@block-database/queries/rename-database';
 import { toast } from '@core/component/Toast/Toast';
@@ -506,7 +507,7 @@ const bulkRenameOnSettled = (
   if (!hasFailed) return;
 
   console.error(`Failed rename`, params, data, error);
-  toast.failure('Failed to rename');
+  toast.failure(t('entityViews.renameFailed'));
 
   if (!onMutateResult) {
     // most likely nothing to rollback, but it's possible there were mutations that succeeded before the OnMutate failed

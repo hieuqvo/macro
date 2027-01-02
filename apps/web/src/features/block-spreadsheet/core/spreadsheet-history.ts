@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type Frontiers,
   type LoroDoc,
@@ -196,14 +197,14 @@ export function createSpreadsheetHistory(doc: LoroDoc, onChange: () => void) {
     const item = metadata(
       direction === 'undo' ? history.topUndoValue() : history.topRedoValue()
     );
-    const action = direction === 'undo' ? 'Undo' : 'Redo';
+    const undoing = direction === 'undo';
     if (item?.kind === 'unavailable')
-      return `${action} is unavailable because this sheet change could not be checked safely.`;
+      return t(undoing ? 'sheet.undoUnchecked' : 'sheet.redoUnchecked');
     if (
       item?.axisWorkbook &&
       item.axisWorkbook !== JSON.stringify(readSpreadsheetWorkbook(doc))
     )
-      return `${action} is blocked because the workbook changed after moving rows or columns. Newer changes have been kept.`;
+      return t(undoing ? 'sheet.undoMoved' : 'sheet.redoMoved');
     if (
       item?.changes.some(
         (change) =>
@@ -211,7 +212,7 @@ export function createSpreadsheetHistory(doc: LoroDoc, onChange: () => void) {
           doc.getMap(change.map).getLastEditor(change.key) !== doc.peerIdStr
       )
     )
-      return `${action} is blocked because a newer collaborator edit would be overwritten. Their changes have been kept.`;
+      return t(undoing ? 'sheet.undoNewer' : 'sheet.redoNewer');
     let preview: LoroDoc | undefined;
     try {
       if (item?.kind === 'structural') {
@@ -238,13 +239,16 @@ export function createSpreadsheetHistory(doc: LoroDoc, onChange: () => void) {
                 formulaReferencesSheet(cell.value, target.name)
               );
               if (referenced)
-                return `${action} would rename or remove “${referenced.name}”, which a formula references. Update those references before changing the sheet.`;
+                return t(
+                  undoing ? 'sheet.undoReferenced' : 'sheet.redoReferenced',
+                  { name: referenced.name }
+                );
             }
           }
         }
       }
     } catch {
-      return `${action} is unavailable because this sheet change could not be checked safely.`;
+      return t(undoing ? 'sheet.undoUnchecked' : 'sheet.redoUnchecked');
     } finally {
       preview?.free();
     }

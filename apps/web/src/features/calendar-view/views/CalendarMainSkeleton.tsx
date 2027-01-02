@@ -80,7 +80,10 @@ export function CalendarHeaderSkeleton(props: {
             when={!collapsed('today')}
             fallback={<ViewSkeleton.Control control={1} />}
           >
-            <ViewSkeleton.Control control="Today" class="px-[9px]" />
+            <ViewSkeleton.Control
+              control={t('calendarExtras.today')}
+              class="px-[9px]"
+            />
           </Show>
         </div>
         <h1 class="grid min-w-0 max-w-full shrink-0 grid-cols-[minmax(0,max-content)] overflow-hidden">

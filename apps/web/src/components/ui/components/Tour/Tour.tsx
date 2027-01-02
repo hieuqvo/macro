@@ -494,7 +494,9 @@ function TourBeacon(props: { class?: string; inset?: number }) {
         </span>
         <span role="status" class="sr-only">
           {tour.current().entryLabel ??
-            `Tour continues: ${tour.current().title}`}
+            t('sharedParts.tourContinuesTitle', {
+              title: tour.current().title,
+            })}
         </span>
       </Portal>
     </Show>

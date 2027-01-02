@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { BlockToolbar } from '@components/app/block-toolbar';
 import {
   SplitHeaderLeft,
@@ -17,7 +18,7 @@ import { type AiHeaderProps, aiHeaderTools } from './shared/ai-header-parts';
 /** The ai block's header on desktop. */
 export function AiHeader(props: AiHeaderProps) {
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Illustration');
+  const name = useBlockDocumentName(t('design.illustration'));
   const { ops, actions } = aiHeaderTools(props);
 
   return (

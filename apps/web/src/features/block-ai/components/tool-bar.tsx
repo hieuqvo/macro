@@ -4,6 +4,7 @@
  * and default (D). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import NavigationArrowFill from '@icon/system/fill/navigation-arrow-fill.svg';
 import ArrowsDownUp from '@icon/system/regular/arrows-down-up.svg';
 import Circle from '@icon/system/regular/circle.svg';
@@ -100,7 +101,7 @@ export function ToolBar(props: {
           swatch={props.fill.css}
           hex={props.fill.hex}
           none={props.fill.none}
-          label="Fill"
+          label={t('design.fill')}
           testId="ai-swatch-fill"
           side="right"
           disabled={!props.editable}
@@ -112,7 +113,7 @@ export function ToolBar(props: {
           swatch={props.stroke.css}
           hex={props.stroke.hex}
           none={props.stroke.none}
-          label="Stroke"
+          label={t('design.stroke')}
           testId="ai-swatch-stroke"
           side="right"
           disabled={!props.editable}
@@ -123,8 +124,8 @@ export function ToolBar(props: {
         <button
           type="button"
           class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink disabled:opacity-40"
-          aria-label="Swap fill and stroke (⇧X)"
-          title="Swap fill and stroke · ⇧X"
+          aria-label={t('design.swapFillStrokeShiftX')}
+          title={t('design.swapFillStrokeShiftX2')}
           data-testid="ai-swap-colors"
           disabled={!props.onSwap}
           onClick={() => props.onSwap?.()}
@@ -134,8 +135,8 @@ export function ToolBar(props: {
         <button
           type="button"
           class="relative size-4 rounded p-0.5 hover:bg-hover disabled:opacity-40"
-          aria-label="Default fill and stroke (D)"
-          title="Default fill and stroke · D"
+          aria-label={t('design.defaultFillStrokeD')}
+          title={t('design.defaultFillStrokeD2')}
           data-testid="ai-default-colors"
           disabled={!props.onDefault}
           onClick={() => props.onDefault?.()}

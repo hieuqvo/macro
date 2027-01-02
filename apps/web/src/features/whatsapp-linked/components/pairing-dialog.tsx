@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ActionDialogShell, Button, Dialog } from '@ui';
 import { For, type JSX, Match, Show, Switch } from 'solid-js';
 import { match } from 'ts-pattern';
@@ -6,11 +7,11 @@ import type { PairingStep } from '../core/pairing';
 import { ConnectionCode } from './connection-code';
 
 const STEPS = [
-  'Open WhatsApp on your phone',
-  'Go to Settings → Linked devices',
-  'Tap Link a device',
-  'Point your phone at this code',
-];
+  'whatsappLink.step1',
+  'whatsappLink.step2',
+  'whatsappLink.step3',
+  'whatsappLink.step4',
+] as const;
 
 /** A square the size of the QR, so the dialog keeps its layout between codes. */
 function CodeBox(props: { children: JSX.Element; role?: 'status' }) {
@@ -35,23 +36,22 @@ function CodeSlot(props: {
       <Switch
         fallback={
           <CodeBox role="status">
-            {props.refreshing ? 'Refreshing code…' : 'Preparing code…'}
+            {props.refreshing
+              ? t('whatsappLink.refreshing')
+              : t('whatsappLink.preparing')}
           </CodeBox>
         }
       >
         <Match when={props.qr}>
           {(qr) => (
-            <ConnectionCode
-              value={qr()}
-              label="Scan this code with WhatsApp on your phone"
-            />
+            <ConnectionCode value={qr()} label={t('whatsappLink.scanLabel')} />
           )}
         </Match>
         <Match when={props.expired}>
           <CodeBox>
-            <p role="status">Code expired</p>
+            <p role="status">{t('whatsappLink.expired')}</p>
             <Button type="button" variant="primary" onClick={props.onRetry}>
-              Show a new code
+              {t('whatsappLink.newCode')}
             </Button>
           </CodeBox>
         </Match>
@@ -69,7 +69,7 @@ function Steps() {
             <span class="flex size-5 shrink-0 items-center justify-center rounded-full bg-hover text-xs font-medium text-ink">
               {index() + 1}
             </span>
-            <span class="leading-5">{step}</span>
+            <span class="leading-5">{t(step)}</span>
           </li>
         )}
       </For>
@@ -102,34 +102,33 @@ function PasskeyStep(props: {
     props.mode.kind === 'handoff' ? props.mode.desktopUrl : undefined;
   return (
     <div class="flex flex-col items-start gap-3" data-linked-passkey>
-      <p class="text-sm font-medium text-ink">Confirm on your desktop</p>
+      <p class="text-sm font-medium text-ink">
+        {t('whatsappLink.confirmDesktop')}
+      </p>
       <Switch>
         <Match when={props.mode.kind === 'native'}>
-          <p class="text-sm text-ink-muted">
-            WhatsApp asks you to confirm this link with your phone's passkey.
-            Keep Bluetooth on and your phone nearby.
-          </p>
+          <p class="text-sm text-ink-muted">{t('whatsappLink.passkeyBody')}</p>
           <Show when={fidoQr()}>
             {(value) => (
               <div class="flex w-full flex-col items-center gap-2">
                 <ConnectionCode
                   value={value()}
-                  label="Scan this code with your phone's camera to confirm"
+                  label={t('whatsappLink.scanCamera')}
                 />
                 <p class="text-xs text-ink-subtle">
-                  Scan with your phone's camera, not WhatsApp.
+                  {t('whatsappLink.notWhatsapp')}
                 </p>
               </div>
             )}
           </Show>
           <Show when={running()?.event?.type === 'touch'}>
             <p role="status" class="text-sm text-ink">
-              Confirm on your phone.
+              {t('whatsappLink.confirmPhone')}
             </p>
           </Show>
           <Show when={running()?.event?.type === 'processing'}>
             <p role="status" class="text-sm text-ink-muted">
-              Checking with WhatsApp…
+              {t('whatsappLink.checking')}
             </p>
           </Show>
           <Show when={failure()}>
@@ -146,33 +145,31 @@ function PasskeyStep(props: {
             onClick={props.onConfirm}
           >
             {running()
-              ? 'Waiting for your phone…'
+              ? t('whatsappLink.waiting')
               : failure()
-                ? 'Try again'
-                : 'Confirm with passkey'}
+                ? t('whatsappLink.retry')
+                : t('whatsappLink.confirmPasskey')}
           </Button>
         </Match>
         <Match when={desktopUrl()}>
           {(url) => (
             <>
               <p class="text-sm text-ink-muted">
-                WhatsApp asks for your phone's passkey, which only the Macro
-                desktop app can use. Finish this same request there.
+                {t('whatsappLink.passkeyDesktop')}
               </p>
               <a
                 href={url()}
                 onClick={props.onHandOff}
                 class="text-sm font-medium text-ink underline underline-offset-2"
               >
-                Continue in Macro desktop
+                {t('whatsappLink.continueDesktop')}
               </a>
             </>
           )}
         </Match>
         <Match when={props.mode.kind === 'unsupported'}>
           <p role="alert" class="text-sm text-ink-muted">
-            WhatsApp asks for your phone's passkey, which only the Macro desktop
-            app can use. Start linking again from Macro on your computer.
+            {t('whatsappLink.passkeyPhone')}
           </p>
         </Match>
       </Switch>
@@ -182,25 +179,14 @@ function PasskeyStep(props: {
 
 function description(step: PairingStep): string {
   return match(step)
-    .with(
-      { kind: 'preparing' },
-      { kind: 'scan' },
-      { kind: 'expired' },
-      () => 'Scan this code with the phone that has your WhatsApp account.'
+    .with({ kind: 'preparing' }, { kind: 'scan' }, { kind: 'expired' }, () =>
+      t('whatsappLink.scanBody')
     )
-    .with(
-      { kind: 'code' },
-      () => 'Enter this code on the phone that has your WhatsApp account.'
-    )
-    .with(
-      { kind: 'passkey' },
-      () => 'WhatsApp wants to confirm it’s you before linking.'
-    )
-    .with({ kind: 'connected' }, () => 'Your phone linked WhatsApp to Macro.')
-    .with(
-      { kind: 'failed' },
-      { kind: 'cancelled' },
-      () => 'Get a new code to try again.'
+    .with({ kind: 'code' }, () => t('whatsappLink.enterBody'))
+    .with({ kind: 'passkey' }, () => t('whatsappLink.passkeyConfirm'))
+    .with({ kind: 'connected' }, () => t('whatsappLink.linkedBody'))
+    .with({ kind: 'failed' }, { kind: 'cancelled' }, () =>
+      t('whatsappLink.newCodeBody')
     )
     .exhaustive();
 }
@@ -238,14 +224,16 @@ export function PairingDialog(props: {
       <ActionDialogShell>
         <ActionDialogShell.Body>
           <ActionDialogShell.Header>
-            <ActionDialogShell.Title>Link WhatsApp</ActionDialogShell.Title>
+            <ActionDialogShell.Title>
+              {t('whatsappLink.linkTitle')}
+            </ActionDialogShell.Title>
             <ActionDialogShell.Description>
               {description(props.step)}
             </ActionDialogShell.Description>
           </ActionDialogShell.Header>
           <Show when={props.retryFailed}>
             <p role="alert" class="text-sm text-failure-ink">
-              Couldn't get a new code. Try again.
+              {t('whatsappLink.noNewCode')}
             </p>
           </Show>
           <Switch>
@@ -268,8 +256,7 @@ export function PairingDialog(props: {
               {(code) => (
                 <div class="flex flex-col items-center gap-4">
                   <p class="text-sm text-ink-muted">
-                    In WhatsApp, open Linked devices, tap Link with phone number
-                    instead, and enter this code.
+                    {t('whatsappLink.enterSteps')}
                   </p>
                   <strong class="text-2xl tracking-widest text-ink">
                     {code()}
@@ -290,7 +277,7 @@ export function PairingDialog(props: {
             </Match>
             <Match when={props.step.kind === 'connected'}>
               <p role="status" class="text-sm text-ink-muted">
-                Linked. Loading your chats…
+                {t('whatsappLink.linkedLoading')}
               </p>
             </Match>
             <Match
@@ -301,11 +288,11 @@ export function PairingDialog(props: {
               <div class="flex flex-col items-start gap-3">
                 <p role="alert" class="text-sm text-ink-muted">
                   {props.step.kind === 'cancelled'
-                    ? 'Linking was cancelled.'
-                    : "Linking didn't finish."}
+                    ? t('whatsappLink.linkCancelled')
+                    : t('whatsappLink.linkFailed')}
                 </p>
                 <Button type="button" variant="primary" onClick={props.onRetry}>
-                  Show a new code
+                  {t('whatsappLink.newCode')}
                 </Button>
               </div>
             </Match>
@@ -313,7 +300,7 @@ export function PairingDialog(props: {
         </ActionDialogShell.Body>
         <ActionDialogShell.Footer>
           <Button type="button" variant="ghost" onClick={props.onCancel}>
-            Cancel
+            {t('whatsappLink.cancel')}
           </Button>
         </ActionDialogShell.Footer>
       </ActionDialogShell>

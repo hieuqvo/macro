@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import { shiftReportDate } from './insights';
 import {
@@ -72,8 +73,7 @@ export function windowsIssue(
     )
   )
     return {
-      message:
-        'Each time range must end after it starts. Use separate ranges for overnight hours.',
+      message: t('scheduleHours.overnight'),
       mergeable: false,
     };
   if (
@@ -82,13 +82,12 @@ export function windowsIssue(
     )
   )
     return {
-      message:
-        'These hours overlap an existing range. Adjust the times or merge the overlapping ranges.',
+      message: t('scheduleHours.overlapExisting'),
       mergeable: true,
     };
   if (windows.length > limit)
     return {
-      message: `Use at most ${limit} time ranges per day.`,
+      message: t('scheduleHours.maxRanges', { max: limit }),
       mergeable: false,
     };
 }
@@ -344,8 +343,7 @@ export function setAvailabilityState(
 export function availabilityScheduleIssue(
   schedule: AvailabilitySchedule
 ): string | undefined {
-  if (schedule.name.trim().length > 100)
-    return 'Use at most 100 characters for the schedule name.';
+  if (schedule.name.trim().length > 100) return t('scheduleHours.maxName');
   if (
     schedule.weekly.length !== 7 ||
     new Set(schedule.weekly.map((day) => day.day)).size !== 7 ||
@@ -353,12 +351,12 @@ export function availabilityScheduleIssue(
       (day) => !Number.isInteger(day.day) || day.day < 0 || day.day > 6
     )
   )
-    return 'Include each weekday exactly once.';
-  if (schedule.overrides.length > 366) return 'Use at most 366 date overrides.';
+    return t('scheduleHours.eachWeekday');
+  if (schedule.overrides.length > 366) return t('scheduleHours.maxOverrides');
   if (
     schedule.overrides.some((override) => !validAvailabilityDate(override.date))
   )
-    return 'Choose a valid date for every override.';
+    return t('scheduleHours.validEvery');
   for (const day of [...schedule.weekly, ...schedule.overrides]) {
     const issue = windowsIssue(day.windows);
     if (issue) return issue.message;
@@ -372,7 +370,7 @@ export function availabilityScheduleIssue(
         (window) => rangeOverlaps(window, day.unavailableWindows ?? []).length
       )
     )
-      return 'Available hours and time off cannot overlap.';
+      return t('bookingLinks.availableTimeOff');
   }
   return validateSchedule(schedule);
 }
@@ -383,16 +381,15 @@ export function availabilityTargetIssue(
 ): string | undefined {
   if (target.kind === 'weekly') {
     if (!Number.isInteger(target.day) || target.day < 0 || target.day > 6)
-      return 'Choose a weekday.';
+      return t('scheduleHours.chooseWeekday');
     return;
   }
-  if (!validAvailabilityDate(target.date))
-    return 'Choose a valid override date.';
+  if (!validAvailabilityDate(target.date)) return t('scheduleHours.validDate');
   if (
     !schedule.overrides.some((override) => override.date === target.date) &&
     schedule.overrides.length >= 366
   )
-    return 'Use at most 366 date overrides. Remove an override before adding another.';
+    return t('scheduleHours.tooManyOverrides');
 }
 
 function availabilityFailure(message: string): AvailabilityResult {
@@ -449,9 +446,12 @@ export function availabilityConflictIssue(
   const hours = overlaps
     .map((window) => `${window.start}–${window.end}`)
     .join(', ');
-  const opposite = change.mode === 'available' ? 'unavailable' : 'available';
+
   return {
-    message: `Currently ${opposite}: ${hours}.`,
+    message:
+      change.mode === 'available'
+        ? t('scheduleHours.currentlyUnavailable', { hours })
+        : t('scheduleHours.currentlyAvailable', { hours }),
     mergeable: false,
     overlaps,
   };
@@ -464,7 +464,7 @@ function editOriginIssue(
 ): string | undefined {
   const origin = change.origin;
   if (!origin) return;
-  if (windowsIssue([origin.window])) return 'Select a valid range again.';
+  if (windowsIssue([origin.window])) return t('scheduleHours.selectValid');
   const current = targetWindows(schedule, change.target);
   const matches =
     origin.mode === 'available'
@@ -473,8 +473,7 @@ function editOriginIssue(
           sameWindow(current[change.index], origin.window)
         : current.some((window) => sameWindow(window, origin.window))
       : unavailable.some((window) => sameWindow(window, origin.window));
-  if (!matches)
-    return 'This range has changed. Select the current range again.';
+  if (!matches) return t('scheduleHours.rangeChanged');
 }
 
 export function applyAvailabilityChange(
@@ -513,9 +512,7 @@ export function applyAvailabilityChange(
       editIndex < 0 ||
       editIndex >= current.length)
   )
-    return availabilityFailure(
-      'This range is no longer available. Select a range again.'
-    );
+    return availabilityFailure(t('scheduleHours.rangeGone'));
   let windows = current;
   let timeOff = unavailable.filter(
     (range) =>

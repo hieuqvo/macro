@@ -11,6 +11,7 @@
  * a handle's mirroring).
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { FigEngine } from '@core/fig-engine/client';
 import type {
@@ -1451,7 +1452,7 @@ export function ViewerCanvas(props: {
                 el.select();
               })
             }
-            aria-label="Frame name"
+            aria-label={t('design.frameName')}
             data-testid="fig-frame-rename"
             class="absolute z-10 h-5 rounded-sm bg-input px-1 text-[11px] text-ink outline outline-1 outline-accent"
             style={{

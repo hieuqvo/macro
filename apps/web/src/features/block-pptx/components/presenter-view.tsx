@@ -6,6 +6,7 @@
  * on the audience screen; the console mirrors them and holds the controls.
  */
 
+import { t } from '@app/lib/i18n';
 import type { DeckOutline, ShapeOutline } from '@core/pptx-engine/types';
 import ArrowCounterClockwise from '@icon/system/regular/arrow-counter-clockwise.svg';
 import CaretLeft from '@icon/system/regular/caret-left.svg';
@@ -73,7 +74,7 @@ function openAudience(): Window | null {
   const popup = window.open('', 'pptx-audience', 'popup,width=960,height=540');
   if (!popup) return null;
   const doc = popup.document;
-  doc.title = 'Slide show';
+  doc.title = t('deck.slideShow');
   doc.body.replaceChildren();
   Object.assign(doc.body.style, {
     margin: '0',
@@ -244,7 +245,7 @@ export function PresenterView(props: {
       ref={root}
       tabIndex={-1}
       role="dialog"
-      aria-label="Presenter view"
+      aria-label={t('deck.presenterView')}
       data-testid="pptx-presenter"
       class="fixed inset-0 z-modal flex flex-col gap-3 bg-page p-4 text-ink outline-none"
     >
@@ -256,10 +257,14 @@ export function PresenterView(props: {
           {formatElapsed(elapsed())}
         </span>
         <Button
-          aria-label={pausedAt() === null ? 'Pause timer' : 'Resume timer'}
+          aria-label={
+            pausedAt() === null ? t('deck.pauseTimer') : t('deck.resumeTimer')
+          }
           variant="ghost"
           size="icon-sm"
-          tooltip={pausedAt() === null ? 'Pause timer' : 'Resume timer'}
+          tooltip={
+            pausedAt() === null ? t('deck.pauseTimer') : t('deck.resumeTimer')
+          }
           onClick={togglePause}
         >
           <Show
@@ -272,10 +277,10 @@ export function PresenterView(props: {
           </Show>
         </Button>
         <Button
-          aria-label="Restart timer"
+          aria-label={t('deck.restartTimer')}
           variant="ghost"
           size="icon-sm"
-          tooltip="Restart timer"
+          tooltip={t('deck.restartTimer')}
           onClick={resetTimer}
         >
           <ArrowCounterClockwise class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -294,16 +299,15 @@ export function PresenterView(props: {
               class="flex items-center gap-2 text-ink-muted"
               data-testid="pptx-presenter-audience-closed"
             >
-              The audience window is closed.
+              {t('deck.audienceWindowClosed')}
               <Button variant="secondary" size="sm" onClick={attach}>
-                Open audience window
+                {t('deck.openAudienceWindow')}
               </Button>
             </span>
           }
         >
           <span class="text-ink-muted">
-            Audience window open: drag it to the projector, double-click for
-            full screen.
+            {t('deck.audienceWindowOpenDragProjector')}
           </span>
         </Show>
         <Button
@@ -312,12 +316,12 @@ export function PresenterView(props: {
           data-testid="pptx-presenter-end"
           onClick={show.exit}
         >
-          End slide show
+          {t('deck.endSlideShow')}
         </Button>
       </header>
       <div class="flex min-h-0 flex-1 gap-4">
         <div class="flex min-h-0 min-w-0 flex-[2] flex-col gap-2">
-          <Panel label="Current slide" class="flex-1">
+          <Panel label={t('deck.currentSlide')} class="flex-1">
             <div
               ref={currentRef}
               class="flex min-h-0 flex-1 items-center justify-center"
@@ -368,10 +372,10 @@ export function PresenterView(props: {
           </Panel>
           <div class="flex items-center justify-center gap-2">
             <Button
-              aria-label="Previous slide"
+              aria-label={t('deck.previousSlide')}
               variant="ghost"
               size="icon-sm"
-              tooltip="Previous slide (←)"
+              tooltip={t('deck.previousSlide2')}
               onClick={() => show.go(-1)}
             >
               <CaretLeft class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -380,13 +384,16 @@ export function PresenterView(props: {
               class="min-w-24 text-center text-sm tabular-nums"
               data-testid="pptx-presenter-counter"
             >
-              Slide {show.index() + 1} of {show.slides().length}
+              {t('deckText.slideOf', {
+                number: String(show.index() + 1),
+                total: String(show.slides().length),
+              })}
             </span>
             <Button
-              aria-label="Next slide"
+              aria-label={t('deck.nextSlide')}
               variant="ghost"
               size="icon-sm"
-              tooltip="Next slide (→)"
+              tooltip={t('deck.nextSlide2')}
               data-testid="pptx-presenter-next-button"
               onClick={() => show.go(1)}
             >
@@ -396,27 +403,27 @@ export function PresenterView(props: {
               variant="ghost"
               size="sm"
               aria-pressed={grid()}
-              tooltip="See all slides (G)"
+              tooltip={t('deck.seeAllSlidesG')}
               data-testid="pptx-presenter-grid-toggle"
               onClick={() => setGrid((v) => !v)}
             >
               <SquaresFour class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-              All slides
+              {t('deck.allSlides')}
             </Button>
             <Button
               variant="ghost"
               size="sm"
               aria-pressed={show.screen() === 'black'}
               data-testid="pptx-presenter-black-toggle"
-              tooltip="Black or unblack the screen (B)"
+              tooltip={t('deck.blackUnblackScreenB')}
               onClick={() => show.toggleScreen('black')}
             >
-              Black screen
+              {t('deck.blackScreen')}
             </Button>
           </div>
         </div>
         <div class="flex min-h-0 min-w-0 flex-1 flex-col gap-4">
-          <Panel label="Next" class="h-[40%]">
+          <Panel label={t('deck.next')} class="h-[40%]">
             <div
               ref={nextRef}
               class="flex min-h-0 flex-1 items-center justify-center"
@@ -424,7 +431,9 @@ export function PresenterView(props: {
               <Show
                 when={nextIndex() !== undefined && next().w > 0}
                 fallback={
-                  <span class="text-ink-muted text-sm">End of slide show</span>
+                  <span class="text-ink-muted text-sm">
+                    {t('deck.endOfSlideShow')}
+                  </span>
                 }
               >
                 <ShowCanvas
@@ -440,12 +449,12 @@ export function PresenterView(props: {
               </Show>
             </div>
           </Panel>
-          <Panel label="Notes" class="flex-1">
+          <Panel label={t('deck.notes')} class="flex-1">
             <div class="flex items-center gap-1">
               <Button
                 variant="ghost"
                 size="xs"
-                tooltip="Larger notes"
+                tooltip={t('deck.largerNotes')}
                 data-testid="pptx-presenter-notes-larger"
                 onClick={() => setNotesSize((s) => Math.min(48, s + 2))}
               >
@@ -454,7 +463,7 @@ export function PresenterView(props: {
               <Button
                 variant="ghost"
                 size="xs"
-                tooltip="Smaller notes"
+                tooltip={t('deck.smallerNotes')}
                 onClick={() => setNotesSize((s) => Math.max(10, s - 2))}
               >
                 A−
@@ -466,7 +475,7 @@ export function PresenterView(props: {
               style={{ 'font-size': `${notesSize()}px` }}
             >
               {show.slide()?.notes || (
-                <span class="text-ink-muted">No notes.</span>
+                <span class="text-ink-muted">{t('deck.noNotes2')}</span>
               )}
             </div>
           </Panel>
@@ -478,13 +487,13 @@ export function PresenterView(props: {
           data-testid="pptx-presenter-grid"
         >
           <div class="mb-3 flex items-center justify-between">
-            <h2 class="font-medium">All slides</h2>
+            <h2 class="font-medium">{t('deck.allSlides')}</h2>
             <Button
               variant="secondary"
               size="sm"
               onClick={() => setGrid(false)}
             >
-              Back
+              {t('deck.back')}
             </Button>
           </div>
           <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
@@ -497,7 +506,9 @@ export function PresenterView(props: {
                     'outline outline-2 outline-accent': i() === show.index(),
                     'opacity-50': s.hidden,
                   }}
-                  aria-label={`Go to slide ${i() + 1}`}
+                  aria-label={t('deckText.goToSlide', {
+                    number: String(i() + 1),
+                  })}
                   onClick={() => {
                     show.jump(i());
                     setGrid(false);

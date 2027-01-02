@@ -153,7 +153,7 @@ function PollCardPlaceholder(props: { name: string; bodyHeight: string }) {
             size="icon-sm"
             variant="ghost"
             disabled
-            aria-label="Document card actions"
+            aria-label={t('sharedParts.documentCardActions')}
           >
             <CardActionsIcon />
           </Button>
@@ -518,7 +518,7 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
       return true;
     } catch (e) {
       console.error(e);
-      toast.failure('Could not copy link');
+      toast.failure(t('documentPreview.copyLinkFailed'));
       return false;
     }
   };
@@ -532,11 +532,11 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
       });
     } else if (i.access === 'no_access') {
       editor()?.dispatchCommand(UPDATE_DOCUMENT_NAME_COMMAND, {
-        [props.documentId]: 'No Access',
+        [props.documentId]: t('prPage.noAccess'),
       });
     } else if (i.access === 'does_not_exist') {
       editor()?.dispatchCommand(UPDATE_DOCUMENT_NAME_COMMAND, {
-        [props.documentId]: 'Deleted',
+        [props.documentId]: t('aiTools.deleted'),
       });
     }
   });
@@ -548,8 +548,10 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
   const pollBody = () =>
     props.blockName === 'form' ? pollBodyHeight(props.previewData) : undefined;
   const cardNoun = () => {
-    if (pollBody()) return 'poll';
-    return props.blockName === 'form' ? 'form' : 'item';
+    if (pollBody()) return t('sharedParts.pollNoun');
+    return props.blockName === 'form'
+      ? t('sharedParts.formNoun')
+      : t('sharedParts.itemNoun');
   };
 
   const [previewBoxHeight, setPreviewBoxHeight] = createSignal(
@@ -661,7 +663,7 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
             <Dropdown.Trigger
               size="icon-sm"
               variant="ghost"
-              aria-label="Document card actions"
+              aria-label={t('sharedParts.documentCardActions')}
             >
               <CardActionsIcon />
             </Dropdown.Trigger>
@@ -671,21 +673,25 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
                   <Dropdown.Item onSelect={convertToMention}>
                     <Minimize class="size-4 shrink-0" />
                     <span class="flex-1 truncate">
-                      Convert to Inline Mention
+                      {t('sharedParts.convertToInlineMention')}
                     </span>
                   </Dropdown.Item>
                 </Show>
                 <Show when={canOpenInChat()}>
                   <Dropdown.Item onSelect={handleOpenInChat}>
                     <Sparkle class="size-4 shrink-0" />
-                    <span class="flex-1 truncate">Ask Macro</span>
+                    <span class="flex-1 truncate">
+                      {t('documentPreview.askMacro')}
+                    </span>
                   </Dropdown.Item>
                 </Show>
                 <Dropdown.CopyItem
                   icon={<LinkIcon class="size-4" />}
                   onCopy={handleCopy}
                 >
-                  <span class="flex-1 truncate">Copy Link</span>
+                  <span class="flex-1 truncate">
+                    {t('databasePage.copyLink')}
+                  </span>
                 </Dropdown.CopyItem>
                 <Show when={props.blockName === 'task'}>
                   <Dropdown.CopyItem
@@ -694,13 +700,17 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
                       copyBranchNameToClipboard(props.item.id, { silent: true })
                     }
                   >
-                    <span class="flex-1 truncate">Copy Branch Name</span>
+                    <span class="flex-1 truncate">
+                      {t('documentPreview.copyBranch')}
+                    </span>
                   </Dropdown.CopyItem>
                 </Show>
                 <Show when={!isSplitAlreadyOpen()}>
                   <Dropdown.Item onSelect={openInNewSplit}>
                     <SplitIcon class="size-4 shrink-0" />
-                    <span class="flex-1 truncate">Open in New Split</span>
+                    <span class="flex-1 truncate">
+                      {t('documentPreview.openInNewSplit')}
+                    </span>
                   </Dropdown.Item>
                 </Show>
               </Dropdown.Group>
@@ -708,7 +718,7 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
                 <Dropdown.Group>
                   <Dropdown.Item onSelect={deleteCard}>
                     <TrashSimple class="size-4 shrink-0" />
-                    <span class="flex-1 truncate">Delete</span>
+                    <span class="flex-1 truncate">{t('common.delete')}</span>
                   </Dropdown.Item>
                 </Dropdown.Group>
               </Show>
@@ -836,8 +846,8 @@ function DocumentCardInner(props: DocumentCardDecoratorProps) {
               class="flex flex-1 items-center justify-center p-4 text-sm text-ink-muted"
             >
               {item().access === 'no_access'
-                ? `You don’t have access to this ${cardNoun()}`
-                : `This ${cardNoun()} was deleted`}
+                ? t('sharedParts.youDonTHaveAccess2', { kind: cardNoun() })
+                : t('sharedParts.thisKindWasDeleted', { kind: cardNoun() })}
             </div>
           )}
         </Match>

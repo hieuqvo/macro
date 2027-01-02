@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * For a layer inside a main component: which component property drives
  * its visibility, its text, or (for a nested instance) which component it
@@ -8,14 +7,22 @@ import { InspectorSelect } from './inspector-select';
  * Presentational: data and actions come in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   BindableField,
   LayerBindings,
 } from '@core/fig-engine/design-types';
 import { For, Show } from 'solid-js';
-import { PROPERTY_KIND_LABELS } from '../core/design-system';
+import { designLabel } from '../core/design-text';
+import { InspectorSelect } from './inspector-select';
 import { Section } from './panel-section';
 import { PropertyRow } from './property-controls';
+
+const CREATE_LABELS = {
+  BOOL: 'Create boolean property…',
+  TEXT: 'Create text property…',
+  INSTANCE_SWAP: 'Create instance swap property…',
+} as const;
 
 export interface BindingActions {
   onBind: (field: BindableField, property: string | undefined) => void;
@@ -25,9 +32,15 @@ export interface BindingActions {
 }
 
 const FIELD_LABELS: Record<BindableField, string> = {
-  VISIBLE: 'Visibility',
-  TEXT: 'Text',
-  INSTANCE_SWAP: 'Instance',
+  get VISIBLE() {
+    return t('design.visibility');
+  },
+  get TEXT() {
+    return t('design.text');
+  },
+  get INSTANCE_SWAP() {
+    return t('design.instance');
+  },
 };
 
 /** The menu value that creates a property instead of choosing one. */
@@ -40,7 +53,10 @@ export function BindingsSection(props: {
 }) {
   const b = () => props.bindings;
   return (
-    <Section title="Component properties" testId="fig-bindings-section">
+    <Section
+      title={t('design.componentProperties')}
+      testId="fig-bindings-section"
+    >
       <For each={b().fields}>
         {(f) => (
           <PropertyRow label={FIELD_LABELS[f.field]}>
@@ -50,13 +66,13 @@ export function BindingsSection(props: {
               disabled={!props.actions}
               testId={`fig-bind-${f.field}`}
               options={[
-                { value: '', label: 'None' },
+                { value: '', label: t('design.none') },
                 ...b()
                   .properties.filter((p) => p.kind === f.kind)
                   .map((p) => ({ value: p.id, label: p.name })),
                 {
                   value: CREATE,
-                  label: `Create ${PROPERTY_KIND_LABELS[f.kind].toLowerCase()} property…`,
+                  label: designLabel(CREATE_LABELS[f.kind]),
                 },
               ]}
               onChange={(value) =>
@@ -77,7 +93,7 @@ export function BindingsSection(props: {
             data-testid="fig-expose-instance"
             onChange={(e) => props.actions?.onExpose(e.currentTarget.checked)}
           />
-          Expose its properties on instances
+          {t('design.exposeItsPropertiesInstances')}
         </label>
       </Show>
     </Section>

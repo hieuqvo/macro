@@ -5,6 +5,7 @@
  * `preview`, which resolves to a CSS family to draw the name in.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import WarningCircle from '@icon/system/regular/warning-circle.svg';
@@ -149,26 +150,28 @@ export function FontPicker(props: {
     >
       <Popover.Trigger
         class="flex min-w-0 items-center gap-1.5 rounded-md bg-inset px-2 py-1 text-left text-ink outline-none focus:outline focus:outline-1 focus:outline-accent"
-        aria-label="Font family"
+        aria-label={t('design.fontFamily')}
         data-testid="fig-font-family"
         data-value={props.value ?? 'Mixed'}
       >
         <Show when={props.missing}>
-          <span title="This font is missing; text shows in Inter">
+          <span title={t('design.fontMissingTextShowsInter')}>
             <WarningCircle
               class="size-3.5 shrink-0 text-warning"
               data-testid="fig-font-missing"
             />
           </span>
         </Show>
-        <span class="min-w-0 flex-1 truncate">{props.value ?? 'Mixed'}</span>
+        <span class="min-w-0 flex-1 truncate">
+          {props.value ?? t('design.mixed')}
+        </span>
         <CaretDown class="size-3 shrink-0 text-ink-muted" />
       </Popover.Trigger>
       <Popover.Portal>
         <Layer depth={3}>
           <Popover.Content
             class="menu-surface fig-editor-theme z-modal flex max-h-96 w-64 flex-col p-2 text-xs outline-none"
-            aria-label="Fonts"
+            aria-label={t('design.fonts')}
             data-testid="fig-font-picker"
             onKeyDown={(e: KeyboardEvent) => {
               if (!e.metaKey && !e.ctrlKey) e.stopPropagation();
@@ -177,8 +180,8 @@ export function FontPicker(props: {
           >
             <input
               class="mb-1.5 rounded-md bg-inset px-2 py-1 text-ink outline-none placeholder:text-ink-placeholder focus:outline focus:outline-1 focus:outline-accent"
-              placeholder="Search fonts"
-              aria-label="Search fonts"
+              placeholder={t('design.searchFonts')}
+              aria-label={t('design.searchFonts')}
               data-testid="fig-font-search"
               role="combobox"
               aria-autocomplete="list"
@@ -198,11 +201,11 @@ export function FontPicker(props: {
               id={listId}
               class="min-h-0 flex-1 overflow-y-auto"
               role="listbox"
-              aria-label="Font families"
+              aria-label={t('design.fontFamilies')}
             >
               <Show when={documentRows().length > 0}>
                 <div class="px-2 pt-1 pb-0.5 text-ink-muted text-xs">
-                  In this file
+                  {t('design.inThisFile')}
                 </div>
                 <For each={documentRows()}>
                   {(f) => (
@@ -240,7 +243,7 @@ export function FontPicker(props: {
                 when={documentRows().length === 0 && googleRows().length === 0}
               >
                 <div class="px-2 py-3 text-center text-ink-muted">
-                  No fonts match
+                  {t('design.noFontsMatch')}
                 </div>
               </Show>
             </div>

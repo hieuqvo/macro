@@ -56,7 +56,7 @@ import {
 } from '../core/company';
 import type { TrackedPipeline } from '../core/pipeline';
 import {
-  COMPANY_DOMAIN_HINT,
+  companyDomainHint,
   contactCompany,
   type DomainCompany,
   newRecordChoice,
@@ -90,10 +90,12 @@ type Refusal =
   | { kind: 'row'; message: string };
 
 const missingMessage = (columns: DatabaseViewColumn[]) =>
-  `Fill in ${columns.map((column) => column.name).join(', ')} for the selected stage.`;
+  t('crmViews.fillIn', {
+    fields: columns.map((column) => column.name).join(', '),
+  });
 
 const deletedOptionMessage = (column: DatabaseViewColumn) =>
-  `The selected ${column.name} option was deleted. Choose another value.`;
+  t('crmViews.optionDeleted', { name: column.name });
 
 type CellRenderers = Pick<
   GridCellProps,
@@ -239,7 +241,9 @@ export function AddPipelineRecordDialog(
   const required = () =>
     requiredStageFields(props.columns, props.requirements ?? [], values());
   const noun = company ? 'deal' : 'contact';
-  const submitLabel = company ? 'Add deal' : 'Add contact';
+  const submitLabel = company
+    ? t('crmViews.addDeal')
+    : t('crmViews.addContact');
   const existing = () => {
     const current = choice();
     return current?.kind === 'existing' ? current.record : undefined;
@@ -256,7 +260,7 @@ export function AddPipelineRecordDialog(
   const domainHint = () => {
     const problem = companyDomainProblem(newCompany()?.domain ?? '');
     return problem === 'invalid' || (problem && domainTried())
-      ? COMPANY_DOMAIN_HINT
+      ? companyDomainHint()
       : undefined;
   };
   const recordProblem = () => {
@@ -521,7 +525,9 @@ export function AddPipelineRecordDialog(
         failed = true;
         setRefusal({
           kind: 'row',
-          message: `Could not add this ${noun}. Try again.`,
+          message: t(
+            company ? 'crmViews.addDealFailed' : 'crmViews.addContactFailed'
+          ),
         });
       }
     } catch (cause) {
@@ -574,11 +580,11 @@ export function AddPipelineRecordDialog(
             nameId={nameInputId}
             nameDescribedBy={recordDescribedBy('name')}
             name={draft().name}
-            namePlaceholder="Company name"
+            namePlaceholder={t('crm.companyName')}
             disabled={pending()}
             onName={(name) => changeChoice({ ...draft(), name })}
             onCancel={() => choose(undefined)}
-            cancelLabel="Choose an existing company"
+            cancelLabel={t('crmViews.existingCompany')}
           >
             <GlobeIcon
               aria-hidden="true"
@@ -641,11 +647,11 @@ export function AddPipelineRecordDialog(
               nameId={nameInputId}
               nameDescribedBy={recordDescribedBy('name')}
               name={draft().name}
-              namePlaceholder="Contact name"
+              namePlaceholder={t('crm.contactName')}
               disabled={pending()}
               onName={(name) => changeChoice({ ...draft(), name })}
               onCancel={() => choose(undefined)}
-              cancelLabel="Choose an existing contact"
+              cancelLabel={t('crmViews.existingContact')}
             >
               <EnvelopeIcon
                 aria-hidden="true"
@@ -699,7 +705,9 @@ export function AddPipelineRecordDialog(
                     size="sm"
                     class="max-w-full self-start"
                     tooltip={{
-                      content: `Use suggested company: ${suggestion.name}`,
+                      content: t('crmViews.suggestedCompany', {
+                        name: suggestion.name,
+                      }),
                       measureTarget: () => suggestionText,
                     }}
                     disabled={pending()}
@@ -711,7 +719,9 @@ export function AddPipelineRecordDialog(
                     }}
                   >
                     <span ref={suggestionText} class="truncate">
-                      Use suggested company: {suggestion.name}
+                      {t('crmViews.suggestedCompany', {
+                        name: suggestion.name,
+                      })}
                     </span>
                   </Button>
                 );
@@ -728,7 +738,7 @@ export function AddPipelineRecordDialog(
       column={column()}
       rowCells={values()}
       value={values()[column().id] ?? null}
-      emptyLabel="Empty"
+      emptyLabel={t('crmViews.empty')}
       canEdit={!pending()}
       renderTextEditor={props.renderTextEditor}
       renderTextValue={props.renderTextValue}
@@ -791,7 +801,7 @@ export function AddPipelineRecordDialog(
                 </Dialog.Title>
                 <Dialog.CloseButton
                   tabIndex={-1}
-                  aria-label="Close"
+                  aria-label={t('crmViews.close')}
                   class={buttonClasses({ size: 'icon-md' })}
                   disabled={pending()}
                 >
@@ -844,7 +854,7 @@ export function AddPipelineRecordDialog(
                   when={props.requirementsLoading && !props.requirementsError}
                 >
                   <Skeleton.Root
-                    label="Loading stage requirements"
+                    label={t('crmViews.loadingRequirements')}
                     class="flex flex-col gap-2"
                   >
                     <Skeleton.Line size="xs" width={96} />
@@ -855,7 +865,7 @@ export function AddPipelineRecordDialog(
               {/* Outside the scrolling fields, so it shows wherever they are scrolled. */}
               <Show when={props.requirementsError}>
                 <p role="status" class="px-5 py-3 text-sm text-ink-muted">
-                  Could not load stage requirements. Reopen this form to retry.
+                  {t('crmViews.requirementsFailed')}
                 </p>
               </Show>
               <Show when={rowMessage()}>
@@ -876,7 +886,7 @@ export function AddPipelineRecordDialog(
                   disabled={pending()}
                   onClick={close}
                 >
-                  Cancel
+                  {t('crm.cancel')}
                   <Hotkey shortcut="escape" theme="subtle" />
                 </Button>
                 <EntityComposer.Submit
@@ -890,7 +900,7 @@ export function AddPipelineRecordDialog(
                     props.requirementsError
                   }
                 >
-                  {pending() ? 'Adding…' : submitLabel}
+                  {pending() ? t('crmViews.adding') : submitLabel}
                 </EntityComposer.Submit>
               </EntityComposer.Footer>
             </EntityComposer.Root>
@@ -949,7 +959,7 @@ function StackedField(props: {
             />
             <span class="truncate">{column().name}</span>
             <Show when={props.required}>
-              <span class="text-accent">Required</span>
+              <span class="text-accent">{t('crmViews.required')}</span>
             </Show>
           </div>
         )}

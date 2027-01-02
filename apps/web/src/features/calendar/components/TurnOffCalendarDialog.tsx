@@ -1,4 +1,4 @@
-import { inEnglishWhen, t } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { useDisableCalendarMutation } from '@queries/email/link';
 import { Button, Dialog, Panel } from '@ui';
@@ -28,22 +28,19 @@ export function TurnOffCalendarDialog(props: {
    * Defaults to whatever held focus when it opened.
    */
   returnFocus?: () => HTMLElement | undefined;
-  /** For a settings page that isn't translated yet. */
-  english?: boolean;
 }) {
-  const say = (read: () => string) => inEnglishWhen(props.english, read);
   const disableCalendar = useDisableCalendarMutation({
     onSuccess: () => {
       props.onClose();
     },
-    onError: () => toast.failure(say(() => t('calendar.turnOffFailed'))),
+    onError: () => toast.failure(t('calendar.turnOffFailed')),
   });
   // The address stands out in the sentence, wherever the language puts it.
   const description = () => {
     const emailAddress = props.target?.emailAddress ?? '';
-    const [before = '', after = ''] = say(() =>
-      t('calendar.turnOffDescription', { email: ADDRESS_MARK })
-    ).split(ADDRESS_MARK);
+    const [before = '', after = ''] = t('calendar.turnOffDescription', {
+      email: ADDRESS_MARK,
+    }).split(ADDRESS_MARK);
     return { before, emailAddress, after };
   };
 
@@ -90,7 +87,7 @@ export function TurnOffCalendarDialog(props: {
       <Panel depth={2} class="rounded-xl">
         <Panel.Header class="px-6">
           <Dialog.Title class="text-ink text-sm font-semibold">
-            {say(() => t('calendar.turnOffTitle'))}
+            {t('calendar.turnOffTitle')}
           </Dialog.Title>
         </Panel.Header>
         <Panel.Body class="p-6 font-sans flex flex-col gap-3">
@@ -101,7 +98,7 @@ export function TurnOffCalendarDialog(props: {
           </Dialog.Description>
           <Show when={disableCalendar.isPending}>
             <p role="status" class="text-sm text-ink-muted">
-              {say(() => t('calendar.turnOffPending'))}
+              {t('calendar.turnOffPending')}
             </p>
           </Show>
           <div class="pt-3 justify-end items-center gap-3 inline-flex">
@@ -110,7 +107,7 @@ export function TurnOffCalendarDialog(props: {
               onClick={props.onClose}
               disabled={disableCalendar.isPending}
             >
-              {say(() => t('common.cancel'))}
+              {t('common.cancel')}
             </Button>
             <Button
               variant="secondary"
@@ -118,8 +115,8 @@ export function TurnOffCalendarDialog(props: {
               disabled={disableCalendar.isPending}
             >
               {disableCalendar.isPending
-                ? say(() => t('calendar.turnOffConfirming'))
-                : say(() => t('calendar.turnOffConfirm'))}
+                ? t('calendar.turnOffConfirming')
+                : t('calendar.turnOffConfirm')}
             </Button>
           </div>
         </Panel.Body>

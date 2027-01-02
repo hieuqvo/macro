@@ -3,8 +3,10 @@
  * engine's own preset geometry.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PresetPath } from '@core/pptx-engine/types';
 import { For, Show } from 'solid-js';
+import { deckLabel, shapeLabel } from '../../core/deck-text';
 import { createSettledResource } from '../../primitives/create-settled-resource';
 
 export const SHAPE_CATEGORIES: { label: string; presets: string[] }[] = [
@@ -192,12 +194,15 @@ export const SHAPE_CATEGORIES: { label: string; presets: string[] }[] = [
 
 /** Readable names: `flowChartDecision` → "Flow chart decision". */
 export function presetLabel(preset: string): string {
-  if (preset === 'rect') return 'Rectangle';
-  if (preset === 'roundRect') return 'Rounded rectangle';
-  if (preset === 'ellipse') return 'Oval';
-  if (preset === 'line') return 'Line';
-  if (preset === 'arrow') return 'Line arrow';
+  if (preset === 'rect') return t('deck.rectangle');
+  if (preset === 'roundRect') return t('deck.roundedRectangle');
+  if (preset === 'ellipse') return t('deck.oval');
+  if (preset === 'line') return t('deck.line');
+  if (preset === 'arrow') return t('deck.lineArrow');
+  const named = shapeLabel(preset);
+  if (named) return named;
   const words = preset
+
     .replace(/([a-z])([A-Z0-9])/g, '$1 $2')
     .replace(/([0-9])([A-Za-z])/g, '$1 $2')
     .toLowerCase();
@@ -255,7 +260,7 @@ export function ShapeGallery(props: {
         {(category) => (
           <div>
             <div class="px-1 pt-1 pb-0.5 font-medium text-ink-muted text-xs">
-              {category.label}
+              {deckLabel(category.label)}
             </div>
             <div class="flex flex-wrap">
               <For each={category.presets}>

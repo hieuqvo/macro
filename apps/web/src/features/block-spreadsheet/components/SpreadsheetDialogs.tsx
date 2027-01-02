@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { OfficeFindReplaceBar } from '@core/component/OfficeFindReplaceBar';
 import { Button } from '@ui/components/Button';
 import { createEffect, createSignal, on, Show } from 'solid-js';
@@ -42,7 +43,7 @@ export function SpreadsheetFindDialog(props: SpreadsheetFindDialogProps) {
 
   const status = () => {
     if (!props.query) return '';
-    if (!props.matchCount) return 'No results';
+    if (!props.matchCount) return t('sheet.noResults');
     const current = props.matchIndex >= 0 ? props.matchIndex + 1 : '–';
     return `${current}/${props.matchCount}`;
   };
@@ -68,14 +69,14 @@ export function SpreadsheetFindDialog(props: SpreadsheetFindDialogProps) {
         canReplaceAll={props.matchCount > 0}
         onReplace={() => props.onReplace(false)}
         onReplaceAll={() => props.onReplace(true)}
-        ariaLabel="Find and replace"
-        findPlaceholder="Find"
-        findAriaLabel="Find in sheet"
-        replacePlaceholder="Replace with"
-        prevLabel="Previous match"
-        nextLabel="Next match"
-        closeLabel="Close find bar"
-        replaceAllButtonLabel="All"
+        ariaLabel={t('sheet.findReplace')}
+        findPlaceholder={t('sheet.find')}
+        findAriaLabel={t('sheet.findInSheet')}
+        replacePlaceholder={t('sheet.replaceWith')}
+        prevLabel={t('sheet.previousMatch')}
+        nextLabel={t('sheet.nextMatch')}
+        closeLabel={t('sheet.closeFind')}
+        replaceAllButtonLabel={t('sheet.all')}
         options={
           <>
             <Button
@@ -87,7 +88,7 @@ export function SpreadsheetFindDialog(props: SpreadsheetFindDialogProps) {
                 props.onOptions({ matchCase: !props.options.matchCase })
               }
             >
-              Match case
+              {t('sheet.matchCase')}
             </Button>
             <Button
               size="xs"
@@ -98,7 +99,7 @@ export function SpreadsheetFindDialog(props: SpreadsheetFindDialogProps) {
                 props.onOptions({ entireCell: !props.options.entireCell })
               }
             >
-              Entire cell
+              {t('sheet.entireCell')}
             </Button>
             <Button
               size="xs"
@@ -109,7 +110,7 @@ export function SpreadsheetFindDialog(props: SpreadsheetFindDialogProps) {
                 props.onOptions({ formulas: !props.options.formulas })
               }
             >
-              Formulas
+              {t('sheet.formulas')}
             </Button>
           </>
         }
@@ -144,12 +145,10 @@ export function SpreadsheetMoveDialog(props: {
         }}
       >
         <Dialog.Title class="mb-2 text-sm font-semibold">
-          Replace cells?
+          {t('sheet.replaceCells')}
         </Dialog.Title>
         <Dialog.Description class="mb-4 text-sm text-ink-muted">
-          There are already values where you are moving these cells. Moving
-          replaces them, and formulas that refer to them show #REF!. You can
-          undo this change.
+          {t('sheet.replaceCellsHint')}
         </Dialog.Description>
         <div class="mt-5 flex justify-end gap-2">
           <Button
@@ -158,10 +157,10 @@ export function SpreadsheetMoveDialog(props: {
             type="button"
             onClick={props.onClose}
           >
-            Cancel
+            {t('sheet.cancel')}
           </Button>
           <Button size="sm" variant="secondary" type="submit">
-            Replace
+            {t('sheet.replace')}
           </Button>
         </div>
       </form>

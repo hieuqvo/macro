@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { UserIcon, type UserIconProps } from '@core/component/UserIcon';
 import { emailToMacroId, getDisplayName } from '@core/user';
 import RepeatIcon from '@icon/system/regular/repeat.svg';
@@ -77,7 +78,7 @@ export function formatStampDate(
 /** Time-of-day range for the left detail line; the date rides the stamp. */
 function formatTimeOfDay(time: CalendarEventEntityTime | undefined): string {
   if (!time) return '';
-  if (time.kind === 'allDay') return 'All day';
+  if (time.kind === 'allDay') return t('entityViews.allDay');
   const start = new Date(time.startsAt);
   if (Number.isNaN(start.getTime())) return '';
   const end = new Date(time.endsAt);
@@ -149,7 +150,7 @@ export function CalendarWideContent(props: { entity: CalendarEventEntity }) {
           <RepeatIcon
             aria-hidden={false}
             class="size-3 shrink-0"
-            aria-label="Repeats"
+            aria-label={t('entityViews.repeats')}
           />
         </Show>
         <Show when={time()}>
@@ -203,7 +204,9 @@ export function CalendarEventWhen(props: { entity: CalendarEventEntity }) {
     if (!date) return '';
     const time = formatTimeOfDay(props.entity.time);
     return time === 'All day'
-      ? `${formatStampDate(props.entity.time)} · All day`
+      ? t('entityViews.dateAllDay', {
+          date: formatStampDate(props.entity.time),
+        })
       : `${formatStampDate(props.entity.time)} · ${formatInDeviceZone(date, TIME_ONLY)}`;
   };
   return (
@@ -212,7 +215,7 @@ export function CalendarEventWhen(props: { entity: CalendarEventEntity }) {
         <RepeatIcon
           aria-hidden={false}
           class="size-3 shrink-0"
-          aria-label="Repeats"
+          aria-label={t('entityViews.repeats')}
         />
       </Show>
       <span class="shrink-0">{when()}</span>

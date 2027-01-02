@@ -69,7 +69,7 @@ export function useDatabaseShareModal(
         <Suspense
           fallback={
             <Skeleton.Row
-              label="Loading form editors"
+              label={t('databasePage.loadingFormEditors')}
               variant="entity"
               leading="avatar"
             />
@@ -86,7 +86,7 @@ export function useDatabaseShareModal(
 export function createDatabaseHeader(props: DatabaseHeaderProps) {
   const databaseId = props.databaseId;
   const permissions = useGetPermissions();
-  const name = () => props.detail?.database.name ?? 'Database';
+  const name = () => props.detail?.database.name ?? t('databasePage.database');
   const openShare = useDatabaseShareModal(databaseId, () => props.detail);
   const favoriteAction = makeFavoriteAction();
   const copyLinkAction = makeCopyLinkAction({ silent: true });

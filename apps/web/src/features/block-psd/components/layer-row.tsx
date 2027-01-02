@@ -7,6 +7,7 @@
  * off). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { LayerRow as Row } from '@core/psd-engine/types';
 import ArrowBendDownRight from '@icon/system/regular/arrow-bend-down-right.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
@@ -95,8 +96,10 @@ export function LayerRow(props: {
       </Show>
       <button
         type="button"
-        aria-label={props.row.visible ? 'Hide layer' : 'Show layer'}
-        title={props.row.visible ? 'Hide' : 'Show'}
+        aria-label={
+          props.row.visible ? t('design.hideLayer') : t('design.showLayer')
+        }
+        title={props.row.visible ? t('design.hide') : t('design.show')}
         data-testid="psd-layer-visibility"
         class="flex size-5 shrink-0 items-center justify-center rounded text-ink-muted hover:text-ink"
         onClick={(e) => {
@@ -115,13 +118,15 @@ export function LayerRow(props: {
         <ArrowBendDownRight
           aria-hidden={false}
           class="size-3 shrink-0 text-ink-muted"
-          aria-label="Clipped"
+          aria-label={t('design.clipped')}
         />
       </Show>
       <Show when={props.row.kind === 'group'}>
         <button
           type="button"
-          aria-label={props.row.open ? 'Collapse group' : 'Expand group'}
+          aria-label={
+            props.row.open ? t('design.collapseGroup') : t('design.expandGroup')
+          }
           data-testid="psd-layer-disclosure"
           class="flex size-4 shrink-0 items-center justify-center text-ink-muted hover:text-ink"
           onClick={(e) => {
@@ -158,7 +163,7 @@ export function LayerRow(props: {
           }
         >
           <Match when={props.row.artboard}>
-            <span title="Artboard" data-testid="psd-layer-artboard">
+            <span title={t('design.artboard')} data-testid="psd-layer-artboard">
               <FrameCorners class="size-4 text-ink-muted" />
             </span>
           </Match>
@@ -183,8 +188,12 @@ export function LayerRow(props: {
       <Show when={props.row.hasMask}>
         <button
           type="button"
-          aria-label="Edit the layer mask"
-          title={props.row.maskDisabled ? 'Layer mask (off)' : 'Layer mask'}
+          aria-label={t('design.editTheLayerMask')}
+          title={
+            props.row.maskDisabled
+              ? t('design.layerMaskOff')
+              : t('design.layerMask')
+          }
           data-testid="psd-layer-mask"
           class="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-sm border bg-surface"
           classList={{
@@ -262,7 +271,7 @@ export function LayerRow(props: {
       <Show when={props.row.hasEffects}>
         <button
           type="button"
-          title="Turn the layer style off or on"
+          title={t('design.turnLayerStyleOff')}
           data-testid="psd-layer-effects"
           class="shrink-0 rounded px-1 font-semibold text-[10px] text-ink-muted italic hover:bg-hover hover:text-ink"
           onClick={(e) => {
@@ -277,7 +286,7 @@ export function LayerRow(props: {
         <LockSimple
           aria-hidden={false}
           class="size-3 shrink-0 text-ink-muted"
-          aria-label="Locked"
+          aria-label={t('design.locked')}
         />
       </Show>
     </div>

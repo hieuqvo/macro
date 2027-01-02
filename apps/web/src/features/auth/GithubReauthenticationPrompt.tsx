@@ -35,13 +35,13 @@ export function GithubReauthenticationPrompt() {
     try {
       const connected = await authorizeGithub(
         (callbackUrl) => reauthenticateGithub.mutateAsync(callbackUrl),
-        'Failed to reconnect GitHub'
+        t('reviewsView.reconnectFailed')
       );
       if (connected) setNeedsReauth(false);
       // Browser OAuth is navigating away. Native OAuth settles in this view.
       if (!isNativeMobilePlatform()) return;
     } catch {
-      toast.failure('Failed to start GitHub reconnect flow');
+      toast.failure(t('reviewsView.reconnectStartFailed'));
     }
     setReconnecting(false);
   }
@@ -73,17 +73,17 @@ export function GithubReauthenticationPrompt() {
     items: () => (needsReauth() && !reconnecting() ? ['github'] : []),
     key: (item) => item,
     toast: () => ({
-      title: 'Reconnect GitHub',
+      title: t('settingsConnections.reconnectGithub'),
       icon: PlugIcon,
       color: 'var(--color-failure)',
       titleColor: 'var(--color-failure)',
       dismissLabel: t('common.maybeLater'),
       content(): string {
-        return 'Your GitHub authorization has expired. Reconnect GitHub to restore pull request details.';
+        return t('sharedParts.yourGithubAuthorizationHasExpired');
       },
       actions: [
         {
-          label: 'Reconnect',
+          label: t('settingsConnections.reconnect'),
           icon: ArrowCounterClockwise,
           onClick: () => {
             fireAndForget(reconnect(), 'github-reauth');

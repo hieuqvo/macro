@@ -1,4 +1,5 @@
 import { taskSourceComposerContext } from '@app/features/task-composer/source-context';
+import { t } from '@app/lib/i18n';
 import { useFlow } from '@app/observability/flow';
 import { globalSplitManager } from '@app/signal/splitLayout';
 import { applyAiOps } from '@block-md/ai-edit/applyAiOps';
@@ -435,7 +436,7 @@ export function MarkdownPopup(props: {
       <Button
         size="icon-sm"
         variant="ghost"
-        tooltip="Stop AI edit"
+        tooltip={t('mdDoc.stopAi')}
         onClick={() => cancelAiEdit(blockId)}
       >
         <div class="size-2.5 rounded-xs bg-current" />
@@ -449,7 +450,7 @@ export function MarkdownPopup(props: {
     if (!instruction) return;
     const nodeIds = resolveSelectedNodeIds();
     if (nodeIds.length === 0) {
-      toast.failure('Could not resolve the selected nodes');
+      toast.failure(t('mdDoc.noNodes'));
       return;
     }
     // The highlight is already tracking the selection; flagging the run
@@ -496,8 +497,10 @@ export function MarkdownPopup(props: {
     selectedCheckboxCount() > 1;
 
   const createTaskLabel = () => {
-    if (isConverting()) return 'Converting...';
-    return convertsCheckboxes() ? `${selectedCheckboxCount()} tasks` : 'Task';
+    if (isConverting()) return t('mdDoc.convertingDots');
+    return convertsCheckboxes()
+      ? t('mdDoc.tasksCount', { count: selectedCheckboxCount() })
+      : t('mdDoc.task');
   };
 
   const handleConvertToTasks = () => {
@@ -510,14 +513,14 @@ export function MarkdownPopup(props: {
         setIsConverting(false);
         const created = results.filter((result) => result.isOk()).length;
         if (created > 0) {
-          toast.success(`Created ${created} task${created > 1 ? 's' : ''}`);
+          toast.success(t('mdDoc.createdTasks', { count: created }));
         }
         if (
           results.some(
             (result) => result.isErr() && result.error.tag !== 'EmptyCheckbox'
           )
         ) {
-          toast.failure('Some checklist items could not become tasks');
+          toast.failure(t('mdDoc.someNotTasks'));
         }
         setPopupVisible(false);
       },
@@ -553,7 +556,7 @@ export function MarkdownPopup(props: {
       { discrete: true }
     );
     if (next) return next;
-    toast.failure('Could not link the task in this document');
+    toast.failure(t('mdDoc.taskNotLinked'));
     if (mentionUuid) {
       fireAndForget(
         untrackMention(mentionUuid, 'document'),
@@ -620,7 +623,7 @@ export function MarkdownPopup(props: {
           }),
           linkInSource: canEdit()
             ? {
-                label: 'Link in document',
+                label: t('mdDoc.linkInDocument'),
                 insert: linkTask,
               }
             : undefined,
@@ -660,7 +663,7 @@ export function MarkdownPopup(props: {
       undefined
     );
     if (!created) {
-      toast.failure('Please highlight text to comment.');
+      toast.failure(t('mdDoc.highlightToComment'));
       return;
     }
     setPopupVisible(false);
@@ -798,12 +801,12 @@ export function MarkdownPopup(props: {
             <Show when={shouldShowEditWithAiButton()}>
               <Toolbar.Button
                 size="sm"
-                aria-label="AI edit"
-                tooltip="Edit the selection with AI"
+                aria-label={t('mdDoc.aiEdit')}
+                tooltip={t('mdDoc.editSelectionAi')}
                 onClick={() => setActivePrompt('ai')}
               >
                 <SparkleRegularIcon class="size-4" />
-                <Show when={!compactToolbar()}>AI edit</Show>
+                <Show when={!compactToolbar()}>{t('mdDoc.aiEdit')}</Show>
               </Toolbar.Button>
             </Show>
             <Show when={shouldShowCreateTaskButton()}>
@@ -811,8 +814,8 @@ export function MarkdownPopup(props: {
                 size="sm"
                 tooltip={
                   convertsCheckboxes()
-                    ? 'Create a task for each checklist item'
-                    : 'Create task from snippet'
+                    ? t('mdDoc.taskPerItem')
+                    : t('mdDoc.taskFromSnippet')
                 }
                 aria-label={createTaskLabel()}
                 onClick={handleCreateTask}
@@ -844,12 +847,12 @@ export function MarkdownPopup(props: {
                     <CommentButton onClick={handleInsertComment} />
                   </Show>
                   <Toolbar.Button
-                    aria-label="Copy link to snippet"
+                    aria-label={t('mdDoc.copySnippetLink')}
                     size="icon-sm"
                     onClick={() =>
                       fireAndForget(handleShare(), 'markdown-editor')
                     }
-                    tooltip="Copy link to snippet"
+                    tooltip={t('mdDoc.copySnippetLink')}
                   >
                     <Dynamic
                       component={locationCopied() ? CheckIcon : LinkIcon}
@@ -871,11 +874,11 @@ export function MarkdownPopup(props: {
                   <Show when={shouldShowTableButton()}>
                     <Toolbar.Button
                       size="sm"
-                      tooltip="Convert list to table"
+                      tooltip={t('mdDoc.listToTable')}
                       onClick={handleConvertListToTable}
                     >
                       <GridIcon class="size-4" />
-                      Table
+                      {t('mdDoc.table')}
                     </Toolbar.Button>
                   </Show>
                 }
@@ -901,7 +904,7 @@ export function MarkdownPopup(props: {
               <textarea
                 class="grow resize-none overflow-hidden bg-transparent pl-2 text-sm placeholder:text-ink-placeholder focus:outline-none"
                 rows={1}
-                placeholder="Describe changes"
+                placeholder={t('mdDoc.describeChanges')}
                 ref={(el) => {
                   requestAnimationFrame(() => el.focus());
                 }}
@@ -924,7 +927,7 @@ export function MarkdownPopup(props: {
             <input
               type="text"
               class="h-6 grow bg-transparent pl-2 text-sm placeholder:text-ink-placeholder focus:outline-none"
-              placeholder="Paste or insert link"
+              placeholder={t('mdDoc.pasteLink')}
               value={linkInput()}
               ref={(el) => {
                 requestAnimationFrame(() => el.focus());
@@ -949,7 +952,7 @@ export function MarkdownPopup(props: {
             <Button
               size="icon-sm"
               variant="secondary"
-              tooltip="Insert link"
+              tooltip={t('mdDoc.insertLink')}
               disabled={!linkInput().trim()}
               onClick={handleInsertLink}
             >
@@ -1137,14 +1140,14 @@ export function MarkdownPopup(props: {
         >
           <MobileDrawer.Portal>
             <MobileDrawer.Overlay />
-            <MobileDrawer.Content aria-label="Edit with AI">
+            <MobileDrawer.Content aria-label={t('mdDoc.editWithAi')}>
               <MobileDrawer.Handle class="pb-1" />
               <div class="flex items-center gap-2 px-4 pb-3">
                 <SparkleIcon class="size-4 shrink-0 text-ink-extra-muted" />
                 <textarea
                   class="grow resize-none bg-transparent py-1.5 text-sm placeholder:text-ink-placeholder focus:outline-none"
                   rows={1}
-                  placeholder="Describe changes"
+                  placeholder={t('mdDoc.describeChanges')}
                   value={aiEditInput()}
                   ref={(el) => {
                     requestAnimationFrame(() => el.focus());

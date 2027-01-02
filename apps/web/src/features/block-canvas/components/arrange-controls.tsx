@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import AlignBottom from '@icon/system/regular/align-bottom-simple.svg';
 import AlignCenter from '@icon/system/regular/align-center-horizontal-simple.svg';
 import AlignMiddle from '@icon/system/regular/align-center-vertical-simple.svg';
@@ -11,6 +12,14 @@ import { ButtonGroup } from '@ui';
 import { For, Show } from 'solid-js';
 import { Dynamic } from 'solid-js/web';
 
+const ALIGN_KEYS = {
+  left: 'canvas.alignLeft',
+  center: 'canvas.alignCenter',
+  right: 'canvas.alignRight',
+  top: 'canvas.alignTop',
+  middle: 'canvas.alignMiddle',
+  bottom: 'canvas.alignBottom',
+} as const;
 export function CanvasAlignmentControls(props: {
   count: number;
   onAlign: (alignment: Alignment) => void;
@@ -46,8 +55,8 @@ export function CanvasAlignmentControls(props: {
                 {([alignment, icon]) => (
                   <>
                     <ButtonGroup.Button
-                      aria-label={`Align ${alignment}`}
-                      tooltip={`Align ${alignment}`}
+                      aria-label={t(ALIGN_KEYS[alignment])}
+                      tooltip={t(ALIGN_KEYS[alignment])}
                       fullWidth
                       disabled={props.count < 2}
                       onClick={() => props.onAlign(alignment)}
@@ -72,16 +81,16 @@ export function CanvasAlignmentControls(props: {
           class="data-[orientation=horizontal]:rounded-lg"
         >
           <ButtonGroup.Button
-            aria-label="Distribute horizontal"
-            tooltip="Distribute horizontal"
+            aria-label={t('canvas.distributeHorizontal')}
+            tooltip={t('canvas.distributeHorizontal')}
             disabled={props.count < 3}
             onClick={() => props.onDistribute('horizontal')}
           >
             <ArrowsHorizontal class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
           </ButtonGroup.Button>
           <ButtonGroup.Button
-            aria-label="Distribute vertical"
-            tooltip="Distribute vertical"
+            aria-label={t('canvas.distributeVertical')}
+            tooltip={t('canvas.distributeVertical')}
             disabled={props.count < 3}
             onClick={() => props.onDistribute('vertical')}
           >

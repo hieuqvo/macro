@@ -39,8 +39,8 @@ export function GmailReauthenticationPrompt() {
     toast: (link, dismiss) => ({
       title:
         reconnectScopes(link) === 'gmail_and_calendar'
-          ? 'Reconnect email and calendar'
-          : 'Reconnect inbox',
+          ? t('sharedParts.reconnectEmailAndCalendar')
+          : t('imap.reconnect'),
       icon:
         reconnectScopes(link) === 'gmail_and_calendar'
           ? CalendarIcon
@@ -49,11 +49,16 @@ export function GmailReauthenticationPrompt() {
       titleColor: 'var(--color-failure)',
       dismissLabel: t('common.maybeLater'),
       content(): string {
-        return `Sync stopped for ${link.email_address}. Reconnect to restore ${reconnectScopes(link) === 'gmail_and_calendar' ? 'email and calendar' : 'email'} sync.`;
+        return t(
+          reconnectScopes(link) === 'gmail_and_calendar'
+            ? 'sharedParts.syncStoppedBoth'
+            : 'sharedParts.syncStoppedEmail',
+          { email: link.email_address }
+        );
       },
       actions: [
         {
-          label: 'Reconnect',
+          label: t('settingsConnections.reconnect'),
           icon: ArrowCounterClockwise,
           onClick: () => {
             // Suppress re-prompting until the inbox recovers; on native the page

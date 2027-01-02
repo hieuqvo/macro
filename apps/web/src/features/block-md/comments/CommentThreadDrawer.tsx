@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ChannelInput } from '@channel/Input';
 import { buildPostMessageSendPayload } from '@channel/Input/message-payload';
 import {
@@ -72,7 +73,7 @@ function PinnedReplyComposer(props: {
       >
         <ChannelInput
           parent={parent()}
-          input={{ mode: 'reply', placeholder: 'Reply...' }}
+          input={{ mode: 'reply', placeholder: t('mdDoc.reply') }}
           autofocus={false}
           onStartTyping={() =>
             typing.mutate({
@@ -230,7 +231,7 @@ export function CommentThreadDrawer() {
       <MobileDrawer.Portal>
         <MobileDrawer.Overlay />
         <MobileDrawer.Content
-          aria-label="Comments"
+          aria-label={t('mdDoc.comments')}
           // Viewing a thread opens at a fixed half-screen height — short
           // threads leave space, long ones scroll inside. A new-comment
           // draft is just the composer, so it fits its content instead.
@@ -248,19 +249,22 @@ export function CommentThreadDrawer() {
               <Button
                 size="icon-sm"
                 variant="ghost"
-                aria-label="Previous comment thread"
+                aria-label={t('mdDoc.previousThread')}
                 disabled={pagerIndex() <= 0}
                 onClick={() => goToThread(-1)}
               >
                 <CaretLeftIcon class="size-4" />
               </Button>
               <span class="text-xs text-ink-muted">
-                {pagerIndex() + 1} of {orderedThreadIds().length}
+                {t('mdDoc.position', {
+                  current: pagerIndex() + 1,
+                  total: orderedThreadIds().length,
+                })}
               </span>
               <Button
                 size="icon-sm"
                 variant="ghost"
-                aria-label="Next comment thread"
+                aria-label={t('mdDoc.nextThread')}
                 disabled={pagerIndex() >= orderedThreadIds().length - 1}
                 onClick={() => goToThread(1)}
               >

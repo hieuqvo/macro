@@ -1,4 +1,5 @@
 /** Effects stay compact in the inspector; their settings open beside it. */
+import { t } from '@app/lib/i18n';
 import type { EffectInfo } from '@core/fig-engine/types';
 import Eye from '@icon/system/regular/eye.svg';
 import EyeSlash from '@icon/system/regular/eye-slash.svg';
@@ -8,6 +9,7 @@ import X from '@icon/system/regular/x.svg';
 import { Popover } from '@kobalte/core/popover';
 import { For, Show } from 'solid-js';
 import { cssHex, normalizeHex } from '../core/color';
+import { designLabel } from '../core/design-text';
 import type { EffectSpec } from '../primitives/create-fig-editor';
 import { ColorPicker } from './color-picker';
 import { NumberField, TextField } from './design-fields';
@@ -41,21 +43,23 @@ function EffectSettings(props: {
   return (
     <Popover placement="left-start" gutter={16}>
       <Popover.Trigger
-        aria-label="Effect settings"
-        title="Effect settings"
+        aria-label={t('design.effectSettings')}
+        title={t('design.effectSettings')}
         data-testid={`fig-effect-${props.index}-settings`}
         class="flex h-6 min-w-0 flex-1 items-center gap-2 rounded-md border border-edge bg-transparent px-1 text-left text-ink hover:bg-hover data-[expanded]:bg-accent-bg data-[expanded]:text-accent"
         classList={{ 'opacity-50': !e().visible }}
       >
         <Square class="size-4 shrink-0" />
         <span class="truncate">
-          {KINDS.find(([kind]) => kind === e().type)?.[1] ?? 'Effect'}
+          {designLabel(
+            KINDS.find(([kind]) => kind === e().type)?.[1] ?? 'Effect'
+          )}
         </span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content
           class="menu-surface fig-editor-theme z-modal flex w-60 flex-col text-xs outline-none"
-          aria-label="Effect settings"
+          aria-label={t('design.effectSettings')}
           data-testid={`fig-effect-${props.index}-popover`}
           onPointerDown={(event) => event.stopPropagation()}
           onKeyDown={(event) => {
@@ -63,18 +67,23 @@ function EffectSettings(props: {
           }}
         >
           <div class="flex items-center justify-between gap-2 border-b border-edge-frame px-2 py-2">
-            <Popover.Title class="sr-only">Effect settings</Popover.Title>
+            <Popover.Title class="sr-only">
+              {t('design.effectSettings')}
+            </Popover.Title>
             <InspectorSelect
-              label="Effect"
+              label={t('design.effect')}
               testId={`fig-effect-${props.index}-type`}
               value={e().type}
-              options={KINDS.map(([value, label]) => ({ value, label }))}
+              options={KINDS.map(([value, label]) => ({
+                value,
+                label: designLabel(label),
+              }))}
               onChange={(type) =>
                 props.onChange({ type: type as EffectSpec['type'] })
               }
             />
             <Popover.CloseButton
-              aria-label="Close effect settings"
+              aria-label={t('design.closeEffectSettings')}
               class="flex size-6 items-center justify-center rounded hover:bg-hover"
             >
               <X class="size-3.5" />
@@ -82,11 +91,13 @@ function EffectSettings(props: {
           </div>
           <div class="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-2 p-4">
             <Show when={shadow()}>
-              <span class="self-start pt-1 text-ink-muted">Position</span>
+              <span class="self-start pt-1 text-ink-muted">
+                {t('design.position')}
+              </span>
               <NumberField
                 label="X"
                 value={e().x}
-                ariaLabel="Shadow X"
+                ariaLabel={t('design.shadowX')}
                 testId={`fig-effect-${props.index}-x`}
                 onChange={(x, live) => props.onChange({ x }, live)}
               />
@@ -94,25 +105,25 @@ function EffectSettings(props: {
               <NumberField
                 label="Y"
                 value={e().y}
-                ariaLabel="Shadow Y"
+                ariaLabel={t('design.shadowY')}
                 testId={`fig-effect-${props.index}-y`}
                 onChange={(y, live) => props.onChange({ y }, live)}
               />
             </Show>
-            <span class="text-ink-muted">Blur</span>
+            <span class="text-ink-muted">{t('design.blur')}</span>
             <NumberField
               label=""
-              ariaLabel="Blur"
+              ariaLabel={t('design.blur')}
               value={e().radius}
               min={0}
               testId={`fig-effect-${props.index}-blur`}
               onChange={(radius, live) => props.onChange({ radius }, live)}
             />
             <Show when={shadow()}>
-              <span class="text-ink-muted">Spread</span>
+              <span class="text-ink-muted">{t('design.spread')}</span>
               <NumberField
                 label=""
-                ariaLabel="Spread"
+                ariaLabel={t('design.spread')}
                 value={e().spread}
                 testId={`fig-effect-${props.index}-spread`}
                 onChange={(spread, live) => props.onChange({ spread }, live)}
@@ -120,11 +131,11 @@ function EffectSettings(props: {
             </Show>
           </div>
           <Show when={shadow()}>
-            <span class="px-4 text-ink-muted">Color</span>
+            <span class="px-4 text-ink-muted">{t('design.color')}</span>
             <div class="m-4 mt-2 flex h-6 items-center gap-1.5 rounded-md bg-inset px-2">
               <SwatchPopover
                 swatch={cssHex(hexWithAlpha(e()))}
-                label="Shadow color"
+                label={t('design.shadowColor')}
                 testId={`fig-effect-${props.index}-swatch`}
                 onOpenChange={(open) => {
                   if (open) props.onPickerOpen?.();
@@ -154,7 +165,7 @@ function EffectSettings(props: {
               <div class="w-14 shrink-0 border-l border-edge-frame">
                 <NumberField
                   label=""
-                  ariaLabel="Shadow opacity"
+                  ariaLabel={t('design.shadowOpacity')}
                   percent
                   min={0}
                   max={1}
@@ -209,9 +220,15 @@ export function EffectList(props: {
           <button
             type="button"
             aria-label={
-              props.effects[index].visible ? 'Hide effect' : 'Show effect'
+              props.effects[index].visible
+                ? t('design.hideEffect')
+                : t('design.showEffect')
             }
-            title={props.effects[index].visible ? 'Hide effect' : 'Show effect'}
+            title={
+              props.effects[index].visible
+                ? t('design.hideEffect')
+                : t('design.showEffect')
+            }
             class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
             onClick={() =>
               set(index, { visible: !props.effects[index].visible })
@@ -226,8 +243,8 @@ export function EffectList(props: {
           </button>
           <button
             type="button"
-            aria-label="Remove effect"
-            title="Remove effect"
+            aria-label={t('design.removeEffect')}
+            title={t('design.removeEffect')}
             class="flex size-6 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
             onClick={() => set(index, null)}
           >

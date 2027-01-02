@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import { Dropdown, type DropdownContentProps } from '@ui/components/Dropdown';
 import { For, type JSX, Show } from 'solid-js';
@@ -50,8 +51,8 @@ export function CellListMenu(props: {
           modal={false}
         >
           <Dropdown.Trigger
-            aria-label={`Choose a value for ${props.address}`}
-            tooltip={`Choose a value for ${props.address}`}
+            aria-label={t('sheet.chooseValue', { address: props.address })}
+            tooltip={t('sheet.chooseValue', { address: props.address })}
             variant="secondary"
             size="icon-xs"
             tabIndex={-1}

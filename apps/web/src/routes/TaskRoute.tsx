@@ -1,4 +1,5 @@
 import { isValidTeamTaskSlug } from '@app/features/settings/teamSlug';
+import { t } from '@app/lib/i18n';
 import { useIsAuthenticated } from '@core/auth';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { setPostLoginRedirect } from '@core/util/postLoginRedirect';
@@ -70,12 +71,14 @@ function TaskRouteError(props: { notFound: boolean; onRetry?: () => void }) {
     <div class="size-full flex items-center justify-center p-8">
       <div class="flex max-w-sm flex-col items-center gap-4 text-center">
         <h1 class="text-lg font-medium text-ink">
-          {props.notFound ? 'Task not found' : 'Unable to open task'}
+          {props.notFound
+            ? t('sharedParts.taskNotFound')
+            : t('sharedParts.unableToOpenTask')}
         </h1>
         <p class="text-sm text-ink-muted">
           {props.notFound
-            ? 'This task reference does not exist or is not available to your team.'
-            : 'Something went wrong while resolving this task reference.'}
+            ? t('sharedParts.taskReferenceDoesNotExist')
+            : t('sharedParts.somethingWentWrongWhileResolving')}
         </p>
         <div class="flex items-center gap-2">
           <Button
@@ -83,12 +86,12 @@ function TaskRouteError(props: { notFound: boolean; onRetry?: () => void }) {
             size="sm"
             onClick={() => navigate('/tasks')}
           >
-            Go to tasks
+            {t('sharedParts.goToTasks')}
           </Button>
           <Show when={!props.notFound && props.onRetry}>
             {(onRetry) => (
               <Button variant="secondary" size="sm" onClick={onRetry()}>
-                Try again
+                {t('common.tryAgain')}
               </Button>
             )}
           </Show>

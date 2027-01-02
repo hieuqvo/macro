@@ -4,6 +4,7 @@
  * instance in the middle of the view; anyone can jump to a main component.
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { FigEngine } from '@core/fig-engine/client';
 import type { ComponentInfo } from '@core/fig-engine/types';
@@ -81,12 +82,12 @@ export function AssetsPanel(props: {
   return (
     <div class="flex min-h-0 flex-1 flex-col" data-testid="fig-assets">
       <div class="flex h-10 shrink-0 items-center justify-between px-3 text-xs">
-        <span class="font-medium">Assets</span>
+        <span class="font-medium">{t('design.assets')}</span>
         <Show when={props.libraries}>
           {(libraries) => (
             <LibrariesButton
               libraries={libraries()}
-              fileName={props.fileName ?? 'This file'}
+              fileName={props.fileName ?? t('design.thisFile')}
             />
           )}
         </Show>
@@ -96,8 +97,8 @@ export function AssetsPanel(props: {
           <MagnifyingGlass class="size-3.5 shrink-0 text-ink-muted" />
           <input
             class="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-placeholder"
-            placeholder="Search all libraries"
-            aria-label="Search assets"
+            placeholder={t('design.searchAllLibraries')}
+            aria-label={t('design.searchAssets')}
             data-testid="fig-assets-search"
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
@@ -107,7 +108,7 @@ export function AssetsPanel(props: {
         <Show when={query()}>
           <button
             type="button"
-            aria-label="Clear asset search"
+            aria-label={t('design.clearAssetSearch')}
             class="rounded p-1 text-ink-muted hover:bg-hover"
             onClick={() => setQuery('')}
           >
@@ -116,12 +117,12 @@ export function AssetsPanel(props: {
         </Show>
       </div>
       <div class="flex items-center justify-between px-3 pb-2 text-xs">
-        <span class="font-medium">Created in this file</span>
+        <span class="font-medium">{t('design.createdInThisFile')}</span>
         <div class="flex items-center gap-0.5">
           <button
             type="button"
-            aria-label="Grid view"
-            title="Grid view"
+            aria-label={t('design.gridView')}
+            title={t('design.gridView')}
             aria-pressed={grid()}
             data-testid="fig-assets-grid"
             class="rounded p-1 text-ink-muted hover:bg-hover aria-pressed:bg-hover aria-pressed:text-ink"
@@ -131,8 +132,8 @@ export function AssetsPanel(props: {
           </button>
           <button
             type="button"
-            aria-label="List view"
-            title="List view"
+            aria-label={t('design.listView')}
+            title={t('design.listView')}
             aria-pressed={!grid()}
             data-testid="fig-assets-list"
             class="rounded p-1 text-ink-muted hover:bg-hover aria-pressed:bg-hover aria-pressed:text-ink"
@@ -148,16 +149,18 @@ export function AssetsPanel(props: {
           fallback={
             <p class="px-3 py-2 text-ink-muted">
               {query()
-                ? 'No matching components.'
+                ? t('design.noMatchingComponents')
                 : props.editor?.enabled()
-                  ? `No components yet. Select layers and press ${IS_MAC ? '⌥⌘K' : 'Ctrl+Alt+K'}.`
-                  : 'No components in this file.'}
+                  ? t('design.noComponentsYetSelectLayers', {
+                      shortcut: IS_MAC ? '⌥⌘K' : 'Ctrl+Alt+K',
+                    })
+                  : t('design.noComponentsFile')}
             </p>
           }
         >
           <Show when={!componentsLoaded()}>
             <Skeleton.Root
-              label="Loading components"
+              label={t('design.loadingComponents')}
               class="grid grid-cols-2 gap-2 px-3 py-1"
             >
               <Skeleton.Box class="h-20 w-full" />
@@ -195,7 +198,7 @@ export function AssetsPanel(props: {
                           }}
                           title={
                             props.editor?.enabled()
-                              ? `Place ${component.name}`
+                              ? t('design.placeName', { name: component.name })
                               : `Go to ${component.name}`
                           }
                           onClick={() =>
@@ -224,7 +227,7 @@ export function AssetsPanel(props: {
                         <Show when={props.editor?.enabled()}>
                           <button
                             type="button"
-                            aria-label="Go to main component"
+                            aria-label={t('design.goToMainComponent')}
                             class="rounded bg-panel p-1 text-ink-muted opacity-0 hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
                             classList={{ 'absolute top-2 right-2': grid() }}
                             onClick={() =>

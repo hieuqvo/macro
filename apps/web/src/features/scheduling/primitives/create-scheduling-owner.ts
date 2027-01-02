@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { type Accessor, createSignal } from 'solid-js';
 import { unwrap } from 'solid-js/store';
 import type { SchedulingCapabilities } from '../context/scheduling-context';
@@ -144,7 +145,9 @@ export function createSchedulingOwner(
       await fn();
     } catch (e) {
       if (e && e === pageError()) return;
-      setError(e instanceof Error ? e.message : 'Could not save your changes.');
+      setError(
+        e instanceof Error ? e.message : t('bookingLinks.saveChangesFailed')
+      );
     }
   };
   const bookingAction = async (id: string, fn: () => Promise<void>) => {

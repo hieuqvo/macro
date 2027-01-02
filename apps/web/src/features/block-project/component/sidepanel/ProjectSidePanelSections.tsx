@@ -3,6 +3,7 @@ import {
   EntityPropertiesSection,
   EntityTagsSection,
 } from '@app/features/property/side-panel/properties';
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel';
 import { EntityMetadata } from '@components/app/side-panel/EntityMetadata';
 import { useBlockId } from '@core/block';
@@ -21,7 +22,12 @@ export function ProjectSidePanelSections() {
     <>
       <SidePanel.Footer>
         <Suspense
-          fallback={<Skeleton.Section label="Loading details" count={2} />}
+          fallback={
+            <Skeleton.Section
+              label={t('fileFallback.loadingDetails')}
+              count={2}
+            />
+          }
         >
           <ProjectMetadata projectId={projectId} />
         </Suspense>
@@ -34,7 +40,7 @@ export function ProjectSidePanelSections() {
       />
       <SidePanel.Section
         id="properties"
-        title="Properties"
+        title={t('fileFallback.properties')}
         defaultOpen
         order={30}
         render={(renderSection) => (

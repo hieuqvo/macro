@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import UploadIcon from '@icon/system/regular/upload-simple.svg';
 import { Button, Dialog, Panel, Select, SelectFieldTrigger } from '@ui';
@@ -44,12 +45,12 @@ export function CrmImport(props: {
   const choices = (): Choice[] => [
     {
       value: 'new:private',
-      label: 'New private pipeline',
+      label: t('crmTransfer.newPrivate'),
       destination: { kind: 'new', sharing: 'private' },
     },
     {
       value: 'new:team',
-      label: 'New team pipeline',
+      label: t('crmTransfer.newTeam'),
       destination: { kind: 'new', sharing: 'team' },
     },
     ...(props.pipelines?.existing() ?? []).map(
@@ -78,18 +79,16 @@ export function CrmImport(props: {
       <Panel class="h-auto">
         <Panel.Header class="px-5 py-3">
           <Dialog.Title class="text-sm font-semibold">
-            Import companies
+            {t('crmTransfer.title')}
           </Dialog.Title>
         </Panel.Header>
         <Panel.Body class="flex flex-col gap-4 p-5">
           <Dialog.Description class="text-sm leading-5 text-ink-muted">
-            Upload a CSV with a domain column and, optionally, a name or company
-            column, such as a Macro CRM export. Review the companies before
-            importing them into your team CRM.
+            {t('crmTransfer.help')}
           </Dialog.Description>
           <input
             ref={fileInput}
-            aria-label="Companies CSV"
+            aria-label={t('crmTransfer.csv')}
             type="file"
             accept=".csv,text/csv"
             disabled={pending()}
@@ -109,13 +108,15 @@ export function CrmImport(props: {
               onClick={() => fileInput.click()}
             >
               <UploadIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
-              {fileName() ? 'Change file' : 'Choose file'}
+              {fileName()
+                ? t('crmTransfer.changeFile')
+                : t('crmTransfer.chooseFile')}
             </Button>
             <span
               role="status"
               class="min-w-0 break-all text-sm text-ink-muted"
             >
-              {fileName() || 'No file selected'}
+              {fileName() || t('crmTransfer.noFile')}
             </span>
           </div>
           <Show when={rows().length && !pending()}>
@@ -130,15 +131,16 @@ export function CrmImport(props: {
               </For>
               <Show when={rows().length > PREVIEW_ROWS}>
                 <div class="px-3 py-2 text-sm text-ink-muted">
-                  and {(rows().length - PREVIEW_ROWS).toLocaleString()} more
+                  {t('crmTransfer.andMore', {
+                    count: rows().length - PREVIEW_ROWS,
+                  })}
                 </div>
               </Show>
             </div>
           </Show>
           <Show when={skipped() && !done()}>
             <p class="text-sm text-ink-muted">
-              {skipped().toLocaleString()} rows skipped: no domain like
-              acme.com, or a domain listed earlier in the file.
+              {t('crmTransfer.skipped', { count: skipped() })}
             </p>
           </Show>
           <Show when={!pipeline() && pipelineData()}>
@@ -146,16 +148,20 @@ export function CrmImport(props: {
               <p class="text-sm text-ink-muted">
                 <Show
                   when={props.pipelines}
-                  fallback={`${data().fields.join(', ')} won't be imported: pipelines aren't available for your team.`}
+                  fallback={t('crmTransfer.fieldsUnavailable', {
+                    fields: data().fields.join(', '),
+                  })}
                 >
-                  {data().fields.join(', ')} for the{' '}
-                  {data().csv.rows.length.toLocaleString()} companies that have
-                  them go into
-                  <Show when={destination().kind === 'new'}>
-                    {' '}
-                    a pipeline named “{data().name}”
-                  </Show>
-                  :
+                  {destination().kind === 'new'
+                    ? t('crmTransfer.fieldsGoNew', {
+                        fields: data().fields.join(', '),
+                        count: data().csv.rows.length,
+                        name: data().name,
+                      })
+                    : t('crmTransfer.fieldsGo', {
+                        fields: data().fields.join(', '),
+                        count: data().csv.rows.length,
+                      })}
                 </Show>
               </p>
             )}
@@ -174,7 +180,7 @@ export function CrmImport(props: {
             >
               <Select.Trigger
                 as={SelectFieldTrigger}
-                aria-label="Pipeline for Stage and Owner"
+                aria-label={t('crmTransfer.choosePipeline')}
                 class="h-10 w-full min-w-0 rounded-lg border border-edge bg-surface-2 px-3 text-sm text-ink outline-none focus-visible:ring-2 focus-visible:ring-ink/20 disabled:opacity-50"
               >
                 <Select.Value<Choice>>
@@ -189,12 +195,12 @@ export function CrmImport(props: {
           </Show>
           <Show when={done()}>
             <p role="status" class="text-sm">
-              {completed().toLocaleString()}{' '}
-              {completed() === 1 ? 'company' : 'companies'} imported
-              <Show when={existing()}>
-                , {existing().toLocaleString()} already in your CRM
-              </Show>
-              .
+              {existing()
+                ? t('crmTransfer.importedExisting', {
+                    count: completed(),
+                    existing: existing(),
+                  })
+                : t('crmTransfer.imported', { count: completed() })}
             </p>
           </Show>
           <Show when={pipeline()}>
@@ -203,20 +209,22 @@ export function CrmImport(props: {
                 role="status"
                 class="flex flex-wrap items-center gap-1 text-sm"
               >
-                {added().added.toLocaleString()} rows added to{' '}
-                {added().pipeline.name}.
+                {t('crmTransfer.rowsAdded', {
+                  count: added().added,
+                  name: added().pipeline.name,
+                })}
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => props.onOpenPipeline(added().pipeline.id)}
                 >
-                  Open pipeline
+                  {t('crmTransfer.openPipeline')}
                 </Button>
               </p>
             )}
           </Show>
           <PipelineImportFailures
-            addLabel="Add deal"
+            adding="deal"
             failures={pipeline()?.invalid}
           />
           <Show when={error()}>
@@ -227,7 +235,7 @@ export function CrmImport(props: {
         </Panel.Body>
         <Panel.Footer class="flex-wrap justify-end gap-2 px-5 py-3">
           <Button variant="ghost" disabled={pending()} onClick={props.onClose}>
-            Close
+            {t('crmViews.close')}
           </Button>
           <Button
             variant="secondary"
@@ -235,10 +243,15 @@ export function CrmImport(props: {
             onClick={() => fireAndForget(run(), 'crm')}
           >
             {pending()
-              ? `Importing… ${done().toLocaleString()} of ${rows().length.toLocaleString()}`
+              ? t('crmTransfer.importing', {
+                  done: done(),
+                  total: rows().length,
+                })
               : rows().length || !runnable()
-                ? `Import ${rows().length ? rows().length.toLocaleString() : ''} companies`
-                : 'Add to pipeline'}
+                ? rows().length
+                  ? t('crmTransfer.importCount', { count: rows().length })
+                  : t('crmTransfer.title')
+                : t('crmTransfer.addToPipeline')}
           </Button>
         </Panel.Footer>
       </Panel>

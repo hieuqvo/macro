@@ -131,7 +131,7 @@ export function TaskBoardView(props: {
     try {
       await operation();
     } catch {
-      setReadError('Could not load tasks. Try again.');
+      setReadError(t('smallNotices.tasksFailed'));
     }
   };
 

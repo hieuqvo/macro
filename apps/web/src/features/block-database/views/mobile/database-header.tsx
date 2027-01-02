@@ -127,7 +127,9 @@ function DatabaseTitleMenu(
       label: t('entityActions.askMacro'),
       icon: ChatWithAgentIcon,
       group: 'macro',
-      disabledReason: props.openingChat ? 'Opening the chat…' : undefined,
+      disabledReason: props.openingChat
+        ? t('databasePage.openingChat')
+        : undefined,
       action: props.onOpenChat,
     },
   ];
@@ -171,7 +173,7 @@ function DatabaseTitleMenu(
       if (row === 'import-csv')
         return {
           id: row,
-          label: 'Import CSV',
+          label: t('databasePage.importCsv'),
           icon: UploadIcon,
           group: 'file',
           action: transfers.chooseCsv,
@@ -180,7 +182,7 @@ function DatabaseTitleMenu(
       if (row === 'webhooks')
         return {
           id: row,
-          label: 'Webhooks',
+          label: t('databasePage.webhooks'),
           icon: WebhookIcon,
           group: 'file',
           action: transfers.openWebhooks,
@@ -188,7 +190,7 @@ function DatabaseTitleMenu(
 
       return {
         id: row,
-        label: 'Download table as CSV',
+        label: t('databasePage.downloadTableCsv'),
         icon: DownloadIcon,
         group: 'file',
         action: transfers.exportCsv,

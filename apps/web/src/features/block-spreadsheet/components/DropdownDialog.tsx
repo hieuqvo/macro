@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Check from '@icon/system/regular/check.svg';
 import Plus from '@icon/system/regular/plus.svg';
 import X from '@icon/system/regular/x.svg';
@@ -10,10 +11,15 @@ import { Button } from '@ui/components/Button';
 import { Dropdown } from '@ui/components/Dropdown';
 import { createMemo, createSignal, createUniqueId, For, Show } from 'solid-js';
 import { createStore } from 'solid-js/store';
+import { sheetLabel, sheetMessageText } from '../core/display-text';
 import { ChoiceChip } from './ChoiceChip';
 import { SpreadsheetDialog } from './SpreadsheetDialog';
 
-const PLACEHOLDERS = ['Not started', 'In progress', 'Done'];
+const PLACEHOLDERS = [
+  'sheet.sampleNotStarted',
+  'sheet.sampleInProgress',
+  'sheet.sampleDone',
+] as const;
 
 export type DropdownDialogState = {
   /** The cells the dropdown applies to, such as B2:B20. */
@@ -194,13 +200,15 @@ function DropdownForm(props: {
       onKeyDown={(event) => event.stopPropagation()}
     >
       <SpreadsheetDialog.Title class="font-semibold">
-        Dropdown
+        {t('sheet.dropdown')}
       </SpreadsheetDialog.Title>
       <SpreadsheetDialog.Description class="text-ink-muted">
-        Cells {props.dialog.range} show an arrow that opens a list of choices.
+        {t('sheet.dropdownHint', { range: props.dialog.range })}
       </SpreadsheetDialog.Description>
       <fieldset class="flex flex-col gap-2">
-        <legend class="mb-1 text-xs font-medium text-ink-muted">Choices</legend>
+        <legend class="mb-1 text-xs font-medium text-ink-muted">
+          {t('sheet.choices')}
+        </legend>
         <label class="flex items-center gap-2 touch:min-h-[44px]">
           <input
             type="radio"
@@ -209,7 +217,7 @@ function DropdownForm(props: {
             checked={mode() === 'items'}
             onChange={() => setMode('items')}
           />
-          Type the choices
+          {t('sheet.typeChoices')}
         </label>
         <label class="flex items-center gap-2 touch:min-h-[44px]">
           <input
@@ -219,7 +227,7 @@ function DropdownForm(props: {
             checked={mode() === 'range'}
             onChange={() => setMode('range')}
           />
-          Use the values of a range
+          {t('sheet.useRange')}
         </label>
       </fieldset>
       <Show
@@ -227,7 +235,7 @@ function DropdownForm(props: {
         fallback={
           <>
             <input
-              aria-label="Range of choices"
+              aria-label={t('sheet.rangeOfChoices')}
               required
               placeholder="A2:A10 or 'Sheet 2'!A2:A10"
               value={range()}
@@ -236,7 +244,7 @@ function DropdownForm(props: {
             />
             <Show when={rangeItems().length}>
               <ul
-                aria-label="Choices in the range"
+                aria-label={t('sheet.choicesInRange')}
                 class="flex max-h-48 flex-col gap-1 overflow-y-auto"
               >
                 <For each={rangeItems()}>
@@ -268,21 +276,24 @@ function DropdownForm(props: {
         }
       >
         <ul
-          aria-label="Choices"
+          aria-label={t('sheet.choices')}
           class="flex max-h-60 flex-col gap-1.5 overflow-y-auto"
         >
           <For each={choices}>
             {(choice, index) => (
               <li class="flex items-center gap-2">
                 <ChoiceColorMenu
-                  choice={choice.text.trim() || `choice ${index() + 1}`}
+                  choice={
+                    choice.text.trim() ||
+                    t('sheet.choiceLower', { number: index() + 1 })
+                  }
                   color={choice.color}
                   onChange={(color) => setChoices(index(), 'color', color)}
                 />
                 <input
                   ref={(element) => inputs.set(choice.id, element)}
-                  aria-label={`Choice ${index() + 1}`}
-                  placeholder={PLACEHOLDERS[index()] ?? 'Choice'}
+                  aria-label={t('sheet.choiceNumber', { number: index() + 1 })}
+                  placeholder={t(PLACEHOLDERS[index()] ?? 'sheet.choice')}
                   value={choice.text}
                   onInput={(event) =>
                     setChoices(index(), 'text', event.currentTarget.value)
@@ -316,8 +327,8 @@ function DropdownForm(props: {
                   class="min-w-0 flex-1 rounded border border-edge-muted bg-input px-3 py-1.5 text-ink outline-none placeholder:text-ink-placeholder focus:border-accent"
                 />
                 <Button
-                  aria-label={`Remove choice ${index() + 1}`}
-                  tooltip={`Remove choice ${index() + 1}`}
+                  aria-label={t('sheet.removeChoice', { number: index() + 1 })}
+                  tooltip={t('sheet.removeChoice', { number: index() + 1 })}
                   type="button"
                   variant="ghost"
                   size="icon-sm"
@@ -338,7 +349,7 @@ function DropdownForm(props: {
           onClick={() => insert(choices.length)}
         >
           <Plus class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-          Add choice
+          {t('sheet.addChoice')}
         </Button>
       </Show>
       <label class="flex items-center gap-2 text-xs text-ink-muted touch:min-h-[44px]">
@@ -348,27 +359,27 @@ function DropdownForm(props: {
           checked={rejectInvalid()}
           onChange={(event) => setRejectInvalid(event.currentTarget.checked)}
         />
-        Reject values that are not a choice
+        {t('sheet.rejectValues')}
       </label>
       <Show when={props.error}>
         {(error) => (
           <p role="alert" class="text-xs text-failure">
-            {error()}
+            {sheetMessageText(error())}
           </p>
         )}
       </Show>
       <div class="mt-1 flex items-center gap-2">
         <Show when={props.dialog.removable}>
           <Button variant="ghost" type="button" onClick={props.onRemove}>
-            Remove
+            {t('sheet.remove')}
           </Button>
         </Show>
         <div class="ml-auto flex gap-2">
           <Button variant="ghost" type="button" onClick={props.onClose}>
-            Cancel
+            {t('sheet.cancel')}
           </Button>
           <Button type="submit" variant="primary">
-            Save
+            {t('sheet.save')}
           </Button>
         </div>
       </div>
@@ -384,8 +395,8 @@ function ChoiceColorMenu(props: {
   return (
     <Dropdown placement="bottom-start">
       <Dropdown.Trigger
-        aria-label={`Color of ${props.choice}`}
-        tooltip={`Color of ${props.choice}`}
+        aria-label={t('sheet.colorOf', { choice: props.choice })}
+        tooltip={t('sheet.colorOf', { choice: props.choice })}
         variant="ghost"
         size="icon-sm"
         class="shrink-0"
@@ -408,16 +419,16 @@ function ChoiceColorMenu(props: {
                 <Check class="size-3.5" />
               </Show>
             </span>
-            No color
+            {t('sheet.noColor')}
           </Dropdown.Item>
           <div class="grid grid-cols-5 gap-1 p-1.5">
             <For each={DROPDOWN_CHOICE_COLORS}>
               {(color) => (
                 <Dropdown.Item
                   closeOnSelect
-                  aria-label={color.name}
-                  title={color.name}
-                  textValue={color.name}
+                  aria-label={sheetLabel(color.name)}
+                  title={sheetLabel(color.name)}
+                  textValue={sheetLabel(color.name)}
                   onSelect={() => props.onChange(color.value)}
                   class="size-6 justify-center rounded-full border border-edge-muted p-0 touch:size-[44px] data-highlighted:ring-2 data-highlighted:ring-accent"
                   style={{ 'background-color': color.value }}

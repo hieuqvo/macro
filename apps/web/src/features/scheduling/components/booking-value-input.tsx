@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { NumberUnitInput, Select, SelectFieldTrigger } from '@ui';
 import {
   batch,
@@ -77,7 +78,11 @@ export function BookingValueInput(props: {
   const bounds = () => bookingValueBounds(props.min, props.max, currentUnit());
   // Keep option identities stable so duplicate selection events only reflect user choices.
   const options = createMemo<UnitOption[]>(() => [
-    { id: 'auto', label: 'Auto', short: 'Auto' },
+    {
+      id: 'auto',
+      label: t('bookingLinks.auto'),
+      short: t('bookingLinks.auto'),
+    },
     ...availableUnits(),
   ]);
   const selectedOption = () =>
@@ -144,8 +149,12 @@ export function BookingValueInput(props: {
               <NumberUnitInput.DecrementTrigger
                 size="icon-lg"
                 class="rounded-lg"
-                aria-label={`Decrease ${props.label.toLowerCase()}`}
-                tooltip={`Decrease ${props.label.toLowerCase()}`}
+                aria-label={t('bookingLinks.decrease', {
+                  label: props.label.toLowerCase(),
+                })}
+                tooltip={t('bookingLinks.decrease', {
+                  label: props.label.toLowerCase(),
+                })}
               />
             </NumberUnitInput.Controls>
           </Show>
@@ -171,7 +180,7 @@ export function BookingValueInput(props: {
                   : 'px-3 text-base sm:text-sm'
               } ${showZeroLabel() ? 'text-transparent' : ''}`}
               aria-valuetext={props.value === 0 ? props.zeroLabel : undefined}
-              aria-label={`${props.label} exact value`}
+              aria-label={t('bookingLinks.exactValue', { label: props.label })}
               aria-describedby={[
                 unitDescriptionId,
                 props.error ? errorId() : undefined,
@@ -231,7 +240,9 @@ export function BookingValueInput(props: {
                     <Select.Trigger
                       as={SelectFieldTrigger}
                       {...{ role: 'combobox' }}
-                      aria-label={`${props.label} units`}
+                      aria-label={t('bookingLinks.units', {
+                        label: props.label,
+                      })}
                       class="h-full w-auto gap-1 rounded-none border-0 bg-transparent px-0 text-sm text-ink-muted focus-visible:ring-1 focus-visible:ring-edge-focus"
                     >
                       <span class="min-w-0 truncate">{unitText()}</span>
@@ -250,15 +261,21 @@ export function BookingValueInput(props: {
               <NumberUnitInput.IncrementTrigger
                 size="icon-lg"
                 class="rounded-lg"
-                aria-label={`Increase ${props.label.toLowerCase()}`}
-                tooltip={`Increase ${props.label.toLowerCase()}`}
+                aria-label={t('bookingLinks.increase', {
+                  label: props.label.toLowerCase(),
+                })}
+                tooltip={t('bookingLinks.increase', {
+                  label: props.label.toLowerCase(),
+                })}
               />
             </NumberUnitInput.Controls>
           </Show>
         </NumberUnitInput>
         <span id={unitDescriptionId} class="sr-only">
-          Value in {currentUnit().label.toLowerCase()}. Values save in whole{' '}
-          {props.units[0].label.toLowerCase()}. Amounts round to unit precision.
+          {t('bookingLinks.unitHelp', {
+            unit: currentUnit().label.toLowerCase(),
+            base: props.units[0].label.toLowerCase(),
+          })}
         </span>
       </div>
       <FieldError id={errorId()} message={props.error} />

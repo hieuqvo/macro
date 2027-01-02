@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import SparkleIcon from '@icon/system/regular/sparkle.svg';
@@ -136,8 +137,8 @@ function AddStepBox(props: {
             rows={1}
             variant="embedded"
             class="min-h-9 max-h-36 overflow-y-auto py-2 caret-accent"
-            aria-label="Add a step"
-            placeholder="Then… say what should happen next"
+            aria-label={t('routineEditor.addAStep')}
+            placeholder={t('routineEditor.thenWhat')}
             onKeyDown={(event) => {
               if (!isSendKey(event)) return;
               event.preventDefault();
@@ -152,7 +153,7 @@ function AddStepBox(props: {
             variant="primary"
             disabled={pending() || !description().trim()}
           >
-            {pending() ? 'Writing…' : 'Add'}
+            {pending() ? t('routineEditor.writing') : t('routineEditor.add')}
           </Button>
         </span>
       </form>
@@ -169,12 +170,7 @@ function AddStepBox(props: {
             role="status"
             class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-ink-muted"
           >
-            <span class="min-w-0">
-              {step().kind === 'code'
-                ? 'Added as a step that runs the same way every time'
-                : 'Added as Ask AI, which decides each run'}
-              {step().reason ? `: ${step().reason}` : '.'}
-            </span>
+            <span class="min-w-0">{addedText(step())}</span>
             <Show
               when={step().kind === 'agent' ? props.author.code() : !hasAgent()}
             >
@@ -183,18 +179,31 @@ function AddStepBox(props: {
                 onClick={() => fireAndForget(switchKind(step()), 'routines')}
               >
                 {step().kind === 'code'
-                  ? 'Ask AI each run instead'
-                  : 'Write it once instead'}
+                  ? t('routineEditor.askInstead')
+                  : t('routineEditor.writeInstead')}
               </LinkButton>
             </Show>
             <LinkButton disabled={pending()} onClick={() => undo(step())}>
-              Undo
+              {t('routineEditor.undo')}
             </LinkButton>
           </p>
         )}
       </Show>
     </div>
   );
+}
+
+/** How a drafted step was added, and why when AI gave a reason. */
+function addedText(step: { kind: StepDraft['kind']; reason?: string }) {
+  const code = step.kind === 'code';
+  return step.reason
+    ? t(
+        code
+          ? 'routineEditor.addedCodeReason'
+          : 'routineEditor.addedAgentReason',
+        { reason: step.reason }
+      )
+    : `${t(code ? 'routineEditor.addedCode' : 'routineEditor.addedAgent')}.`;
 }
 
 /** A text action inside a line of muted text. */
@@ -226,39 +235,42 @@ function AddStepMenu(props: { onAdd(step: StepDraft): void }) {
   const hasAgent = () => steps.steps().some((step) => step.kind === 'agent');
   return (
     <SearchMenu
-      label="Add step"
+      label={t('routineEditor.addStep')}
       triggerVariant="ghost"
       triggerSize="sm"
       trigger={
         <>
           <PlusIcon class="size-3.5" />
-          Add step
+          {t('routineEditor.addStep')}
         </>
       }
-      placeholder="Search steps"
+      placeholder={t('routineEditor.searchSteps')}
       sections={
         hasAgent()
           ? []
           : [
               {
-                label: 'Hand off',
+                label: t('routineEditor.handOff'),
                 items: [
                   {
                     key: 'agent',
-                    label: 'Ask AI',
+                    label: t('routineEditor.askAi'),
                     keywords: 'agent model instructions',
-                    description:
-                      'Hand the rest to a model or agent with instructions. One per routine.',
+                    description: t('routineEditor.askAiHelp'),
                     icon: SparkleIcon,
                     ai: true,
-                    hint: '1 per routine',
+                    hint: t('routineEditor.onePer'),
                     onSelect: () => add(agentStep(steps.defaultTarget())),
                   },
                 ],
               },
             ]
       }
-      footer={`${hasAgent() ? 'This routine already has its Ask AI step. ' : ''}Code steps are written by AI: describe what you want with Draft it, or ask AI to change the routine.`}
+      footer={t(
+        hasAgent()
+          ? 'routineEditor.codeStepsNoteHasAgent'
+          : 'routineEditor.codeStepsNote'
+      )}
       width="w-72"
     />
   );

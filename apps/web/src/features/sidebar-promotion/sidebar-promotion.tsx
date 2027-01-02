@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { cn } from '@ui';
 import { type JSX, Show } from 'solid-js';
 import type { PromotionLogo } from './components/logo-stack';
@@ -50,7 +51,10 @@ export function SidebarPromotion(props: {
           action={props.action}
           secondaryAction={props.secondaryAction}
           dismissLabel={
-            props.dismissLabel ?? `Dismiss ${props.action.label.toLowerCase()}`
+            props.dismissLabel ??
+            t('leftovers.dismissNamed', {
+              name: props.action.label.toLowerCase(),
+            })
           }
           onDismiss={visibility.dismiss}
         />

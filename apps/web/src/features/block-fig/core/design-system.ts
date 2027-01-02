@@ -4,6 +4,7 @@
  * the panel sections use (grouping styles, naming properties, labels).
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   BindableField,
   NodeRef,
@@ -91,10 +92,18 @@ export const styleTypeFor = (kind: StyleKind): StyleType =>
   kind === 'STROKE' ? 'FILL' : kind;
 
 export const STYLE_TYPE_LABELS: Record<Exclude<StyleType, 'OTHER'>, string> = {
-  FILL: 'Color styles',
-  TEXT: 'Text styles',
-  EFFECT: 'Effect styles',
-  GRID: 'Grid styles',
+  get FILL() {
+    return t('design.colorStyles');
+  },
+  get TEXT() {
+    return t('design.textStyles');
+  },
+  get EFFECT() {
+    return t('design.effectStyles');
+  },
+  get GRID() {
+    return t('design.gridStyles');
+  },
 };
 
 /** A style's folder (`Brand/Primary` → `Brand`) and its own name. */
@@ -126,7 +135,7 @@ export function groupStyles(
   for (const s of styles) {
     if (s.type !== type) continue;
     if (q && !s.name.toLowerCase().includes(q)) continue;
-    const folder = `${s.remote ? 'Libraries' : ''}${s.remote && splitStyleName(s.name).folder ? ' / ' : ''}${splitStyleName(s.name).folder}`;
+    const folder = `${s.remote ? t('design.libraries') : ''}${s.remote && splitStyleName(s.name).folder ? ' / ' : ''}${splitStyleName(s.name).folder}`;
     const group = groups.find((g) => g.folder === folder);
     if (group) group.styles.push(s);
     else groups.push({ folder, styles: [s] });
@@ -161,15 +170,23 @@ export function defaultPropertyName(
 }
 
 export const PROPERTY_KIND_LABELS: Record<PropertyKind | 'VARIANT', string> = {
-  BOOL: 'Boolean',
-  TEXT: 'Text',
-  INSTANCE_SWAP: 'Instance swap',
-  VARIANT: 'Variant',
+  get BOOL() {
+    return t('design.boolean');
+  },
+  get TEXT() {
+    return t('design.text');
+  },
+  get INSTANCE_SWAP() {
+    return t('design.instanceSwap');
+  },
+  get VARIANT() {
+    return t('design.variant');
+  },
 };
 
 /** A property value as text, for read-only views. */
 export function valueLabel(value: ValueInfo): string {
-  if (value.bool !== null) return value.bool ? 'On' : 'Off';
+  if (value.bool !== null) return value.bool ? t('design.on') : t('design.off');
   if (value.text !== null) return value.text;
   if (value.component) return value.component.name;
   return '';

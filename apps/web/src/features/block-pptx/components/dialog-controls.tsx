@@ -12,6 +12,7 @@ import { RadioGroup } from '@ui/components/RadioGroup';
 import { Select, SelectFieldTrigger } from '@ui/components/Select';
 import { cn } from '@ui/utils/classname';
 import type { JSX } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 
 export function DialogCheckbox(props: {
   label: JSX.Element;
@@ -110,7 +111,9 @@ export function DialogSelect(props: {
           item={item.item}
           class="flex items-center justify-between gap-3 rounded-md px-2 py-1.5 text-sm outline-none data-highlighted:bg-hover"
         >
-          <Select.ItemLabel>{item.item.rawValue.label}</Select.ItemLabel>
+          <Select.ItemLabel>
+            {deckLabel(item.item.rawValue.label)}
+          </Select.ItemLabel>
           <Select.ItemIndicator>
             <CheckIcon class="size-3" />
           </Select.ItemIndicator>
@@ -124,7 +127,7 @@ export function DialogSelect(props: {
         class={cn('text-ink text-sm disabled:opacity-50', props.class)}
       >
         <Select.Value<DialogOption>>
-          {(state) => state.selectedOption()?.label}
+          {(state) => deckLabel(state.selectedOption()?.label ?? '')}
         </Select.Value>
         <CaretDown class="size-3 shrink-0 text-ink-muted" />
       </Select.Trigger>

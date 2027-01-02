@@ -1,4 +1,5 @@
 import { EntityActivitySectionConditional } from '@app/features/activity/views/entity-activity-section';
+import { t } from '@app/lib/i18n';
 import {
   DateValueDisplay,
   OwnerValue,
@@ -14,17 +15,27 @@ export function DatabaseSidePanelSections(props: {
 }) {
   return (
     <>
-      <SidePanel.Section id="details" title="Details" defaultOpen order={10}>
+      <SidePanel.Section
+        id="details"
+        title={t('databasePage.details')}
+        defaultOpen
+        order={10}
+      >
         <Show
           when={props.database}
-          fallback={<Skeleton.Section label="Loading details" count={2} />}
+          fallback={
+            <Skeleton.Section
+              label={t('databasePage.loadingDetails')}
+              count={2}
+            />
+          }
         >
           {(database) => (
             <SidePanel.Grid>
-              <SidePanel.Row label="Owner">
+              <SidePanel.Row label={t('databasePage.owner')}>
                 <OwnerValue ownerId={database().owner_id} />
               </SidePanel.Row>
-              <SidePanel.Row label="Created">
+              <SidePanel.Row label={t('databasePage.created')}>
                 <DateValueDisplay value={database().created_at} />
               </SidePanel.Row>
             </SidePanel.Grid>

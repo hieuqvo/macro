@@ -183,8 +183,8 @@ export const delegateHandler = createToolRenderer({
       if (!status) return undefined;
       return match(status)
         .with('completed', () => t('aiTools.done'))
-        .with('failed', () => 'Failed')
-        .with('cancelled', () => 'Stopped')
+        .with('failed', () => t('aiTools.failed'))
+        .with('cancelled', () => t('agentConversations.stopped'))
         .with('needs_input', () => t('aiTools.needsInput'))
         .with('running', () => t('aiTools.running'))
         .exhaustive();

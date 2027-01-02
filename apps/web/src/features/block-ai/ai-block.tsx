@@ -6,6 +6,7 @@
 
 import { createFontSource } from '@app/features/block-fig/queries/font-source';
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { reloadApp } from '@app/observability/reload';
 import { AiEngine } from '@core/ai-engine/client';
 import { useBlockId } from '@core/block';
@@ -84,9 +85,8 @@ function AiHost(props: {
   const notice = () =>
     replaced()
       ? {
-          message:
-            'This file was replaced by a newer version (an upload or an AI edit). Reload to edit the latest version.',
-          action: 'Reload',
+          message: t('leftovers.fileWasReplacedByNewer'),
+          action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }
       : props.notice;
@@ -135,7 +135,7 @@ function AiHost(props: {
       <Match when={failure()}>
         {(message) => (
           <div class="flex size-full items-center justify-center p-6 text-center text-ink-muted text-sm">
-            This file could not be opened: {message()}
+            {t('design.fileNotOpened', { error: message() })}
           </div>
         )}
       </Match>
@@ -171,7 +171,7 @@ function AiHost(props: {
 
 const displayName = (userId: string | undefined) =>
   getDisplayName(tryMacroId(userId ?? ''), { emailFallback: 'local-part' }) ||
-  'Someone';
+  t('design.someone');
 
 /**
  * The document as everyone with access edits it live: changes since the
@@ -199,7 +199,7 @@ function CollaborativeAiHost(props: {
 
 /** Why a session that failed leaves the document read-only. */
 const unavailable = (message: string) =>
-  `${message} Live editing is unavailable, so the file is open read-only; editing offline could overwrite other people's changes.`;
+  t('design.messageLiveEditingUnavailableSo3', { message });
 
 function DocumentSession(props: {
   bytes: ArrayBuffer;
@@ -241,7 +241,7 @@ function DocumentSession(props: {
               props.canEdit()
                 ? {
                     message: unavailable(message()),
-                    action: 'Retry',
+                    action: t('design.retry'),
                     onAction: props.retry,
                   }
                 : undefined
@@ -266,10 +266,10 @@ function DocumentSession(props: {
 function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
   return (
     <div class="flex size-full flex-col items-center justify-center gap-3 p-6 text-ink-muted text-sm">
-      Illustrator files can't be edited here yet.
+      {t('design.illustratorFilesCanTEdited')}
       <Button variant="secondary" size="sm" onClick={props.onDownload}>
         <DownloadSimple class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-        Download
+        {t('design.download')}
       </Button>
     </div>
   );
@@ -278,7 +278,7 @@ function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
 export default function AiBlock(props: { share?: string }) {
   useBlockEntityCommands();
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Illustration');
+  const name = useBlockDocumentName(t('design.illustration'));
   const downloadName = useBlockDocumentDownloadName();
   const permissions = useGetPermissions();
   const canEdit = useCanEdit();
@@ -308,7 +308,7 @@ export default function AiBlock(props: { share?: string }) {
       const response = await fetch(url);
       await downloadFile(await response.blob(), downloadName());
     } catch {
-      toast.failure('Error downloading file');
+      toast.failure(t('design.errorDownloadingFile'));
     }
   };
 
@@ -335,7 +335,7 @@ export default function AiBlock(props: { share?: string }) {
                 {(bytes) => (
                   <CollaborativeAiHost
                     bytes={bytes()}
-                    fileName={() => name() ?? 'Illustration'}
+                    fileName={() => name() ?? t('design.illustration')}
                     documentId={documentId}
                     canEdit={canEdit}
                   />

@@ -94,7 +94,7 @@ export function createTaskReparent(
       ),
       (error) => error
     );
-    if (saved.isErr()) interaction.span.error('Could not save the parent task');
+    if (saved.isErr()) interaction.span.error(t('smallNotices.parentFailed'));
     interaction.span.setAttr(
       'task.reparent.outcome',
       saved.isOk() ? 'saved' : 'failed'

@@ -1,25 +1,87 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import type { CrmCompany } from './company';
 import type { CrmPerson } from './people';
 
-export type ExportColumn = { id: string; label: string; default?: boolean };
+/**
+ * A column of the export. `label` heads it in the CSV, in English so the file
+ * can be imported again; `labelKey` names it on screen.
+ */
+export type ExportColumn = {
+  id: string;
+  label: string;
+  labelKey?: TranslationKey;
+  default?: boolean;
+};
+
+/** The column's name in the interface language. */
+export const exportColumnName = (column: ExportColumn) =>
+  column.labelKey ? t(column.labelKey) : column.label;
+
 export const COMPANY_EXPORT_COLUMNS: ExportColumn[] = [
-  { id: 'name', label: 'Company', default: true },
-  { id: 'domains', label: 'Domains', default: true },
-  { id: 'lastInteraction', label: 'Last interaction', default: true },
-  { id: 'firstInteraction', label: 'First interaction' },
-  { id: 'description', label: 'Description' },
-  { id: 'emailSync', label: 'Email sync' },
-  { id: 'id', label: 'Company ID' },
+  {
+    id: 'name',
+    label: 'Company',
+    labelKey: 'crmTransfer.colCompany',
+    default: true,
+  },
+  {
+    id: 'domains',
+    label: 'Domains',
+    labelKey: 'crmTransfer.colDomains',
+    default: true,
+  },
+  {
+    id: 'lastInteraction',
+    label: 'Last interaction',
+    labelKey: 'crmTransfer.colLast',
+    default: true,
+  },
+  {
+    id: 'firstInteraction',
+    label: 'First interaction',
+    labelKey: 'crmTransfer.colFirst',
+  },
+  {
+    id: 'description',
+    label: 'Description',
+    labelKey: 'crmTransfer.colDescription',
+  },
+  { id: 'emailSync', label: 'Email sync', labelKey: 'crmTransfer.colSync' },
+  { id: 'id', label: 'Company ID', labelKey: 'crmTransfer.colCompanyId' },
 ];
 export const PEOPLE_EXPORT_COLUMNS: ExportColumn[] = [
-  { id: 'name', label: 'Name', default: true },
-  { id: 'email', label: 'Email', default: true },
-  { id: 'companyName', label: 'Company', default: true },
-  { id: 'lastInteraction', label: 'Last contacted', default: true },
-  { id: 'firstInteraction', label: 'First contact', default: true },
-  { id: 'createdAt', label: 'Date added' },
-  { id: 'id', label: 'Contact ID' },
-  { id: 'companyId', label: 'Company ID' },
+  { id: 'name', label: 'Name', labelKey: 'crmTransfer.colName', default: true },
+  {
+    id: 'email',
+    label: 'Email',
+    labelKey: 'crmTransfer.colEmail',
+    default: true,
+  },
+  {
+    id: 'companyName',
+    label: 'Company',
+    labelKey: 'crmTransfer.colCompany',
+    default: true,
+  },
+  {
+    id: 'lastInteraction',
+    label: 'Last contacted',
+    labelKey: 'crmTransfer.colLastContacted',
+    default: true,
+  },
+  {
+    id: 'firstInteraction',
+    label: 'First contact',
+    labelKey: 'crmTransfer.colFirstContact',
+    default: true,
+  },
+  { id: 'createdAt', label: 'Date added', labelKey: 'crmTransfer.colAdded' },
+  { id: 'id', label: 'Contact ID', labelKey: 'crmTransfer.colContactId' },
+  {
+    id: 'companyId',
+    label: 'Company ID',
+    labelKey: 'crmTransfer.colCompanyId',
+  },
 ];
 export type ExportRecord = Record<
   string,

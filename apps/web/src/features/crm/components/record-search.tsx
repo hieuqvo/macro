@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { CrmRecordIcon } from '@core/component/CrmRecordIcon';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import type { CollectionNode } from '@kobalte/core';
@@ -31,7 +32,7 @@ export function RecordSearch(props: {
   onCreate: (search: string) => void;
 }) {
   const [search, setSearch] = createSignal('');
-  const noun = () => (props.recordType === 'company' ? 'company' : 'contact');
+  const isCompany = () => props.recordType === 'company';
   const items = createMemo((): SearchItem[] => {
     const query = search().trim();
     const lower = query.toLowerCase();
@@ -84,7 +85,12 @@ export function RecordSearch(props: {
               <>
                 <PlusIcon class="size-3.5 shrink-0 text-ink-muted" />
                 <Combobox.ItemLabel class="min-w-0 truncate text-ink">
-                  Add {noun()} “{search().trim()}”
+                  {t(
+                    isCompany()
+                      ? 'crmViews.addNamedCompany'
+                      : 'crmViews.addNamedContact',
+                    { name: search().trim() }
+                  )}
                 </Combobox.ItemLabel>
               </>
             }
@@ -120,8 +126,16 @@ export function RecordSearch(props: {
           class="size-5 shrink-0 text-ink-muted"
         />
         <Combobox.Input
-          aria-label={`Find or add a ${noun()}`}
-          placeholder={`Find or add a ${noun()}…`}
+          aria-label={t(
+            isCompany()
+              ? 'crmViews.findOrAddCompany'
+              : 'crmViews.findOrAddContact'
+          )}
+          placeholder={t(
+            isCompany()
+              ? 'crmViews.findOrAddCompanyPlaceholder'
+              : 'crmViews.findOrAddContactPlaceholder'
+          )}
           data-picker-focus
           autocomplete="off"
           data-1p-ignore
@@ -145,14 +159,22 @@ export function RecordSearch(props: {
                     when={!props.loading}
                     fallback={
                       <CrmListSkeleton
-                        label={`Loading ${noun() === 'company' ? 'companies' : 'contacts'}`}
+                        label={t(
+                          isCompany()
+                            ? 'crmViews.loadingCompanies'
+                            : 'crmViews.loadingContacts'
+                        )}
                         count={4}
                         panel
                       />
                     }
                   >
                     <div class="px-2 py-3 text-center text-xs text-ink-muted">
-                      {`Type a name to add a ${noun()}`}
+                      {t(
+                        isCompany()
+                          ? 'crmViews.typeCompany'
+                          : 'crmViews.typeContact'
+                      )}
                     </div>
                   </Show>
                 }
@@ -197,7 +219,7 @@ export function PickedRecord(props: {
             disabled={props.disabled}
             onClick={change()}
           >
-            Change {props.recordType}
+            {t('crmViews.change')} {props.recordType}
           </Button>
         )}
       </Show>

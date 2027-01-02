@@ -1307,14 +1307,14 @@ export function createReplyComposer(
 
       if (props.accounts.failed()) {
         props.notices.feedback.failure(t('emailCompose.sendFailedAccounts'));
-        props.notices.reportError('Failed to load email links');
+        props.notices.reportError(t('smallNotices.linksFailed'));
         return;
       }
 
       const inboxes = props.accounts.inboxes();
       if (inboxes.length < 1) {
         props.notices.feedback.failure(t('emailCompose.sendFailedNoAccount'));
-        props.notices.reportError('No links found');
+        props.notices.reportError(t('smallNotices.noLinks'));
         return;
       }
       inboxId = primaryInboxId() ?? inboxes[0].id;

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Message } from '@channel/Message/Message';
 import { Thread } from '@channel/Thread/Thread';
 import { ThreadReplyRail } from '@channel/Thread/ThreadReplyRail';
@@ -18,10 +19,18 @@ const REVIEW_LABELS: Record<
   NonNullable<GithubPullRequestComment['reviewState']>,
   string
 > = {
-  approved: 'approved these changes',
-  changes_requested: 'requested changes',
-  commented: 'commented on these changes',
-  dismissed: 'review dismissed',
+  get approved() {
+    return t('prPage.approvedChanges');
+  },
+  get changes_requested() {
+    return t('prPage.requestedChanges');
+  },
+  get commented() {
+    return t('prPage.commentedChanges');
+  },
+  get dismissed() {
+    return t('prPage.reviewDismissed');
+  },
 };
 
 function GithubAvatarFallback() {
@@ -53,9 +62,9 @@ export function GithubAvatar(props: { login: string }) {
 function sourceLabel(source: string): string | null {
   switch (source) {
     case 'review':
-      return 'review';
+      return t('prPage.reviewBadge');
     case 'review_comment':
-      return 'on diff';
+      return t('prPage.onDiff');
     default:
       return null;
   }
@@ -220,7 +229,7 @@ function GithubCommentMessage(props: {
                 class="mt-2"
                 onClick={() => setExpanded(!expanded())}
               >
-                {expanded() ? 'Show less' : 'Show more'}
+                {expanded() ? t('prPage.showLess') : t('prPage.showMore')}
               </Button>
             </Show>
           </Message.Slot>

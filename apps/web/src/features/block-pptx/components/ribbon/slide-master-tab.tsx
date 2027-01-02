@@ -5,6 +5,7 @@
  * Background, Hide Background Graphics), Size, and Close Master View.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonGroup,
@@ -26,6 +27,7 @@ import Trash from '@icon/system/regular/trash.svg';
 import TreeStructure from '@icon/system/regular/tree-structure.svg';
 import XCircle from '@icon/system/regular/x-circle.svg';
 import { For, type JSX } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   backgroundStylePreview,
   PLACEHOLDER_CHOICES,
@@ -81,49 +83,55 @@ export function SlideMasterTab(props: { master: MasterView }) {
   const options = () => m.options();
   return (
     <>
-      <RibbonGroup label="Edit Master">
+      <RibbonGroup label={t('deck.editMaster')}>
         <RibbonTextButton
           large
-          aria-label="Insert Layout"
-          tooltip="Insert Layout: add a layout to the slide master"
+          aria-label={t('deck.insertLayout')}
+          tooltip={t('deck.insertLayoutAddLayoutSlide')}
           disabled={ro() || !m.page()}
           data-testid="pptx-master-insert-layout"
           onClick={() => fireAndForget(m.insertLayout(), 'pptx-editor')}
         >
           <Layout class="size-4" />
-          Insert Layout
+          {t('deck.insertLayout')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="Delete"
+          aria-label={t('deck.deleteLabel')}
           tooltip={
             m.deleteBlocker() ??
-            (layout() ? 'Delete this layout' : 'Delete this slide master')
+            (layout()
+              ? t('deck.deleteThisLayout')
+              : t('deck.deleteThisSlideMaster'))
           }
           disabled={ro() || !m.page() || !!m.deleteBlocker()}
           data-testid="pptx-master-delete"
           onClick={() => fireAndForget(m.deletePage(), 'pptx-editor')}
         >
           <Trash class="size-4" />
-          Delete
+          {t('deck.deleteLabel')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="Rename"
-          tooltip={layout() ? 'Rename this layout' : 'Rename this slide master'}
+          aria-label={t('deck.rename')}
+          tooltip={
+            layout()
+              ? t('deck.renameThisLayout')
+              : t('deck.renameThisSlideMaster')
+          }
           disabled={ro() || !m.page()}
           data-testid="pptx-master-rename"
           onClick={() => m.startRename()}
         >
           <PencilSimpleLine class="size-4" />
-          Rename
+          {t('deck.rename')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Master Layout">
+      <RibbonGroup label={t('deck.masterLayout')}>
         <RibbonPopover
           large
-          label="Insert Placeholder"
-          text="Insert Placeholder"
+          label={t('deck.insertPlaceholder')}
+          text={t('deck.insertPlaceholder')}
           icon={<RectangleDashed class="size-3.5" />}
           disabled={ro() || !layout()}
           testId="pptx-master-insert-placeholder"
@@ -136,7 +144,7 @@ export function SlideMasterTab(props: { master: MasterView }) {
               <For each={PLACEHOLDER_CHOICES}>
                 {(choice) => (
                   <PopoverItem
-                    label={choice.label}
+                    label={deckLabel(choice.label)}
                     icon={PLACEHOLDER_ICONS[choice.kind]()}
                     testId={`pptx-master-placeholder-${choice.kind}${choice.vertical ? '-vertical' : ''}`}
                     onClick={() => {
@@ -153,9 +161,9 @@ export function SlideMasterTab(props: { master: MasterView }) {
           )}
         </RibbonPopover>
         <RibbonCheckbox
-          label="Title"
+          label={t('deck.title')}
           testId="pptx-master-title"
-          tooltip="Show the title placeholder on this layout"
+          tooltip={t('deck.showTitlePlaceholderLayout')}
           checked={options().title}
           disabled={ro() || !layout()}
           onChange={(title) =>
@@ -163,9 +171,9 @@ export function SlideMasterTab(props: { master: MasterView }) {
           }
         />
         <RibbonCheckbox
-          label="Footers"
+          label={t('deck.footers')}
           testId="pptx-master-footers"
-          tooltip="Show the date, footer, and slide number placeholders on this layout"
+          tooltip={t('deck.showDateFooterSlideNumber')}
           checked={options().footers}
           disabled={ro() || !layout()}
           onChange={(footers) =>
@@ -173,25 +181,25 @@ export function SlideMasterTab(props: { master: MasterView }) {
           }
         />
       </RibbonGroup>
-      <RibbonGroup label="Background">
+      <RibbonGroup label={t('deck.background')}>
         <ThemeColorsMenu />
         <ThemeFontsMenu />
         <BackgroundStylesMenu master={m} />
         <RibbonTextButton
           large
-          aria-label="Format Background"
-          tooltip="Format the background of this master or layout"
+          aria-label={t('deck.formatBackground3')}
+          tooltip={t('deck.formatBackgroundMasterLayout')}
           disabled={ro()}
           data-testid="pptx-master-format-background"
           onClick={() => env.openFormatPane('background')}
         >
           <PaintBucket class="size-4" />
-          Format Background
+          {t('deck.formatBackground3')}
         </RibbonTextButton>
         <RibbonCheckbox
-          label="Hide Background Graphics"
+          label={t('deck.hideBackgroundGraphics')}
           testId="pptx-master-hide-background"
-          tooltip="Hide the slide master's shapes on this layout"
+          tooltip={t('deck.hideSlideMasterSShapes')}
           checked={!!layout()?.hideBackgroundGraphics}
           disabled={ro() || !layout()}
           onChange={(hide) =>
@@ -203,17 +211,17 @@ export function SlideMasterTab(props: { master: MasterView }) {
         />
       </RibbonGroup>
       <SlideSizeGroup />
-      <RibbonGroup label="Close">
+      <RibbonGroup label={t('deck.close')}>
         <RibbonTextButton
           large
-          aria-label="Close Master View"
-          tooltip="Close Master View: back to editing slides"
+          aria-label={t('deck.closeMasterView')}
+          tooltip={t('deck.closeMasterViewBackEditing')}
           variant="primary"
           data-testid="pptx-master-close"
           onClick={() => fireAndForget(m.close(), 'pptx-editor')}
         >
           <XCircle class="size-4" />
-          Close Master View
+          {t('deck.closeMasterView')}
         </RibbonTextButton>
       </RibbonGroup>
     </>
@@ -230,8 +238,8 @@ function ThemeColorsMenu() {
   return (
     <RibbonPopover
       large
-      label="Theme colors"
-      text="Colors"
+      label={t('deck.themeColors')}
+      text={t('deck.colors')}
       icon={
         <span class="flex gap-px">
           <For each={accents()}>
@@ -284,8 +292,8 @@ function ThemeFontsMenu() {
   return (
     <RibbonPopover
       large
-      label="Theme fonts"
-      text="Fonts"
+      label={t('deck.themeFonts')}
+      text={t('deck.fonts')}
       icon={<span class="font-serif text-sm leading-none">Aa</span>}
       disabled={env.readonly()}
       testId="pptx-master-theme-fonts"
@@ -330,8 +338,8 @@ function BackgroundStylesMenu(props: { master: MasterView }) {
   return (
     <RibbonPopover
       large
-      label="Background Styles"
-      text="Background Styles"
+      label={t('deck.backgroundStyles')}
+      text={t('deck.backgroundStyles')}
       icon={
         <span
           class="size-3.5 rounded-sm border border-edge-muted"
@@ -348,8 +356,10 @@ function BackgroundStylesMenu(props: { master: MasterView }) {
               {(style) => (
                 <button
                   type="button"
-                  title={`Style ${style}`}
-                  aria-label={`Style ${style}`}
+                  title={t('deckText.styleNumber', { number: String(style) })}
+                  aria-label={t('deckText.styleNumber', {
+                    number: String(style),
+                  })}
                   data-testid={`pptx-master-background-style-${style}`}
                   class="aspect-[4/3] rounded-sm border border-edge-muted hover:outline hover:outline-2 hover:outline-accent"
                   style={{
@@ -367,7 +377,7 @@ function BackgroundStylesMenu(props: { master: MasterView }) {
             </For>
           </div>
           <PopoverItem
-            label="Format Background…"
+            label={t('deck.formatBackground4')}
             icon={<PaintBucket class="size-3.5" />}
             onClick={() => {
               close();
@@ -375,7 +385,7 @@ function BackgroundStylesMenu(props: { master: MasterView }) {
             }}
           />
           <PopoverItem
-            label="Reset Background"
+            label={t('deck.resetBackground')}
             testId="pptx-master-background-reset"
             onClick={() => {
               close();

@@ -1,4 +1,5 @@
 /** Text box resizing belongs with its dimensions in the Layout section. */
+import { t } from '@app/lib/i18n';
 import type { TextInfo } from '@core/fig-engine/types';
 import ArrowsOutLineHorizontal from '@icon/system/regular/arrows-out-line-horizontal.svg';
 import ArrowsOutLineVertical from '@icon/system/regular/arrows-out-line-vertical.svg';
@@ -9,17 +10,23 @@ import { ChoiceRow } from './design-fields';
 const RESIZE = [
   {
     value: 'WIDTH_AND_HEIGHT',
-    label: 'Auto width',
+    get label() {
+      return t('design.autoWidth');
+    },
     icon: <ArrowsOutLineHorizontal class="size-3.5" />,
   },
   {
     value: 'HEIGHT',
-    label: 'Auto height',
+    get label() {
+      return t('design.autoHeight');
+    },
     icon: <ArrowsOutLineVertical class="size-3.5" />,
   },
   {
     value: 'NONE',
-    label: 'Fixed size',
+    get label() {
+      return t('design.fixedSize');
+    },
     icon: <FrameCorners class="size-3.5" />,
   },
 ] as const;

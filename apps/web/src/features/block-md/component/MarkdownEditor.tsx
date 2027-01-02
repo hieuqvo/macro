@@ -161,7 +161,7 @@ export function MarkdownEditor(props: {
     documentKind === 'task' ? EntityType.TASK : EntityType.DOCUMENT
   );
   const tagApplyTargetLabel = () =>
-    documentKind === 'task' ? 'Task' : 'Document';
+    documentKind === 'task' ? t('mdDoc.task') : t('mdDoc.document');
 
   const saveDocumentMutation = createSaveMarkdownDocumentMutation();
   const {
@@ -341,7 +341,7 @@ export function MarkdownEditor(props: {
         highlightNodeId_
       );
       if (!found) {
-        toast.failure('Document reference not found');
+        toast.failure(t('mdDoc.referenceMissing'));
       }
     }
   });
@@ -710,7 +710,7 @@ export function MarkdownEditor(props: {
           role="textbox"
           aria-multiline="true"
           aria-readonly={!isContentEditable()}
-          aria-label="Document content"
+          aria-label={t('mdDoc.content')}
           class="ph-no-capture w-full max-w-full min-h-52"
           classList={{
             'select-auto': !canEdit(),

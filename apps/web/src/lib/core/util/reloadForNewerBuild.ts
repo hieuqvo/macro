@@ -70,11 +70,17 @@ const browserPage: ReloadPage = {
     if (!isTouchDevice()) return;
     toast.custom(
       {
-        title: 'A new version of Macro is ready',
+        title: t('sharedParts.newVersionMacroReady'),
         icon: MacroLogo,
         color: 'var(--color-accent)',
         dismissLabel: t('common.maybeLater'),
-        actions: [{ label: 'Reload', variant: 'accent', onClick: reload }],
+        actions: [
+          {
+            label: t('emailCompose.reload'),
+            variant: 'accent',
+            onClick: reload,
+          },
+        ],
       },
       { persistent: true }
     );

@@ -152,13 +152,17 @@ export function CrmSidebar(props: {
                   )}
                 </For>
                 <Show when={!props.lists.length && props.listsLoading}>
-                  <CrmListSkeleton label="Loading lists" count={2} panel />
+                  <CrmListSkeleton
+                    label={t('crmViews.loadingLists')}
+                    count={2}
+                    panel
+                  />
                 </Show>
                 <Show when={!props.lists.length && !props.listsLoading}>
                   <p class="px-3 pb-2 text-xs leading-5 text-ink-extra-muted">
                     {props.listsError
-                      ? 'Could not load lists.'
-                      : 'Your own collections of companies.'}
+                      ? t('crmViews.listsFailed')
+                      : t('crmViews.listsEmpty')}
                   </p>
                 </Show>
                 <ViewSidebar.Item

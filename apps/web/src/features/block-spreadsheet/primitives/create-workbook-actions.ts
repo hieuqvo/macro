@@ -1,6 +1,8 @@
+import { t } from '@app/lib/i18n';
 import { type Accessor, createSignal, onCleanup } from 'solid-js';
 import type { WorkbookCalculation } from '../core/calculation';
 import { createChartReader } from '../core/chart-data';
+import { sheetMessageText } from '../core/display-text';
 import {
   type WorkbookFileData,
   XLSX_MAX_BYTES,
@@ -47,7 +49,7 @@ export function createWorkbookActions(options: {
       action();
     } catch (error) {
       setNotice(
-        error instanceof Error ? error.message : 'Unable to update this sheet.'
+        error instanceof Error ? error.message : t('sheet.updateFailed')
       );
     }
   }
@@ -74,22 +76,18 @@ export function createWorkbookActions(options: {
       setSheetDialog(undefined);
     } catch (error) {
       setSheetError(
-        error instanceof Error ? error.message : 'Unable to update this sheet.'
+        error instanceof Error ? error.message : t('sheet.updateFailed')
       );
     }
   }
   async function importExcel(file: File) {
     if (!options.store.canEdit()) return;
     if (!/\.xls[xm]$/i.test(file.name)) {
-      setNotice(
-        'Choose an .xlsx or .xlsm Excel workbook. Other file formats are not supported here.'
-      );
+      setNotice(t('sheet.chooseExcel'));
       return;
     }
     if (file.size > XLSX_MAX_BYTES) {
-      setNotice(
-        `Choose an Excel workbook up to ${XLSX_MAX_BYTES / 1024 / 1024} MB.`
-      );
+      setNotice(t('sheet.excelLimit', { size: XLSX_MAX_BYTES / 1024 / 1024 }));
       return;
     }
     pending?.abort();
@@ -97,7 +95,7 @@ export function createWorkbookActions(options: {
     pending = current;
     setPreview(undefined);
     setImportError('');
-    setBusy('Reading workbook…');
+    setBusy(t('sheet.reading'));
     setNotice('');
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -111,9 +109,7 @@ export function createWorkbookActions(options: {
     } catch (error) {
       if (!current.signal.aborted)
         setNotice(
-          error instanceof Error
-            ? error.message
-            : 'Unable to read this workbook.'
+          error instanceof Error ? error.message : t('sheet.readFailed')
         );
     } finally {
       if (pending === current) {
@@ -137,9 +133,7 @@ export function createWorkbookActions(options: {
       if (preview() !== current || !options.store.canEdit()) return;
       if (importMode() === 'replace') {
         if (current.revision !== options.store.workbook()) {
-          setImportError(
-            'This workbook changed since the preview opened. Close this preview and import again to review the latest version.'
-          );
+          setImportError(t('sheet.previewStale'));
           return;
         }
         await options.store.replaceWorkbook(current.data.sheets, {
@@ -152,14 +146,15 @@ export function createWorkbookActions(options: {
           images: current.data.images,
         });
       setNotice(
-        `Imported ${current.data.sheets.length} ${current.data.sheets.length === 1 ? 'sheet' : 'sheets'} from ${current.name}`
+        t('sheet.importedSheets', {
+          count: current.data.sheets.length,
+          name: current.name,
+        })
       );
       setPreview(undefined);
     } catch (error) {
       setImportError(
-        error instanceof Error
-          ? error.message
-          : 'Unable to import this workbook.'
+        error instanceof Error ? error.message : t('sheet.importFailed')
       );
     } finally {
       setImporting(false);
@@ -172,13 +167,13 @@ export function createWorkbookActions(options: {
     if ((!useOfficeExport && !options.calculationReady()) || busy()) return;
     const current = new AbortController();
     pending = current;
-    setBusy('Preparing download…');
+    setBusy(t('sheet.preparing'));
     setNotice('');
     try {
       if (useOfficeExport && options.onExportOffice) {
         await options.onExportOffice(current.signal);
         if (current.signal.aborted) return;
-        setNotice('Excel workbook downloaded');
+        setNotice(t('sheet.excelDownloaded'));
         return;
       }
       const workbook = options.store.workbook();
@@ -203,13 +198,14 @@ export function createWorkbookActions(options: {
       );
       if (current.signal.aborted) return;
       options.onExport(result.bytes);
-      setNotice(result.warnings.join(' · ') || 'Excel workbook downloaded');
+      setNotice(
+        result.warnings.map(sheetMessageText).join(' · ') ||
+          t('sheet.excelDownloaded')
+      );
     } catch (error) {
       if (!current.signal.aborted)
         setNotice(
-          error instanceof Error
-            ? error.message
-            : 'Unable to export this workbook.'
+          error instanceof Error ? error.message : t('sheet.exportFailed')
         );
     } finally {
       if (pending === current) {

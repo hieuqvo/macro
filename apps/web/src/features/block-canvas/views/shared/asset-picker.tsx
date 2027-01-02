@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MentionsMenuItem } from '@core/component/LexicalMarkdown/component/menu/MentionsMenu/components/MentionsMenuItem';
 import { createMentionPageLoader } from '@core/component/LexicalMarkdown/component/menu/MentionsMenu/hooks/createMentionPageLoader';
 import { useEntityMention } from '@core/component/LexicalMarkdown/component/menu/MentionsMenu/hooks/useEntityMention';
@@ -119,7 +120,11 @@ export function CanvasAssetPicker(props: {
         <input
           type="search"
           role="combobox"
-          aria-label={`Search ${props.mode === 'media' ? 'media' : 'references'}`}
+          aria-label={
+            props.mode === 'media'
+              ? t('canvas.searchMedia')
+              : t('canvas.searchReferences')
+          }
           aria-expanded="true"
           aria-autocomplete="list"
           aria-controls={listId}
@@ -127,7 +132,9 @@ export function CanvasAssetPicker(props: {
             selected() >= 0 ? `${listId}-${selected()}` : undefined
           }
           placeholder={
-            props.mode === 'media' ? 'Find images or videos…' : 'Find a file…'
+            props.mode === 'media'
+              ? t('canvas.findImagesOrVideos')
+              : t('canvas.findAFile')
           }
           class="min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-placeholder"
           classList={{
@@ -166,7 +173,11 @@ export function CanvasAssetPicker(props: {
         <div
           id={listId}
           role="listbox"
-          aria-label={`Available ${props.mode}`}
+          aria-label={
+            props.mode === 'media'
+              ? t('canvas.availableMedia')
+              : t('canvas.availableReferences')
+          }
           class="min-h-0 flex-1 overflow-hidden"
           classList={{ hidden: !items().length }}
         >
@@ -204,14 +215,14 @@ export function CanvasAssetPicker(props: {
         </div>
         <Show when={loading()}>
           <Skeleton.List
-            label="Loading files"
+            label={t('canvas.loadingFiles')}
             count={items().length ? 2 : 6}
             class="px-1"
           />
         </Show>
         <Show when={!items().length && !loading() && !source.hasMore()}>
           <p role="status" class="px-3 py-3 text-xs text-ink-muted">
-            No matching files
+            {t('canvas.noMatchingFiles')}
           </p>
         </Show>
         <Show when={source.hasMore()}>
@@ -222,7 +233,7 @@ export function CanvasAssetPicker(props: {
             disabled={loading()}
             onClick={() => fireAndForget(source.loadMore(), 'canvas-assets')}
           >
-            Load more
+            {t('canvas.loadMore')}
           </button>
         </Show>
       </div>

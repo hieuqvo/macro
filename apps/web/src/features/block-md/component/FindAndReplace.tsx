@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   DO_REPLACE_COMMAND,
   DO_REPLACE_ONCE_COMMAND,
@@ -271,7 +272,7 @@ export function FindAndReplace(props: { hotkeyScope?: string } = {}) {
       hotkey: 'cmd+f',
       scopeId: currentScopeId,
       hotkeyToken: TOKENS.md.find,
-      description: 'Find in Document',
+      description: t('mdDoc.findIn'),
       runWithInputFocused: true,
       keyDownHandler: () => {
         handleFindShortcut();
@@ -283,16 +284,19 @@ export function FindAndReplace(props: { hotkeyScope?: string } = {}) {
   });
 
   const status = () => {
-    if (findAndReplaceStore.isSearching) return 'Searching…';
+    if (findAndReplaceStore.isSearching) return t('mdDoc.searching');
     if (!findAndReplaceStore.searchInputText) return '';
     if (findAndReplaceStore.matches > 0) {
       const current =
         findAndReplaceStore.currentMatch === -1
           ? '–'
           : findAndReplaceStore.currentMatch + 1;
-      return `${current} of ${findAndReplaceStore.matches}`;
+      return t('mdDoc.position', {
+        current,
+        total: findAndReplaceStore.matches,
+      });
     }
-    return 'No results';
+    return t('mdDoc.noResults');
   };
 
   const canReplaceOne = () =>
@@ -334,10 +338,10 @@ export function FindAndReplace(props: { hotkeyScope?: string } = {}) {
         }}
         focusTrigger={focusTrigger()}
         onFindShortcut={handleFindShortcut}
-        ariaLabel="Find and replace"
-        findPlaceholder="Find…"
-        replacePlaceholder="Replace with…"
-        replaceAllButtonLabel="All"
+        ariaLabel={t('mdDoc.findReplace')}
+        findPlaceholder={t('mdDoc.find')}
+        replacePlaceholder={t('mdDoc.replaceWith')}
+        replaceAllButtonLabel={t('mdDoc.all')}
       />
     </Show>
   );

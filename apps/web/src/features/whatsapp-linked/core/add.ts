@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import { type CannotAdd, cannotAddMessage } from './chat';
 
@@ -25,46 +26,19 @@ export type AddFailure = { kind: 'add-failed' } & AddRefusal;
 /** Specific words for each refusal; never a catch-all. */
 export function addFailureMessage(failure: AddRefusal): string {
   return match(failure)
-    .with(
-      { reason: 'not-allowed' },
-      () =>
-        "Your WhatsApp isn't allowed to add this chat. Check that you're still in it."
-    )
-    .with({ reason: 'gone' }, () => 'This chat is no longer on your WhatsApp.')
-    .with({ reason: 'already-added' }, () => 'This chat is already in Macro.')
-    .with(
-      { reason: 'disconnected' },
-      () => 'Your WhatsApp is disconnected. Reconnect it, then add the chat.'
-    )
-    .with(
-      { reason: 'rate-limited' },
-      () => 'Too many requests at once. Wait a second, then add it again.'
-    )
+    .with({ reason: 'not-allowed' }, () => t('whatsappLink.notAllowed'))
+    .with({ reason: 'gone' }, () => t('whatsappLink.gone'))
+    .with({ reason: 'already-added' }, () => t('whatsappLink.already'))
+    .with({ reason: 'disconnected' }, () => t('whatsappLink.reconnectFirst'))
+    .with({ reason: 'rate-limited' }, () => t('whatsappLink.tooMany'))
     .with({ reason: 'cannot-add' }, ({ why }) => `${cannotAddMessage(why)}.`)
-    .with(
-      { reason: 'busy' },
-      () => 'Macro is catching up with your WhatsApp. Try again in a moment.'
+    .with({ reason: 'busy' }, () => t('whatsappLink.busy'))
+    .with({ reason: 'server-error' }, () => t('whatsappLink.serverError'))
+    .with({ reason: 'unavailable' }, () => t('whatsappLink.unavailable'))
+    .with({ reason: 'rejected' }, ({ detail }) =>
+      t('whatsappLink.rejected', { detail })
     )
-    .with(
-      { reason: 'server-error' },
-      () =>
-        'Macro hit an error adding this chat. If it keeps happening, tell us.'
-    )
-    .with(
-      { reason: 'unavailable' },
-      () => 'WhatsApp is temporarily unavailable. Try again in a moment.'
-    )
-    .with(
-      { reason: 'rejected' },
-      ({ detail }) => `WhatsApp didn't accept this chat: ${detail}.`
-    )
-    .with(
-      { reason: 'signed-out' },
-      () => 'Your Macro session expired. Sign in again to add this chat.'
-    )
-    .with(
-      { reason: 'unreachable' },
-      () => "Couldn't reach Macro. Check your connection and try again."
-    )
+    .with({ reason: 'signed-out' }, () => t('whatsappLink.sessionExpired'))
+    .with({ reason: 'unreachable' }, () => t('whatsappLink.unreachable'))
     .exhaustive();
 }

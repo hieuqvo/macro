@@ -4,6 +4,7 @@
  * which go through the session as edit operations.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   CommentOutline,
   EditOp,
@@ -72,7 +73,7 @@ export function createComments(options: CommentsOptions) {
   const current = () => threads().find((t) => t.id === selected());
   const author = () => {
     const a = options.author();
-    return { name: a.name.trim() || 'Author', initials: a.initials };
+    return { name: a.name.trim() || t('deck.author'), initials: a.initials };
   };
 
   const apply = async (ops: EditOp[]) => {

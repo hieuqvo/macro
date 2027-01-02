@@ -1,5 +1,6 @@
 /** The v2 footer's calculations: what each column offers, what a view shows under it, and the figure it reads. */
 
+import { t } from '@app/lib/i18n';
 import type { SavedCalculation } from '@service-storage/generated/schemas/savedCalculation';
 import type { ViewDisplay } from '@service-storage/generated/schemas/viewDisplay';
 import { match } from 'ts-pattern';
@@ -19,25 +20,107 @@ export type CalculationOption = {
   suffix: string;
 };
 
-const NONE: CalculationOption = { value: 'none', label: 'None', suffix: '' };
+const NONE: CalculationOption = {
+  value: 'none',
+  get label() {
+    return t('databaseTable.none');
+  },
+  suffix: '',
+};
 const COUNTS: CalculationOption[] = [
-  { value: 'count', label: 'Count filled', suffix: 'count filled' },
-  { value: 'unique', label: 'Count unique', suffix: 'count unique' },
+  {
+    value: 'count',
+    get label() {
+      return t('databaseTable.countFilled');
+    },
+    get suffix() {
+      return t('databaseTable.countFilledWord');
+    },
+  },
+  {
+    value: 'unique',
+    get label() {
+      return t('databaseTable.countUnique');
+    },
+    get suffix() {
+      return t('databaseTable.countUniqueWord');
+    },
+  },
 ];
 const NUMBERS: CalculationOption[] = [
-  { value: 'sum', label: 'Sum', suffix: 'sum' },
-  { value: 'average', label: 'Average', suffix: 'average' },
-  { value: 'min', label: 'Min', suffix: 'min' },
-  { value: 'max', label: 'Max', suffix: 'max' },
+  {
+    value: 'sum',
+    get label() {
+      return t('databaseTable.sum');
+    },
+    get suffix() {
+      return t('databaseTable.sumWord');
+    },
+  },
+  {
+    value: 'average',
+    get label() {
+      return t('databaseTable.average');
+    },
+    get suffix() {
+      return t('databaseTable.averageWord');
+    },
+  },
+  {
+    value: 'min',
+    get label() {
+      return t('databaseTable.min');
+    },
+    get suffix() {
+      return t('databaseTable.minWord');
+    },
+  },
+  {
+    value: 'max',
+    get label() {
+      return t('databaseTable.max');
+    },
+    get suffix() {
+      return t('databaseTable.maxWord');
+    },
+  },
 ];
 const CHECKBOXES: CalculationOption[] = [
-  { value: 'countChecked', label: 'Count checked', suffix: 'checked' },
-  { value: 'countUnchecked', label: 'Count unchecked', suffix: 'unchecked' },
-  { value: 'percentChecked', label: 'Percent checked', suffix: 'checked' },
+  {
+    value: 'countChecked',
+    get label() {
+      return t('databaseTable.countChecked');
+    },
+    get suffix() {
+      return t('databaseTable.checkedWord');
+    },
+  },
+  {
+    value: 'countUnchecked',
+    get label() {
+      return t('databaseTable.countUnchecked');
+    },
+    get suffix() {
+      return t('databaseTable.uncheckedWord');
+    },
+  },
+  {
+    value: 'percentChecked',
+    get label() {
+      return t('databaseTable.percentChecked');
+    },
+    get suffix() {
+      return t('databaseTable.checkedWord');
+    },
+  },
   {
     value: 'percentUnchecked',
-    label: 'Percent unchecked',
-    suffix: 'unchecked',
+    get label() {
+      return t('databaseTable.percentUnchecked');
+    },
+    get suffix() {
+      return t('databaseTable.uncheckedWord');
+    },
   },
 ];
 const ARITHMETIC = new Set<ColumnCalculation>(NUMBERS.map((o) => o.value));
@@ -141,9 +224,13 @@ export function calculationFigure(
 
 /** The footer's record count: over loaded rows while more pages remain. */
 export function recordCount(count: number, hasMore: boolean) {
-  const noun = count === 1 ? 'record' : 'records';
   return {
     figure: numberFormat.format(count),
-    words: `${noun} ${hasMore ? 'loaded' : 'in view'}`,
+    words: t(
+      hasMore
+        ? 'databaseTable.recordsLoadedWords'
+        : 'databaseTable.recordsInViewWords',
+      { count }
+    ),
   };
 }

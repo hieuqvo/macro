@@ -23,7 +23,7 @@ export const makeCopyLinkAction = (options: { silent?: boolean } = {}) => {
       return copyCalendarEventMentionTarget(
         {
           ...calendarEventLinkTarget(entity),
-          title: entity.name || '(No title)',
+          title: entity.name || t('entityViews.noTitle'),
         },
         options
       );

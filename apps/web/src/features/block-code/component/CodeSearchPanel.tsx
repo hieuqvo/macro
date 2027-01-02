@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   closeSearchPanel,
   findNext,
@@ -130,14 +131,20 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
   const countLabel = () => {
     const { search, valid } = query();
     if (!search) return '';
-    if (!valid) return 'Invalid pattern';
+    if (!valid) return t('sharedParts.invalidPattern');
 
     const { total, current, capped } = matches();
-    if (total === 0) return 'No matches';
+    if (total === 0) return t('databaseGrid.noMatches');
 
     const totalLabel = capped ? `${MATCH_COUNT_LIMIT}+` : `${total}`;
-    if (current > 0) return `${current} of ${totalLabel}`;
-    return `${totalLabel} match${total === 1 ? '' : 'es'}`;
+    if (current > 0)
+      return t('sharedParts.currentOfTotal', {
+        current: String(current),
+        total: totalLabel,
+      });
+    return capped
+      ? t('sharedParts.cappedMatches', { shown: String(MATCH_COUNT_LIMIT) })
+      : t('sharedParts.matchCount', { count: total });
   };
 
   const close = () => {
@@ -181,7 +188,11 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            tooltip={replaceOpen() ? 'Hide replace' : 'Show replace'}
+            tooltip={
+              replaceOpen()
+                ? t('sharedParts.hideReplace')
+                : t('sharedParts.showReplace')
+            }
             onClick={() => setReplaceOpen(!replaceOpen())}
           >
             <Show
@@ -200,8 +211,8 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
           <input
             ref={markAsMainField}
             type="text"
-            placeholder="Find"
-            aria-label="Find"
+            placeholder={t('channel.find')}
+            aria-label={t('channel.find')}
             autocomplete="off"
             spellcheck={false}
             class={INPUT_CLASS}
@@ -213,19 +224,19 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
 
         <ModifierToggle
           glyph="Aa"
-          label="Match case"
+          label={t('wordDoc.matchCase')}
           active={query().caseSensitive}
           onToggle={() => commit({ caseSensitive: !query().caseSensitive })}
         />
         <ModifierToggle
           glyph="ab"
-          label="Match whole word"
+          label={t('sharedParts.matchWholeWord')}
           active={query().wholeWord}
           onToggle={() => commit({ wholeWord: !query().wholeWord })}
         />
         <ModifierToggle
           glyph=".*"
-          label="Use regular expression"
+          label={t('sharedParts.useRegularExpression')}
           active={query().regexp}
           onToggle={() => commit({ regexp: !query().regexp })}
         />
@@ -237,7 +248,10 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
         <Button
           variant="ghost"
           size="icon-sm"
-          tooltip={{ content: 'Previous match', shortcut: 'shift+enter' }}
+          tooltip={{
+            content: t('sheet.previousMatch'),
+            shortcut: 'shift+enter',
+          }}
           onClick={() => findPrevious(props.view)}
         >
           <CaretUp class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -245,7 +259,7 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
         <Button
           variant="ghost"
           size="icon-sm"
-          tooltip={{ content: 'Next match', shortcut: 'enter' }}
+          tooltip={{ content: t('sheet.nextMatch'), shortcut: 'enter' }}
           onClick={() => findNext(props.view)}
         >
           <CaretDown class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -253,7 +267,7 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
         <Button
           variant="ghost"
           size="icon-sm"
-          tooltip="Close find"
+          tooltip={t('sharedParts.closeFind')}
           onClick={close}
         >
           <X class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -265,8 +279,8 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
           <Surface depth={1} class={FIELD_CLASS}>
             <input
               type="text"
-              placeholder="Replace"
-              aria-label="Replace"
+              placeholder={t('formSettings.replace')}
+              aria-label={t('formSettings.replace')}
               autocomplete="off"
               spellcheck={false}
               class={INPUT_CLASS}
@@ -280,7 +294,7 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            tooltip="Replace"
+            tooltip={t('formSettings.replace')}
             onClick={() => replaceNext(props.view)}
           >
             <ReplaceIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -288,7 +302,7 @@ export function CodeSearchPanel(props: CodeSearchPanelProps) {
           <Button
             variant="ghost"
             size="icon-sm"
-            tooltip="Replace all"
+            tooltip={t('wordDoc.replaceAll')}
             onClick={() => replaceAll(props.view)}
           >
             <ReplaceAllIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />

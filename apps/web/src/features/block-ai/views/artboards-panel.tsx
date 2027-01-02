@@ -5,6 +5,7 @@
  */
 
 import { isCommitKey } from '@app/features/block-fig/core/shortcuts';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import FrameCorners from '@icon/system/regular/frame-corners.svg';
 import Plus from '@icon/system/regular/plus.svg';
@@ -54,13 +55,13 @@ export function ArtboardsPanel(props: { viewer: AiViewer; editor: AiEditor }) {
     >
       <div class="flex h-8 shrink-0 items-center gap-1 border-edge-muted border-b px-2">
         <span class="flex-1 text-ink-muted">
-          {viewer.artboards().length} artboards
+          {viewer.artboards().length} {t('design.artboards2')}
         </span>
         <Button
-          aria-label="New artboard"
+          aria-label={t('design.newArtboard')}
           variant="ghost"
           size="icon-sm"
-          tooltip="New artboard"
+          tooltip={t('design.newArtboard')}
           data-testid="ai-artboard-new"
           disabled={!editor.enabled()}
           onClick={add}
@@ -116,7 +117,7 @@ export function ArtboardsPanel(props: { viewer: AiViewer; editor: AiEditor }) {
               <Show when={editor.enabled() && viewer.artboards().length > 1}>
                 <button
                   type="button"
-                  aria-label={`Delete ${a.name}`}
+                  aria-label={t('design.deleteName', { name: a.name })}
                   data-testid="ai-artboard-delete"
                   class="invisible rounded p-0.5 text-ink-muted hover:text-ink group-hover:visible"
                   onClick={() =>

@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { getDisplayName } from '@core/user/displayName';
@@ -72,12 +73,12 @@ function SaveState(props: {
 }) {
   const label = () =>
     props.failed
-      ? 'Not saved'
+      ? t('routineEditor.notSaved')
       : props.invalid
-        ? 'Not saved: fix the routine'
+        ? t('routineEditor.notSavedFix')
         : props.saving
-          ? 'Saving…'
-          : 'Saved';
+          ? t('routineEditor.saving')
+          : t('routineEditor.saved');
   return (
     <span
       title={props.invalid}
@@ -182,10 +183,10 @@ export function RoutineDetailView(props: {
   /** Why the Enabled switch can't change right now. */
   const activationHint = () => {
     if (!activationDisabled() || !isOwned()) return undefined;
-    if (isRunning()) return 'Wait for the current run to finish';
+    if (isRunning()) return t('routineEditor.waitRun');
     if (nextRun() === 'No upcoming runs')
-      return 'Update the schedule before turning it on';
-    return 'Fix the routine before turning it on';
+      return t('routineEditor.updateScheduleFirst');
+    return t('routineEditor.fixFirst');
   };
   return (
     <Show
@@ -198,9 +199,9 @@ export function RoutineDetailView(props: {
           <div class="flex size-full flex-col items-center justify-center gap-2 p-3 text-center text-sm text-ink-muted">
             <Show
               when={props.source.error()}
-              fallback={<>Routine not found.</>}
+              fallback={t('routineEditor.notFound')}
             >
-              Unable to load routine. Please try again.
+              {t('routineEditor.loadFailed')}
             </Show>
           </div>
         </Show>
@@ -224,13 +225,14 @@ export function RoutineDetailView(props: {
             connected: connectedApps,
             runsAs: () =>
               routine().ownerId === props.userId()
-                ? 'You'
-                : getDisplayName(tryMacroId(routine().ownerId)) || 'Owner',
-            runsAsDescription: 'Steps and AI act with the owner’s access.',
+                ? t('routineEditor.you')
+                : getDisplayName(tryMacroId(routine().ownerId)) ||
+                  t('routineEditor.owner'),
+            runsAsDescription: t('routineEditor.ownerAccess'),
             unusableItems: props.source.unusableItems,
             unsupported: (
               <p class="text-sm text-ink-muted">
-                This routine has an unsupported task configuration.
+                {t('routineEditor.unsupported')}
               </p>
             ),
           })}
@@ -281,7 +283,7 @@ export function RoutineDetailView(props: {
                 <Dropdown.Trigger
                   variant="ghost"
                   size="icon-sm"
-                  aria-label="Routine actions"
+                  aria-label={t('routineEditor.routineActions')}
                 >
                   <DotsIcon class="size-4" />
                 </Dropdown.Trigger>
@@ -301,12 +303,12 @@ export function RoutineDetailView(props: {
                       onSelect={() => props.source.duplicate()}
                     >
                       <CopyIcon class="size-4" />
-                      Duplicate
+                      {t('routineEditor.duplicate')}
                     </Dropdown.Item>
                     <Show when={props.onShare}>
                       <Dropdown.Item onSelect={props.onShare}>
                         <ShareIcon class="size-4" />
-                        Share
+                        {t('routineEditor.share')}
                       </Dropdown.Item>
                     </Show>
                     <Show when={routine().parent}>
@@ -326,7 +328,7 @@ export function RoutineDetailView(props: {
                       onSelect={props.onDelete}
                     >
                       <TrashIcon class="size-4" />
-                      Delete
+                      {t('routineEditor.delete')}
                     </Dropdown.Item>
                   </Dropdown.Group>
                 </Dropdown.Content>
@@ -344,7 +346,7 @@ export function RoutineDetailView(props: {
                     onClick={() => compose()()}
                   >
                     <SparkleIcon class="size-3.5" />
-                    Compose with agent
+                    {t('routineEditor.composeWith')}
                   </Button>
                 )}
               </Show>
@@ -358,7 +360,7 @@ export function RoutineDetailView(props: {
               >
                 <ToggleSwitch
                   class="flex-row-reverse"
-                  label="Enabled"
+                  label={t('routineEditor.enabled')}
                   labelClass="text-sm font-medium text-ink"
                   checked={isActive()}
                   disabled={activationDisabled()}
@@ -366,13 +368,20 @@ export function RoutineDetailView(props: {
                 />
               </Tooltip>
               <span>
-                Owned by{' '}
-                <span class="font-medium text-ink">
-                  {routine().ownerId === props.userId()
-                    ? 'You'
-                    : getDisplayName(tryMacroId(routine().ownerId)) ||
-                      'Someone'}
-                </span>
+                <RichMessage
+                  message={t('routineEditor.ownedBy', {
+                    name:
+                      routine().ownerId === props.userId()
+                        ? t('routineEditor.you')
+                        : getDisplayName(tryMacroId(routine().ownerId)) ||
+                          t('routineEditor.someone'),
+                  })}
+                  tags={{
+                    name: (text) => (
+                      <span class="font-medium text-ink">{text}</span>
+                    ),
+                  }}
+                />
               </span>
               <Show when={isOwned() && lastRunTime(props.source.history())}>
                 {(at) => (
@@ -380,7 +389,7 @@ export function RoutineDetailView(props: {
                     <span aria-hidden="true" class="text-ink-extra-muted">
                       ·
                     </span>
-                    <span>Last run {at()}</span>
+                    <span>{t('routineEditor.lastRun', { when: at() })}</span>
                   </>
                 )}
               </Show>
@@ -434,7 +443,7 @@ export function RoutineDetailView(props: {
                       size="xs"
                       onClick={() => props.onOpenTemplate?.(templateId())}
                     >
-                      From a template
+                      {t('routineEditor.fromTemplate')}
                       <ArrowUpRightIcon class="size-3" />
                     </Button>
                   </>
@@ -469,7 +478,8 @@ export function RoutineDetailView(props: {
             <>
               <Show when={autosave.error()}>
                 <p role="alert" class="text-sm text-failure">
-                  Changes not saved. {getErrorMessage(autosave.error())}
+                  {t('routineEditor.notSavedChanges')}{' '}
+                  {getErrorMessage(autosave.error())}
                   <button
                     type="button"
                     class="ml-2 underline"
@@ -481,8 +491,8 @@ export function RoutineDetailView(props: {
                     }}
                   >
                     {autosave.error() instanceof RoutineConflictError
-                      ? 'Reload latest'
-                      : 'Retry save'}
+                      ? t('routineEditor.reloadLatest')
+                      : t('routineEditor.retrySave')}
                   </button>
                 </p>
               </Show>
@@ -495,7 +505,7 @@ export function RoutineDetailView(props: {
               </Show>
               <Show when={isRunning()}>
                 <p class="text-xs text-ink-muted">
-                  Running. Configuration cannot be changed while running.
+                  {t('routineEditor.runningLocked')}
                 </p>
               </Show>
             </>
@@ -504,14 +514,14 @@ export function RoutineDetailView(props: {
             <>
               <Show when={props.source.historyError()}>
                 <p role="alert" class="px-4 py-3 text-sm text-failure">
-                  Could not load run history.{' '}
+                  {t('routineEditor.historyFailed')}{' '}
                   <button
                     class="underline"
                     onClick={() =>
                       fireAndForget(props.source.refreshHistory(), 'routines')
                     }
                   >
-                    Retry
+                    {t('routineEditor.retry')}
                   </button>
                 </p>
               </Show>

@@ -416,10 +416,18 @@ function PullRequestPreviewBody(props: { id: string; fallbackLabel?: string }) {
                 {(checks) => (
                   <PreviewStat class="ml-auto">
                     <Show when={checks().passed}>
-                      <span class="text-success">{`${checks().passed} passed`}</span>
+                      <span class="text-success">
+                        {t('sharedParts.checksPassed', {
+                          total: checks().passed,
+                        })}
+                      </span>
                     </Show>
                     <Show when={checks().failed}>
-                      <span class="text-failure">{`${checks().failed} failed`}</span>
+                      <span class="text-failure">
+                        {t('sharedParts.checksFailed', {
+                          total: checks().failed,
+                        })}
+                      </span>
                     </Show>
                   </PreviewStat>
                 )}
@@ -811,7 +819,10 @@ export function PullRequestMention(props: PullRequestMentionDecoratorProps) {
             >
               <PullRequestMentionContent {...props} />
             </span>
-            <MentionTooltip show={isSelectedAsNode()} text="Open" />
+            <MentionTooltip
+              show={isSelectedAsNode()}
+              text={t('universalInput.open')}
+            />
           </span>
         }
         content={

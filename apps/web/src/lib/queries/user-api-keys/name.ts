@@ -1,4 +1,5 @@
 /** Matches `user_api_key::domain::models::MAX_KEY_NAME_LEN`. */
+import { t } from '@app/lib/i18n';
 export const MAX_USER_API_KEY_NAME_LEN = 100;
 
 /** Matches `user_api_key::domain::service::MAX_KEYS_PER_USER`. */
@@ -18,12 +19,14 @@ export function normalizeUserApiKeyName(
 ): NormalizedUserApiKeyName {
   const trimmed = name.trim();
   if (trimmed.length === 0) {
-    return { ok: false, error: 'API key name must not be empty' };
+    return { ok: false, error: t('sharedParts.apiKeyNameMustNot') };
   }
   if ([...trimmed].length > MAX_USER_API_KEY_NAME_LEN) {
     return {
       ok: false,
-      error: `API key name must be at most ${MAX_USER_API_KEY_NAME_LEN} characters`,
+      error: t('sharedParts.apiKeyNameMustAt', {
+        limit: MAX_USER_API_KEY_NAME_LEN,
+      }),
     };
   }
   return { ok: true, name: trimmed };

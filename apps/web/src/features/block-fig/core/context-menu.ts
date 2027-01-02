@@ -5,6 +5,7 @@
  * pasting, the UI, and zoom. Items show their shortcut keys.
  */
 
+import { t } from '@app/lib/i18n';
 import type { ViewerAction } from './shortcuts';
 
 /** Menu-only actions, besides the shortcut actions. */
@@ -96,22 +97,26 @@ function tidy(entries: (MenuEntry | false | undefined)[]): MenuEntry[] {
 function clipboardItems(f: SelectionFacts, move: boolean): MenuItem[] {
   const copy: MenuItem = {
     action: 'copy',
-    label: 'Copy',
+    label: t('design.copy'),
     shortcut: '⌘C',
     disabled: !move,
   };
   const png: MenuItem = {
     action: 'copy-png',
-    label: 'Copy as PNG',
+    label: t('design.copyAsPng'),
     shortcut: '⇧⌘C',
   };
   if (!f.canEdit) return [copy, png];
   return [
     copy,
-    { action: 'paste-here', label: 'Paste here', disabled: !f.canPaste },
+    {
+      action: 'paste-here',
+      label: t('design.pasteHere'),
+      disabled: !f.canPaste,
+    },
     {
       action: 'paste-replace',
-      label: 'Paste to replace',
+      label: t('design.pasteToReplace'),
       disabled: !f.canPaste || !f.structural,
     },
     png,
@@ -123,34 +128,42 @@ function structureItems(f: SelectionFacts): MenuEntry[] {
   const ungroupable = f.types.some((t) => UNGROUPABLE.includes(t));
   const component = f.count === 1 && f.types[0] === 'SYMBOL';
   return tidy([
-    { action: 'group', label: 'Group selection', shortcut: '⌘G' },
-    ungroupable && { action: 'ungroup', label: 'Ungroup', shortcut: '⇧⌘G' },
+    { action: 'group', label: t('design.groupSelection'), shortcut: '⌘G' },
+    ungroupable && {
+      action: 'ungroup',
+      label: t('design.ungroup'),
+      shortcut: '⇧⌘G',
+    },
     {
       action: 'frame-selection',
-      label: 'Frame selection',
+      label: t('design.frameSelection'),
       shortcut: '⌥⌘G',
     },
     'separator',
     f.hasAutoLayout
       ? {
           action: 'remove-auto-layout',
-          label: 'Remove auto layout',
+          label: t('design.removeAutoLayout'),
           shortcut: '⌥⇧A',
         }
-      : { action: 'add-auto-layout', label: 'Add auto layout', shortcut: '⇧A' },
+      : {
+          action: 'add-auto-layout',
+          label: t('design.addAutoLayout'),
+          shortcut: '⇧A',
+        },
     !component && {
       action: 'create-component',
-      label: 'Create component',
+      label: t('design.createComponent'),
       shortcut: '⌥⌘K',
     },
     f.types.length > 0 &&
       f.types.every((t) => t === 'SYMBOL') && {
         action: 'combine-as-variants',
-        label: 'Combine as variants',
+        label: t('design.combineAsVariants'),
       },
     f.types.includes('INSTANCE') && {
       action: 'detach-instance',
-      label: 'Detach instance',
+      label: t('design.detachInstance'),
       shortcut: '⌥⌘B',
     },
   ]);
@@ -169,17 +182,37 @@ export function layerMenu(f: SelectionFacts): MenuEntry[] {
     return [
       ...clipboardItems(f, move),
       'separator',
-      { action: 'zoom-selection', label: 'Zoom to selection', shortcut: '⇧2' },
+      {
+        action: 'zoom-selection',
+        label: t('design.zoomToSelection'),
+        shortcut: '⇧2',
+      },
     ];
   return tidy([
     ...clipboardItems(f, move),
     'separator',
     ...movable(
       [
-        { action: 'bring-to-front', label: 'Bring to front', shortcut: '⌥⌘]' },
-        { action: 'bring-forward', label: 'Bring forward', shortcut: '⌘]' },
-        { action: 'send-backward', label: 'Send backward', shortcut: '⌘[' },
-        { action: 'send-to-back', label: 'Send to back', shortcut: '⌥⌘[' },
+        {
+          action: 'bring-to-front',
+          label: t('design.bringToFront'),
+          shortcut: '⌥⌘]',
+        },
+        {
+          action: 'bring-forward',
+          label: t('design.bringForward'),
+          shortcut: '⌘]',
+        },
+        {
+          action: 'send-backward',
+          label: t('design.sendBackward'),
+          shortcut: '⌘[',
+        },
+        {
+          action: 'send-to-back',
+          label: t('design.sendToBack'),
+          shortcut: '⌥⌘[',
+        },
         'separator',
         ...structureItems(f),
       ],
@@ -188,26 +221,34 @@ export function layerMenu(f: SelectionFacts): MenuEntry[] {
     'separator',
     {
       action: 'toggle-visible',
-      label: f.anyVisible ? 'Hide' : 'Show',
+      label: f.anyVisible ? t('design.hide') : t('design.show'),
       shortcut: '⇧⌘H',
     },
     {
       action: 'toggle-locked',
-      label: f.anyUnlocked ? 'Lock' : 'Unlock',
+      label: f.anyUnlocked ? t('design.lock') : t('design.unlock'),
       shortcut: '⇧⌘L',
     },
     'separator',
     ...movable(
       [
-        { action: 'flip-horizontal', label: 'Flip horizontal', shortcut: '⇧H' },
-        { action: 'flip-vertical', label: 'Flip vertical', shortcut: '⇧V' },
+        {
+          action: 'flip-horizontal',
+          label: t('design.flipHorizontal'),
+          shortcut: '⇧H',
+        },
+        {
+          action: 'flip-vertical',
+          label: t('design.flipVertical'),
+          shortcut: '⇧V',
+        },
       ],
       move
     ),
     'separator',
     f.count === 1 && {
       action: 'rename',
-      label: 'Rename',
+      label: t('design.rename'),
       shortcut: '⌘R',
       disabled: !f.structural,
     },
@@ -220,39 +261,43 @@ export function canvasMenu(f: ViewFacts): MenuEntry[] {
   return tidy([
     f.canEdit && {
       action: 'paste-here',
-      label: 'Paste here',
+      label: t('design.pasteHere'),
       disabled: !f.canPaste,
     },
     'separator',
     {
       action: 'toggle-ui',
-      label: f.uiHidden ? 'Show UI' : 'Hide UI',
+      label: f.uiHidden ? t('design.showUi') : t('design.hideUi'),
       shortcut: '⌘\\',
     },
     {
       action: 'toggle-rulers',
-      label: 'Rulers',
+      label: t('design.rulers'),
       shortcut: '⇧R',
       checked: f.rulers,
     },
     {
       action: 'toggle-pixel-grid',
-      label: 'Pixel grid',
+      label: t('design.pixelGrid'),
       shortcut: "⇧'",
       checked: f.pixelGrid,
     },
     {
       action: 'toggle-outline',
-      label: 'Outline view',
+      label: t('design.outlineView'),
       shortcut: '⌘Y',
       checked: f.outline,
     },
     'separator',
-    { action: 'zoom-in', label: 'Zoom in', shortcut: '⌘+' },
-    { action: 'zoom-out', label: 'Zoom out', shortcut: '⌘-' },
-    { action: 'zoom-fit', label: 'Zoom to fit', shortcut: '⇧1' },
-    { action: 'zoom-100', label: 'Zoom to 100%', shortcut: '⇧0' },
+    { action: 'zoom-in', label: t('design.zoomIn'), shortcut: '⌘+' },
+    { action: 'zoom-out', label: t('design.zoomOut'), shortcut: '⌘-' },
+    { action: 'zoom-fit', label: t('design.zoomToFit'), shortcut: '⇧1' },
+    { action: 'zoom-100', label: t('design.zoomTo100Percent'), shortcut: '⇧0' },
     'separator',
-    f.canEdit && { action: 'select-all', label: 'Select all', shortcut: '⌘A' },
+    f.canEdit && {
+      action: 'select-all',
+      label: t('design.selectAll'),
+      shortcut: '⌘A',
+    },
   ]);
 }

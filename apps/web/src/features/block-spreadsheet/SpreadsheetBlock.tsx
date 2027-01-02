@@ -1,5 +1,6 @@
 import { ChatWithAgentButton } from '@app/features/chat/ChatWithAgentButton';
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import { SplitHeaderRight } from '@components/app/split-layout/components/SplitHeader';
 import {
@@ -65,7 +66,7 @@ function SpreadsheetBlockContent(props: { share?: string }) {
   const documentId = useBlockId();
   const narrow = createMediaQuery('(max-width: 899px)');
   const panesAsSheets = () => isMobile() || (isTouchDevice() && narrow());
-  const name = useBlockDocumentName('New Spreadsheet');
+  const name = useBlockDocumentName(t('sheet.newSpreadsheet'));
   const canEdit = useCanEdit();
   const userId = useUserId();
   const permissions = useGetPermissions();
@@ -171,10 +172,10 @@ function SpreadsheetBlockContent(props: { share?: string }) {
               <>
                 <SplitHeaderRight>
                   <div class="order-[999] flex items-center">
-                    <HeaderActionGroup label="Spreadsheet actions">
+                    <HeaderActionGroup label={t('sheet.spreadsheetActions')}>
                       <ChatWithAgentButton
                         grouped
-                        label="Ask Macro"
+                        label={t('sheet.askMacro')}
                         disabled={!store.ready()}
                         entity={{
                           type: 'document',

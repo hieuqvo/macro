@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ShapeViewProps } from '@macro-inc/graphics/solid';
 import { Show } from 'solid-js';
 import { ArtifactFrame } from './artifact-frame';
@@ -21,7 +22,7 @@ export function CanvasArtifactView(
     onEdit?: () => void;
   }
 ) {
-  const title = () => props.item.geometry.title || 'Artifact';
+  const title = () => props.item.geometry.title || t('canvas.artifact');
   const live = () =>
     props.active ||
     props.alwaysLive ||
@@ -79,7 +80,7 @@ export function CanvasArtifactView(
                 onEdit()();
               }}
             >
-              Edit
+              {t('canvas.edit')}
             </button>
           )}
         </Show>
@@ -92,7 +93,7 @@ export function CanvasArtifactView(
             else props.onEnter();
           }}
         >
-          {props.active ? 'Done' : 'Interact'}
+          {props.active ? t('canvas.done') : t('canvas.interact')}
         </button>
         <button
           type="button"
@@ -102,7 +103,7 @@ export function CanvasArtifactView(
             props.onPresent();
           }}
         >
-          Present
+          {t('canvas.present')}
         </button>
       </div>
     </div>

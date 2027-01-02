@@ -1,5 +1,6 @@
 import { ViewSidebar } from '@app/components/view-shell';
 import { ViewSkeleton } from '@app/components/view-shell/ViewSkeleton';
+import { t } from '@app/lib/i18n';
 import UserIcon from '@phosphor/user.svg';
 import UsersThreeIcon from '@phosphor/users-three.svg';
 import { Button, Tooltip } from '@ui';
@@ -15,15 +16,17 @@ import {
 
 function readOnlyReason(chat: ChatSummary): string {
   return chat.kind === 'direct'
-    ? 'You can read this chat. Only its owner can reply.'
-    : `You can read this group. Your ${providerIdentity(chat.provider).label} isn't in it, so you can't send.`;
+    ? t('externalView.readOnlyDirect')
+    : t('externalView.readOnlyGroup', {
+        provider: providerIdentity(chat.provider).label,
+      });
 }
 
 export function UnreadCount(props: { count: number }) {
   return (
     <Show when={props.count > 0}>
       <span
-        aria-label={`${props.count} unread messages`}
+        aria-label={t('externalView.unread', { count: props.count })}
         class="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-accent px-1 text-xs font-medium leading-none tabular-nums text-accent-contrast"
       >
         {props.count}
@@ -71,7 +74,7 @@ function ChatRow(props: {
       <Show when={!props.chat.canSend}>
         <Tooltip label={readOnlyReason(props.chat)} as="span" class="shrink-0">
           <span class="text-xs text-ink-extra-muted">
-            Read-only
+            {t('externalView.readOnly')}
             <span class="sr-only">: {readOnlyReason(props.chat)}</span>
           </span>
         </Tooltip>
@@ -107,13 +110,13 @@ export function InMacroChats(props: {
             when={chats().length}
             fallback={
               <p class="px-(--sidebar-item-inset) py-1.5 text-sm text-ink-extra-muted">
-                No chats added yet
+                {t('externalView.noChats')}
               </p>
             }
           >
             <div
               role="navigation"
-              aria-label={`${props.label} chats in Macro`}
+              aria-label={t('externalView.chatsIn', { provider: props.label })}
               class="flex flex-col"
             >
               <ConversationSectionList
@@ -147,13 +150,13 @@ export function InMacroChats(props: {
         )}
       </Match>
       <Match when={props.isPending}>
-        <ViewSkeleton.Rows label="Loading chats" count={3} />
+        <ViewSkeleton.Rows label={t('externalView.loadingChats')} count={3} />
       </Match>
       <Match when={props.isError}>
         <div class="flex items-center gap-2 px-(--sidebar-item-inset) py-1.5 text-sm text-ink-muted">
-          <span role="alert">Couldn't load your chats.</span>
+          <span role="alert">{t('externalView.chatsFailed')}</span>
           <Button size="sm" variant="ghost" onClick={props.onRetry}>
-            Try again
+            {t('externalView.tryAgain')}
           </Button>
         </div>
       </Match>

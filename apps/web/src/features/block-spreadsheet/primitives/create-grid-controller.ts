@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
   deleteCellEdits,
@@ -421,7 +422,7 @@ export function createGridController(source: GridSource) {
     const reference = formulaRangeReference(range, sheetName);
     const value = referenceDraft.prefix + reference + referenceDraft.suffix;
     if (value.length > SPREADSHEET_MAX_CELL_LENGTH) {
-      setNotice('A cell can contain up to 10,000 characters.');
+      setNotice(t('sheet.cellLimit'));
       return;
     }
     const cursor = referenceDraft.prefix.length + reference.length;
@@ -549,7 +550,7 @@ export function createGridController(source: GridSource) {
     const before = new Map(
       copies.map(({ to }) => [cellAddress(to), snapshot(cellAddress(to))])
     );
-    setNotice('Copying cells…');
+    setNotice(t('sheet.copying'));
     try {
       // Literal/series fills are synchronous, avoiding an old-value flash while
       // a worker starts up. Formula translation still uses IronCalc's parser.
@@ -564,7 +565,7 @@ export function createGridController(source: GridSource) {
             );
       if (current !== operation) return;
       if (!source.canEdit()) {
-        setNotice('Copy cancelled because this spreadsheet is view only.');
+        setNotice(t('sheet.copyViewOnly'));
         return;
       }
       // Do not overwrite edits that arrived while reference translation ran.
@@ -574,16 +575,16 @@ export function createGridController(source: GridSource) {
             (before.get(address) ?? snapshot(address)) !== snapshot(address)
         )
       ) {
-        setNotice('These cells changed while copying. Try again.');
+        setNotice(t('sheet.copyChanged'));
         return;
       }
       source.setCells(edits);
       setSelection(target);
-      setNotice(`Filled ${copies.length} cells`);
+      setNotice(t('sheet.filledCells', { count: copies.length }));
     } catch (error) {
       if (current === operation)
         setNotice(
-          error instanceof Error ? error.message : 'Unable to copy cells.'
+          error instanceof Error ? error.message : t('sheet.copyFailed')
         );
     }
   }
@@ -635,7 +636,7 @@ export function createGridController(source: GridSource) {
           column: start.column + range.cells[0].length - 1,
         };
         if (focus.row >= rowCount() || focus.column >= columnCount())
-          throw new Error('Add rows or choose a smaller range before pasting.');
+          throw new Error(t('sheet.pasteNeedsRows'));
         if (range.cut) {
           const edits = Object.fromEntries(
             rangeCopies(range, start).map(({ to, cell }) => [
@@ -646,7 +647,9 @@ export function createGridController(source: GridSource) {
           source.setCells(edits);
           setSelection({ anchor: start, focus });
           setNotice(
-            `Pasted ${range.cells.length * range.cells[0].length} cells`
+            t('sheet.pastedCells', {
+              count: range.cells.length * range.cells[0].length,
+            })
           );
         } else
           fireAndForget(
@@ -655,8 +658,7 @@ export function createGridController(source: GridSource) {
           );
         return;
       }
-      if (text.length > 1_000_000)
-        throw new Error('Paste a smaller table (up to 1 MB).');
+      if (text.length > 1_000_000) throw new Error(t('sheet.pasteTooLarge'));
       const rows = parseClipboard(text);
       const width = rows.reduce(
         (maximum, row) => Math.max(maximum, row.length),
@@ -668,7 +670,7 @@ export function createGridController(source: GridSource) {
         start.column + width > columnCount()
       ) {
         throw new Error(
-          `This sheet has ${rowCount()} rows and ${columnCount()} columns. Paste a smaller range or start closer to A1.`
+          t('sheet.pasteTooBig', { rows: rowCount(), columns: columnCount() })
         );
       }
       const edits: Record<string, Partial<SpreadsheetCell>> = {};
@@ -676,7 +678,7 @@ export function createGridController(source: GridSource) {
         for (let columnIndex = 0; columnIndex < width; columnIndex++) {
           const value = row[columnIndex] ?? '';
           if (value.length > SPREADSHEET_MAX_CELL_LENGTH)
-            throw new Error('A cell can contain up to 10,000 characters.');
+            throw new Error(t('sheet.cellLimit'));
           edits[
             cellAddress({
               row: start.row + rowIndex,
@@ -693,10 +695,10 @@ export function createGridController(source: GridSource) {
           column: start.column + width - 1,
         },
       });
-      setNotice(`Pasted ${rows.length * width} cells`);
+      setNotice(t('sheet.pastedCells', { count: rows.length * width }));
     } catch (error) {
       setNotice(
-        error instanceof Error ? error.message : 'Unable to paste this table.'
+        error instanceof Error ? error.message : t('sheet.pasteFailed')
       );
     }
   }

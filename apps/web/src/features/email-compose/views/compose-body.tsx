@@ -241,7 +241,9 @@ function AttachmentItem(props: {
           <EmailAttachmentPill
             attachment={{
               fileName: attachment().uploadPending
-                ? `${attachment().fileName} — upload unfinished`
+                ? t('smallNotices.uploadUnfinished', {
+                    name: attachment().fileName,
+                  })
                 : attachment().fileName,
               mimeType: attachment().contentType,
             }}

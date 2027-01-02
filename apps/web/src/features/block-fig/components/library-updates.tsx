@@ -5,6 +5,7 @@
  * Presentational: previews and updates come from the caller.
  */
 
+import { t } from '@app/lib/i18n';
 import ArrowRight from '@icon/system/regular/arrow-right.svg';
 import BookOpen from '@icon/system/regular/book-open.svg';
 import XIcon from '@icon/system/regular/x.svg';
@@ -27,10 +28,10 @@ export function LibraryUpdatesNotice(props: {
       >
         <div class="flex items-center gap-1.5 font-semibold text-ink">
           <BookOpen class="size-3.5 shrink-0 text-accent" />
-          <span class="flex-1">Library updates available</span>
+          <span class="flex-1">{t('design.libraryUpdatesAvailable')}</span>
           <button
             type="button"
-            aria-label="Dismiss"
+            aria-label={t('design.dismiss')}
             class="rounded p-0.5 text-ink-muted hover:text-ink"
             onClick={() => setDismissed(true)}
           >
@@ -45,7 +46,7 @@ export function LibraryUpdatesNotice(props: {
           data-testid="fig-library-updates-review"
           onClick={() => props.onReview()}
         >
-          Review
+          {t('design.review')}
         </Button>
       </div>
     </Show>
@@ -80,11 +81,11 @@ export function LibraryUpdatesDialog(props: {
           >
             <div class="flex items-center justify-between gap-4">
               <Dialog.Title class="font-semibold text-base text-ink">
-                Library updates
+                {t('design.libraryUpdates')}
               </Dialog.Title>
               <Dialog.CloseButton
-                aria-label="Close"
-                tooltip="Close"
+                aria-label={t('design.close')}
+                tooltip={t('design.close')}
                 as={Button}
                 variant="ghost"
                 size="icon-sm"
@@ -118,14 +119,16 @@ export function LibraryUpdatesDialog(props: {
                           >
                             <AssetThumbnail
                               src={() => props.before(u)}
-                              label={`${u.name}, this file`}
+                              label={t('design.nameThisFile', { name: u.name })}
                               class="size-10"
                               owned
                             />
                             <ArrowRight class="size-3 shrink-0 text-ink-muted" />
                             <AssetThumbnail
                               src={() => props.after(u)}
-                              label={`${u.name}, published`}
+                              label={t('design.namePublished', {
+                                name: u.name,
+                              })}
                               class="size-10"
                             />
                             <span class="min-w-0 flex-1 truncate text-ink">
@@ -139,7 +142,7 @@ export function LibraryUpdatesDialog(props: {
                                 data-testid="fig-library-update-one"
                                 onClick={() => props.onUpdate([u])}
                               >
-                                Update
+                                {t('design.update')}
                               </Button>
                             </Show>
                           </li>
@@ -159,7 +162,9 @@ export function LibraryUpdatesDialog(props: {
                   disabled={props.updating || props.updates.length === 0}
                   onClick={() => props.onUpdate(props.updates)}
                 >
-                  {props.updating ? 'Updating…' : 'Update all'}
+                  {props.updating
+                    ? t('design.updating')
+                    : t('design.updateAll')}
                 </Button>
               </div>
             </Show>

@@ -55,7 +55,7 @@ export async function copyNotificationLink(
     return copyCalendarEventMentionTarget(
       {
         eventId: notification.entity_id,
-        title: entity?.name || '(No title)',
+        title: entity?.name || t('entityViews.noTitle'),
       },
       { silent: true }
     );

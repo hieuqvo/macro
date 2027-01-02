@@ -162,7 +162,7 @@ const BLOCK_CREATE_SPECS: CreateSpec[] = [
     loading: true,
     createFn: async (projectId) => {
       const result = await createCanvasFile({
-        title: 'New Canvas',
+        title: t('fileFallback.newCanvas'),
         projectId,
       });
       if ('error' in result) {
@@ -285,7 +285,7 @@ const BLOCK_CREATE_SPECS: CreateSpec[] = [
     ),
     createFn: async (projectId) => {
       const result = await createProject({
-        name: 'New Project',
+        name: t('fileFallback.newProject'),
         parentId: projectId,
       });
       if (!result) throw new Error(t('create.failedToCreateFolder'));

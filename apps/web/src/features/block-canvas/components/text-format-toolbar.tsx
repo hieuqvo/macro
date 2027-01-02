@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ListBullets from '@icon/system/regular/list-bullets.svg';
 import ListNumbers from '@icon/system/regular/list-numbers.svg';
 import PencilSimple from '@icon/system/regular/pencil-simple.svg';
@@ -80,19 +81,19 @@ export function TextFormatToolbar(props: {
   const styleOptions = () =>
     TEXT_STYLES.some((style) => style.value === props.tag)
       ? [...TEXT_STYLES]
-      : [{ value: props.tag, label: 'Text' }, ...TEXT_STYLES];
+      : [{ value: props.tag, label: t('canvas.text') }, ...TEXT_STYLES];
 
   return (
     <Toolbar
       size="icon-sm"
-      aria-label="Text formatting"
+      aria-label={t('canvas.textFormatting')}
       class="pointer-events-auto shadow-lg"
       data-slides-text-toolbar
     >
       <Show when={!props.typing}>
         <div class="w-32" onMouseDown={(event) => event.stopPropagation()}>
           <InspectorSelect
-            label="Text style"
+            label={t('canvas.textStyle')}
             value={props.tag}
             options={styleOptions()}
             onChange={props.onTextStyle}
@@ -102,7 +103,7 @@ export function TextFormatToolbar(props: {
       </Show>
       <Toolbar.Group>
         <FormatButton
-          label="Bold"
+          label={t('canvas.bold')}
           pressed={!props.typing && bold()}
           onPress={() =>
             props.typing
@@ -113,7 +114,7 @@ export function TextFormatToolbar(props: {
           <Bold class="size-4" />
         </FormatButton>
         <FormatButton
-          label="Italic"
+          label={t('canvas.italic')}
           pressed={!props.typing && italic()}
           onPress={() =>
             props.typing
@@ -125,7 +126,7 @@ export function TextFormatToolbar(props: {
           <Italic class="size-4" />
         </FormatButton>
         <FormatButton
-          label="Underline"
+          label={t('canvas.underline')}
           pressed={!props.typing && underline()}
           onPress={() =>
             props.typing
@@ -144,7 +145,9 @@ export function TextFormatToolbar(props: {
         <For each={FLUSH_ALIGNMENTS}>
           {(alignment) => (
             <FormatButton
-              label={`Align ${alignment.label.toLowerCase()}`}
+              label={t('canvas.alignAlignment', {
+                alignment: alignment.label.toLowerCase(),
+              })}
               pressed={props.styles['text-align'] === alignment.value}
               onPress={() => props.onStyle('text-align', alignment.value)}
             >
@@ -157,7 +160,7 @@ export function TextFormatToolbar(props: {
       <Show
         when={props.typing}
         fallback={
-          <FormatButton label="Edit text" onPress={props.onEditText}>
+          <FormatButton label={t('canvas.editText')} onPress={props.onEditText}>
             <PencilSimple class="size-4" />
           </FormatButton>
         }
@@ -168,13 +171,13 @@ export function TextFormatToolbar(props: {
         <Show when={!INLINE_ONLY.has(props.tag)}>
           <Toolbar.Group>
             <FormatButton
-              label="Bulleted list"
+              label={t('canvas.bulletedList')}
               onPress={() => props.onFormat('insertUnorderedList')}
             >
               <ListBullets class="size-4" />
             </FormatButton>
             <FormatButton
-              label="Numbered list"
+              label={t('canvas.numberedList')}
               onPress={() => props.onFormat('insertOrderedList')}
             >
               <ListNumbers class="size-4" />

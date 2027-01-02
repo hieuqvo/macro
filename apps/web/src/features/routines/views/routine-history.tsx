@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretLeftIcon from '@icon/system/regular/caret-left.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
 import CircleDashedIcon from '@icon/system/regular/circle-dashed.svg';
@@ -115,7 +116,7 @@ type RunRowProps = {
 
 function LoadingRunTitle() {
   return (
-    <Skeleton.Root label="Loading run" class="inline-flex">
+    <Skeleton.Root label={t('routineRuns.loadingRun')} class="inline-flex">
       <Skeleton.Line size="sm" width={140} />
     </Skeleton.Root>
   );
@@ -204,14 +205,18 @@ function failedRun(record: HistoryRecord): boolean {
 
 /** What a run with nothing to show is called. */
 function emptyRunTitle(record: HistoryRecord): string {
-  if (record.stopped) return 'Stopped';
-  return failedRun(record) && record.error ? 'Run failed' : 'Run unavailable';
+  if (record.stopped) return t('routineRuns.stopped');
+  return failedRun(record) && record.error
+    ? t('routineRuns.runFailed')
+    : t('routineRuns.runUnavailable');
 }
 
 /** What a run with no step to name it is called. */
 function fallbackTitle(record: HistoryRecord): string {
-  if (record.stopped) return 'Stopped';
-  return failedRun(record) ? 'Run failed' : 'Ran steps';
+  if (record.stopped) return t('routineRuns.stopped');
+  return failedRun(record)
+    ? t('routineRuns.runFailed')
+    : t('routineRuns.ranSteps');
 }
 
 /** Whether a run has steps worth showing beyond its agent's transcript. */
@@ -256,7 +261,9 @@ function SkippedRow(props: { record: HistoryRecord; skip: HistorySkip }) {
       quiet
       summary={
         props.skip.reason === 'not_met'
-          ? `${Math.round(props.skip.probability * 100)}% likely yes`
+          ? t('routineRuns.likely', {
+              percent: Math.round(props.skip.probability * 100),
+            })
           : (props.record.error ?? undefined)
       }
       failure={props.skip.reason === 'unavailable'}
@@ -275,8 +282,10 @@ function SessionRow(props: {
   const title = () => {
     const current = metadata();
     if (current.status === 'ready')
-      return current.entity.name.trim() || 'Untitled run';
-    return current.status === 'pending' ? 'Loading run' : 'Run unavailable';
+      return current.entity.name.trim() || t('routineRuns.untitledRun');
+    return current.status === 'pending'
+      ? t('routineRuns.loadingRun')
+      : t('routineRuns.runUnavailable');
   };
   const ready = () => metadata().status === 'ready';
   return (
@@ -285,7 +294,9 @@ function SessionRow(props: {
       title={title()}
       titleLoading={metadata().status === 'pending'}
       summary={
-        failedRun(props.record) ? (props.record.error ?? undefined) : 'Asked AI'
+        failedRun(props.record)
+          ? (props.record.error ?? undefined)
+          : t('routineRuns.askedAi')
       }
       failure={failedRun(props.record)}
       onActivate={
@@ -344,7 +355,11 @@ function RunEntry(props: {
       {(resource) => (
         <Suspense
           fallback={
-            <RunRow record={props.record} title="Loading run" titleLoading />
+            <RunRow
+              record={props.record}
+              title={t('routineRuns.loadingRun')}
+              titleLoading
+            />
           }
         >
           <SessionRow
@@ -395,12 +410,14 @@ function SkippedEntry(props: {
       <Show when={grouped() && props.run?.first === props.record}>
         <RunRow
           record={props.record}
-          title={`${props.run?.length ?? 0} skipped by the condition`}
+          title={t('routineRuns.skippedCount', {
+            count: props.run?.length ?? 0,
+          })}
           quiet
           expanded={props.open}
           trailing={
             <span class="text-xs text-accent-ink">
-              {props.open ? 'Hide' : 'Show'}
+              {props.open ? t('routineRuns.hide') : t('routineRuns.show')}
             </span>
           }
           onActivate={() => props.onToggle()}
@@ -465,7 +482,7 @@ export function RoutineHistory(props: RoutineHistoryProps): JSX.Element {
               when={!props.isPending}
               fallback={
                 <Skeleton.List
-                  label="Loading runs"
+                  label={t('routineRuns.loadingRuns')}
                   variant="entity"
                   count={5}
                   class="mx-auto w-full max-w-3xl"
@@ -476,14 +493,14 @@ export function RoutineHistory(props: RoutineHistoryProps): JSX.Element {
                 role="status"
                 class="px-4 py-16 text-center text-sm text-ink-muted"
               >
-                No runs yet.
+                {t('routineRuns.noRuns')}
               </div>
             </Show>
           }
         >
           <div
             role="list"
-            aria-label="Routine runs"
+            aria-label={t('routineRuns.routineRuns')}
             class={cn(!selected() && 'mx-auto w-full max-w-3xl')}
           >
             {/* Keyed by date, so a new page or run keeps the rows it has. */}
@@ -541,7 +558,7 @@ export function RoutineHistory(props: RoutineHistoryProps): JSX.Element {
               class={cn('m-1.5', !selected() && 'mx-auto flex')}
               onClick={() => setVisibleCount((count) => count + 50)}
             >
-              Load more runs
+              {t('routineRuns.loadMore')}
             </Button>
           </Show>
         </Show>
@@ -571,7 +588,7 @@ export function RoutineHistory(props: RoutineHistoryProps): JSX.Element {
                 onClick={() => setChosenId(undefined)}
               >
                 <CaretLeftIcon class="size-4" />
-                Runs
+                {t('routineRuns.runs')}
               </Button>
               <RunDetail
                 record={record()}

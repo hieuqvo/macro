@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Result } from 'neverthrow';
 
 /**
@@ -107,15 +108,60 @@ export function sourceColors(source: string, limit = 24): string[] {
 }
 
 export const FONT_WEIGHTS = [
-  { value: '100', label: 'Thin' },
-  { value: '200', label: 'Extra light' },
-  { value: '300', label: 'Light' },
-  { value: '400', label: 'Regular' },
-  { value: '500', label: 'Medium' },
-  { value: '600', label: 'Semibold' },
-  { value: '700', label: 'Bold' },
-  { value: '800', label: 'Extra bold' },
-  { value: '900', label: 'Black' },
+  {
+    value: '100',
+    get label() {
+      return t('canvas.thin');
+    },
+  },
+  {
+    value: '200',
+    get label() {
+      return t('canvas.extraLight');
+    },
+  },
+  {
+    value: '300',
+    get label() {
+      return t('canvas.light');
+    },
+  },
+  {
+    value: '400',
+    get label() {
+      return t('canvas.regular');
+    },
+  },
+  {
+    value: '500',
+    get label() {
+      return t('canvas.medium');
+    },
+  },
+  {
+    value: '600',
+    get label() {
+      return t('canvas.semibold');
+    },
+  },
+  {
+    value: '700',
+    get label() {
+      return t('canvas.bold');
+    },
+  },
+  {
+    value: '800',
+    get label() {
+      return t('canvas.extraBold');
+    },
+  },
+  {
+    value: '900',
+    get label() {
+      return t('canvas.black');
+    },
+  },
 ] as const;
 
 /** The text styles a text element can take, by the tag that gives it. */
@@ -123,40 +169,86 @@ export const TEXT_STYLES = [
   { value: 'h1', label: 'Heading 1' },
   { value: 'h2', label: 'Heading 2' },
   { value: 'h3', label: 'Heading 3' },
-  { value: 'p', label: 'Body' },
-  { value: 'li', label: 'List item' },
-  { value: 'blockquote', label: 'Quote' },
-  { value: 'small', label: 'Caption' },
-  { value: 'code', label: 'Code' },
+  {
+    value: 'p',
+    get label() {
+      return t('canvas.body');
+    },
+  },
+  {
+    value: 'li',
+    get label() {
+      return t('canvas.listItem');
+    },
+  },
+  {
+    value: 'blockquote',
+    get label() {
+      return t('canvas.quote');
+    },
+  },
+  {
+    value: 'small',
+    get label() {
+      return t('canvas.caption');
+    },
+  },
+  {
+    value: 'code',
+    get label() {
+      return t('canvas.code');
+    },
+  },
 ] as const;
 
 /** A person-facing name for an element, by its tag. */
 export function elementLabel(tag: string): string {
   const style = TEXT_STYLES.find((option) => option.value === tag);
   if (style) return style.label;
-  if (tag === 'section') return 'Slide';
-  if (tag === 'img') return 'Image';
-  if (tag === 'a') return 'Link';
-  if (tag === 'x-shape') return 'Shape';
-  if (tag === 'x-icon') return 'Icon';
-  if (tag === 'x-connector') return 'Connector';
-  if (tag === 'table') return 'Table';
-  if (tag === 'svg') return 'Drawing';
-  if (tag === 'ul' || tag === 'ol') return 'List';
-  if (tag === 'dc-import') return 'Component';
-  if (/^h[4-6]$/.test(tag)) return `Heading ${tag[1]}`;
-  if (tag === 'span' || tag === 'strong' || tag === 'em') return 'Text';
-  return 'Box';
+  if (tag === 'section') return t('canvas.slide');
+  if (tag === 'img') return t('canvas.image');
+  if (tag === 'a') return t('canvas.link');
+  if (tag === 'x-shape') return t('canvas.shape');
+  if (tag === 'x-icon') return t('canvas.icon');
+  if (tag === 'x-connector') return t('canvas.connector');
+  if (tag === 'table') return t('canvas.table');
+  if (tag === 'svg') return t('canvas.drawing');
+  if (tag === 'ul' || tag === 'ol') return t('canvas.list');
+  if (tag === 'dc-import') return t('canvas.component');
+  if (/^h[4-6]$/.test(tag)) return t('canvas.headingLevel', { level: tag[1] });
+  if (tag === 'span' || tag === 'strong' || tag === 'em')
+    return t('canvas.text');
+  return t('canvas.box');
 }
 
 /** How an element's width or height is set, as the properties panel offers it. */
 export type SizeMode = 'auto' | 'hug' | 'fill' | 'fixed';
 
 export const SIZE_MODES: readonly { value: SizeMode; label: string }[] = [
-  { value: 'auto', label: 'Auto' },
-  { value: 'hug', label: 'Hug' },
-  { value: 'fill', label: 'Fill' },
-  { value: 'fixed', label: 'Fixed' },
+  {
+    value: 'auto',
+    get label() {
+      return t('canvas.auto');
+    },
+  },
+  {
+    value: 'hug',
+    get label() {
+      return t('canvas.hug');
+    },
+  },
+  {
+    value: 'fill',
+    get label() {
+      return t('canvas.fill');
+    },
+  },
+  {
+    value: 'fixed',
+    get label() {
+      return t('canvas.fixed');
+    },
+  },
 ];
 
 /** The mode a width or height written in a style attribute stands for. */

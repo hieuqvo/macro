@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { BaseTool } from '@core/component/AI/component/tool/BaseTool';
 import { createToolRenderer } from '@core/component/AI/component/tool/ToolRenderer';
 import FileCsv from '@icon/system/regular/file-csv.svg';
@@ -5,7 +6,6 @@ import Kanban from '@icon/system/regular/kanban.svg';
 import { queryClient } from '@queries/client';
 import { soupKeys } from '@queries/soup/keys';
 import { Show } from 'solid-js';
-import { pluralize } from './components/tool-companies';
 import {
   PipelineEntriesToolResponse,
   PipelinesToolResponse,
@@ -68,11 +68,13 @@ const listPipelinesHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? pluralize(ctx.response.data.pipelines.length, 'pipeline')
+            ? t('crmTools.pipelineCount', {
+                count: ctx.response.data.pipelines.length,
+              })
             : undefined
         }
       >
-        List CRM pipelines
+        {t('crmTools.listPipelines')}
       </Label>
     </BaseTool>
   ),
@@ -82,8 +84,16 @@ const findPipelineEntriesHandler = createToolRenderer({
   name: 'FindPipelineEntries',
   render: (ctx) => {
     const groups = () => ctx.response?.data.pipelines ?? [];
-    const target = () =>
-      groups().length === 1 ? ` in ${groups()[0]?.pipelineName}` : '';
+    const label = () => {
+      const pipeline =
+        groups().length === 1 ? groups()[0]?.pipelineName : undefined;
+      const search = ctx.tool.data.search;
+      if (pipeline && search)
+        return t('crmTools.findInMatching', { pipeline, search });
+      if (pipeline) return t('crmTools.findIn', { pipeline });
+      if (search) return t('crmTools.findMatching', { search });
+      return t('crmTools.find');
+    };
     return (
       <BaseTool
         icon={Kanban}
@@ -93,7 +103,7 @@ const findPipelineEntriesHandler = createToolRenderer({
           ctx.response ? (
             <PipelineEntriesToolResponse
               entries={groups().flatMap((group) => group.entries)}
-              empty="No matching entries."
+              empty={t('crmTools.noEntries')}
             />
           ) : undefined
         }
@@ -101,13 +111,11 @@ const findPipelineEntriesHandler = createToolRenderer({
         <Label
           status={
             ctx.response
-              ? pluralize(ctx.response.data.matched, 'entry', 'entries')
+              ? t('crmTools.entryCount', { count: ctx.response.data.matched })
               : undefined
           }
         >
-          {`Find pipeline entries${target()}${
-            ctx.tool.data.search ? ` matching "${ctx.tool.data.search}"` : ''
-          }`}
+          {label()}
         </Label>
       </BaseTool>
     );
@@ -127,10 +135,10 @@ const addToPipelineHandler = createToolRenderer({
           ctx.response ? (
             <PipelineEntriesToolResponse
               entries={added()}
-              empty="Nothing added."
+              empty={t('crmTools.nothingAdded')}
               noted={{
                 entries: ctx.response.data.alreadyPresent ?? [],
-                note: 'Already in pipeline',
+                note: t('crmTools.alreadyIn'),
               }}
             />
           ) : undefined
@@ -139,17 +147,19 @@ const addToPipelineHandler = createToolRenderer({
         <Label
           status={
             ctx.response
-              ? `${pluralize(added().length, 'entry', 'entries')} added`
+              ? t('crmTools.entriesAdded', { count: added().length })
               : undefined
           }
         >
           {ctx.response
-            ? `Added ${
-                added()
-                  .map((entry) => recordName(entry.record))
-                  .join(', ') || 'nothing'
-              } to pipeline`
-            : `Add ${pluralize(ctx.tool.data.entries.length, 'record')} to pipeline`}
+            ? added().length
+              ? t('crmTools.addedTo', {
+                  names: added()
+                    .map((entry) => recordName(entry.record))
+                    .join(', '),
+                })
+              : t('crmTools.addedNothing')
+            : t('crmTools.addRecords', { count: ctx.tool.data.entries.length })}
         </Label>
       </BaseTool>
     );
@@ -172,11 +182,15 @@ const updatePipelineEntriesHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? pluralize(ctx.response.data.updated.length, 'entry', 'entries')
+            ? t('crmTools.entryCount', {
+                count: ctx.response.data.updated.length,
+              })
             : undefined
         }
       >
-        {ctx.response ? 'Updated pipeline entries' : 'Update pipeline entries'}
+        {ctx.response
+          ? t('crmTools.updatedEntries')
+          : t('crmTools.updateEntries')}
       </Label>
     </BaseTool>
   ),
@@ -193,7 +207,7 @@ const removeFromPipelineHandler = createToolRenderer({
         ctx.response ? (
           <PipelineEntriesToolResponse
             entries={ctx.response.data.removed}
-            empty="Nothing removed."
+            empty={t('crmTools.nothingRemoved')}
           />
         ) : undefined
       }
@@ -201,11 +215,13 @@ const removeFromPipelineHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? `${pluralize(ctx.response.data.removed.length, 'entry', 'entries')} removed`
+            ? t('crmTools.entriesRemoved', {
+                count: ctx.response.data.removed.length,
+              })
             : undefined
         }
       >
-        {ctx.response ? 'Removed from pipeline' : 'Remove from pipeline'}
+        {ctx.response ? t('crmTools.removedFrom') : t('crmTools.removeFrom')}
       </Label>
     </BaseTool>
   ),
@@ -226,7 +242,10 @@ const createPipelineHandler = createToolRenderer({
       }
     >
       <Label>
-        {`${ctx.response ? 'Created' : 'Create'} pipeline ${ctx.tool.data.name}`}
+        {t(
+          ctx.response ? 'crmTools.createdPipeline' : 'crmTools.createPipeline',
+          { name: ctx.tool.data.name }
+        )}
       </Label>
     </BaseTool>
   ),
@@ -248,8 +267,10 @@ const editPipelineHandler = createToolRenderer({
     >
       <Label>
         {ctx.response
-          ? `Updated pipeline ${ctx.response.data.pipeline.name}`
-          : 'Edit pipeline'}
+          ? t('crmTools.updatedPipeline', {
+              name: ctx.response.data.pipeline.name,
+            })
+          : t('crmTools.editPipeline')}
       </Label>
     </BaseTool>
   ),
@@ -270,13 +291,15 @@ const importCompaniesCsvHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? `${pluralize(ctx.response.data.created, 'company', 'companies')} created`
+            ? t('crmTools.companiesCreated', {
+                count: ctx.response.data.created,
+              })
             : undefined
         }
       >
         {ctx.response
-          ? 'Imported companies from CSV'
-          : 'Import companies from CSV'}
+          ? t('crmTools.importedCompanies')
+          : t('crmTools.importCompanies')}
       </Label>
     </BaseTool>
   ),
@@ -297,13 +320,13 @@ const importPipelineCsvHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? `${pluralize(ctx.response.data.added, 'entry', 'entries')} added`
+            ? t('crmTools.entriesAdded', { count: ctx.response.data.added })
             : undefined
         }
       >
         {ctx.response
-          ? `Imported CSV into ${ctx.response.data.pipelineName}`
-          : 'Import CSV into pipeline'}
+          ? t('crmTools.importedInto', { name: ctx.response.data.pipelineName })
+          : t('crmTools.importInto')}
       </Label>
     </BaseTool>
   ),
@@ -323,13 +346,13 @@ const exportPipelineCsvHandler = createToolRenderer({
       <Label
         status={
           ctx.response
-            ? pluralize(ctx.response.data.rows, 'entry', 'entries')
+            ? t('crmTools.entryCount', { count: ctx.response.data.rows })
             : undefined
         }
       >
         {ctx.response
-          ? `Exported ${ctx.response.data.fileName} to CSV`
-          : 'Export pipeline to CSV'}
+          ? t('crmTools.exported', { name: ctx.response.data.fileName })
+          : t('crmTools.exportPipeline')}
       </Label>
     </BaseTool>
   ),

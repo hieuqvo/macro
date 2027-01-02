@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * Figma's boolean operations, as the toolbar menu and the design panel
  * offer them. The names are the file format's (`XOR` is Exclude).
@@ -15,10 +17,38 @@ export interface BooleanItem {
 }
 
 export const BOOLEAN_ITEMS: readonly BooleanItem[] = [
-  { operation: 'UNION', label: 'Union', key: 'U', id: 'union' },
-  { operation: 'SUBTRACT', label: 'Subtract', key: 'S', id: 'subtract' },
-  { operation: 'INTERSECT', label: 'Intersect', key: 'I', id: 'intersect' },
-  { operation: 'XOR', label: 'Exclude', key: 'X', id: 'exclude' },
+  {
+    operation: 'UNION',
+    get label() {
+      return t('design.union');
+    },
+    key: 'U',
+    id: 'union',
+  },
+  {
+    operation: 'SUBTRACT',
+    get label() {
+      return t('design.subtract');
+    },
+    key: 'S',
+    id: 'subtract',
+  },
+  {
+    operation: 'INTERSECT',
+    get label() {
+      return t('design.intersect');
+    },
+    key: 'I',
+    id: 'intersect',
+  },
+  {
+    operation: 'XOR',
+    get label() {
+      return t('design.exclude');
+    },
+    key: 'X',
+    id: 'exclude',
+  },
 ];
 
 /** The menu item for a boolean layer's operation (Union when unset). */

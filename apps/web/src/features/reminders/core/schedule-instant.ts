@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { getDefaultTimezone } from '@core/util/cron';
 
 /** Compact exact time; presentation only, never used to rebuild a schedule. */
@@ -9,7 +10,7 @@ export function formatReminderOccurrence(
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return;
   try {
-    const calendar = new Intl.DateTimeFormat(undefined, {
+    const calendar = new Intl.DateTimeFormat(formatLocale(), {
       timeZone: timezone,
       year: 'numeric',
       month: 'short',
@@ -37,14 +38,14 @@ export function formatReminderOccurrence(
     const showZone =
       repeated ||
       calendar.resolvedOptions().timeZone !== viewer.resolvedOptions().timeZone;
-    const time = new Intl.DateTimeFormat(undefined, {
+    const time = new Intl.DateTimeFormat(formatLocale(), {
       timeZone: timezone,
       hour: 'numeric',
       minute: '2-digit',
       second: date.getUTCSeconds() ? '2-digit' : undefined,
       timeZoneName: showZone ? 'short' : undefined,
     }).format(date);
-    return `${calendar.format(date)} at ${time}`;
+    return t('emailReminders.dayAt', { day: calendar.format(date), time });
   } catch {
     return;
   }

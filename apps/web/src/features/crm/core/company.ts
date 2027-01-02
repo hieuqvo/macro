@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { RecordPrivacy } from './record-privacy';
 
 /** Adding a company domain, or removing one. */
@@ -63,7 +64,7 @@ export function companyDomainProblem(
 /** A new company refused for its domain; `holder` names the company that has it when the person can see it. */
 export class CompanyDomainTakenError extends Error {
   constructor(readonly holder: string | undefined) {
-    super('Another company already has this domain');
+    super(t('leftovers.anotherCompanyAlreadyHasDomain'));
     this.name = 'CompanyDomainTakenError';
   }
 }

@@ -1,11 +1,10 @@
-import { inEnglish } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { markdownToPlainText } from '@macro-inc/lexical-core/utils/parsers';
 import {
   formatBoolean,
   formatDate,
   formatNumber,
   formatTimeRange,
-  UNTRANSLATED_LOCALE,
 } from '@property/utils/formatting';
 import { fromCellDate } from './cell-date';
 import { cellTimeRange } from './cell-date-range';
@@ -89,11 +88,14 @@ export function cellTitle(
   row: DatabaseRow,
   column: DatabaseViewColumn | undefined
 ) {
-  if (!column) return 'Unnamed';
+  if (!column) return t('databaseMessages.unnamed');
   const value = rowValue(row, column.id);
-  if (value === null || value === '') return 'Unnamed';
-  if (column.dataType === 'ENTITY' && !column.relation) return 'Linked record';
-  return formatCellValue(column, value, row.cells) || 'Unnamed';
+  if (value === null || value === '') return t('databaseMessages.unnamed');
+  if (column.dataType === 'ENTITY' && !column.relation)
+    return t('databaseMessages.linkedRecord');
+  return (
+    formatCellValue(column, value, row.cells) || t('databaseMessages.unnamed')
+  );
 }
 
 /** The one entity `column` names the row by, which only its host can name. */
@@ -161,10 +163,13 @@ export function formatCellValue(
   if (value === null || value === '') return '';
   if (column.relation)
     return relatedRowIds(value)
-      .map((id) => column.relation?.labels?.[id] ?? 'Unavailable record')
+      .map(
+        (id) =>
+          column.relation?.labels?.[id] ??
+          t('databaseMessages.unavailableRecord')
+      )
       .join(', ');
-  if (column.dataType === 'BOOLEAN')
-    return inEnglish(() => formatBoolean(Boolean(value)));
+  if (column.dataType === 'BOOLEAN') return formatBoolean(Boolean(value));
   if (column.isMultiSelect) {
     try {
       const values: unknown = JSON.parse(String(value));
@@ -176,11 +181,11 @@ export function formatCellValue(
   if (column.dataType === 'STRING') return markdownToPlainText(String(value));
   if (column.dataType === 'DATE') {
     const date = fromCellDate(value);
-    if (date) return formatDate(date, UNTRANSLATED_LOCALE);
+    if (date) return formatDate(date);
   }
   if (column.dataType === 'DATE_RANGE') {
     const range = cellTimeRange(value);
-    if (range) return formatTimeRange(range, UNTRANSLATED_LOCALE);
+    if (range) return formatTimeRange(range);
   }
   if (column.dataType === 'NUMBER' && typeof value === 'number') {
     if (column.percentage) return `${formatNumber(value * 100)}%`;

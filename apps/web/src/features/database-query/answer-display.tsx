@@ -4,6 +4,7 @@ import {
   DatabaseTextValue,
 } from '@app/features/block-database/database-mentions';
 import { createDatabaseDocumentNavigation } from '@app/features/block-database/navigation-adapter';
+import { t } from '@app/lib/i18n';
 import { globalSplitManager } from '@app/signal/splitLayout';
 import { useGlobalBlockOrchestrator } from '@components/app/GlobalAppState';
 import { toast } from '@core/component/Toast/Toast';
@@ -39,7 +40,7 @@ function AnswerRowLink(props: AnswerRow) {
       const handle = await orchestrator.getBlockHandle(databaseId, 'database');
       await handle?.goToLocationFromParams({ tableId, rowId: props.id });
     } catch {
-      toast.failure('This record could not be opened.');
+      toast.failure(t('databaseQuestions.recordOpenFailed'));
     }
   }
   return (

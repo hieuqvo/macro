@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import MagnifyingGlassIcon from '@icon/system/regular/magnifying-glass.svg';
 import { InputGroup } from '@ui';
 import { createUniqueId, For, type JSX, onMount, Show } from 'solid-js';
@@ -25,21 +26,41 @@ type Props = {
 };
 
 const GROUPS: { kind: ConversationKind; label: string; target: string }[] = [
-  { kind: 'public_channel', label: 'Public channels', target: 'Team channels' },
+  {
+    kind: 'public_channel',
+    get label() {
+      return t('slackExport.publicChannels');
+    },
+    get target() {
+      return t('slackExport.teamChannels');
+    },
+  },
   {
     kind: 'private_channel',
-    label: 'Private channels',
-    target: 'Private channels',
+    get label() {
+      return t('slackExport.privateChannels');
+    },
+    get target() {
+      return t('slackExport.privateChannels');
+    },
   },
   {
     kind: 'direct_message',
-    label: 'Direct messages',
-    target: 'Direct messages',
+    get label() {
+      return t('slackExport.directMessages');
+    },
+    get target() {
+      return t('slackExport.directMessages');
+    },
   },
   {
     kind: 'group_direct_message',
-    label: 'Group DMs',
-    target: 'Private channels',
+    get label() {
+      return t('slackExport.groupDms');
+    },
+    get target() {
+      return t('slackExport.privateChannels');
+    },
   },
 ];
 
@@ -100,9 +121,14 @@ export function ConversationPicker(props: Props): JSX.Element {
     selectable().map((conversation) => conversation.slackChannelId);
 
   return (
-    <section class="flex flex-col gap-3" aria-label="Conversations">
+    <section
+      class="flex flex-col gap-3"
+      aria-label={t('slackExport.conversations')}
+    >
       <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <DialogSectionTitle>Conversations</DialogSectionTitle>
+        <DialogSectionTitle>
+          {t('slackExport.conversations')}
+        </DialogSectionTitle>
         <label class="flex items-center gap-2 text-xs text-ink-muted">
           <NativeCheckbox
             checked={props.showArchived}
@@ -110,7 +136,7 @@ export function ConversationPicker(props: Props): JSX.Element {
               props.onShowArchived(event.currentTarget.checked)
             }
           />
-          Show archived conversations
+          {t('slackExport.showArchived')}
         </label>
       </div>
 
@@ -121,8 +147,8 @@ export function ConversationPicker(props: Props): JSX.Element {
         <InputGroup.Input
           ref={search}
           type="search"
-          aria-label="Filter conversations"
-          placeholder="Filter conversations"
+          aria-label={t('slackExport.filter')}
+          placeholder={t('slackExport.filter')}
           class="text-sm"
           value={props.filter}
           onInput={(event) => props.onFilter(event.currentTarget.value)}
@@ -142,17 +168,19 @@ export function ConversationPicker(props: Props): JSX.Element {
                 props.onSelect(selectableIds(), event.currentTarget.checked)
               }
             />
-            Select all visible conversations
+            {t('slackExport.selectAll')}
           </label>
           <div class="flex items-center gap-3 text-xs">
-            <span class="text-ink-muted">{props.selected.size} selected</span>
+            <span class="text-ink-muted">
+              {t('slackExport.selected', { count: props.selected.size })}
+            </span>
             <button
               type="button"
               class="font-medium text-link outline-none hover:text-link-hover hover:underline focus-visible:underline disabled:pointer-events-none disabled:opacity-50"
               disabled={!anyVisibleSelected()}
               onClick={() => props.onSelect(selectableIds(), false)}
             >
-              Clear visible selection
+              {t('slackExport.clear')}
             </button>
           </div>
         </div>
@@ -161,7 +189,7 @@ export function ConversationPicker(props: Props): JSX.Element {
             when={visible().length}
             fallback={
               <p class="px-4 py-6 text-center text-sm text-ink-muted">
-                No matching conversations.
+                {t('slackExport.noMatch')}
               </p>
             }
           >
@@ -181,10 +209,7 @@ export function ConversationPicker(props: Props): JSX.Element {
           </Show>
         </div>
       </div>
-      <p class="text-xs text-ink-extra-muted">
-        Filtering never clears your selection. Message counts are available
-        after import.
-      </p>
+      <p class="text-xs text-ink-extra-muted">{t('slackExport.filterNote')}</p>
     </section>
   );
 }
@@ -232,14 +257,17 @@ function ConversationGroup(
                     {conversation.name || conversation.slackChannelId}
                   </span>
                   <span class="block truncate text-xs text-ink-muted">
-                    {conversation.slackChannelId} ·{' '}
-                    {conversation.memberIds.length} source members
-                    {conversation.archived ? ' · Archived' : ''}
+                    {t('slackExport.members', {
+                      id: conversation.slackChannelId,
+                      count: conversation.memberIds.length,
+                    })}
+                    {conversation.archived
+                      ? ` · ${t('slackExport.archived')}`
+                      : ''}
                   </span>
                   <Show when={unsupported()}>
                     <span class="block text-xs text-warning-ink">
-                      Unavailable: a DM needs exactly two distinct members with
-                      email addresses.
+                      {t('slackExport.unavailable')}
                     </span>
                   </Show>
                 </span>

@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import CaretLeft from '@icon/system/regular/caret-left.svg';
 import CaretRight from '@icon/system/regular/caret-right.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
@@ -17,22 +18,29 @@ type DatePickerUIProps = {
   range?: { start: Date | null; end: Date | null };
 };
 
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
+const MONTHS = Array.from({ length: 12 }, (_, month) => month);
 
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const monthName = (month: number) => {
+  const name = new Intl.DateTimeFormat(formatLocale(), {
+    month: 'long',
+  }).format(new Date(2024, month, 1));
+  return name.charAt(0).toUpperCase() + name.slice(1);
+};
+
+const shortMonthName = (month: number) =>
+  new Intl.DateTimeFormat(formatLocale(), { month: 'short' }).format(
+    new Date(2024, month, 1)
+  );
+
+const WEEKDAYS = [
+  'sharedParts.weekdaySu',
+  'sharedParts.weekdayMo',
+  'sharedParts.weekdayTu',
+  'sharedParts.weekdayWe',
+  'sharedParts.weekdayTh',
+  'sharedParts.weekdayFr',
+  'sharedParts.weekdaySa',
+] as const;
 
 type PickerMode = 'calendar' | 'month' | 'year';
 
@@ -221,7 +229,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
             class="font-semibold rounded-md hover:bg-active px-2 py-1 transition-colors"
             onClick={() => setPickerMode('month')}
           >
-            {MONTHS[displayMonth()]} {displayYear()}
+            {monthName(displayMonth())} {displayYear()}
           </button>
 
           <button
@@ -237,7 +245,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
         <div class="grid grid-cols-7 gap-1 mb-2">
           <For each={WEEKDAYS}>
             {(day) => (
-              <div class="text-center font-medium text-ink-muted">{day}</div>
+              <div class="text-center font-medium text-ink-muted">{t(day)}</div>
             )}
           </For>
         </div>
@@ -302,7 +310,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
                 }}
                 onClick={() => handleMonthSelect(index())}
               >
-                {month.slice(0, 3)}
+                {shortMonthName(month)}
               </button>
             )}
           </For>
@@ -312,7 +320,9 @@ export function DatePickerUI(props: DatePickerUIProps) {
       <Show when={pickerMode() === 'year'}>
         {/* Year picker */}
         <div class="mb-3">
-          <div class="font-semibold text-center">Select Year</div>
+          <div class="font-semibold text-center">
+            {t('sharedParts.selectYear')}
+          </div>
         </div>
 
         <div class="h-64 overflow-y-auto">
@@ -343,7 +353,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
               type="text"
               inputmode="numeric"
               maxLength={2}
-              aria-label="Hour"
+              aria-label={t('bookingsList.hour')}
               class="w-10 text-center bg-active border border-edge-muted rounded-md p-1 text-sm focus:outline-none focus:border-accent"
               value={hourDisplay()}
               onKeyDown={(e) => {
@@ -368,7 +378,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
               type="text"
               inputmode="numeric"
               maxLength={2}
-              aria-label="Minute"
+              aria-label={t('calendar.wheelMinute')}
               class="w-10 text-center bg-active border border-edge-muted rounded-md p-1 text-sm focus:outline-none focus:border-accent"
               value={minuteDisplay()}
               onKeyDown={(e) => {
@@ -399,7 +409,7 @@ export function DatePickerUI(props: DatePickerUIProps) {
               }}
               onClick={() => setPeriod('AM')}
             >
-              AM
+              {t('sharedParts.am')}
             </button>
             <button
               type="button"
@@ -410,12 +420,12 @@ export function DatePickerUI(props: DatePickerUIProps) {
               }}
               onClick={() => setPeriod('PM')}
             >
-              PM
+              {t('sharedParts.pm')}
             </button>
           </div>
           <button
             type="button"
-            aria-label="Confirm scheduled time"
+            aria-label={t('sharedParts.confirmScheduledTime')}
             class="p-1 rounded-md bg-surface text-accent hover:bg-active transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             disabled={isTimeInPast()}
             onClick={() => props.onChange(buildDateWithTime(selectedDate()))}

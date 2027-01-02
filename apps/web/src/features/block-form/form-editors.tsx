@@ -2,6 +2,7 @@
  * The other editors on a question or section, as the app shows people
  * elsewhere: their avatars, ringed in the color their cursor has.
  */
+import { t } from '@app/lib/i18n';
 import { UserIcon } from '@core/component/UserIcon';
 import { getDisplayName, tryMacroId } from '@core/user';
 import { AvatarGroup } from '@ui';
@@ -10,7 +11,7 @@ import type { EditorsProps } from './context/form-context';
 
 const nameOf = (userId: string | undefined) =>
   getDisplayName(tryMacroId(userId ?? ''), { emailFallback: 'local-part' }) ||
-  'Someone';
+  t('calls.someone');
 
 export function FormEditors(props: EditorsProps) {
   const names = () =>

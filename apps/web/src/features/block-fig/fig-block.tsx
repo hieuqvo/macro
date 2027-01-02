@@ -5,6 +5,7 @@
 
 import { CommandState } from '@app/features/command';
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { reloadApp } from '@app/observability/reload';
 import { useBlockId } from '@core/block';
 import { DocumentBlockContainer } from '@core/component/DocumentBlockContainer';
@@ -73,7 +74,7 @@ import { MobileFigHeader } from './views/mobile/fig-header';
  */
 const suggestActions = (openActions: () => void) =>
   CommandState.setHint({
-    message: 'Did you mean to open the design palette?',
+    message: t('design.didYouMeanOpenDesign'),
     shortcut: IS_MAC ? '⌘P' : 'Ctrl+P',
     matches: (e) =>
       (IS_MAC ? e.metaKey : e.ctrlKey) &&
@@ -116,9 +117,8 @@ function FigHost(props: {
   const notice = () =>
     replaced()
       ? {
-          message:
-            'This design was replaced by a newer file (an upload or an AI edit). Reload to edit the latest version.',
-          action: 'Reload',
+          message: t('leftovers.designWasReplacedByNewer'),
+          action: t('design.reload'),
           onAction: () => reloadApp('user_recovery'),
         }
       : props.notice;
@@ -167,7 +167,7 @@ function FigHost(props: {
       <Match when={failure()}>
         {(message) => (
           <div class="flex size-full items-center justify-center p-6 text-center text-ink-muted text-sm">
-            This design could not be opened: {message()}
+            {t('design.designNotOpened', { error: message() })}
           </div>
         )}
       </Match>
@@ -214,7 +214,7 @@ function FigHost(props: {
 
 const displayName = (userId: string | undefined) =>
   getDisplayName(tryMacroId(userId ?? ''), { emailFallback: 'local-part' }) ||
-  'Someone';
+  t('design.someone');
 
 /**
  * The design as everyone with access edits it live: changes since the
@@ -244,7 +244,7 @@ function CollaborativeFigHost(props: {
 
 /** Why a session that failed leaves the design read-only. */
 const unavailable = (message: string) =>
-  `${message} Live editing is unavailable, so the design is open read-only; editing offline could overwrite other people's changes.`;
+  t('design.messageLiveEditingUnavailableSo', { message });
 
 function DesignSession(props: {
   bytes: ArrayBuffer;
@@ -290,7 +290,7 @@ function DesignSession(props: {
               props.canEdit()
                 ? {
                     message: unavailable(message()),
-                    action: 'Retry',
+                    action: t('design.retry'),
                     onAction: props.retry,
                   }
                 : undefined
@@ -316,10 +316,10 @@ function DesignSession(props: {
 function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
   return (
     <div class="flex size-full flex-col items-center justify-center gap-3 p-6 text-ink-muted text-sm">
-      Figma files can't be previewed here yet.
+      {t('design.figmaFilesCanTPreviewed')}
       <Button variant="secondary" size="sm" onClick={props.onDownload}>
         <DownloadSimple class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-        Download
+        {t('design.download')}
       </Button>
     </div>
   );
@@ -328,7 +328,7 @@ function DownloadOnly(props: { onDownload: () => void }): JSX.Element {
 export default function FigBlock(props: { share?: string; present?: string }) {
   useBlockEntityCommands();
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Design');
+  const name = useBlockDocumentName(t('design.design'));
   const downloadName = useBlockDocumentDownloadName();
   const permissions = useGetPermissions();
   const canEdit = useCanEdit();
@@ -368,7 +368,7 @@ export default function FigBlock(props: { share?: string; present?: string }) {
       const response = await fetch(url);
       await downloadFile(await response.blob(), downloadName());
     } catch {
-      toast.failure('Error downloading file');
+      toast.failure(t('design.errorDownloadingFile'));
     }
   };
 
@@ -396,7 +396,7 @@ export default function FigBlock(props: { share?: string; present?: string }) {
                   {(bytes) => (
                     <CollaborativeFigHost
                       bytes={bytes()}
-                      fileName={() => name() ?? 'Design'}
+                      fileName={() => name() ?? t('design.design')}
                       documentId={documentId}
                       canEdit={canEdit}
                       comments={comments}

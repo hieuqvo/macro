@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+import { match } from 'ts-pattern';
 import type { Booking } from './types';
 
 export type BookingTab =
@@ -6,6 +8,17 @@ export type BookingTab =
   | 'Past'
   | 'Cancelled'
   | 'Needs attention';
+
+/** A tab's name in the interface language; the tab itself is its English name. */
+export function bookingTabLabel(tab: BookingTab): string {
+  return match(tab)
+    .with('Upcoming', () => t('bookingsList.upcoming'))
+    .with('Unconfirmed', () => t('bookingsList.unconfirmed'))
+    .with('Past', () => t('bookingsList.past'))
+    .with('Cancelled', () => t('bookingsList.cancelled'))
+    .with('Needs attention', () => t('bookingsList.needsAttention'))
+    .exhaustive();
+}
 
 export function bookingTab(booking: Booking, now: number): BookingTab {
   if (booking.status === 'pending') return 'Unconfirmed';

@@ -3,6 +3,7 @@
  * the mention menu the grid's entity cells use, related rows through the
  * grid's relation source. Values stay `CellValue`s of the column's kind.
  */
+import { t } from '@app/lib/i18n';
 import {
   DatabaseMentionPicker,
   DatabaseMentionValue,
@@ -29,19 +30,19 @@ function entitiesOf(props: { value: EntityPickerProps['value'] }) {
 /** What a picker of `target` picks, in words. */
 function entityNoun(target: FormEntityKind): string {
   return match(target)
-    .with('USER', () => 'person')
-    .with('DOCUMENT', () => 'document')
-    .with('TASK', () => 'task')
-    .with('COMPANY', () => 'company')
-    .with('CONTACT', () => 'contact')
-    .with('CALL_RECORD', () => 'call')
-    .with('CHANNEL', () => 'channel')
-    .with('CHAT', () => 'chat')
-    .with('PROJECT', () => 'project')
-    .with('THREAD', () => 'email')
-    .with('CALENDAR_EVENT', () => 'event')
-    .with('INITIATIVE', () => 'initiative')
-    .exhaustive(() => 'item');
+    .with('USER', () => t('formRespond.nounUSER'))
+    .with('DOCUMENT', () => t('formRespond.nounDOCUMENT'))
+    .with('TASK', () => t('formRespond.nounTASK'))
+    .with('COMPANY', () => t('formRespond.nounCOMPANY'))
+    .with('CONTACT', () => t('formRespond.nounCONTACT'))
+    .with('CALL_RECORD', () => t('formRespond.nounCALL_RECORD'))
+    .with('CHANNEL', () => t('formRespond.nounCHANNEL'))
+    .with('CHAT', () => t('formRespond.nounCHAT'))
+    .with('PROJECT', () => t('formRespond.nounPROJECT'))
+    .with('THREAD', () => t('formRespond.nounTHREAD'))
+    .with('CALENDAR_EVENT', () => t('formRespond.nounCALENDAR_EVENT'))
+    .with('INITIATIVE', () => t('formRespond.nounINITIATIVE'))
+    .exhaustive(() => t('formRespond.nounItem'));
 }
 
 export function FormEntityPicker(props: EntityPickerProps) {
@@ -59,7 +60,7 @@ export function FormEntityPicker(props: EntityPickerProps) {
       <Show when={chosen().length > 0}>
         <ul
           class="flex flex-wrap gap-1.5"
-          aria-label={`${props.label}: chosen`}
+          aria-label={t('formRespond.chosenFor', { label: props.label })}
         >
           <For each={chosen()}>
             {(entity) => (
@@ -70,7 +71,7 @@ export function FormEntityPicker(props: EntityPickerProps) {
                 />
                 <button
                   type="button"
-                  aria-label="Remove"
+                  aria-label={t('formRespond.remove')}
                   class="flex size-5 items-center justify-center rounded-full text-ink-muted outline-none hover:bg-hover hover:text-ink focus-visible:ring-2 focus-visible:ring-edge-focus"
                   onClick={() =>
                     set(
@@ -110,8 +111,13 @@ export function FormEntityPicker(props: EntityPickerProps) {
             <Plus class="size-4" aria-hidden="true" />
           </Show>
           {chosen().length > 0
-            ? `Add another ${noun()}`
-            : `Choose ${/^[aeiou]/.test(noun()) ? 'an' : 'a'} ${noun()}`}
+            ? t('formRespond.addAnother', { item: noun() })
+            : t(
+                /^[aeiou]/.test(noun())
+                  ? 'formRespond.chooseAn'
+                  : 'formRespond.chooseA',
+                { item: noun() }
+              )}
         </button>
       </Show>
       <Show when={open()}>
@@ -177,8 +183,16 @@ export function FormRelationPicker(props: RelationPickerProps) {
     >
       <Input
         type="search"
-        aria-label={`Search ${source().name() || 'rows'}`}
-        placeholder={`Search ${source().name() || 'rows'}`}
+        aria-label={
+          source().name()
+            ? t('formRespond.searchIn', { table: source().name() })
+            : t('formRespond.searchRows')
+        }
+        placeholder={
+          source().name()
+            ? t('formRespond.searchIn', { table: source().name() })
+            : t('formRespond.searchRows')
+        }
         value={search()}
         onInput={(event) => setSearch(event.currentTarget.value)}
       />
@@ -186,14 +200,17 @@ export function FormRelationPicker(props: RelationPickerProps) {
         when={!source().error()}
         fallback={
           <p class="px-1 text-xs text-ink-muted">
-            You need access to {source().name() || 'the related table'} to pick
-            its rows.
+            {source().name()
+              ? t('formRespond.needTable', { table: source().name() })
+              : t('formRespond.needRelatedTable')}
           </p>
         }
       >
         <Show
           when={!source().loading() || source().rows().length > 0}
-          fallback={<Skeleton.List label="Loading rows" count={3} />}
+          fallback={
+            <Skeleton.List label={t('formRespond.loadingRows')} count={3} />
+          }
         >
           <ul
             class="flex max-h-56 flex-col overflow-y-auto"
@@ -202,7 +219,9 @@ export function FormRelationPicker(props: RelationPickerProps) {
             <For
               each={shown()}
               fallback={
-                <li class="px-1 py-1 text-xs text-ink-muted">No rows match.</li>
+                <li class="px-1 py-1 text-xs text-ink-muted">
+                  {t('formRespond.noRowsMatch')}
+                </li>
               }
             >
               {(row) => (
@@ -214,7 +233,9 @@ export function FormRelationPicker(props: RelationPickerProps) {
                   >
                     <Checkbox.Control />
                     <Checkbox.Label class="flex min-h-8 min-w-0 flex-1 items-center">
-                      <span class="truncate">{row.name || 'Untitled'}</span>
+                      <span class="truncate">
+                        {row.name || t('formRespond.untitled')}
+                      </span>
                     </Checkbox.Label>
                   </Checkbox>
                 </li>

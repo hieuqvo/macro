@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import { touchHandler } from '@core/directive/touchHandler';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -45,13 +46,13 @@ import {
   availabilityWeekGroups,
 } from '../core/availability-summary';
 import type { AvailabilitySchedule, SchedulingProfile } from '../core/types';
-import { WEEKDAYS } from '../core/types';
+import { weekdayName } from '../core/types';
 import { AvailabilityHoursSummary } from './availability-hours-summary';
 import { SchedulingDrawerHeader } from './scheduling-drawer-header';
 
 function dayGroupLabel(days: number[]) {
-  const shortName = (day: number) => WEEKDAYS[day].slice(0, 3);
-  if (days.length === 7) return 'Every day';
+  const shortName = (day: number) => weekdayName(day, 'short');
+  if (days.length === 7) return t('scheduleHours.everyDay');
   if (days.length === 1) return shortName(days[0]);
   return `${shortName(days[0])}–${shortName(days[days.length - 1])}`;
 }
@@ -65,10 +66,12 @@ function hoursLabel(
       ...hours.windows.map((window) =>
         availabilityTimeLabel(window, timeFormat)
       ),
-      ...hours.unavailableWindows.map(
-        (window) => `Unavailable ${availabilityTimeLabel(window, timeFormat)}`
+      ...hours.unavailableWindows.map((window) =>
+        t('scheduleHours.unavailableTime', {
+          time: availabilityTimeLabel(window, timeFormat),
+        })
       ),
-    ].join(', ') || 'Not set'
+    ].join(', ') || t('scheduleHours.notSet')
   );
 }
 
@@ -192,7 +195,7 @@ export function AvailabilityPanel(props: {
           <Show when={defaultId() !== menu.schedule.id}>
             <Item onSelect={(schedule) => props.onDefault(schedule)}>
               <Check class="size-4" />
-              Set as default
+              {t('scheduleHours.setDefault')}
             </Item>
           </Show>
           <Item
@@ -208,7 +211,7 @@ export function AvailabilityPanel(props: {
             }
           >
             <Copy class="size-4" />
-            Copy schedule
+            {t('scheduleHours.copySchedule')}
           </Item>
         </Group>
         <Group>
@@ -220,7 +223,7 @@ export function AvailabilityPanel(props: {
             }}
           >
             <Trash class="size-4" />
-            Delete
+            {t('bookingLinks.delete')}
           </Item>
         </Group>
       </>
@@ -231,7 +234,7 @@ export function AvailabilityPanel(props: {
       ref={panel}
       tabindex="-1"
       role="region"
-      aria-label="Availability schedules"
+      aria-label={t('scheduleHours.schedules')}
       class="@container/availability-cards min-w-0 outline-none"
     >
       <div class="grid min-w-0 gap-4 @min-[44rem]/availability-cards:grid-cols-2 @min-[76rem]/availability-cards:grid-cols-3">
@@ -242,13 +245,13 @@ export function AvailabilityPanel(props: {
               <Calendar class="size-8 text-ink-muted" />
               <h2 class="font-semibold">
                 {props.search?.trim()
-                  ? 'No matching schedules'
-                  : 'Set your working hours'}
+                  ? t('scheduleHours.noMatching')
+                  : t('scheduleHours.setHours')}
               </h2>
               <p class="max-w-sm text-sm text-ink-muted">
                 {props.search?.trim()
-                  ? 'Try a different schedule name or time zone.'
-                  : 'Create a schedule to start accepting bookings.'}
+                  ? t('scheduleHours.tryOther')
+                  : t('scheduleHours.createToStart')}
               </p>
             </div>
           }
@@ -320,7 +323,7 @@ export function AvailabilityPanel(props: {
                         <Show when={defaultId() === schedule.id}>
                           <Badge variant="outline" class="gap-1 text-xs">
                             <Check class="size-3" />
-                            Default
+                            {t('scheduleHours.default')}
                           </Badge>
                         </Show>
                       </div>
@@ -338,8 +341,12 @@ export function AvailabilityPanel(props: {
                     <Show when={props.canEdit}>
                       <Dropdown>
                         <Dropdown.Trigger
-                          aria-label={`Actions for ${schedule.name}`}
-                          tooltip={`Actions for ${schedule.name}`}
+                          aria-label={t('scheduleHours.actionsFor', {
+                            name: schedule.name,
+                          })}
+                          tooltip={t('scheduleHours.actionsFor', {
+                            name: schedule.name,
+                          })}
                           ref={actionsButton}
                           variant="ghost"
                           size="icon-sm"
@@ -360,16 +367,17 @@ export function AvailabilityPanel(props: {
                   <div
                     class="grid grid-cols-7 gap-1.5"
                     role="group"
-                    aria-label="Weekly availability"
+                    aria-label={t('scheduleHours.weeklyAvailability')}
                   >
                     <For each={week()}>
                       {({ day, hours }) => (
                         <Tooltip
-                          label={`${WEEKDAYS[day]}: ${hoursLabel(hours, timeFormat())}`}
+                          label={`${weekdayName(day)}: ${hoursLabel(hours, timeFormat())}`}
                           class="flex-col justify-center gap-2 rounded-lg border border-edge-muted bg-surface-1/40 px-1 py-2 text-xs"
                         >
                           <span class="sr-only">
-                            {WEEKDAYS[day]}: {hoursLabel(hours, timeFormat())}
+                            {weekdayName(day)}:{' '}
+                            {hoursLabel(hours, timeFormat())}
                           </span>
                           <span
                             aria-hidden="true"
@@ -379,7 +387,7 @@ export function AvailabilityPanel(props: {
                               'text-ink-muted': !hours.windows.length,
                             }}
                           >
-                            {WEEKDAYS[day].slice(0, 3)}
+                            {weekdayName(day, 'short')}
                           </span>
                           <span
                             aria-hidden="true"
@@ -416,9 +424,11 @@ export function AvailabilityPanel(props: {
                     </For>
                     <Show when={groups().length > 3}>
                       <div>
-                        <dt class="sr-only">Additional hours</dt>
+                        <dt class="sr-only">{t('scheduleHours.additional')}</dt>
                         <dd class="text-ink-muted">
-                          +{groups().length - 3} more in preview
+                          {t('scheduleHours.moreInPreview', {
+                            count: groups().length - 3,
+                          })}
                         </dd>
                       </div>
                     </Show>
@@ -426,15 +436,13 @@ export function AvailabilityPanel(props: {
                   <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-muted">
                     <span class="inline-flex items-center gap-1.5">
                       <Link class="size-3.5" />
-                      {links().length}{' '}
-                      {links().length === 1 ? 'booking link' : 'booking links'}
+                      {t('scheduleHours.linkCount', { count: links().length })}
                     </span>
                     <span class="inline-flex items-center gap-1.5">
                       <CalendarCheck class="size-3.5" />
-                      {schedule.overrides.length}{' '}
-                      {schedule.overrides.length === 1
-                        ? 'date exception'
-                        : 'date exceptions'}
+                      {t('scheduleHours.exceptionCount', {
+                        count: schedule.overrides.length,
+                      })}
                     </span>
                   </div>
                 </div>
@@ -454,7 +462,7 @@ export function AvailabilityPanel(props: {
                       }
                     >
                       <Pencil class="size-3.5" />
-                      Edit schedule
+                      {t('scheduleHours.editSchedule')}
                     </Button>
                   </Show>
                 </div>
@@ -476,11 +484,13 @@ export function AvailabilityPanel(props: {
         >
           <MobileDrawer.Portal>
             <MobileDrawer.Overlay />
-            <MobileDrawer.Content aria-label="Schedule actions">
+            <MobileDrawer.Content
+              aria-label={t('scheduleHours.scheduleActions')}
+            >
               <MobileDrawer.Handle class="pb-1" />
               <SchedulingDrawerHeader
-                title={drawerSchedule()?.name ?? 'Schedule'}
-                closeLabel="Close schedule actions"
+                title={drawerSchedule()?.name ?? t('scheduleHours.schedule')}
+                closeLabel={t('scheduleHours.closeActions')}
                 onClose={() => setDrawerOpen(false)}
               />
               <MobileDrawer.ScrollBody
@@ -503,16 +513,26 @@ export function AvailabilityPanel(props: {
       </Show>
       <ConfirmDialog
         open={props.canEdit && !!removing()}
-        title={removalBlocked() ? 'Schedule is in use' : 'Delete schedule?'}
+        title={
+          removalBlocked()
+            ? t('scheduleHours.inUse')
+            : t('scheduleHours.deleteTitle')
+        }
         body={
           removalBlocked()
-            ? `Move ${usedBy(remove() ?? '')
-                .map((event) => event.title)
-                .join(', ')} to another schedule before deleting this one.`
-            : `Delete “${removing()?.name ?? ''}”? This cannot be undone.`
+            ? t('scheduleHours.moveFirst', {
+                links: usedBy(remove() ?? '')
+                  .map((event) => event.title)
+                  .join(', '),
+              })
+            : t('scheduleHours.deleteBody', { name: removing()?.name ?? '' })
         }
-        confirmLabel={removalBlocked() ? 'Got it' : 'Delete schedule'}
-        cancelLabel="Cancel"
+        confirmLabel={
+          removalBlocked()
+            ? t('scheduleHours.gotIt')
+            : t('scheduleHours.deleteSchedule')
+        }
+        cancelLabel={t('bookingLinks.cancel')}
         tone={removalBlocked() ? 'default' : 'danger'}
         pending={props.saving}
         onOpenChange={(open) => {
@@ -553,15 +573,15 @@ function SchedulePreview(props: {
       modal={false}
     >
       <Popover.Trigger
-        aria-label={`Preview ${props.schedule.name}`}
-        tooltip={`Preview ${props.schedule.name}`}
+        aria-label={t('scheduleHours.previewOf', { name: props.schedule.name })}
+        tooltip={t('scheduleHours.previewOf', { name: props.schedule.name })}
         as={Button}
         ref={setTrigger}
         variant="ghost"
         size="sm"
       >
         <Eye class="size-3.5" />
-        Preview
+        {t('bookingLinks.preview')}
       </Popover.Trigger>
       <Popover.Portal
         mount={trigger()?.closest<HTMLElement>('.portal-scope') ?? undefined}
@@ -579,7 +599,7 @@ function SchedulePreview(props: {
           <div class="min-h-0 overflow-y-auto overscroll-contain p-4">
             <h3 class="mb-3 flex items-center gap-2 font-medium text-ink-muted">
               <Clock class="size-4" />
-              Weekly hours
+              {t('scheduleHours.weeklyHours')}
             </h3>
             <dl class="flex flex-col gap-3">
               <For each={props.groups}>
@@ -587,7 +607,9 @@ function SchedulePreview(props: {
                   <For each={group.days}>
                     {(day) => (
                       <div class="grid grid-cols-[5rem_minmax(0,1fr)] gap-4">
-                        <dt class="pt-0.5 text-ink-muted">{WEEKDAYS[day]}</dt>
+                        <dt class="pt-0.5 text-ink-muted">
+                          {weekdayName(day)}
+                        </dt>
                         <dd>
                           <AvailabilityHoursSummary
                             hours={group.hours}
@@ -604,7 +626,7 @@ function SchedulePreview(props: {
               <div class="mt-4 border-t border-edge-muted pt-4">
                 <h3 class="mb-3 flex items-center gap-2 font-medium text-ink-muted">
                   <CalendarCheck class="size-4" />
-                  Date exceptions
+                  {t('scheduleHours.exceptions')}
                 </h3>
                 <dl class="flex flex-col gap-4">
                   <For

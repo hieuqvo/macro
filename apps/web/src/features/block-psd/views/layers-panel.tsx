@@ -7,6 +7,7 @@
  * bottom.
  */
 
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import {
   BLEND_MODES,
@@ -46,34 +47,90 @@ import type { PsdCommands } from '../primitives/create-psd-commands';
 import type { PsdEditor } from '../primitives/create-psd-editor';
 
 const BLEND_LABELS: Record<BlendMode, string> = {
-  passThrough: 'Pass Through',
-  normal: 'Normal',
-  dissolve: 'Dissolve',
-  darken: 'Darken',
-  multiply: 'Multiply',
-  colorBurn: 'Color Burn',
-  linearBurn: 'Linear Burn',
-  darkerColor: 'Darker Color',
-  lighten: 'Lighten',
-  screen: 'Screen',
-  colorDodge: 'Color Dodge',
-  linearDodge: 'Linear Dodge (Add)',
-  lighterColor: 'Lighter Color',
-  overlay: 'Overlay',
-  softLight: 'Soft Light',
-  hardLight: 'Hard Light',
-  vividLight: 'Vivid Light',
-  linearLight: 'Linear Light',
-  pinLight: 'Pin Light',
-  hardMix: 'Hard Mix',
-  difference: 'Difference',
-  exclusion: 'Exclusion',
-  subtract: 'Subtract',
-  divide: 'Divide',
-  hue: 'Hue',
-  saturation: 'Saturation',
-  color: 'Color',
-  luminosity: 'Luminosity',
+  get passThrough() {
+    return t('design.passThrough');
+  },
+  get normal() {
+    return t('design.normal');
+  },
+  get dissolve() {
+    return t('design.dissolve');
+  },
+  get darken() {
+    return t('design.darken');
+  },
+  get multiply() {
+    return t('design.multiply');
+  },
+  get colorBurn() {
+    return t('design.colorBurn');
+  },
+  get linearBurn() {
+    return t('design.linearBurn');
+  },
+  get darkerColor() {
+    return t('design.darkerColor');
+  },
+  get lighten() {
+    return t('design.lighten');
+  },
+  get screen() {
+    return t('design.screen');
+  },
+  get colorDodge() {
+    return t('design.colorDodge');
+  },
+  get linearDodge() {
+    return t('design.linearDodgeAdd');
+  },
+  get lighterColor() {
+    return t('design.lighterColor');
+  },
+  get overlay() {
+    return t('design.overlay');
+  },
+  get softLight() {
+    return t('design.softLight');
+  },
+  get hardLight() {
+    return t('design.hardLight');
+  },
+  get vividLight() {
+    return t('design.vividLight');
+  },
+  get linearLight() {
+    return t('design.linearLight');
+  },
+  get pinLight() {
+    return t('design.pinLight');
+  },
+  get hardMix() {
+    return t('design.hardMix');
+  },
+  get difference() {
+    return t('design.difference');
+  },
+  get exclusion() {
+    return t('design.exclusion');
+  },
+  get subtract() {
+    return t('design.subtract');
+  },
+  get divide() {
+    return t('design.divide');
+  },
+  get hue() {
+    return t('design.hue');
+  },
+  get saturation() {
+    return t('design.saturation');
+  },
+  get color() {
+    return t('design.color');
+  },
+  get luminosity() {
+    return t('design.luminosity');
+  },
 };
 
 /** Where a dragged row is over the list. */
@@ -169,96 +226,107 @@ export function LayersPanel(props: {
     const can = commands.available;
     return [
       {
-        label: 'Duplicate Layer',
+        label: t('design.duplicateLayer'),
         onSelect: r.duplicate,
         testId: 'psd-layer-menu-duplicate',
       },
       {
-        label: 'Delete Layer',
+        label: t('design.deleteLayer'),
         onSelect: r.deleteLayers,
         testId: 'psd-layer-menu-delete',
       },
       'divider',
       {
-        label: 'Group Layers',
+        label: t('design.groupLayers'),
         shortcut: IS_MAC ? '⌘G' : 'Ctrl+G',
         onSelect: r.group,
       },
-      { label: 'Ungroup Layers', disabled: !can.group(), onSelect: r.ungroup },
+      {
+        label: t('design.ungroupLayers'),
+        disabled: !can.group(),
+        onSelect: r.ungroup,
+      },
       'divider',
       {
-        label: row?.clipping ? 'Release Clipping Mask' : 'Create Clipping Mask',
+        label: row?.clipping
+          ? t('design.releaseClippingMask')
+          : t('design.createClippingMask'),
         disabled: !row || row.background,
         onSelect: r.clippingMask,
         testId: 'psd-layer-menu-clipping',
       },
       {
-        label: 'Layer Mask',
+        label: t('design.layerMask2'),
         disabled: !row || row.background,
         items: row?.hasMask
           ? [
               {
-                label: row.maskDisabled ? 'Enable' : 'Disable',
+                label: row.maskDisabled
+                  ? t('design.enable')
+                  : t('design.disable'),
                 onSelect: r.toggleMask,
               },
-              { label: 'Apply', onSelect: () => r.deleteMask(true) },
+              { label: t('design.apply'), onSelect: () => r.deleteMask(true) },
               {
-                label: 'Delete',
+                label: t('design.deleteLabel'),
                 onSelect: () => r.deleteMask(false),
                 testId: 'psd-layer-menu-delete-mask',
               },
             ]
           : [
               {
-                label: 'Reveal All',
+                label: t('design.revealAll'),
                 onSelect: () => r.addMask('revealAll'),
                 testId: 'psd-layer-menu-mask-reveal',
               },
-              { label: 'Hide All', onSelect: () => r.addMask('hideAll') },
               {
-                label: 'Reveal Selection',
+                label: t('design.hideAll'),
+                onSelect: () => r.addMask('hideAll'),
+              },
+              {
+                label: t('design.revealSelection'),
                 disabled: !can.selection(),
                 onSelect: () => r.addMask('revealSelection'),
               },
               {
-                label: 'Hide Selection',
+                label: t('design.hideSelection'),
                 disabled: !can.selection(),
                 onSelect: () => r.addMask('hideSelection'),
               },
               {
-                label: 'From Transparency',
+                label: t('design.fromTransparency'),
                 onSelect: () => r.addMask('transparency'),
               },
             ],
       },
-      { label: 'Select Pixels', onSelect: r.loadTransparency },
+      { label: t('design.selectPixels'), onSelect: r.loadTransparency },
       'divider',
       {
-        label: 'Rasterize Layer',
+        label: t('design.rasterizeLayer'),
         disabled: !row || row.kind === 'pixel' || row.kind === 'group',
         onSelect: r.rasterize,
         testId: 'psd-layer-menu-rasterize',
       },
       {
-        label: 'Merge Down',
+        label: t('design.mergeDown'),
         shortcut: IS_MAC ? '⌘E' : 'Ctrl+E',
         disabled: !can.mergeDown(),
         onSelect: r.mergeDown,
         testId: 'psd-layer-menu-merge-down',
       },
-      { label: 'Export as PNG…', onSelect: r.exportLayer },
+      { label: t('design.exportAsPng'), onSelect: r.exportLayer },
     ];
   };
 
   const newMenu = (): MenuEntry[] => [
     {
-      label: 'Solid Color…',
+      label: t('design.solidColor2'),
       onSelect: () =>
         fireAndForget(commands.run.newFill('solid'), 'psd-editor'),
       testId: 'psd-new-fill-solid',
     },
     {
-      label: 'Gradient…',
+      label: t('design.gradient2'),
       onSelect: () =>
         fireAndForget(commands.run.newFill('gradient'), 'psd-editor'),
     },
@@ -275,9 +343,9 @@ export function LayersPanel(props: {
     <div class="flex min-h-0 flex-1 flex-col" data-testid="psd-layers-panel">
       <div class="flex flex-col gap-1.5 border-edge-muted border-b px-3 py-2">
         <div class="flex items-center justify-between">
-          <h3 class="font-semibold text-ink text-xs">Layers</h3>
+          <h3 class="font-semibold text-ink text-xs">{t('design.layers')}</h3>
           <MenuButton
-            label="Layer menu"
+            label={t('design.layerMenu')}
             testId="psd-layer-menu"
             items={layerMenu()}
             disabled={!editable() || !active()}
@@ -305,7 +373,7 @@ export function LayersPanel(props: {
                     />
                   </div>
                   <ScrubField
-                    label="Opacity"
+                    label={t('design.opacity')}
                     value={Math.round((row().opacity / 255) * 100)}
                     min={0}
                     max={100}
@@ -322,9 +390,11 @@ export function LayersPanel(props: {
                   />
                 </div>
                 <div class="flex items-center gap-0.5">
-                  <span class="mr-1 text-ink-muted text-xs">Lock</span>
+                  <span class="mr-1 text-ink-muted text-xs">
+                    {t('design.lock')}
+                  </span>
                   <IconToggle
-                    label="Lock transparent pixels"
+                    label={t('design.lockTransparentPixels')}
                     on={locks().transparency}
                     disabled={!editable()}
                     testId="psd-lock-transparency"
@@ -335,7 +405,7 @@ export function LayersPanel(props: {
                     <Checkerboard class="size-3.5" />
                   </IconToggle>
                   <IconToggle
-                    label="Lock image pixels"
+                    label={t('design.lockImagePixels')}
                     on={locks().pixels}
                     disabled={!editable()}
                     testId="psd-lock-pixels"
@@ -346,7 +416,7 @@ export function LayersPanel(props: {
                     <PaintBrush class="size-3.5" />
                   </IconToggle>
                   <IconToggle
-                    label="Lock position"
+                    label={t('design.lockPosition')}
                     on={locks().position}
                     disabled={!editable()}
                     testId="psd-lock-position"
@@ -357,7 +427,7 @@ export function LayersPanel(props: {
                     <ArrowsOutCardinal class="size-3.5" />
                   </IconToggle>
                   <IconToggle
-                    label="Lock all"
+                    label={t('design.lockAll')}
                     on={allLocked()}
                     disabled={!editable()}
                     testId="psd-lock-all"
@@ -376,7 +446,7 @@ export function LayersPanel(props: {
                   </IconToggle>
                   <span class="flex-1" />
                   <ScrubField
-                    label="Fill"
+                    label={t('design.fillOpacity')}
                     value={Math.round((row().fillOpacity / 255) * 100)}
                     min={0}
                     max={100}
@@ -399,7 +469,7 @@ export function LayersPanel(props: {
       </div>
       <div
         role="tree"
-        aria-label="Layers"
+        aria-label={t('design.layers')}
         class="min-h-0 flex-1 overflow-y-auto"
         data-testid="psd-layer-list"
         onDragLeave={(e) => {
@@ -478,7 +548,7 @@ export function LayersPanel(props: {
       <Show when={editable()}>
         <div class="flex items-center justify-end gap-0.5 border-edge-muted border-t px-2 py-1">
           <MenuButton
-            label="New fill or adjustment layer"
+            label={t('design.newFillAdjustmentLayer')}
             testId="psd-new-adjustment"
             items={newMenu()}
             up
@@ -487,8 +557,8 @@ export function LayersPanel(props: {
           </MenuButton>
           <button
             type="button"
-            aria-label="Add a layer mask"
-            title="Add a layer mask"
+            aria-label={t('design.addALayerMask')}
+            title={t('design.addALayerMask')}
             data-testid="psd-add-mask"
             disabled={!active() || active()?.background || active()?.hasMask}
             class="flex size-7 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink disabled:opacity-40"
@@ -502,8 +572,8 @@ export function LayersPanel(props: {
           </button>
           <button
             type="button"
-            aria-label="New group"
-            title="New group"
+            aria-label={t('design.newGroup')}
+            title={t('design.newGroup')}
             data-testid="psd-new-group"
             class="flex size-7 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink"
             onClick={commands.run.newGroup}
@@ -512,8 +582,10 @@ export function LayersPanel(props: {
           </button>
           <button
             type="button"
-            aria-label="New layer"
-            title={`New layer · ${IS_MAC ? '⇧⌘N' : 'Ctrl+⇧N'}`}
+            aria-label={t('design.newLayer')}
+            title={t('design.newLayerShortcut', {
+              shortcut: IS_MAC ? '⇧⌘N' : 'Ctrl+⇧N',
+            })}
             data-testid="psd-new-layer"
             class="flex size-7 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink"
             onClick={commands.run.newLayer}
@@ -522,8 +594,8 @@ export function LayersPanel(props: {
           </button>
           <button
             type="button"
-            aria-label="Delete layer"
-            title="Delete layer"
+            aria-label={t('design.deleteLayer2')}
+            title={t('design.deleteLayer2')}
             data-testid="psd-delete-layer"
             disabled={!active()}
             class="flex size-7 items-center justify-center rounded-md text-ink-muted hover:bg-hover hover:text-ink disabled:opacity-40"

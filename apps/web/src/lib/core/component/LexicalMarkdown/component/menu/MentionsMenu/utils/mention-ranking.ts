@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { EntityBucket } from '@core/context/quickAccess';
 import {
   createFreshSearch,
@@ -61,7 +62,7 @@ function getMentionName(item: MentionItem): string {
   )
     return item.data.name;
   if (item.kind === 'databaseRow') {
-    return `${item.data.title || 'Untitled row'} ${item.data.databaseName} ${item.data.tableName}`;
+    return `${item.data.title || t('mentionMenu.untitledRow')} ${item.data.databaseName} ${item.data.tableName}`;
   }
   return item.searchText;
 }
@@ -69,7 +70,8 @@ function getMentionName(item: MentionItem): string {
 /** Entity and user search text can add emails or aliases after the name. */
 function getMentionDisplayName(item: MentionItem): string {
   if (item.kind === 'entity' || item.kind === 'user') return item.data.name;
-  if (item.kind === 'databaseRow') return item.data.title || 'Untitled row';
+  if (item.kind === 'databaseRow')
+    return item.data.title || t('mentionMenu.untitledRow');
   return getMentionName(item);
 }
 

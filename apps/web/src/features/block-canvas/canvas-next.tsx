@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { usePending } from '@app/observability/flow';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { useMacroMentionLinkResolver } from '@components/app/split-layout/split-router/mention-links';
@@ -74,19 +75,18 @@ const ARTIFACT_IMAGES: ArtifactImageStore = {
 /** What a failed import tells the person. */
 const importFailureMessage = (failure: ArtifactImportFailure) =>
   match(failure)
-    .with(
-      { kind: 'no-index' },
-      () =>
-        'Pick the project folder, or its zip, with deck.json or canvas.json in it'
+    .with({ kind: 'no-index' }, () => t('canvas.pickProjectFolderItsZip'))
+    .with({ kind: 'invalid-index' }, ({ path }) =>
+      t('canvas.pathCouldNotRead', { path })
     )
-    .with({ kind: 'invalid-index' }, ({ path }) => `${path} could not be read`)
-    .with({ kind: 'empty' }, () => 'That project has no slides or artboards')
-    .with({ kind: 'too-large' }, ({ name }) => `${name} is too large to import`)
-    .with({ kind: 'read-only' }, () => 'This canvas cannot be changed')
-    .with({ kind: 'unreadable' }, () => 'That file could not be opened')
-    .with(
-      { kind: 'deck-not-offered' },
-      () => 'That project is a slide deck, which cannot be imported yet'
+    .with({ kind: 'empty' }, () => t('canvas.projectHasNoSlidesArtboards'))
+    .with({ kind: 'too-large' }, ({ name }) =>
+      t('canvas.nameTooLargeImport', { name })
+    )
+    .with({ kind: 'read-only' }, () => t('canvas.canvasCannotChanged'))
+    .with({ kind: 'unreadable' }, () => t('canvas.fileCouldNotOpened'))
+    .with({ kind: 'deck-not-offered' }, () =>
+      t('canvas.projectSlideDeckWhichCannot')
     )
     .exhaustive();
 
@@ -172,7 +172,7 @@ export function CanvasNextEditor(props: {
           editor,
           props.session,
           backend.getClock,
-          props.displayName ?? (() => 'Someone')
+          props.displayName ?? (() => t('canvas.someone'))
         )
       : undefined;
   let finishText = () => {};
@@ -383,11 +383,15 @@ function EditableCanvasNext(props: {
     const { value, leftOut } = result.value;
     toast.success(
       value.kind === 'deck'
-        ? `Imported ${value.artifacts.length} slides`
-        : `Imported ${value.artifacts.length} artboards`
+        ? t('canvas.importedNumberSlides', { number: value.artifacts.length })
+        : t('canvas.importedNumberArtboards', {
+            number: value.artifacts.length,
+          })
     );
     if (leftOut.length)
-      toast.alert(`Too large to import: ${leftOut.join(', ')}`);
+      toast.alert(
+        t('canvas.tooLargeImportNames', { names: leftOut.join(', ') })
+      );
     setMode(value.kind === 'deck' ? 'slides' : 'canvas');
     return true;
   };
@@ -443,7 +447,7 @@ function EditableCanvasNext(props: {
           { activate: true }
         );
       } catch {
-        state.setNotice('Could not open this document');
+        state.setNotice(t('canvas.couldNotOpenDocument'));
       }
     },
     clipboard,

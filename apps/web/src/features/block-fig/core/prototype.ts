@@ -5,6 +5,7 @@
  * overlay stack. Pure functions over the engine's `PrototypeInfo`.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   PrototypeAction,
   PrototypeFrame,
@@ -440,14 +441,54 @@ export function actionKind(
 
 /** The transitions the tab offers, by Figma's names. */
 export const TRANSITIONS: { value: string; label: string }[] = [
-  { value: 'INSTANT_TRANSITION', label: 'Instant' },
-  { value: 'DISSOLVE', label: 'Dissolve' },
-  { value: 'SMART_ANIMATE', label: 'Smart animate' },
-  { value: 'MOVE_FROM_RIGHT', label: 'Move in' },
-  { value: 'MOVE_OUT_TO_LEFT', label: 'Move out' },
-  { value: 'PUSH_FROM_RIGHT', label: 'Push' },
-  { value: 'SLIDE_FROM_RIGHT', label: 'Slide in' },
-  { value: 'SLIDE_OUT_TO_LEFT', label: 'Slide out' },
+  {
+    value: 'INSTANT_TRANSITION',
+    get label() {
+      return t('design.instant');
+    },
+  },
+  {
+    value: 'DISSOLVE',
+    get label() {
+      return t('design.dissolve');
+    },
+  },
+  {
+    value: 'SMART_ANIMATE',
+    get label() {
+      return t('design.smartAnimate');
+    },
+  },
+  {
+    value: 'MOVE_FROM_RIGHT',
+    get label() {
+      return t('design.moveIn');
+    },
+  },
+  {
+    value: 'MOVE_OUT_TO_LEFT',
+    get label() {
+      return t('design.moveOut');
+    },
+  },
+  {
+    value: 'PUSH_FROM_RIGHT',
+    get label() {
+      return t('design.push');
+    },
+  },
+  {
+    value: 'SLIDE_FROM_RIGHT',
+    get label() {
+      return t('design.slideIn');
+    },
+  },
+  {
+    value: 'SLIDE_OUT_TO_LEFT',
+    get label() {
+      return t('design.slideOut');
+    },
+  },
 ];
 
 /** The engine's `InteractionSpec` for one click interaction. */

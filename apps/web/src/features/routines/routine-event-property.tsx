@@ -1,4 +1,4 @@
-import { inEnglish } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { PropertyValueIcon } from '@property/component/propertyValue';
 import { useQuickAccessEntities } from '@property/editors/selectors/entityUtils';
 import { formatOptionValue } from '@property/utils/formatting';
@@ -7,14 +7,6 @@ import { Button, Tabs } from '@ui';
 import { createSignal, For, Match, Show, Switch } from 'solid-js';
 import type { TaskTriggerProperty } from './core/routine-triggers';
 import { RoutineEntityPicker } from './routine-event-scope';
-
-type TriggerOption = Parameters<typeof formatOptionValue>[0];
-
-/** Routines aren't translated yet, so their option names stay English. */
-function englishOptionName(option: TriggerOption): string {
-  const shown = { ...option, value: { ...option.value } };
-  return inEnglish(() => formatOptionValue(shown));
-}
 
 type OptionProperty = Extract<TaskTriggerProperty, { kind: 'options' }>;
 type EntityProperty = Extract<TaskTriggerProperty, { kind: 'entities' }>;
@@ -63,13 +55,13 @@ function OptionValues(props: {
               onClick={() => toggle(option.id)}
             >
               <PropertyValueIcon optionId={option.id} class="size-3.5" />
-              {englishOptionName(option)}
+              {formatOptionValue(option)}
             </Button>
           )}
         </For>
       </div>
       <Show when={options.failed()}>
-        <p class="text-xs text-failure">These values couldn’t be loaded.</p>
+        <p class="text-xs text-failure">{t('routineEditor.valuesFailed')}</p>
       </Show>
     </>
   );
@@ -84,7 +76,7 @@ function EntityValues(props: {
   return (
     <>
       <Tabs
-        aria-label="Changes to"
+        aria-label={t('routineEditor.changesTo')}
         size="sm"
         fullWidth
         options={[
@@ -122,7 +114,7 @@ export function RoutineEventPropertyValues(props: {
   return (
     <Show when={props.property.kind !== 'none'}>
       <div class="mb-3 grid gap-1.5">
-        <span class="text-xs font-medium">Changes to</span>
+        <span class="text-xs font-medium">{t('routineEditor.changesTo')}</span>
         <Switch>
           <Match when={optionProperty()}>
             {(property) => (
@@ -161,15 +153,16 @@ export function RoutineEventValueLabel(props: {
   );
   const valueName = (id: string) => {
     const option = options.options().find((item) => item.id === id);
-    if (option) return englishOptionName(option);
+    if (option) return formatOptionValue(option);
     return entities.items().find((item) => item.id === id)?.data.name;
   };
   const label = () => {
-    if (props.values.length > 2) return `${props.values.length} values`;
+    if (props.values.length > 2)
+      return t('routineEditor.valueCount', { count: props.values.length });
     const names = props.values.map(valueName);
     return names.every(Boolean)
-      ? names.join(' or ')
-      : `${props.values.length} selected`;
+      ? names.join(` ${t('routineEditor.or')} `)
+      : t('routineEditor.selectedCount', { count: props.values.length });
   };
   return <Show when={props.values.length}>{label()} · </Show>;
 }

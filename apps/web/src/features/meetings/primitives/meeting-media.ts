@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   recordCallMediaFailure,
   traceCallMedia,
@@ -42,39 +43,41 @@ function errorName(error: unknown) {
   return error instanceof DOMException ? error.name : undefined;
 }
 
-function mediaErrorMessage(device: 'microphone' | 'camera', error: unknown) {
-  const label = device === 'microphone' ? 'Microphone' : 'Camera';
-  const retry = 'then turn it on to retry.';
+const deviceName = (device: 'microphone' | 'camera') =>
+  t(device === 'microphone' ? 'meetings.microphone' : 'meetings.camera');
+
+function mediaErrorMessage(kind: 'microphone' | 'camera', error: unknown) {
+  const device = deviceName(kind);
   switch (errorName(error)) {
     case 'NotAllowedError':
     case 'SecurityError':
       return {
         permission: true,
         text: isMacDesktopPlatform()
-          ? `${label} access is blocked. Allow Macro to use it in your system privacy settings, ${retry}`
-          : `${label} access is blocked. Allow it in your browser (and system) settings, ${retry}`,
+          ? t('meetings.blockedSystem', { device })
+          : t('meetings.blockedBrowser', { device }),
       };
     case 'NotReadableError':
     case 'AbortError':
       return {
         permission: false,
-        text: `${label} is in use by another app or tab. Close it, ${retry}`,
+        text: t('meetings.inUse', { device }),
       };
     case 'NotSupportedError':
       return {
         permission: false,
-        text: `${label} isn’t available in this app or browser. Update it, ${retry}`,
+        text: t('meetings.unsupportedDevice', { device }),
       };
     case 'NotFoundError':
     case 'OverconstrainedError':
       return {
         permission: false,
-        text: `No ${label.toLowerCase()} found. Connect one, ${retry}`,
+        text: t('meetings.notFoundDevice', { device: device.toLowerCase() }),
       };
     default:
       return {
         permission: false,
-        text: `${label} is unavailable. Check the device, ${retry}`,
+        text: t('meetings.deviceUnavailable', { device }),
       };
   }
 }
@@ -178,9 +181,7 @@ export function createMeetingMedia(
       setDeviceError(undefined);
     } catch {
       if (!disposed && generation === enumerationGeneration)
-        setDeviceError(
-          'Could not list your devices. Check browser permissions and try again.'
-        );
+        setDeviceError(t('meetings.devicesFailed'));
     }
   }
   async function updatePreview() {
@@ -224,9 +225,7 @@ export function createMeetingMedia(
     } catch (error) {
       if (disposed || generation !== previewGeneration) return;
       console.warn('[meeting] background preview failed', error);
-      setBackgroundError(
-        'Couldn’t apply the background. Your camera is off. Choose another background or None, then turn the camera on to retry.'
-      );
+      setBackgroundError(t('meetings.backgroundFailed'));
       setCamera(false);
       stop('camera');
     } finally {
@@ -246,7 +245,9 @@ export function createMeetingMedia(
       stop(device);
       setErrors((current) => ({
         ...current,
-        [device]: `${device === 'camera' ? 'Camera' : 'Microphone'} disconnected. Select a device and turn it on to retry.`,
+        [device]: t('meetings.deviceDisconnected', {
+          device: deviceName(device),
+        }),
       }));
       fireAndForget(refreshDevices(), 'meeting-media');
     });

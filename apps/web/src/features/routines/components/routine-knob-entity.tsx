@@ -82,7 +82,8 @@ function EntityName(props: { id: string; type: EntityType }) {
 function DatabaseName(props: { id: string }) {
   const databases = useQuickAccess().useList('database').items;
   const name = () =>
-    databases().find((item) => item.id === props.id)?.data.name ?? 'Database';
+    databases().find((item) => item.id === props.id)?.data.name ??
+    t('routineEditor.database');
   return (
     <>
       <EntityIcon targetType="database" size="xs" class="shrink-0" />
@@ -201,7 +202,7 @@ const DATABASE_ROW_HEIGHT = 28;
 const TOUCH_DATABASE_ROW_HEIGHT = 52;
 
 function databaseName(database: { data: { name?: string | null } }) {
-  return database.data.name || 'Untitled database';
+  return database.data.name || t('routineEditor.untitledDatabase');
 }
 
 function DatabaseList(props: {
@@ -241,8 +242,8 @@ function DatabaseList(props: {
           type="text"
           value={query()}
           onInput={(event) => setQuery(event.currentTarget.value)}
-          placeholder="Find a database"
-          aria-label="Find a database"
+          placeholder={t('routineEditor.findDatabase')}
+          aria-label={t('routineEditor.findDatabase')}
         />
         <InputGroup.Addon align="inline-start">
           <MagnifyingGlassIcon aria-hidden="true" />
@@ -250,7 +251,11 @@ function DatabaseList(props: {
       </InputGroup>
       <Show
         when={databases().length}
-        fallback={<p class="px-1 text-sm text-ink-muted">No databases found</p>}
+        fallback={
+          <p class="px-1 text-sm text-ink-muted">
+            {t('routineEditor.noDatabases')}
+          </p>
+        }
       >
         <RadioGroup
           class="min-h-0 overflow-y-auto touch:overscroll-none text-sm text-ink not-touch:max-h-48"
@@ -331,7 +336,7 @@ export function KnobEntitySheet(props: {
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => props.onInput(null)}
           >
-            Clear
+            {t('routineEditor.clear')}
           </Button>
         </div>
       </div>

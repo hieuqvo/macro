@@ -4,6 +4,7 @@
  * Everything picked goes into the equation's linear text at its caret.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   RibbonGroup,
   RibbonPopover,
@@ -15,6 +16,7 @@ import MathOperations from '@icon/system/regular/math-operations.svg';
 import TextAa from '@icon/system/regular/text-aa.svg';
 import TextAlignCenter from '@icon/system/regular/text-align-center.svg';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import {
   BUILT_IN_EQUATIONS,
   type BuiltInEquation,
@@ -81,7 +83,7 @@ export function BuiltInEquations(props: {
       data-testid="pptx-equation-builtins"
     >
       <div class="px-1 pt-1 pb-1 font-medium text-ink-muted text-xs">
-        Built-In
+        {t('deck.builtIn')}
       </div>
       <For each={BUILT_IN_EQUATIONS}>
         {(equation) => (
@@ -112,9 +114,9 @@ function StructureMenu(props: {
   return (
     <RibbonPopover
       large
-      label={props.gallery.label}
-      text={props.gallery.label}
-      icon={<span class="sr-only">{props.gallery.label}</span>}
+      label={deckLabel(props.gallery.label)}
+      text={deckLabel(props.gallery.label)}
+      icon={<span class="sr-only">{deckLabel(props.gallery.label)}</span>}
       disabled={props.disabled}
       testId={`pptx-equation-structure-${props.gallery.id}`}
     >
@@ -124,8 +126,8 @@ function StructureMenu(props: {
             {(item, i) => (
               <button
                 type="button"
-                title={item.label}
-                aria-label={item.label}
+                title={deckLabel(item.label)}
+                aria-label={deckLabel(item.label)}
                 data-testid={`pptx-equation-structure-${props.gallery.id}-${i()}`}
                 class="flex h-14 items-center justify-center overflow-hidden rounded-md border border-edge-muted hover:border-accent hover:bg-ink/5"
                 onClick={() => {
@@ -136,7 +138,7 @@ function StructureMenu(props: {
                 <EquationThumb
                   editor={props.editor}
                   latex={item.latex}
-                  label={item.label}
+                  label={deckLabel(item.label)}
                 />
               </button>
             )}
@@ -154,11 +156,11 @@ export function EquationTab(props: {
   const eq = props.editor;
   return (
     <>
-      <RibbonGroup label="Tools">
+      <RibbonGroup label={t('deck.tools')}>
         <RibbonPopover
           large
-          label="Equation"
-          text="Equation"
+          label={t('deck.equation')}
+          text={t('deck.equation')}
           icon={<MathOperations class="size-3.5" />}
           disabled={props.readonly}
           testId="pptx-equation-prebuilt"
@@ -176,18 +178,18 @@ export function EquationTab(props: {
         </RibbonPopover>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Linear format"
-            tooltip="Edit the equation as linear (LaTeX) text"
+            aria-label={t('deck.linearFormat')}
+            tooltip={t('deck.editEquationAsLinearLatex')}
             data-testid="pptx-equation-linear"
             disabled={props.readonly}
             onClick={() => eq.reveal(true)}
           >
             <TextAa class="size-4" />
-            Linear
+            {t('deck.linear')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Display"
-            tooltip="Put the equation on its own line (display) or inline"
+            aria-label={t('deck.display')}
+            tooltip={t('deck.putEquationItsOwnLine')}
             aria-pressed={eq.display()}
             data-testid="pptx-equation-display-toggle"
             disabled={props.readonly}
@@ -197,15 +199,15 @@ export function EquationTab(props: {
             }}
           >
             <TextAlignCenter />
-            Display
+            {t('deck.display')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Symbols">
+      <RibbonGroup label={t('deck.symbols')}>
         <RibbonPopover
           large
-          label="Symbols"
-          text="Symbols"
+          label={t('deck.symbols')}
+          text={t('deck.symbols')}
           icon={<span class="text-sm leading-none">±∞</span>}
           disabled={props.readonly}
           testId="pptx-equation-symbols"
@@ -216,7 +218,7 @@ export function EquationTab(props: {
                 {(group) => (
                   <div class="flex flex-col gap-0.5">
                     <div class="px-1 pt-1 font-medium text-ink-muted text-xs">
-                      {group.label}
+                      {deckLabel(group.label)}
                     </div>
                     <div class="flex flex-wrap">
                       <For each={group.symbols}>
@@ -247,7 +249,7 @@ export function EquationTab(props: {
           )}
         </RibbonPopover>
       </RibbonGroup>
-      <RibbonGroup label="Structures">
+      <RibbonGroup label={t('deck.structures')}>
         <For each={STRUCTURES}>
           {(gallery) => (
             <StructureMenu

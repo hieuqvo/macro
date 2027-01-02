@@ -9,6 +9,7 @@
  * after a short pause in editing, when the tab is hidden, and on close.
  */
 
+import { t } from '@app/lib/i18n';
 import type { EditResult, FigEngine } from '@core/fig-engine/client';
 import type {
   LibraryPackage,
@@ -330,7 +331,7 @@ export function createFigEditor(options: FigEditorOptions) {
         dirtySinceSave = true;
         setSaveState('error');
         options.notifyError(
-          e instanceof Error ? e.message : 'The design could not be saved'
+          e instanceof Error ? e.message : t('design.designCouldNotSaved')
         );
       }
     })();
@@ -1265,7 +1266,9 @@ export function createFigEditor(options: FigEditorOptions) {
         offset += 20;
       } catch (e) {
         options.notifyError(
-          e instanceof Error ? e.message : `${file.name} could not be added`
+          e instanceof Error
+            ? e.message
+            : t('design.nameCouldNotAdded', { name: file.name })
         );
       }
     }

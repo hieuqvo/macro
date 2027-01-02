@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { createSignal } from 'solid-js';
 import { match } from 'ts-pattern';
 
@@ -77,13 +78,17 @@ function sentBytes(upload: TrackedUpload): number {
     .exhaustive();
 }
 
-function phaseVerb(phase: UploadPhase): string {
-  return match(phase)
-    .with('preparing', () => 'Preparing')
-    .with('sending', () => 'Uploading')
-    .with('processing', () => 'Processing')
-    .exhaustive();
-}
+const FILE_LABELS = {
+  preparing: 'sharedParts.preparingFile',
+  sending: 'sharedParts.uploadingFile',
+  processing: 'sharedParts.processingFile',
+} as const;
+
+const FILES_LABELS = {
+  preparing: 'sharedParts.preparingFiles',
+  sending: 'sharedParts.uploadingFiles',
+  processing: 'sharedParts.processingFiles',
+} as const;
 
 function summarizeUpload(upload: TrackedUpload): UploadProgressSummary {
   const fraction = match(upload.phase)
@@ -94,7 +99,10 @@ function summarizeUpload(upload: TrackedUpload): UploadProgressSummary {
         : Math.min(1, upload.sent / upload.size)
     )
     .exhaustive();
-  return { label: `${phaseVerb(upload.phase)} ${upload.name}`, fraction };
+  return {
+    label: t(FILE_LABELS[upload.phase], { name: upload.name }),
+    fraction,
+  };
 }
 
 function summarizeUploads(
@@ -105,8 +113,8 @@ function summarizeUploads(
 
   // Several uploads at the same stage name it; mixed stages read as uploading.
   const phases = new Set(list.map((upload) => upload.phase));
-  const verb = phases.size === 1 ? phaseVerb(list[0].phase) : 'Uploading';
-  const label = `${verb} ${list.length} files`;
+  const phase = phases.size === 1 ? list[0].phase : 'sending';
+  const label = t(FILES_LABELS[phase], { total: list.length });
   const measurable = list.some(
     (upload) => upload.phase === 'sending' && upload.sent !== null
   );

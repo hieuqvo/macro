@@ -1,6 +1,6 @@
-import { readEntityAppearance } from '../../entity-appearance/core/appearance';
 /** The forms service's wire shapes, projected into the feature's vocabulary and back. */
 
+import { t } from '@app/lib/i18n';
 import type { ColumnKind } from '@service-storage/generated/schemas/columnKind';
 import type { Form } from '@service-storage/generated/schemas/form';
 import type { FormDetail as WireFormDetail } from '@service-storage/generated/schemas/formDetail';
@@ -10,6 +10,7 @@ import type { MyResponse as WireMyResponse } from '@service-storage/generated/sc
 import type { SubmissionOutcome } from '@service-storage/generated/schemas/submissionOutcome';
 import type { UnlockedBooking as WireUnlockedBooking } from '@service-storage/generated/schemas/unlockedBooking';
 import { match } from 'ts-pattern';
+import { readEntityAppearance } from '../../entity-appearance/core/appearance';
 import type { MyResponse, SubmitOutcome } from '../context/form-context';
 import type {
   FormBookingTarget,
@@ -292,7 +293,7 @@ export function toSubmitOutcome(outcome: SubmissionOutcome): SubmitOutcome {
     .exhaustive(() => ({
       kind: 'stopped',
       sectionId: '',
-      message: 'Update Macro to see whether your response was submitted.',
+      message: t('formRespond.updateToSee'),
     }));
 }
 

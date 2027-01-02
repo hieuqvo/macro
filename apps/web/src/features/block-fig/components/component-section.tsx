@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * The design panel section for a main component, component set, or
  * variant: its variant properties (renamed, removed, or, on a variant, its
@@ -7,6 +6,7 @@ import { InspectorSelect } from './inspector-select';
  * "+"). Presentational: data and actions come in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   ComponentPanel,
   PropertyKind,
@@ -22,6 +22,7 @@ import {
   type PropertyInput,
 } from '../core/design-system';
 import { TextField } from './design-fields';
+import { InspectorSelect } from './inspector-select';
 import { Section } from './panel-section';
 import { PropertyRow, PropertyValueControl } from './property-controls';
 
@@ -75,7 +76,7 @@ function NewProperty(props: {
       data-testid="fig-new-property"
     >
       <InspectorSelect
-        label="Property type"
+        label={t('design.propertyType')}
         value={kind()}
         testId="fig-new-property-kind"
         options={(
@@ -102,7 +103,7 @@ function NewProperty(props: {
           class="rounded-md px-2 py-0.5 text-ink-muted hover:bg-hover"
           onClick={() => props.onCancel()}
         >
-          Cancel
+          {t('design.cancel')}
         </button>
         <button
           type="button"
@@ -110,7 +111,7 @@ function NewProperty(props: {
           data-testid="fig-new-property-create"
           onClick={create}
         >
-          Create property
+          {t('design.createProperty')}
         </button>
       </div>
     </div>
@@ -126,7 +127,11 @@ export function ComponentSection(props: {
   const p = () => props.panel;
   const [creating, setCreating] = createSignal(false);
   const title = () =>
-    p().isSet ? 'Component set' : p().isVariant ? 'Variant' : 'Component';
+    p().isSet
+      ? t('design.componentSet')
+      : p().isVariant
+        ? t('design.variant')
+        : t('design.component');
   const taken = () => [
     ...p().properties.map((d) => d.name),
     ...p().variantProperties.map((v) => v.name),
@@ -181,7 +186,7 @@ export function ComponentSection(props: {
                       text={v.values.join(', ')}
                     />
                     <IconButton
-                      label={`Remove ${v.name}`}
+                      label={t('design.removeName', { name: v.name })}
                       testId={`fig-variant-property-remove-${slug(v.name)}`}
                       onClick={() => actions().onRemoveVariantProperty(v.name)}
                     >
@@ -214,7 +219,7 @@ export function ComponentSection(props: {
             onClick={() => actions().onAddVariant()}
           >
             <Plus class="size-3" />
-            Add variant
+            {t('design.addVariant')}
           </button>
         )}
       </Show>
@@ -246,7 +251,7 @@ export function ComponentSection(props: {
               <Show when={props.actions}>
                 {(actions) => (
                   <IconButton
-                    label={`Delete ${d.name}`}
+                    label={t('design.deleteName', { name: d.name })}
                     testId={`fig-property-delete-${slug(d.name)}`}
                     onClick={() => actions().onDeleteProperty(d.id)}
                   >
@@ -255,7 +260,7 @@ export function ComponentSection(props: {
                 )}
               </Show>
             </div>
-            <PropertyRow label="Default">
+            <PropertyRow label={t('design.default')}>
               <PropertyValueControl
                 kind={d.kind}
                 value={d.default}
@@ -266,7 +271,7 @@ export function ComponentSection(props: {
               />
             </PropertyRow>
             <span class="text-ink-muted">
-              {d.bound === 1 ? '1 layer' : `${d.bound} layers`}
+              {t('design.layerCount', { count: d.bound })}
             </span>
           </div>
         )}

@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * Editing auto layout as Figma's design panel does: direction, gap (a
  * number, or Auto to space children apart), horizontal and vertical
@@ -6,25 +5,32 @@ import { InspectorSelect } from './inspector-select';
  * follow auto layout (Fixed, Hug, Fill). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { AutoLayout, NodeInfo, Sizing } from '@core/fig-engine/types';
 import ArrowDown from '@icon/system/regular/arrow-down.svg';
 import ArrowRight from '@icon/system/regular/arrow-right.svg';
 import CornersOut from '@icon/system/regular/corners-out.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { designLabel } from '../core/design-text';
 import type { Constraint, Patch } from '../primitives/create-fig-editor';
 import { ChoiceRow, NumberField, ParsedField } from './design-fields';
+import { InspectorSelect } from './inspector-select';
 
 const icon = 'size-3.5';
 
 const DIRECTIONS = [
   {
     value: 'VERTICAL',
-    label: 'Vertical layout',
+    get label() {
+      return t('design.verticalLayout');
+    },
     icon: <ArrowDown class={icon} />,
   },
   {
     value: 'HORIZONTAL',
-    label: 'Horizontal layout',
+    get label() {
+      return t('design.horizontalLayout');
+    },
     icon: <ArrowRight class={icon} />,
   },
 ] as const;
@@ -78,7 +84,7 @@ export function AutoLayoutControls(props: {
   };
   return (
     <div class="flex flex-col gap-2" data-testid="fig-auto-layout">
-      <span class="text-ink-muted text-[11px]">Flow</span>
+      <span class="text-ink-muted text-[11px]">{t('design.layoutFlow')}</span>
       <ChoiceRow
         value={al().mode}
         options={DIRECTIONS}
@@ -87,8 +93,8 @@ export function AutoLayoutControls(props: {
       />
       {props.children}
       <div class="grid grid-cols-2 gap-2">
-        <span class="text-ink-muted text-[11px]">Alignment</span>
-        <span class="text-ink-muted text-[11px]">Gap</span>
+        <span class="text-ink-muted text-[11px]">{t('design.alignment')}</span>
+        <span class="text-ink-muted text-[11px]">{t('design.gap')}</span>
         <div
           class="grid grid-cols-3 gap-0.5 rounded-md bg-inset p-1"
           data-testid="fig-layout-align"
@@ -99,7 +105,9 @@ export function AutoLayoutControls(props: {
                 {(column) => (
                   <button
                     type="button"
-                    aria-label={`Align ${row.toLowerCase()} ${column.toLowerCase()}`}
+                    aria-label={designLabel(
+                      `Align ${row.toLowerCase()} ${column.toLowerCase()}`
+                    )}
                     aria-pressed={active(row, column)}
                     class="flex h-4 items-center justify-center rounded-sm hover:bg-hover"
                     onClick={() => select(row, column)}
@@ -120,8 +128,8 @@ export function AutoLayoutControls(props: {
         <div class="self-start">
           <ParsedField
             label="↔"
-            ariaLabel="Gap"
-            shown={isAuto(al()) ? 'Auto' : String(al().spacing)}
+            ariaLabel={t('design.gap')}
+            shown={isAuto(al()) ? t('design.auto') : String(al().spacing)}
             parse={parseGap}
             testId="fig-field-gap"
             onChange={(gap) =>
@@ -139,11 +147,11 @@ export function AutoLayoutControls(props: {
         </div>
       </div>
       <div class="flex items-center justify-between">
-        <span class="text-ink-muted text-[11px]">Padding</span>
+        <span class="text-ink-muted text-[11px]">{t('design.padding')}</span>
         <button
           type="button"
-          aria-label="Independent padding"
-          title="Independent padding"
+          aria-label={t('design.independentPadding')}
+          title={t('design.independentPadding')}
           aria-pressed={individual()}
           data-testid="fig-padding-independent"
           class="flex size-6 items-center justify-center rounded text-ink-muted hover:bg-hover aria-pressed:bg-accent/15 aria-pressed:text-accent"
@@ -159,7 +167,7 @@ export function AutoLayoutControls(props: {
             <>
               <NumberField
                 label="↔"
-                ariaLabel="Horizontal padding"
+                ariaLabel={t('design.horizontalPadding')}
                 value={al().paddingLeft}
                 min={0}
                 testId="fig-field-padding-h"
@@ -169,7 +177,7 @@ export function AutoLayoutControls(props: {
               />
               <NumberField
                 label="↕"
-                ariaLabel="Vertical padding"
+                ariaLabel={t('design.verticalPadding')}
                 value={al().paddingTop}
                 min={0}
                 testId="fig-field-padding-v"
@@ -182,7 +190,7 @@ export function AutoLayoutControls(props: {
         >
           <NumberField
             label="←"
-            ariaLabel="Left padding"
+            ariaLabel={t('design.leftPadding')}
             value={al().paddingLeft}
             min={0}
             testId="fig-field-padding-left"
@@ -192,7 +200,7 @@ export function AutoLayoutControls(props: {
           />
           <NumberField
             label="↑"
-            ariaLabel="Top padding"
+            ariaLabel={t('design.topPadding')}
             value={al().paddingTop}
             min={0}
             testId="fig-field-padding-top"
@@ -200,7 +208,7 @@ export function AutoLayoutControls(props: {
           />
           <NumberField
             label="→"
-            ariaLabel="Right padding"
+            ariaLabel={t('design.rightPadding')}
             value={al().paddingRight}
             min={0}
             testId="fig-field-padding-right"
@@ -210,7 +218,7 @@ export function AutoLayoutControls(props: {
           />
           <NumberField
             label="↓"
-            ariaLabel="Bottom padding"
+            ariaLabel={t('design.bottomPadding')}
             value={al().paddingBottom}
             min={0}
             testId="fig-field-padding-bottom"
@@ -225,9 +233,15 @@ export function AutoLayoutControls(props: {
 }
 
 const SIZING_LABEL: Record<Sizing, string> = {
-  FIXED: 'Fixed',
-  HUG: 'Hug',
-  FILL: 'Fill',
+  get FIXED() {
+    return t('design.fixed');
+  },
+  get HUG() {
+    return t('design.hug');
+  },
+  get FILL() {
+    return t('design.sizeFill');
+  },
 };
 
 /** Fixed / Hug / Fill for the width and height, where they apply. */
@@ -246,7 +260,9 @@ export function SizingControl(props: {
     <Show when={props.info.sizing && choices().length > 1}>
       <InspectorSelect
         class="w-10 shrink-0 [&_button]:px-1 [&_svg]:hidden"
-        label={props.axis === 0 ? 'Width sizing' : 'Height sizing'}
+        label={
+          props.axis === 0 ? t('design.widthSizing') : t('design.heightSizing')
+        }
         testId={props.axis === 0 ? 'fig-sizing-w' : 'fig-sizing-h'}
         value={props.info.sizing?.[props.axis] ?? 'FIXED'}
         options={choices().map((value) => ({
@@ -290,20 +306,22 @@ export function ConstraintControls(props: {
   const current = (axis: 0 | 1) => props.constraints?.[axis] ?? 'MIN';
   return (
     <div class="flex flex-col gap-1" data-testid="fig-constraints">
-      <span class="text-ink-muted">Constraints</span>
+      <span class="text-ink-muted">{t('design.constraints')}</span>
       <div class="grid grid-cols-2 gap-1.5">
         <For each={[0, 1] as const}>
           {(axis) => (
             <InspectorSelect
               label={
-                axis === 0 ? 'Horizontal constraint' : 'Vertical constraint'
+                axis === 0
+                  ? t('design.horizontalConstraint')
+                  : t('design.verticalConstraint')
               }
               testId={axis === 0 ? 'fig-constraint-h' : 'fig-constraint-v'}
               value={current(axis)}
               options={(axis === 0
                 ? HORIZONTAL_CONSTRAINTS
                 : VERTICAL_CONSTRAINTS
-              ).map(([value, label]) => ({ value, label }))}
+              ).map(([value, label]) => ({ value, label: designLabel(label) }))}
               onChange={(value) =>
                 props.onPatch(
                   axis === 0

@@ -11,6 +11,7 @@
  * published shows without reopening the design.
  */
 
+import { t } from '@app/lib/i18n';
 import { FigEngine } from '@core/fig-engine/client';
 import type {
   LibraryRef,
@@ -224,7 +225,7 @@ export function createFigLibraries(options: {
     const result = await run([
       { op: 'publishLibrary', seed: source.documentId, note },
     ]);
-    if (result) options.notifyInfo('Library published');
+    if (result) options.notifyInfo(t('design.libraryPublished'));
     return result;
   };
 
@@ -352,7 +353,9 @@ export function createFigLibraries(options: {
     setUpdating(false);
     if (done > 0)
       options.notifyInfo(
-        done === 1 ? 'Updated 1 asset' : `Updated ${done} assets`
+        done === 1
+          ? t('design.updated1Asset')
+          : t('design.updatedNumberAssets', { number: done })
       );
   };
 

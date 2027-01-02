@@ -158,7 +158,7 @@ function PeopleSearchBar(props: {
     scopeId: view.host.scopeId,
     enabled: view.host.isActive,
     search: {
-      description: 'Search people',
+      description: t('crmViews.searchPeople'),
       run: () => {
         input?.focus();
         input?.select();
@@ -169,8 +169,8 @@ function PeopleSearchBar(props: {
   return (
     <SearchBar
       ref={(element) => (input = element)}
-      label="Search people"
-      placeholder="Search people"
+      label={t('crmViews.searchPeople')}
+      placeholder={t('crmViews.searchPeople')}
       value={props.value}
       onValueChange={props.onValueChange}
       onEscape={view.host.focus}
@@ -489,7 +489,7 @@ export function CrmWorkspaceView(props: {
     [...CRM_RECORDS, ...CRM_ACTIVITY_TABS].find(
       (record) => record.id === activeRecord()
     )?.label ??
-    'Companies';
+    t('crm.companies');
   const navigate = (id: string) => {
     settings.close();
     if (!listsFlag() && id.startsWith('list:')) id = 'active';
@@ -571,7 +571,7 @@ export function CrmWorkspaceView(props: {
         <Show when={canAccess() && !pipelineId() && !activityTab()}>
           <Suspense
             fallback={
-              <Skeleton.Root label="Loading filters">
+              <Skeleton.Root label={t('crmViews.loadingFilters')}>
                 <Skeleton.Box
                   radius="full"
                   class="size-(--mobile-chrome-button-size)"
@@ -589,7 +589,10 @@ export function CrmWorkspaceView(props: {
       >
         <Suspense
           fallback={
-            <Skeleton.Root label="Loading filters" class="flex gap-2">
+            <Skeleton.Root
+              label={t('crmViews.loadingFilters')}
+              class="flex gap-2"
+            >
               <Skeleton.Box radius="full" class="h-8 w-20" />
               <Skeleton.Box radius="full" class="h-8 w-24" />
             </Skeleton.Root>
@@ -620,7 +623,9 @@ export function CrmWorkspaceView(props: {
       resizable
     >
       <ViewShell.Aside>
-        <Suspense fallback={<CrmListSkeleton label="Loading CRM" />}>
+        <Suspense
+          fallback={<CrmListSkeleton label={t('crmViews.loadingCrm')} />}
+        >
           <CrmSidebar
             canAccess={accessState() !== 'denied'}
             promotion={
@@ -634,8 +639,8 @@ export function CrmWorkspaceView(props: {
                 alternatives={[
                   {
                     icon: FileCsvIcon,
-                    label: 'Upload a CSV',
-                    description: 'Import companies from a spreadsheet export.',
+                    label: t('crmViews.uploadCsv'),
+                    description: t('crmViews.uploadCsvHelp'),
                     onSelect: () => setImporting(true),
                   },
                 ]}
@@ -715,7 +720,11 @@ export function CrmWorkspaceView(props: {
                   fallback={
                     <Show
                       when={!sharedPipelines.landing()}
-                      fallback={<CrmListSkeleton label="Loading pipeline" />}
+                      fallback={
+                        <CrmListSkeleton
+                          label={t('crmViews.loadingPipeline')}
+                        />
+                      }
                     >
                       <Show when={!isTouchDevice()}>
                         <ViewShell.Header>
@@ -760,13 +769,17 @@ export function CrmWorkspaceView(props: {
                       when={
                         !pipelines.loading() && !sharedPipelines.lookingUp()
                       }
-                      fallback={<CrmListSkeleton label="Loading pipeline" />}
+                      fallback={
+                        <CrmListSkeleton
+                          label={t('crmViews.loadingPipeline')}
+                        />
+                      }
                     >
                       <CrmListError
                         title={
                           pipelines.error()
-                            ? 'Could not load this pipeline.'
-                            : 'This pipeline is unavailable or you no longer have access.'
+                            ? t('crmViews.pipelineFailed')
+                            : t('crmViews.pipelineGone')
                         }
                         onRetry={() => pipelines.refresh()}
                       />
@@ -783,7 +796,7 @@ export function CrmWorkspaceView(props: {
                           variant="ghost"
                           onClick={() => navigate('active')}
                         >
-                          Back to companies
+                          {t('crmViews.backToCompanies')}
                         </Button>
                       </Show>
                     </Show>
@@ -792,7 +805,9 @@ export function CrmWorkspaceView(props: {
                     {(tab) => (
                       <Suspense
                         fallback={
-                          <CrmListSkeleton label="Loading CRM activity" />
+                          <CrmListSkeleton
+                            label={t('crmViews.loadingActivity')}
+                          />
                         }
                       >
                         <CrmActivityView
@@ -828,8 +843,8 @@ export function CrmWorkspaceView(props: {
                           <HeaderActionGroup
                             label={
                               peopleActive()
-                                ? 'People view options'
-                                : 'Company view options'
+                                ? t('crmViews.peopleViewOptions')
+                                : t('crmViews.companyViewOptions')
                             }
                             size="md"
                           >
@@ -845,7 +860,7 @@ export function CrmWorkspaceView(props: {
                                   variant="ghost"
                                   onClick={editActiveList}
                                 >
-                                  Edit list
+                                  {t('crmViews.editList')}
                                 </ButtonGroup.Button>
                               </Show>
                             </Show>
@@ -866,8 +881,8 @@ export function CrmWorkspaceView(props: {
                         <CrmHeaderSearch
                           label={
                             peopleActive()
-                              ? 'Search people'
-                              : 'Search companies'
+                              ? t('crmViews.searchPeople')
+                              : t('crmViews.searchCompanies')
                           }
                           value={
                             peopleActive() ? peopleSearch() : view.searchText()

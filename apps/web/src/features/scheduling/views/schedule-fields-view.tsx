@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowsClockwise from '@icon/system/regular/arrows-clockwise.svg';
 import CalendarBlank from '@icon/system/regular/calendar-blank.svg';
 import ArrowLeft from '@icon/system/regular/caret-left.svg';
@@ -30,7 +31,7 @@ import {
 } from '../core/availability-month';
 import { availabilityRuleHours } from '../core/availability-selection';
 import { reportDate } from '../core/insights';
-import { type AvailabilitySchedule, WEEKDAYS } from '../core/types';
+import { type AvailabilitySchedule, weekdayNames } from '../core/types';
 import { createAvailabilityRules } from '../primitives/create-availability-rules';
 
 /** Edit weekly rules and date exceptions, with a calendar preview of both. */
@@ -161,7 +162,7 @@ export function ScheduleFields(props: {
       }}
     >
       <header
-        aria-label="Schedule details"
+        aria-label={t('scheduleHours.details')}
         class="flex shrink-0 flex-col gap-5"
       >
         <div class="flex min-w-0 flex-wrap items-center justify-between gap-4">
@@ -179,7 +180,7 @@ export function ScheduleFields(props: {
             variant="ghost"
             size="sm"
             class="text-failure not-touch:not-disabled:hover:text-failure"
-            tooltip="Clear weekly hours and date exceptions from this draft. Save to apply."
+            tooltip={t('scheduleHours.clearHelp')}
             disabled={!!props.disabled}
             onClick={() => {
               cancelCalendarDrag();
@@ -187,14 +188,14 @@ export function ScheduleFields(props: {
             }}
           >
             <Trash class="size-4" />
-            Clear schedule
+            {t('scheduleHours.clearSchedule')}
           </Button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div class="min-w-0 max-w-full">
             <AvailabilityFieldRow icon={<Globe />} align="center">
               <div class="flex min-w-0 flex-wrap items-center gap-3 text-sm">
-                <span class="text-ink-muted">Time zone</span>
+                <span class="text-ink-muted">{t('bookingLinks.timeZone')}</span>
                 <div class="min-w-0 w-64 max-w-full">
                   <TimeZoneInput
                     value={props.schedule.timeZone}
@@ -208,7 +209,7 @@ export function ScheduleFields(props: {
             </AvailabilityFieldRow>
           </div>
           <Tabs
-            aria-label="Time format"
+            aria-label={t('scheduleHours.timeFormat')}
             options={[
               { value: '12h', label: '12h' },
               { value: '24h', label: '24h' },
@@ -220,18 +221,24 @@ export function ScheduleFields(props: {
       </header>
 
       <div class="grid min-w-0 shrink-0 grid-cols-1 items-start gap-10 @min-[1050px]/availability:grid-cols-[minmax(0,1fr)_minmax(28rem,1fr)]">
-        <section ref={weeklySection} aria-label="Weekly hours" class="min-w-0">
+        <section
+          ref={weeklySection}
+          aria-label={t('scheduleHours.weeklyHours')}
+          class="min-w-0"
+        >
           <div class="mb-5 flex items-start gap-3">
             <ArrowsClockwise class="mt-0.5 size-5 shrink-0 text-ink-muted" />
             <div>
-              <h3 class="text-base font-semibold">Weekly hours</h3>
+              <h3 class="text-base font-semibold">
+                {t('scheduleHours.weeklyHours')}
+              </h3>
               <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-                Your regular hours, repeated every week.
+                {t('scheduleHours.weeklyHelp')}
               </p>
             </div>
           </div>
           <div class="divide-y divide-edge-muted">
-            <For each={WEEKDAYS}>
+            <For each={weekdayNames()}>
               {(day, index) => {
                 const target = { kind: 'weekly' as const, day: index() };
                 const active = () => weeklyDraft()?.day === index();
@@ -249,8 +256,20 @@ export function ScheduleFields(props: {
                         />
                       </div>
                       <Button
-                        aria-label={`${hours().windows.length || hours().unavailableWindows.length ? 'Edit' : 'Add'} ${day} hours`}
-                        tooltip={`${hours().windows.length || hours().unavailableWindows.length ? 'Edit' : 'Add'} ${day} hours`}
+                        aria-label={t(
+                          hours().windows.length ||
+                            hours().unavailableWindows.length
+                            ? 'scheduleHours.editDay'
+                            : 'scheduleHours.addDay',
+                          { day }
+                        )}
+                        tooltip={t(
+                          hours().windows.length ||
+                            hours().unavailableWindows.length
+                            ? 'scheduleHours.editDay'
+                            : 'scheduleHours.addDay',
+                          { day }
+                        )}
                         variant="ghost"
                         size="icon-sm"
                         aria-expanded={active()}
@@ -284,12 +303,11 @@ export function ScheduleFields(props: {
                             onChange={editor.update}
                           >
                             <p class="shrink-0 text-xs leading-relaxed text-ink-muted">
-                              Repeats every week. Date exceptions stay
-                              unchanged.
+                              {t('scheduleHours.repeats')}
                             </p>
                             <div class="flex shrink-0 flex-wrap justify-end gap-2">
                               <Button variant="ghost" size="sm" onClick={close}>
-                                Cancel
+                                {t('bookingLinks.cancel')}
                               </Button>
                               <Button
                                 variant="primary"
@@ -297,7 +315,7 @@ export function ScheduleFields(props: {
                                 disabled={!draft().ranges}
                                 onClick={apply}
                               >
-                                Apply weekly hours
+                                {t('scheduleHours.applyWeekly')}
                               </Button>
                             </div>
                           </AvailabilityHoursEditor>
@@ -310,22 +328,26 @@ export function ScheduleFields(props: {
             </For>
           </div>
           <p class="mt-4 text-xs leading-relaxed text-ink-extra-muted">
-            Not set is blank and non-bookable. Add unavailable hours to mark
-            explicit time off.
+            {t('scheduleHours.notSetHelp')}
           </p>
         </section>
 
         <div class="flex min-w-0 flex-col gap-8">
-          <section aria-label="Calendar preview" class="min-w-0">
+          <section
+            aria-label={t('scheduleHours.calendarPreview')}
+            class="min-w-0"
+          >
             <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <CalendarBlank class="size-5 text-ink-muted" />
-                <h3 class="text-base font-semibold">Calendar preview</h3>
+                <h3 class="text-base font-semibold">
+                  {t('scheduleHours.calendarPreview')}
+                </h3>
               </div>
               <div class="flex items-center gap-1">
                 <Button
-                  aria-label="Previous month"
-                  tooltip="Previous month"
+                  aria-label={t('scheduleHours.previousMonth')}
+                  tooltip={t('scheduleHours.previousMonth')}
                   variant="ghost"
                   size="icon-sm"
                   disabled={locked()}
@@ -341,8 +363,8 @@ export function ScheduleFields(props: {
                   onChange={changeMonth}
                 />
                 <Button
-                  aria-label="Next month"
-                  tooltip="Next month"
+                  aria-label={t('scheduleHours.nextMonth')}
+                  tooltip={t('scheduleHours.nextMonth')}
                   variant="ghost"
                   size="icon-sm"
                   disabled={locked()}
@@ -366,7 +388,7 @@ export function ScheduleFields(props: {
                 disabled={locked()}
                 selectedDates={dateDraft()?.dates ?? []}
                 selectedWeekday={weeklyDraft()?.day}
-                weekdayStates={WEEKDAYS.map((_, day) =>
+                weekdayStates={weekdayNames().map((_, day) =>
                   availabilityState(props.schedule, { kind: 'weekly', day })
                 )}
                 getBoundary={() => viewport}
@@ -380,21 +402,22 @@ export function ScheduleFields(props: {
               />
             </div>
             <p class="mt-3 text-xs leading-relaxed text-ink-muted">
-              Select dates to add an exception. Select a weekday heading to edit
-              recurring hours.
+              {t('scheduleHours.selectHelp')}
             </p>
           </section>
 
           <section
             ref={exceptionsSection}
-            aria-label="Date exceptions"
+            aria-label={t('scheduleHours.exceptions')}
             class="min-w-0 border-t border-edge-muted pt-6"
           >
             <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h3 class="text-base font-semibold">Date exceptions</h3>
+                <h3 class="text-base font-semibold">
+                  {t('scheduleHours.exceptions')}
+                </h3>
                 <p class="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Different hours or time off on specific dates.
+                  {t('scheduleHours.exceptionsHelp')}
                 </p>
               </div>
               <Button
@@ -407,7 +430,7 @@ export function ScheduleFields(props: {
                 ) => openDates([monthDate()], event.currentTarget)}
               >
                 <Plus class="size-4" />
-                Add exception
+                {t('scheduleHours.addException')}
               </Button>
             </div>
             <div class="divide-y divide-edge-muted">
@@ -417,7 +440,7 @@ export function ScheduleFields(props: {
                 )}
                 fallback={
                   <p class="py-3 text-sm text-ink-extra-muted">
-                    No exceptions. Every date follows your weekly hours.
+                    {t('scheduleHours.noExceptions')}
                   </p>
                 }
               >
@@ -441,13 +464,17 @@ export function ScheduleFields(props: {
                         }
                       >
                         <span class="text-xs text-ink-muted">
-                          Weekly hours do not apply.
+                          {t('scheduleHours.weeklyNotApply')}
                         </span>
                       </Show>
                     </div>
                     <Button
-                      aria-label={`Edit exception ${formatAvailabilityDate(override.date)}`}
-                      tooltip={`Edit exception ${formatAvailabilityDate(override.date)}`}
+                      aria-label={t('scheduleHours.editExceptionOn', {
+                        date: formatAvailabilityDate(override.date),
+                      })}
+                      tooltip={t('scheduleHours.editExceptionOn', {
+                        date: formatAvailabilityDate(override.date),
+                      })}
                       variant="ghost"
                       size="icon-sm"
                       disabled={locked()}
@@ -458,10 +485,12 @@ export function ScheduleFields(props: {
                       <Pencil class="size-4" />
                     </Button>
                     <Button
-                      aria-label={`Remove exception ${formatAvailabilityDate(override.date)}`}
+                      aria-label={t('scheduleHours.removeExceptionOn', {
+                        date: formatAvailabilityDate(override.date),
+                      })}
                       variant="ghost"
                       size="icon-sm"
-                      tooltip="Remove this exception and use weekly hours again"
+                      tooltip={t('scheduleHours.removeException')}
                       disabled={locked()}
                       onClick={() => {
                         editor.removeOverride(override.date);

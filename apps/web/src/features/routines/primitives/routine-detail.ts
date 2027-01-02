@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { type Accessor, createEffect, createSignal, on } from 'solid-js';
 import type { RoutineDetailSource } from '../context/routine-sources';
 import { isClaimActive } from '../core/claim';
@@ -13,9 +14,7 @@ import { createRoutineAutosave } from './routine-autosave';
 
 export class RoutineConflictError extends Error {
   constructor() {
-    super(
-      'This routine changed elsewhere. Reload the latest settings before editing.'
-    );
+    super(t('routineRuns.changedElsewhere'));
   }
 }
 export function createRoutineDetail(
@@ -146,12 +145,12 @@ export function createRoutineDetail(
   );
 
   const nextRun = () => {
-    if (!isActive()) return 'Paused';
+    if (!isActive()) return t('routineRuns.paused');
     const next = schedule()?.nextRunAt;
     if (next) return formatDateTime(next);
-    if (isRunning()) return 'Running now';
-    if (isCompleted()) return 'No upcoming runs';
-    return 'On the next matching event';
+    if (isRunning()) return t('routineRuns.runningNow');
+    if (isCompleted()) return t('routineRuns.noUpcoming');
+    return t('routineRuns.onNext');
   };
 
   const runDisabled = () =>

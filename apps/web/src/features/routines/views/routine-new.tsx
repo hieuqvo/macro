@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { FloatRegion } from '@components/app/mobile/float-regions/FloatRegion';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -30,7 +31,7 @@ function CreatedItems(props: {
       <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink-muted">
         <span>{props.label}</span>
         <For each={props.items}>{(item) => <props.Item item={item} />}</For>
-        <span>They stay even if you don't create the routine.</span>
+        <span>{t('routineEditor.createdStay')}</span>
       </div>
     </Show>
   );
@@ -178,8 +179,8 @@ export function RoutineNewView(props: {
             defaultModel: props.defaultModel,
             decisionsEnabled: props.decisionsEnabled,
             connected,
-            runsAs: () => 'You',
-            runsAsDescription: 'Steps and AI act with your access.',
+            runsAs: () => t('routineEditor.you'),
+            runsAsDescription: t('routineEditor.yourAccess'),
             missing: () => ({
               triggers: review()?.triggers ?? [],
               knobs: review()?.knobs ?? [],
@@ -213,7 +214,7 @@ export function RoutineNewView(props: {
           meta={
             <ToggleSwitch
               class="flex-row-reverse"
-              label="Enabled"
+              label={t('routineEditor.enabled')}
               labelClass="text-sm font-medium text-ink"
               checked={draft().enabled ?? true}
               disabled={pending()}
@@ -225,12 +226,12 @@ export function RoutineNewView(props: {
           feedback={
             <>
               <CreatedItems
-                label="Created for this routine:"
+                label={t('routineEditor.createdFor')}
                 items={(draft().created ?? []).filter((item) => item.used)}
                 Item={props.CreatedItem}
               />
               <CreatedItems
-                label="Created, not used by this routine:"
+                label={t('routineEditor.createdUnused')}
                 items={(draft().created ?? []).filter((item) => !item.used)}
                 Item={props.CreatedItem}
               />
@@ -264,14 +265,16 @@ export function RoutineNewView(props: {
           footer={
             <>
               <Button variant="ghost" disabled={pending()} onClick={cancel}>
-                Cancel
+                {t('routineEditor.cancel')}
               </Button>
               <Button
                 variant="primary"
                 disabled={pending() || missing().length > 0}
                 onClick={createRoutine}
               >
-                {pending() ? 'Creating…' : 'Create routine'}
+                {pending()
+                  ? t('routineEditor.creating')
+                  : t('routineEditor.create')}
               </Button>
             </>
           }
@@ -280,10 +283,10 @@ export function RoutineNewView(props: {
       <ConfirmDialog
         open={confirming()}
         onOpenChange={setConfirming}
-        title="Discard this routine?"
-        body="It hasn't been created, so its triggers and steps will be lost."
-        confirmLabel="Discard"
-        cancelLabel="Keep editing"
+        title={t('routineEditor.discardTitle')}
+        body={t('routineEditor.discardBody')}
+        confirmLabel={t('routineEditor.discard')}
+        cancelLabel={t('routineEditor.keepEditing')}
         tone="danger"
         onConfirm={() => {
           setConfirming(false);

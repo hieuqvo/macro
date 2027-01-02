@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   createBrowserOfflineSignal,
   deviceLooksOffline,
@@ -43,7 +44,9 @@ export type RunningTimerDependencies = {
 const OFFLINE = {
   kind: 'refused',
   code: 'OFFLINE',
-  message: 'Timer changes need a connection',
+  get message() {
+    return t('smallNotices.timerOffline');
+  },
 } as const;
 
 const BUSY = {

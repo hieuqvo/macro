@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowUpRight from '@icon/system/regular/arrow-up-right.svg';
 import Circle from '@icon/system/regular/circle.svg';
 import Cursor from '@icon/system/regular/cursor.svg';
@@ -23,14 +24,73 @@ type CanvasToolDescription = {
  * own order; this only describes them.
  */
 export const CANVAS_TOOLS = {
-  select: { label: 'Select', icon: Cursor, key: 'v' },
-  pan: { label: 'Hand', icon: Hand, key: 'h' },
-  rectangle: { label: 'Rectangle', icon: Rectangle, key: 'r' },
-  ellipse: { label: 'Ellipse', icon: Circle, key: 'o' },
-  arrow: { label: 'Arrow', icon: ArrowUpRight, key: 'a' },
-  line: { label: 'Line', icon: LineSegment, key: 'l' },
-  connector: { label: 'Connector', icon: ElbowConnectorIcon },
-  pencil: { label: 'Pencil', icon: Pencil, key: 'p' },
-  eraser: { label: 'Eraser', icon: Eraser, key: 'e' },
-  text: { label: 'Text', icon: Text, key: 't' },
+  select: {
+    get label() {
+      return t('canvas.select');
+    },
+    icon: Cursor,
+    key: 'v',
+  },
+  pan: {
+    get label() {
+      return t('canvas.hand');
+    },
+    icon: Hand,
+    key: 'h',
+  },
+  rectangle: {
+    get label() {
+      return t('canvas.rectangle');
+    },
+    icon: Rectangle,
+    key: 'r',
+  },
+  ellipse: {
+    get label() {
+      return t('canvas.ellipse');
+    },
+    icon: Circle,
+    key: 'o',
+  },
+  arrow: {
+    get label() {
+      return t('canvas.arrow');
+    },
+    icon: ArrowUpRight,
+    key: 'a',
+  },
+  line: {
+    get label() {
+      return t('canvas.line');
+    },
+    icon: LineSegment,
+    key: 'l',
+  },
+  connector: {
+    get label() {
+      return t('canvas.connector');
+    },
+    icon: ElbowConnectorIcon,
+  },
+  pencil: {
+    get label() {
+      return t('canvas.pencil');
+    },
+    icon: Pencil,
+    key: 'p',
+  },
+  eraser: {
+    get label() {
+      return t('canvas.eraser');
+    },
+    icon: Eraser,
+    key: 'e',
+  },
+  text: {
+    get label() {
+      return t('canvas.text');
+    },
+    icon: Text,
+    key: 't',
+  },
 } satisfies Record<CanvasTool, CanvasToolDescription>;

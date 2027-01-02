@@ -10,6 +10,7 @@ import {
   alignOffset,
   distributeOffsets,
 } from '@app/features/block-fig/core/align';
+import { t } from '@app/lib/i18n';
 import type { AiEngine } from '@core/ai-engine/client';
 import type {
   BlendMode,
@@ -570,7 +571,9 @@ export function createAiEditor(options: AiEditorOptions) {
         offset += 20;
       } catch (e) {
         options.notifyError(
-          e instanceof Error ? e.message : `${file.name} could not be placed`
+          e instanceof Error
+            ? e.message
+            : t('design.nameCouldNotPlaced', { name: file.name })
         );
       }
     }

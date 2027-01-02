@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import Check from '@icon/system/regular/check.svg';
 import type { CollectionNode } from '@kobalte/core';
@@ -12,6 +13,7 @@ import {
 import { Button } from '@ui/components/Button';
 import { Select, SelectFieldTrigger } from '@ui/components/Select';
 import { For, Show } from 'solid-js';
+import { sheetLabel } from '../core/display-text';
 import type { TableGroupView } from '../core/table-types';
 import { SpreadsheetDialog } from './SpreadsheetDialog';
 
@@ -116,23 +118,24 @@ export function TableGroupByDialog(props: {
       <Show when={props.view}>
         {(view) => {
           const summaryLabel = () =>
-            `${GROUP_SUMMARY_LABELS[view().summary]} of ${
-              props.columns[view().summaryColumn - props.left] ?? ''
-            }`;
+            t('sheet.summaryOf', {
+              summary: sheetLabel(GROUP_SUMMARY_LABELS[view().summary]),
+              column: props.columns[view().summaryColumn - props.left] ?? '',
+            });
           const all = () => props.groups.flatMap((group) => group.cells);
           return (
             <div class="flex flex-col gap-3 p-5 text-sm">
               <SpreadsheetDialog.Title class="font-semibold">
-                Group by view · {view().table}
+                {t('sheet.groupByTitle', { table: view().table })}
               </SpreadsheetDialog.Title>
               <SpreadsheetDialog.Description class="text-ink-muted">
-                Rows grouped by one column, with another summarized for each
-                group.
-                {props.readonly ? '' : ' Choose a group to show only its rows.'}
+                {props.readonly
+                  ? t('sheet.groupByHint')
+                  : t('sheet.groupByHintEdit')}
               </SpreadsheetDialog.Description>
               <div class="flex flex-wrap gap-2">
                 <Picker
-                  label="Group by"
+                  label={t('sheet.groupBy')}
                   choices={columnChoices()}
                   value={view().column}
                   onChange={(column) =>
@@ -140,7 +143,7 @@ export function TableGroupByDialog(props: {
                   }
                 />
                 <Picker
-                  label="Summarize"
+                  label={t('sheet.summarize')}
                   choices={columnChoices()}
                   value={view().summaryColumn}
                   onChange={(summaryColumn) =>
@@ -149,10 +152,10 @@ export function TableGroupByDialog(props: {
                   }
                 />
                 <Picker
-                  label="As"
+                  label={t('sheet.summarizeAs')}
                   choices={GROUP_SUMMARIES.map((value) => ({
                     value,
-                    label: GROUP_SUMMARY_LABELS[value],
+                    label: sheetLabel(GROUP_SUMMARY_LABELS[value]),
                   }))}
                   value={view().summary}
                   onChange={(summary) =>
@@ -167,7 +170,9 @@ export function TableGroupByDialog(props: {
                       <th class="px-3 py-2 font-medium">
                         {props.columns[view().column - props.left]}
                       </th>
-                      <th class="px-3 py-2 text-right font-medium">Rows</th>
+                      <th class="px-3 py-2 text-right font-medium">
+                        {t('sheet.rows')}
+                      </th>
                       <th class="px-3 py-2 text-right font-medium">
                         {summaryLabel()}
                       </th>
@@ -180,15 +185,21 @@ export function TableGroupByDialog(props: {
                           <td class="max-w-56 truncate px-3 py-1.5">
                             <Show
                               when={!props.readonly}
-                              fallback={group.value || '(Blank)'}
+                              fallback={group.value || t('sheet.blank')}
                             >
                               <button
                                 type="button"
-                                title={`Show only rows with ${group.value || 'blanks'}`}
+                                title={
+                                  group.value
+                                    ? t('sheet.showOnlyRows', {
+                                        value: group.value,
+                                      })
+                                    : t('sheet.showOnlyBlanks')
+                                }
                                 class="max-w-full truncate text-left text-accent hover:underline"
                                 onClick={() => props.onShowGroup(group.value)}
                               >
-                                {group.value || '(Blank)'}
+                                {group.value || t('sheet.blank')}
                               </button>
                             </Show>
                           </td>
@@ -207,7 +218,7 @@ export function TableGroupByDialog(props: {
                   </tbody>
                   <tfoot class="border-t border-edge-muted font-semibold">
                     <tr>
-                      <td class="px-3 py-1.5">Total</td>
+                      <td class="px-3 py-1.5">{t('sheet.total')}</td>
                       <td class="px-3 py-1.5 text-right tabular-nums">
                         {all().length}
                       </td>
@@ -228,7 +239,7 @@ export function TableGroupByDialog(props: {
                     type="button"
                     onClick={() => props.onShowGroup(undefined)}
                   >
-                    Show all rows
+                    {t('sheet.showAllRows')}
                   </Button>
                 </Show>
                 <Button
@@ -236,7 +247,7 @@ export function TableGroupByDialog(props: {
                   type="button"
                   onClick={props.onClose}
                 >
-                  Close
+                  {t('sheet.close')}
                 </Button>
               </div>
             </div>

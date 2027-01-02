@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import TagSimpleIcon from '@icon/system/regular/tag-simple.svg';
 import {
@@ -105,7 +106,7 @@ export function LabelsMenuPill(props: { labels: readonly RowLabel[] }) {
   const face = () =>
     props.labels.length === 1
       ? props.labels[0].name
-      : `${props.labels.length} Labels`;
+      : t('databaseTable.labelCount', { count: props.labels.length });
   return (
     <Show when={props.labels.length > 0}>
       <Layer depth={2}>

@@ -78,7 +78,7 @@ export function MobileEmailCompose(props: {
           <div class="relative flex min-h-0 flex-1 flex-col">
             <FloatingInputLoader
               isLoading={context.query.isFetching}
-              loadingText="Loading messages"
+              loadingText={t('leftovers.loadingMessages')}
             />
             <ThreadReplyInput
               replyingTo={replyingTo}

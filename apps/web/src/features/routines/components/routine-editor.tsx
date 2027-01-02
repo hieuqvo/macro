@@ -161,13 +161,30 @@ export function RoutineEditor(props: {
 }) {
   const tabs = () =>
     props.showHistory === false
-      ? [{ value: 'settings', label: 'Overview', count: undefined }]
+      ? [
+          {
+            value: 'settings',
+            label: t('routineEditor.overview'),
+            count: undefined,
+          },
+        ]
       : [
-          { value: 'settings', label: 'Overview', count: undefined },
-          { value: 'history', label: 'Runs', count: props.runCount },
+          {
+            value: 'settings',
+            label: t('routineEditor.overview'),
+            count: undefined,
+          },
+          {
+            value: 'history',
+            label: t('routineEditor.runs'),
+            count: props.runCount,
+          },
         ];
   const breadcrumbName = () =>
-    props.draft.name.trim() || (props.creating ? 'New routine' : 'Untitled');
+    props.draft.name.trim() ||
+    (props.creating
+      ? t('routineEditor.newRoutine')
+      : t('routineEditor.untitled'));
   const firstTrigger = () => {
     const first = props.draft.triggers?.[0];
     return first ? triggerKind(first) : undefined;
@@ -193,10 +210,10 @@ export function RoutineEditor(props: {
         {(item) => (
           <ViewBreadcrumbs.ReturnButton
             onClick={item.onSelect}
-            aria-label="Back to routines"
-            tooltip="Routines"
+            aria-label={t('routineEditor.backToRoutines')}
+            tooltip={t('routineEditor.routines')}
           >
-            Routines
+            {t('routineEditor.routines')}
           </ViewBreadcrumbs.ReturnButton>
         )}
       </ViewBreadcrumbs.Item>
@@ -240,18 +257,18 @@ export function RoutineEditor(props: {
         <Show when={!props.mobile}>
           <ViewShell.TopBar
             class="gap-x-3 gap-y-2 touch:flex @max-[600px]/routine:h-auto @max-[600px]/routine:flex-wrap"
-            aria-label="Routine toolbar"
+            aria-label={t('routineEditor.toolbar')}
           >
             <ViewShell.TopBarTitle class="max-w-fit @max-[600px]/routine:flex-1">
               <ViewBreadcrumbs.Outlet
-                aria-label="Routine location"
+                aria-label={t('routineEditor.location')}
                 class="min-w-0 @max-[600px]/routine:flex-1"
               />
             </ViewShell.TopBarTitle>
             <Show when={!props.creating}>
               <div class="shrink-0 @max-[600px]/routine:order-last @max-[600px]/routine:w-full">
                 <TabSelector class="w-fit touch:pointer-events-auto">
-                  <TabSelector.List aria-label="Routine details">
+                  <TabSelector.List aria-label={t('routineEditor.details')}>
                     <For each={tabs()}>
                       {(tab) => (
                         <TabSelector.Tab value={tab.value}>
@@ -281,7 +298,7 @@ export function RoutineEditor(props: {
         <Show when={props.mobile && !props.creating}>
           <div class="shrink-0 px-4 pt-3">
             <TabSelector class="w-fit">
-              <TabSelector.List aria-label="Routine details">
+              <TabSelector.List aria-label={t('routineEditor.details')}>
                 <For each={tabs()}>
                   {(tab) => (
                     <TabSelector.Tab value={tab.value}>
@@ -329,8 +346,8 @@ export function RoutineEditor(props: {
                   >
                     <InlineTitleEditor
                       value={props.draft.name}
-                      placeholder="Routine name"
-                      ariaLabel="Routine name"
+                      placeholder={t('routineEditor.name')}
+                      ariaLabel={t('routineEditor.name')}
                       class="text-[28px] leading-[34px]"
                       onRename={(name) =>
                         props.onChange((draft) => ({ ...draft, name }))
@@ -371,11 +388,14 @@ export function RoutineEditor(props: {
               </header>
               <Show when={props.notice}>{(notice) => notice()}</Show>
               <RoutineSection
-                label="Trigger"
-                aside={props.nextRun && `Next run: ${props.nextRun}`}
+                label={t('routineEditor.trigger')}
+                aside={
+                  props.nextRun &&
+                  t('routineEditor.nextRun', { when: props.nextRun })
+                }
               >
                 <fieldset
-                  aria-label="Routine triggers"
+                  aria-label={t('routineEditor.routineTriggers')}
                   disabled={props.disabled}
                   inert={props.disabled}
                   class="grid min-w-0"
@@ -399,13 +419,16 @@ export function RoutineEditor(props: {
                   </Show>
                 </fieldset>
               </RoutineSection>
-              <RoutineSection label="Steps" aside={props.stepsAside}>
+              <RoutineSection
+                label={t('routineEditor.steps')}
+                aside={props.stepsAside}
+              >
                 {/* Each step is its own card. */}
                 <fieldset
                   disabled={props.disabled}
                   inert={props.disabled}
                   class="min-w-0"
-                  aria-label="Routine steps"
+                  aria-label={t('routineEditor.routineSteps')}
                 >
                   {props.steps}
                 </fieldset>
@@ -413,15 +436,15 @@ export function RoutineEditor(props: {
               <Show when={props.connections}>
                 {(connections) => (
                   <RoutineSection
-                    label="Connections"
-                    aside="Apps Ask AI steps can use, on top of the agent’s own"
+                    label={t('routineEditor.connections')}
+                    aside={t('routineEditor.connectionsHelp')}
                   >
                     <RoutineSurface>
                       <fieldset
                         disabled={props.disabled}
                         inert={props.disabled}
                         class="min-w-0"
-                        aria-label="Routine connections"
+                        aria-label={t('routineEditor.routineConnections')}
                       >
                         {connections()}
                       </fieldset>
@@ -431,7 +454,7 @@ export function RoutineEditor(props: {
               </Show>
               <Show when={props.settings}>
                 {(settings) => (
-                  <RoutineSection label="Runs & notifications">
+                  <RoutineSection label={t('routineEditor.runsNotifications')}>
                     <RoutineSurface>{settings()}</RoutineSurface>
                   </RoutineSection>
                 )}

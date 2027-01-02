@@ -5,6 +5,7 @@
  * the spreadsheet grid and its calculation engine) when the panel opens.
  */
 
+import { t } from '@app/lib/i18n';
 import type { ChartDataRanges } from '@core/pptx-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import X from '@icon/system/regular/x.svg';
@@ -40,6 +41,7 @@ import {
   chartRangeRoles,
   type SheetCell,
 } from '../core/chart-sheet';
+import { deckLabel } from '../core/deck-text';
 import { createChartSheetSync } from '../primitives/create-chart-sheet-sync';
 
 /** Cell menu actions that don't apply to a chart's data. */
@@ -53,11 +55,19 @@ const HIDDEN_HEADER_ACTIONS: readonly HeaderAction[] = [
 ];
 
 const ROLE_LABELS: Record<ChartRangeRole, string> = {
-  name: 'Series names',
-  categories: 'Categories',
+  get name() {
+    return t('deck.seriesNames');
+  },
+  get categories() {
+    return t('deck.categories');
+  },
   x: 'X values',
-  values: 'Values',
-  sizes: 'Bubble sizes',
+  get values() {
+    return t('deck.values');
+  },
+  get sizes() {
+    return t('deck.bubbleSizes');
+  },
 };
 
 /** The panel's first height, in pixels. */
@@ -107,7 +117,7 @@ export default function ChartDataPanel(props: ChartDataPanelProps) {
         reason:
           reason instanceof Error
             ? reason.message
-            : "This chart's data could not be opened.",
+            : t('deck.chartSDataCouldNot'),
       });
     }
   };
@@ -139,7 +149,7 @@ export default function ChartDataPanel(props: ChartDataPanelProps) {
     <section
       class="relative flex max-h-[50%] min-h-32 shrink-0 flex-col border-edge-muted border-t bg-panel"
       style={{ height: `${height()}px` }}
-      aria-label="Chart data"
+      aria-label={t('deck.chartData')}
       data-testid="pptx-chart-data"
       // The deck's shortcuts (Delete, arrows, Ctrl+Z) belong to the grid here.
       data-owns-keyboard
@@ -151,19 +161,22 @@ export default function ChartDataPanel(props: ChartDataPanelProps) {
       />
       <header class="flex h-9 shrink-0 items-center gap-2 border-edge-muted border-b px-3">
         <h2 class="min-w-0 flex-1 truncate font-medium text-ink text-xs">
-          Chart data
+          {t('deck.chartData')}
           <span class="ml-2 font-normal text-ink-muted">{props.title}</span>
         </h2>
         <span class="ml-auto flex items-center gap-3 text-ink-muted text-xs max-sm:hidden">
           <For each={props.roles}>
             {(role) => (
-              <RangeKey color={ROLE_COLORS[role]} label={ROLE_LABELS[role]} />
+              <RangeKey
+                color={ROLE_COLORS[role]}
+                label={deckLabel(ROLE_LABELS[role])}
+              />
             )}
           </For>
         </span>
         <Button
-          aria-label="Close chart data"
-          tooltip="Close"
+          aria-label={t('deck.closeChartData')}
+          tooltip={t('deck.close')}
           size="icon-sm"
           variant="ghost"
           data-testid="pptx-chart-data-close"
@@ -174,7 +187,7 @@ export default function ChartDataPanel(props: ChartDataPanelProps) {
       </header>
       {match(state())
         .with({ kind: 'loading' }, () => (
-          <SpreadsheetSkeleton label="Opening chart data" />
+          <SpreadsheetSkeleton label={t('deck.openingChartData')} />
         ))
         .with({ kind: 'failed' }, (failed) => (
           <div
@@ -187,7 +200,7 @@ export default function ChartDataPanel(props: ChartDataPanelProps) {
               variant="secondary"
               onClick={() => fireAndForget(load(), 'pptx-chart-data')}
             >
-              Try again
+              {t('deck.tryAgain')}
             </Button>
           </div>
         ))
@@ -393,7 +406,7 @@ function ChartSheetGrid(props: {
         };
         const next = sync.shifted(change);
         if (!next) {
-          actions.setNotice('A chart needs at least one series.');
+          actions.setNotice(t('deck.chartNeedsAtLeastOne'));
           return;
         }
         // A clone keeps the pre-change cells; the live ones change in place.
@@ -554,7 +567,7 @@ function ChartSheetGrid(props: {
                 onClick={() => sync.retry()}
                 data-testid="pptx-chart-data-retry"
               >
-                Try again
+                {t('deck.tryAgain')}
               </Button>
             </Show>
           </div>

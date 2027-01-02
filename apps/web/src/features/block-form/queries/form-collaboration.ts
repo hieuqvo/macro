@@ -6,6 +6,7 @@
  * respondents see, at most once per pause in editing.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
@@ -249,8 +250,8 @@ type DecodedLayout =
   | { kind: 'layout'; layout: WireFormLayout }
   | { kind: 'invalid'; message: string };
 
-const NEWER_VERSION = 'This form was edited by a newer version of Macro.';
-const UNREADABLE = 'This form could not be opened.';
+const newerVersion = () => t('formSettings.newerVersion');
+const unreadable = () => t('formSettings.couldNotOpen');
 
 type SectionSchema =
   (typeof PutFormLayoutBody.shape.sections.element.options)[number];
@@ -305,14 +306,14 @@ function decodeLayout(doc: LoroDoc): DecodedLayout {
     const sections = decodeSections(readLayout(doc));
     return sections
       ? { kind: 'layout', layout: { sections } }
-      : { kind: 'invalid', message: NEWER_VERSION };
+      : { kind: 'invalid', message: newerVersion() };
   } catch (cause) {
     if (!(cause instanceof LayoutDocumentError)) throw cause;
     return {
       kind: 'invalid',
       message: match(cause.problem)
-        .with({ kind: 'unsupported-format' }, () => NEWER_VERSION)
-        .otherwise(() => UNREADABLE),
+        .with({ kind: 'unsupported-format' }, () => newerVersion())
+        .otherwise(() => unreadable()),
     };
   }
 }
@@ -587,7 +588,7 @@ export function createFormCollaborationSession(
       : await manager.initializeFromSnapshot(initial.snapshot);
     if (disposed) return;
     if (result.isErr()) {
-      setState({ kind: 'error', message: UNREADABLE });
+      setState({ kind: 'error', message: unreadable() });
       return;
     }
     await start();
@@ -599,7 +600,7 @@ export function createFormCollaborationSession(
       await accept(initial);
     } catch (cause) {
       console.error('[forms] collaboration failed to resync', cause);
-      if (!disposed) setState({ kind: 'error', message: UNREADABLE });
+      if (!disposed) setState({ kind: 'error', message: unreadable() });
     }
   }
 
@@ -622,7 +623,7 @@ export function createFormCollaborationSession(
     if (disposed) return;
     if (initial.isErr()) {
       if (!started)
-        setState({ kind: 'error', message: 'Unable to connect to this form.' });
+        setState({ kind: 'error', message: t('formSettings.connectFailed') });
       return;
     }
     await accept(initial.value);
@@ -649,7 +650,7 @@ export function createFormCollaborationSession(
         setReachable(false);
       }
       if (!started)
-        setState({ kind: 'error', message: 'Unable to connect to this form.' });
+        setState({ kind: 'error', message: t('formSettings.connectFailed') });
     }
   }
 
@@ -680,7 +681,7 @@ export function createFormCollaborationSession(
       await hydrate();
     } catch (cause) {
       console.error('[forms] collaboration failed to open', cause);
-      if (!disposed) setState({ kind: 'error', message: UNREADABLE });
+      if (!disposed) setState({ kind: 'error', message: unreadable() });
     }
   }
 

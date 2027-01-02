@@ -1,4 +1,5 @@
 import { TimeRangeEditor } from '@app/components/date-time-range/time-range-editor';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
@@ -882,7 +883,11 @@ function TextCell(props: {
     return formatted();
   };
   const hint = () =>
-    props.onOpen ? 'Click to open' : props.editable ? 'Click to edit' : '';
+    props.onOpen
+      ? t('databaseGrid.clickToOpen')
+      : props.editable
+        ? t('databaseGrid.clickToEdit')
+        : '';
   return (
     <button
       ref={props.ref}
@@ -900,7 +905,7 @@ function TextCell(props: {
       aria-label={
         hasMentionLabel()
           ? undefined
-          : `${props.column.name}: ${props.mentionPreview?.mention.label || formatted() || props.emptyLabel || 'Empty'}${hint() ? `. ${hint()}` : ''}`
+          : `${props.column.name}: ${props.mentionPreview?.mention.label || formatted() || props.emptyLabel || t('databaseGrid.empty')}${hint() ? `. ${hint()}` : ''}`
       }
       aria-description={hasMentionLabel() && hint() ? hint() : undefined}
       aria-readonly={!props.editable}
@@ -1085,7 +1090,7 @@ function InlineEditor(props: {
           ? parseNumber(props.draft)
           : props.draft;
     if (value === undefined) {
-      setError('Enter a valid number');
+      setError(t('databaseGrid.validNumber'));
       return false;
     }
     finishing = true;
@@ -1154,7 +1159,9 @@ function InlineEditor(props: {
               inputmode={
                 props.column.dataType === 'NUMBER' ? 'decimal' : undefined
               }
-              aria-label={`Edit ${props.column.name}`}
+              aria-label={t('databaseGrid.editNamed', {
+                name: props.column.name,
+              })}
               aria-invalid={Boolean(error())}
               aria-errormessage={error() ? errorId : undefined}
               value={props.draft}
@@ -1182,7 +1189,7 @@ function InlineEditor(props: {
         >
           {(render) =>
             render()({
-              label: `Edit ${props.column.name}`,
+              label: t('databaseGrid.editNamed', { name: props.column.name }),
               get value() {
                 return props.draft;
               },
@@ -1354,7 +1361,7 @@ function SelectCell(props: GridCellProps) {
     const saved = props.column.isMultiSelect
       ? await props.onAddOption(value, withOption(value))
       : await props.onAddOption(value);
-    if (!saved) setError('Could not save. Try again.');
+    if (!saved) setError(t('databaseGrid.couldNotSave'));
     else if (props.column.isMultiSelect) {
       setSearch('');
       searchInput?.focus();
@@ -1370,7 +1377,7 @@ function SelectCell(props: GridCellProps) {
       return `group flex h-auto w-full min-w-0 items-center justify-between rounded px-2.5 py-1 text-left outline-none hover:bg-hover focus-visible:ring-2 focus-visible:ring-ink/50 ${look.property ? 'min-h-8 font-normal' : 'min-h-9'} ${look.ink ? 'text-ink' : ''}`;
     },
     get 'aria-label'() {
-      return `${props.column.name}: ${label() || 'Empty'}`;
+      return `${props.column.name}: ${label() || t('databaseGrid.empty')}`;
     },
     'aria-haspopup': 'listbox' as const,
     onKeyDown: (event: KeyboardEvent) => {
@@ -1533,7 +1540,7 @@ function DateCell(props: GridCellProps) {
       return `relative inline-flex h-auto w-full min-w-0 items-center justify-start rounded px-2.5 py-1.5 text-left text-[13px] leading-5 font-normal whitespace-nowrap outline-none hover:bg-hover hover:text-ink focus-visible:ring-2 focus-visible:ring-ink/50 ${look.property ? 'min-h-8' : 'min-h-9 border border-transparent'} ${look.ink ? 'text-ink' : 'text-ink-muted'}`;
     },
     get 'aria-label'() {
-      return `${props.column.name}: ${label() || props.emptyLabel || 'Empty'}. Click to edit`;
+      return `${props.column.name}: ${label() || props.emptyLabel || t('databaseGrid.empty')}. ${t('databaseGrid.clickToEdit')}`;
     },
     onKeyDown: (event: KeyboardEvent) => {
       if (isComposingKey(event) || keys.tabFromTrigger(event)) return;

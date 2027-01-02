@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DatabaseSqlAnswer } from '@core/database-sql/answer';
 import type { DatabaseSqlFailure } from '@core/database-sql/driver';
 import type { RunError } from '@core/database-sql/generated/types';
@@ -164,36 +165,24 @@ export function looksLikeReadQuery(sql: string): boolean {
   return /^SELECT\b/i.test(start);
 }
 
-const UNCOMPUTED = "This answer couldn't be computed";
-const TRY_AGAIN = 'Something went wrong reaching your data. Try again.';
-const OFFLINE = 'Your data could not be reached. Check your connection.';
-
 /** An engine refusal in the reader's terms rather than the statement's. */
 function engineErrorMessage(error: RunError): string {
   return match(error)
     .returnType<string>()
-    .with(
-      { stage: 'resolve', kind: 'unknownColumn' },
-      ({ name }) => `${UNCOMPUTED}: the column ${name} no longer exists.`
+    .with({ stage: 'resolve', kind: 'unknownColumn' }, ({ name }) =>
+      t('databaseQuestions.columnMissing', { name })
     )
-    .with(
-      { stage: 'resolve', kind: 'unknownTable' },
-      ({ name }) => `${UNCOMPUTED}: the table ${name} no longer exists.`
+    .with({ stage: 'resolve', kind: 'unknownTable' }, ({ name }) =>
+      t('databaseQuestions.tableMissing', { name })
     )
-    .with(
-      { stage: 'resolve', kind: 'ambiguousTable' },
-      ({ name }) =>
-        `${UNCOMPUTED}: more than one database has a table named ${name}.`
+    .with({ stage: 'resolve', kind: 'ambiguousTable' }, ({ name }) =>
+      t('databaseQuestions.tableAmbiguous', { name })
     )
-    .with(
-      { stage: 'resolve', kind: 'unknownOption' },
-      ({ label, column }) =>
-        `${UNCOMPUTED}: ${label} is not an option of ${column}.`
+    .with({ stage: 'resolve', kind: 'unknownOption' }, ({ label, column }) =>
+      t('databaseQuestions.optionUnknown', { label, column })
     )
-    .with(
-      { stage: 'resolve', kind: 'typeMismatch' },
-      ({ column, expected }) =>
-        `${UNCOMPUTED}: ${column} holds ${expected} values, which don't fit this question.`
+    .with({ stage: 'resolve', kind: 'typeMismatch' }, ({ column, expected }) =>
+      t('databaseQuestions.wrongType', { column, expected })
     )
     .with(
       {
@@ -208,18 +197,13 @@ function engineErrorMessage(error: RunError): string {
           'listInComparison'
         ),
       },
-      ({ column }) => `${UNCOMPUTED}: ${column} can't be used that way.`
+      ({ column }) => t('databaseQuestions.wrongUse', { column })
     )
-    .with(
-      { stage: 'resolve', kind: 'readOnlyTable' },
-      () =>
-        'Questions can only read data you have access to. Edit records in the table or board.'
+    .with({ stage: 'resolve', kind: 'readOnlyTable' }, () =>
+      t('databaseQuestions.readOnlyAccess')
     )
-    .with(
-      { stage: 'tooManyRows' },
-      () => 'This request matches too many records. Try a narrower request.'
-    )
-    .otherwise(() => `${UNCOMPUTED}. Try asking again.`);
+    .with({ stage: 'tooManyRows' }, () => t('databaseQuestions.tooMany'))
+    .otherwise(() => t('databaseQuestions.askAgain'));
 }
 
 /**
@@ -236,64 +220,48 @@ export function queryErrorMessage(
     .with({ kind: 'engine' }, ({ error, message }) =>
       showSql ? message : engineErrorMessage(error)
     )
-    .with({ kind: 'crash' }, () => `${UNCOMPUTED}. Try asking again.`)
-    .with(
-      { kind: 'cancelled' },
-      () => 'This request was cancelled. Try asking again.'
-    )
-    .with({ kind: 'fetch' }, () => OFFLINE)
+    .with({ kind: 'crash' }, () => t('databaseQuestions.askAgain'))
+    .with({ kind: 'cancelled' }, () => t('databaseQuestions.cancelled'))
+    .with({ kind: 'fetch' }, () => t('databaseQuestions.offline'))
     .with({ kind: 'rejected' }, ({ message }) =>
-      showSql ? message : `${UNCOMPUTED}. Try a narrower question or refresh.`
+      showSql ? message : t('databaseQuestions.narrower')
     )
-    .with(
-      { kind: 'scope-changed' },
-      () => 'The account or access changed. Reopen this answer to continue.'
-    )
+    .with({ kind: 'scope-changed' }, () => t('databaseQuestions.accessChanged'))
     .with({ kind: 'read-only' }, () =>
       showSql
-        ? 'Questions only read your data. Start with SELECT, or ask a question above.'
-        : 'Questions only read your data. Ask a question about it above.'
+        ? t('databaseQuestions.readOnlySql')
+        : t('databaseQuestions.readOnlyAsk')
     )
     .with({ kind: 'question' }, ({ error }) =>
       match(error.code)
-        .with('NOT_FOUND', () => 'This saved question no longer exists.')
+        .with('NOT_FOUND', () => t('databaseQuestions.questionGone'))
         .with('QUERY_TOO_LONG', () =>
           showSql
-            ? 'This question’s SQL is too long to save. Shorten it and try again.'
-            : 'This question is too long to save. Try a shorter question.'
+            ? t('databaseQuestions.sqlTooLong')
+            : t('databaseQuestions.questionTooLong')
         )
-        .with('NETWORK_ERROR', () => OFFLINE)
-        .otherwise(() => TRY_AGAIN)
+        .with('NETWORK_ERROR', () => t('databaseQuestions.offline'))
+        .otherwise(() => t('databaseQuestions.wentWrong'))
     )
     .with({ kind: 'databases' }, ({ error }) =>
       match(error.code)
-        .with(
-          P.union('NOT_FOUND', 'FORBIDDEN', 'GONE'),
-          () =>
-            'This table is no longer available. Choose a database and update the question.'
+        .with(P.union('NOT_FOUND', 'FORBIDDEN', 'GONE'), () =>
+          t('databaseQuestions.tableGone')
         )
-        .with('NETWORK_ERROR', () => OFFLINE)
-        .otherwise(() => TRY_AGAIN)
+        .with('NETWORK_ERROR', () => t('databaseQuestions.offline'))
+        .otherwise(() => t('databaseQuestions.wentWrong'))
     )
     .with({ kind: 'generation' }, ({ message }) => message)
-    .with(
-      { kind: 'table-unavailable' },
-      () => 'Choose an available table before asking this question.'
+    .with({ kind: 'table-unavailable' }, () =>
+      t('databaseQuestions.chooseTable')
     )
-    .with(
-      { kind: 'other-database' },
-      () =>
-        'This answer reads another database. Choose Automatic or change the source, then ask again.'
+    .with({ kind: 'other-database' }, () =>
+      t('databaseQuestions.otherDatabase')
     )
-    .with(
-      { kind: 'unverified-source' },
-      () => 'The answer’s source could not be verified. Try again.'
+    .with({ kind: 'unverified-source' }, () =>
+      t('databaseQuestions.unverified')
     )
-    .with(
-      { kind: 'ambiguous-source' },
-      () =>
-        'This answer reads more than one database. Choose the database it belongs to, then ask again.'
-    )
+    .with({ kind: 'ambiguous-source' }, () => t('databaseQuestions.ambiguous'))
     .exhaustive();
 }
 
@@ -317,16 +285,14 @@ export function parseQueryProposal(
   value: unknown
 ): Result<QueryProposal, QueryFailure> {
   if (typeof value !== 'object' || value === null)
-    return err(
-      generationFailure('AI returned an incomplete question. Try again.')
-    );
+    return err(generationFailure(t('databaseQuestions.incomplete')));
   const record = value as Record<string, unknown>;
   if (record.answerable === false)
     return err(
       generationFailure(
         typeof record.explanation === 'string'
           ? record.explanation
-          : 'Try a question about the properties in this database.'
+          : t('databaseQuestions.tryProperties')
       )
     );
   if (
@@ -335,22 +301,14 @@ export function parseQueryProposal(
     typeof record.explanation !== 'string' ||
     !record.explanation.trim()
   ) {
-    return err(
-      generationFailure('AI returned an incomplete question. Try again.')
-    );
+    return err(generationFailure(t('databaseQuestions.incomplete')));
   }
   const sql = record.sql.trim().replace(/^```(?:sql)?\s*|\s*```$/g, '');
   if (!looksLikeReadQuery(sql))
-    return err(
-      generationFailure(
-        'Ask a question about your data. To make changes, use the table or board.'
-      )
-    );
+    return err(generationFailure(t('databaseQuestions.askAboutData')));
   const displayMode = record.displayMode;
   if (displayMode !== undefined && !isDatabaseQueryDisplayMode(displayMode))
-    return err(
-      generationFailure('AI returned an unsupported answer display. Try again.')
-    );
+    return err(generationFailure(t('databaseQuestions.badDisplay')));
   const chart =
     record.chart === undefined || record.chart === null
       ? undefined
@@ -359,9 +317,7 @@ export function parseQueryProposal(
     (record.chart != null && !chart) ||
     (isDatabaseQueryChartMode(displayMode) && !chart)
   )
-    return err(
-      generationFailure('AI returned incomplete chart settings. Try again.')
-    );
+    return err(generationFailure(t('databaseQuestions.badChart')));
   return ok({
     sql,
     explanation: record.explanation.trim(),

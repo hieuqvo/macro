@@ -1,5 +1,6 @@
 import { hideImportPromotion } from '@app/features/connector-import/primitives/promotion';
 import { SettingsSurface } from '@app/features/settings/primitives';
+import { t } from '@app/lib/i18n';
 import { requestConnectApp } from '@core/connectors/pendingConnect';
 import { useSettingsState } from '@core/constant/SettingsState';
 import { useChannelDirectory } from '@core/context/channels';
@@ -48,7 +49,7 @@ export function SlackImport(props: Props): JSX.Element {
               props.trigger ? null : (
                 <SettingsSurface>
                   <Skeleton.Root
-                    label="Loading Slack import"
+                    label={t('slackExport.loading')}
                     class="flex items-center gap-3 p-3"
                   >
                     <Skeleton.Box radius="md" class="size-8" />

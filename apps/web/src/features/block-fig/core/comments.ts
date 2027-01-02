@@ -5,6 +5,7 @@
  * the comments themselves are written and shown by the comment store.
  */
 
+import { formatLocale, t } from '@app/lib/i18n';
 import type { Rect } from '@core/fig-engine/types';
 import type { Point } from './camera';
 
@@ -112,11 +113,11 @@ export function isUnread(
 /** "Just now", "5m", "3h", "2d", or a date. */
 export function relativeTime(at: number, now: number): string {
   const s = Math.max(0, Math.round((now - at) / 1000));
-  if (s < 60) return 'Just now';
-  if (s < 3600) return `${Math.floor(s / 60)}m`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h`;
-  if (s < 7 * 86400) return `${Math.floor(s / 86400)}d`;
-  return new Date(at).toLocaleDateString();
+  if (s < 60) return t('design.justNow');
+  if (s < 3600) return t('design.minutes', { number: Math.floor(s / 60) });
+  if (s < 86400) return t('design.hours', { number: Math.floor(s / 3600) });
+  if (s < 7 * 86400) return t('design.days', { number: Math.floor(s / 86400) });
+  return new Date(at).toLocaleDateString(formatLocale());
 }
 
 export function initialsOf(name: string): string {

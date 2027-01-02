@@ -5,6 +5,7 @@
  * the arrow keys move between bullets, as in PowerPoint.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import X from '@icon/system/regular/x.svg';
 import {
@@ -218,10 +219,10 @@ export function SmartArtTextPane(props: {
       onContextMenu={(e) => e.stopPropagation()}
     >
       <div class="flex items-center justify-between border-edge-muted border-b px-2.5 py-1.5">
-        <span class="font-medium text-xs">Type your text here</span>
+        <span class="font-medium text-xs">{t('deck.typeYourTextHere')}</span>
         <button
           type="button"
-          aria-label="Close the Text Pane"
+          aria-label={t('deck.closeTheTextPane')}
           class="rounded p-0.5 text-ink-muted hover:bg-ink/5"
           data-testid="pptx-smartart-pane-close"
           onClick={() => props.onClose()}
@@ -252,7 +253,9 @@ export function SmartArtTextPane(props: {
                   type="text"
                   data-node={id}
                   data-testid="pptx-smartart-pane-line"
-                  aria-label={`Level ${line()?.level ?? 1} text`}
+                  aria-label={t('deckText.levelText', {
+                    level: String(line()?.level ?? 1),
+                  })}
                   class="min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-1 py-0.5 text-ink text-xs outline-none placeholder:text-ink-placeholder focus:border-accent"
                   classList={{
                     'bg-accent-bg': s().activeNode() === id,
@@ -288,10 +291,7 @@ export function SmartArtTextPane(props: {
         {(name) => (
           <div class="border-edge-muted border-t px-2.5 py-1.5 text-[11px] text-ink-muted">
             {name()}
-            <Show when={!supported()}>
-              {' '}
-              — this layout's structure can't be changed here
-            </Show>
+            <Show when={!supported()}> {t('deck.layoutSStructureCanT')}</Show>
           </div>
         )}
       </Show>

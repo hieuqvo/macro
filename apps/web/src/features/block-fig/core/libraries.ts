@@ -4,6 +4,7 @@
  * the libraries a file uses.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   AssetKind,
   LibraryCopy,
@@ -70,7 +71,7 @@ export function libraryUpdates(
     if (!shownAlone(copy, uses.copies)) continue;
     out.push({
       library: copy.library,
-      libraryName: names.get(copy.library) ?? 'Library',
+      libraryName: names.get(copy.library) ?? t('design.library'),
       key: copy.key,
       name: copy.name,
       kind: copy.kind,
@@ -120,10 +121,18 @@ function assetLabel(a: PublishedAsset): string {
 }
 
 const STYLE_TITLES: Record<string, string> = {
-  FILL: 'Color styles',
-  TEXT: 'Text styles',
-  EFFECT: 'Effect styles',
-  GRID: 'Grid styles',
+  get FILL() {
+    return t('design.colorStyles');
+  },
+  get TEXT() {
+    return t('design.textStyles');
+  },
+  get EFFECT() {
+    return t('design.effectStyles');
+  },
+  get GRID() {
+    return t('design.gridStyles');
+  },
 };
 
 /**
@@ -161,13 +170,13 @@ export function groupAssets(
         const type = a.style?.type ?? 'FILL';
         add(
           `s:${type}`,
-          { title: STYLE_TITLES[type] ?? 'Styles', kind: 'styles' },
+          { title: STYLE_TITLES[type] ?? t('design.styles'), kind: 'styles' },
           a
         );
         break;
       }
       case 'VARIABLE': {
-        const title = a.variable?.collection ?? 'Variables';
+        const title = a.variable?.collection ?? t('design.variables');
         add(`v:${title}`, { title, kind: 'variables' }, a);
         break;
       }

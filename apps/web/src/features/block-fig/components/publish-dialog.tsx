@@ -4,6 +4,7 @@
  * a note for the files that use the library. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   AssetChange,
   LibraryStatus,
@@ -14,11 +15,21 @@ import { createSignal, For, Show } from 'solid-js';
 import { match } from 'ts-pattern';
 
 const KIND_LABEL: Record<AssetChange['kind'], string> = {
-  COMPONENT: 'Component',
-  COMPONENT_SET: 'Component set',
-  STYLE: 'Style',
-  VARIABLE: 'Variable',
-  COLLECTION: 'Collection',
+  get COMPONENT() {
+    return t('design.component');
+  },
+  get COMPONENT_SET() {
+    return t('design.componentSet');
+  },
+  get STYLE() {
+    return t('design.style');
+  },
+  get VARIABLE() {
+    return t('design.variable');
+  },
+  get COLLECTION() {
+    return t('design.collection');
+  },
 };
 
 function ChangeBadge(props: { change: AssetChange['change'] }) {
@@ -32,10 +43,10 @@ function ChangeBadge(props: { change: AssetChange['change'] }) {
       }}
     >
       {match(props.change)
-        .with('NEW', () => 'New')
-        .with('CHANGED', () => 'Changed')
-        .with('REMOVED', () => 'Removed')
-        .exhaustive(() => 'Changed')}
+        .with('NEW', () => t('design.newLabel'))
+        .with('CHANGED', () => t('design.changed'))
+        .with('REMOVED', () => t('design.removed'))
+        .exhaustive(() => t('design.changed'))}
     </span>
   );
 }
@@ -61,11 +72,11 @@ export function PublishDialog(props: {
           >
             <div class="flex items-center justify-between gap-4">
               <Dialog.Title class="font-semibold text-base text-ink">
-                Publish library
+                {t('design.publishLibrary')}
               </Dialog.Title>
               <Dialog.CloseButton
-                aria-label="Close"
-                tooltip="Close"
+                aria-label={t('design.close')}
+                tooltip={t('design.close')}
                 as={Button}
                 variant="ghost"
                 size="icon-sm"
@@ -76,23 +87,23 @@ export function PublishDialog(props: {
             </div>
             <textarea
               class="min-h-16 rounded-md border border-edge-muted bg-input p-2 text-ink text-xs outline-none placeholder:text-ink-placeholder"
-              placeholder="Describe what changed (optional)"
+              placeholder={t('design.describeWhatChangedOptional')}
               data-testid="fig-publish-note"
               value={note()}
               onInput={(e) => setNote(e.currentTarget.value)}
             />
             <section class="flex flex-col gap-1">
               <h3 class="font-medium text-ink-muted text-xs">
-                {props.status.changes.length === 1
-                  ? '1 change'
-                  : `${props.status.changes.length} changes`}
+                {t('design.changeCount', {
+                  count: props.status.changes.length,
+                })}
               </h3>
               <ul class="flex flex-col">
                 <For
                   each={props.status.changes}
                   fallback={
                     <li class="py-1 text-ink-muted text-xs">
-                      Nothing changed since the last publish.
+                      {t('design.nothingChangedSinceLastPublish')}
                     </li>
                   }
                 >
@@ -122,7 +133,7 @@ export function PublishDialog(props: {
             </section>
             <div class="flex justify-end gap-2">
               <Button variant="ghost" size="sm" onClick={() => props.onClose()}>
-                Cancel
+                {t('design.cancel')}
               </Button>
               <Button
                 variant="primary"
@@ -131,7 +142,9 @@ export function PublishDialog(props: {
                 disabled={props.publishing || props.status.changes.length === 0}
                 onClick={() => props.onPublish(note())}
               >
-                {props.publishing ? 'Publishing…' : 'Publish'}
+                {props.publishing
+                  ? t('design.publishing')
+                  : t('design.publish')}
               </Button>
             </div>
           </div>

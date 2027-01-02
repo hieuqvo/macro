@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { getDisplayNameParts, tryMacroId } from '@core/user';
 import type { HistorySession } from '@service-sync/client';
 import { cn } from '@ui';
@@ -33,7 +35,7 @@ function UserList(props: { userIds: readonly string[] }) {
           <>
             <Show when={index() > 0}>
               {index() === visible().length - 1 && overflow() <= 0
-                ? ' and '
+                ? ` ${t('mdDoc.and')} `
                 : ', '}
             </Show>
             <UserName userId={userId} />
@@ -41,7 +43,7 @@ function UserList(props: { userIds: readonly string[] }) {
         )}
       </For>
       <Show when={overflow() > 0}>
-        {` and ${overflow()} ${overflow() === 1 ? 'other' : 'others'}`}
+        {` ${t('mdDoc.andOthers', { count: overflow() })}`}
       </Show>
     </>
   );
@@ -59,8 +61,7 @@ export function HistorySessionList(props: HistorySessionListProps) {
           <For each={rows()}>
             {(row) => {
               const isSelected = () => selectedMs() === row.endMs;
-              const edits = () =>
-                `${row.count} ${row.count === 1 ? 'edit' : 'edits'}`;
+              const edits = () => t('mdDoc.edits', { count: row.count });
               return (
                 <button
                   type="button"
@@ -95,7 +96,12 @@ export function HistorySessionList(props: HistorySessionListProps) {
                   </span>
                   <span class="min-w-0 flex-1">
                     <span class="block text-ink text-xs">
-                      <UserList userIds={row.userIds} /> edited {row.label}
+                      <RichMessage
+                        message={t('mdDoc.editedWhen', { when: row.label })}
+                        tags={{
+                          people: () => <UserList userIds={row.userIds} />,
+                        }}
+                      />
                     </span>
                     <span class="block text-ink-muted text-[11px]">
                       {edits()}

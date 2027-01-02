@@ -5,6 +5,7 @@
  * how links read in the UI, and where a click on one goes in a slide show.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   DeckOutline,
   LinkRegion,
@@ -12,6 +13,7 @@ import type {
   TextLayoutInfo,
   TextPos,
 } from '@core/pptx-engine/types';
+import { deckLabel } from './deck-text';
 
 export const JUMPS = [
   { link: '#firstslide', label: 'First Slide' },
@@ -90,14 +92,19 @@ export function slideTitle(deck: DeckOutline, id: number): string {
 /** How a link reads in menus and tooltips. */
 export function linkLabel(link: string, deck?: DeckOutline): string {
   const jump = JUMPS.find((j) => j.link === link);
-  if (jump) return jump.label;
-  if (OTHER_JUMPS[link]) return OTHER_JUMPS[link];
+  if (jump) return deckLabel(jump.label);
+  if (OTHER_JUMPS[link]) return deckLabel(OTHER_JUMPS[link]);
   const id = slideLinkId(link);
   if (id !== undefined) {
     const index = deck?.slides.findIndex((s) => s.id === id) ?? -1;
-    if (index < 0 || !deck) return 'Another slide';
+    if (index < 0 || !deck) return t('deckText.anotherSlide');
     const title = slideTitle(deck, id);
-    return title ? `Slide ${index + 1}: ${title}` : `Slide ${index + 1}`;
+    return title
+      ? t('deckText.slideNumberTitle', {
+          number: String(index + 1),
+          title: title,
+        })
+      : t('deckText.slideNumber', { number: String(index + 1) });
   }
   if (/^mailto:/i.test(link)) return parseEmail(link).address;
   return link;

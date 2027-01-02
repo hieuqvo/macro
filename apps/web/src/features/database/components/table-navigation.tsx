@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowLeftIcon from '@icon/system/regular/arrow-left.svg';
 import ArrowRightIcon from '@icon/system/regular/arrow-right.svg';
@@ -124,7 +125,10 @@ export function TableNavigation(props: {
       return props.onRename(target.id, name, target.name);
     },
     failureMessage: tableRenameMessage,
-    emptyName: { message: 'Enter a table name.', onBlur: 'keep-editing' },
+    emptyName: {
+      message: t('databaseGrid.enterTableName'),
+      onBlur: 'keep-editing',
+    },
     validate: (name, target) =>
       isDatabaseNameTaken(
         name,
@@ -132,7 +136,7 @@ export function TableNavigation(props: {
           .filter((table) => table.id !== target.id)
           .map((table) => table.name)
       )
-        ? 'A table with this name already exists. Try another name.'
+        ? t('databaseGrid.tableExists')
         : undefined,
     input: () => renameInput,
     restoreFocus: (target) => target.origin?.focus(),
@@ -173,8 +177,9 @@ export function TableNavigation(props: {
   const revealSelectedTable = () => {
     const rail = tabRail();
     const selected =
-      rail?.querySelector<HTMLElement>('input[aria-label="Table name"]') ??
-      rail?.querySelector<HTMLElement>('[data-selected]');
+      rail?.querySelector<HTMLElement>(
+        `input[aria-label="${t('databaseGrid.tableName')}"]`
+      ) ?? rail?.querySelector<HTMLElement>('[data-selected]');
     if (rail && selected) revealInRail(rail, selected);
   };
   createResizeObserver(tabRail, revealSelectedTable);
@@ -202,12 +207,12 @@ export function TableNavigation(props: {
         aria-hidden="true"
       />
       <TabSelector>
-        <span class="sr-only">Tables</span>
+        <span class="sr-only">{t('databaseGrid.tables')}</span>
         <Show
           when={props.tables.length > 0 || open()}
           fallback={
             <span class="min-w-0 flex-1 text-xs text-ink-placeholder">
-              No tables yet
+              {t('databaseGrid.noTables')}
             </span>
           }
         >
@@ -232,7 +237,7 @@ export function TableNavigation(props: {
                   setTabRail(element);
                   props.tabsRef?.(element);
                 }}
-                aria-label="Database tables"
+                aria-label={t('databaseGrid.databaseTables')}
               >
                 <Key
                   each={props.tables.filter(
@@ -315,7 +320,7 @@ export function TableNavigation(props: {
                       <Show when={renaming()?.id === table().id}>
                         <input
                           ref={renameInput}
-                          aria-label="Table name"
+                          aria-label={t('databaseGrid.tableName')}
                           aria-invalid={!!tableRename.error()}
                           aria-describedby={
                             tableRename.error() ? renameErrorId : undefined
@@ -383,7 +388,7 @@ export function TableNavigation(props: {
         </Show>
         <Show when={props.canCreate || props.menuItems}>
           <TabSelector.AddMenu
-            label="Add table or form"
+            label={t('databaseGrid.addTableOrForm')}
             onCloseAutoFocus={(event) => {
               if (!open()) return;
               event.preventDefault();
@@ -400,7 +405,7 @@ export function TableNavigation(props: {
             <Show when={props.canCreate}>
               <Dropdown.Item onSelect={() => setOpen(true)}>
                 <TableIcon class="size-4" />
-                New table
+                {t('databaseGrid.newTable')}
               </Dropdown.Item>
             </Show>
             {props.menuItems?.()}
@@ -426,7 +431,7 @@ export function TableNavigation(props: {
           }}
         >
           <MenuItem
-            text="Rename table"
+            text={t('databaseGrid.renameTable')}
             closeOnSelect
             shortcut="F2"
             disabled={!canRename()}
@@ -438,7 +443,7 @@ export function TableNavigation(props: {
           <Show when={props.onReorder}>
             <MenuSeparator />
             <MenuItem
-              text="Move left"
+              text={t('databaseGrid.moveLeft')}
               icon={ArrowLeftIcon}
               closeOnSelect
               disabled={!canReorder() || !neighbour(menuTarget()?.table.id, -1)}
@@ -448,7 +453,7 @@ export function TableNavigation(props: {
               }}
             />
             <MenuItem
-              text="Move right"
+              text={t('databaseGrid.moveRight')}
               icon={ArrowRightIcon}
               closeOnSelect
               disabled={!canReorder() || !neighbour(menuTarget()?.table.id, 1)}
@@ -461,7 +466,7 @@ export function TableNavigation(props: {
           <Show when={props.onDelete}>
             <MenuSeparator />
             <MenuItem
-              text="Delete table"
+              text={t('databaseGrid.deleteTable')}
               icon={TrashIcon}
               closeOnSelect
               disabled={!canDelete()}
@@ -478,8 +483,8 @@ export function TableNavigation(props: {
         onOpenChange={(open) => {
           if (!open) setDeleting(undefined);
         }}
-        title="Delete table?"
-        deleteLabel="Delete table"
+        title={t('databaseGrid.deleteTableTitle')}
+        deleteLabel={t('databaseGrid.deleteTable')}
         onDelete={() => {
           const target = deleting();
           setDeleting(undefined);
@@ -488,8 +493,9 @@ export function TableNavigation(props: {
         body={
           <>
             <p>
-              “{deleting()?.name}” will be deleted for everyone, with its
-              columns, records and views.
+              {t('databaseGrid.tableDeletedForAll', {
+                name: deleting()?.name ?? '',
+              })}
             </p>
             <Show
               when={(() => {

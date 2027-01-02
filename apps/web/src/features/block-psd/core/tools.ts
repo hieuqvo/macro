@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * The toolbar's tools, grouped as Photoshop groups them: a letter selects
  * a group's current tool, and Shift with the letter cycles through the
@@ -49,24 +51,60 @@ export const TOOL_GROUPS: ToolGroup[] = [
 ];
 
 export const TOOL_LABELS: Record<Tool, string> = {
-  move: 'Move',
-  marqueeRect: 'Rectangular Marquee',
-  marqueeEllipse: 'Elliptical Marquee',
-  lasso: 'Lasso',
-  polygonLasso: 'Polygonal Lasso',
-  wand: 'Magic Wand',
-  crop: 'Crop',
-  eyedropper: 'Eyedropper',
-  brush: 'Brush',
-  pencil: 'Pencil',
-  eraser: 'Eraser',
-  gradient: 'Gradient',
-  bucket: 'Paint Bucket',
-  type: 'Type',
-  rectangle: 'Rectangle',
-  ellipse: 'Ellipse',
-  hand: 'Hand',
-  zoom: 'Zoom',
+  get move() {
+    return t('design.move');
+  },
+  get marqueeRect() {
+    return t('design.rectangularMarquee');
+  },
+  get marqueeEllipse() {
+    return t('design.ellipticalMarquee');
+  },
+  get lasso() {
+    return t('design.lasso');
+  },
+  get polygonLasso() {
+    return t('design.polygonalLasso');
+  },
+  get wand() {
+    return t('design.magicWand');
+  },
+  get crop() {
+    return t('design.crop');
+  },
+  get eyedropper() {
+    return t('design.eyedropper');
+  },
+  get brush() {
+    return t('design.brush');
+  },
+  get pencil() {
+    return t('design.pencil');
+  },
+  get eraser() {
+    return t('design.eraser');
+  },
+  get gradient() {
+    return t('design.gradient');
+  },
+  get bucket() {
+    return t('design.paintBucket');
+  },
+  get type() {
+    return t('design.typeTool');
+  },
+  get rectangle() {
+    return t('design.rectangle');
+  },
+  get ellipse() {
+    return t('design.ellipse');
+  },
+  get hand() {
+    return t('design.hand');
+  },
+  get zoom() {
+    return t('design.zoom');
+  },
 };
 
 /** Tools that change the document (hidden from people who can't edit). */

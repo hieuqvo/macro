@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CopyIcon from '@icon/system/regular/copy.svg';
 import TextT from '@icon/system/regular/text-t.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
@@ -79,7 +80,8 @@ export interface ElementPropertiesProps {
 }
 
 function SizeField(props: {
-  label: 'Width' | 'Height';
+  label: string;
+  letter: 'W' | 'H';
   written: string | undefined;
   computed: number | undefined;
   onChange: (value: string | null) => void;
@@ -89,14 +91,14 @@ function SizeField(props: {
     <InspectorField label={props.label}>
       <div class="grid grid-cols-2 gap-1">
         <InspectorSelect<SizeMode>
-          label={`${props.label} mode`}
+          label={t('canvas.labelMode', { label: props.label })}
           value={mode()}
           options={[...SIZE_MODES]}
           onChange={(next) => props.onChange(sizeValue(next, props.computed))}
         />
         <InspectorNumberField
           label={props.label}
-          icon={<Letter>{props.label[0]!}</Letter>}
+          icon={<Letter>{props.letter}</Letter>}
           value={props.computed}
           min={0}
           max={20_000}
@@ -156,7 +158,9 @@ export function ElementProperties(props: ElementPropertiesProps) {
           data-testid="element-properties-title"
         >
           {props.picked.imported
-            ? `Component · ${props.source?.attributes.name ?? ''}`
+            ? t('canvas.componentName', {
+                name: props.source?.attributes.name ?? '',
+              })
             : elementLabel(props.picked.tag)}
         </span>
         <Show when={props.picked.path.length > 0}>
@@ -164,8 +168,8 @@ export function ElementProperties(props: ElementPropertiesProps) {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Duplicate element"
-              tooltip="Duplicate"
+              aria-label={t('canvas.duplicateElement')}
+              tooltip={t('canvas.duplicate')}
               onClick={props.onDuplicate}
             >
               <CopyIcon class="size-3.5" />
@@ -173,8 +177,8 @@ export function ElementProperties(props: ElementPropertiesProps) {
             <Button
               variant="ghost"
               size="icon-xs"
-              aria-label="Delete element"
-              tooltip="Delete"
+              aria-label={t('canvas.deleteElement')}
+              tooltip={t('canvas.deleteLabel')}
               onClick={props.onRemove}
             >
               <TrashIcon class="size-3.5" />
@@ -184,17 +188,16 @@ export function ElementProperties(props: ElementPropertiesProps) {
       </div>
 
       <Show when={props.picked.imported}>
-        <InspectorSection title="Props">
+        <InspectorSection title={t('canvas.props')}>
           <p class="text-[10px] text-ink-muted">
-            This component is drawn from another file. Change what it is given
-            here; edit its own artboard to change its design.
+            {t('canvas.componentDrawnFromAnotherFile')}
           </p>
           <For each={componentProps()}>
             {([name, value]) => (
               <InspectorField label={name}>
                 <Input
                   size="sm"
-                  aria-label={`Prop ${name}`}
+                  aria-label={t('canvas.propName', { name })}
                   value={value}
                   onChange={(event) =>
                     props.onAttribute(name, event.currentTarget.value)
@@ -204,31 +207,31 @@ export function ElementProperties(props: ElementPropertiesProps) {
             )}
           </For>
           <Show when={componentProps().length === 0}>
-            <p class="text-xs text-ink-muted">It takes no props here.</p>
+            <p class="text-xs text-ink-muted">{t('canvas.takesNoPropsHere')}</p>
           </Show>
         </InspectorSection>
       </Show>
 
       <Show when={isText()}>
-        <InspectorSection title="Text">
+        <InspectorSection title={t('canvas.text')}>
           <Show when={props.source?.bound}>
             <p class="text-[10px] text-ink-muted">
-              Its words come from the component's data; style them here.
+              {t('canvas.itsWordsComeFromComponent')}
             </p>
           </Show>
           <Show when={props.picked.path.length > 0}>
-            <InspectorField label="Text style">
+            <InspectorField label={t('canvas.textStyle')}>
               <InspectorSelect
-                label="Text style"
+                label={t('canvas.textStyle')}
                 value={props.picked.tag}
                 options={textStyleOptions()}
                 onChange={props.onRetag}
               />
             </InspectorField>
           </Show>
-          <InspectorField label="Font">
+          <InspectorField label={t('canvas.font')}>
             <InspectorSelect
-              label="Font family"
+              label={t('canvas.fontFamily')}
               value={firstFontFamily(styles()['font-family'])}
               options={fontOptions()}
               onChange={(family) =>
@@ -237,17 +240,17 @@ export function ElementProperties(props: ElementPropertiesProps) {
             />
           </InspectorField>
           <div class="grid grid-cols-2 gap-2">
-            <InspectorField label="Weight">
+            <InspectorField label={t('canvas.weight')}>
               <InspectorSelect
-                label="Font weight"
+                label={t('canvas.fontWeight')}
                 value={styles()['font-weight']}
                 options={weightOptions()}
                 onChange={(weight) => props.onStyle('font-weight', weight)}
               />
             </InspectorField>
-            <InspectorField label="Size">
+            <InspectorField label={t('canvas.size')}>
               <InspectorNumberField
-                label="Font size"
+                label={t('canvas.fontSize')}
                 icon={<TextT class="size-3" />}
                 value={pixels(styles()['font-size'])}
                 min={1}
@@ -257,10 +260,10 @@ export function ElementProperties(props: ElementPropertiesProps) {
               />
             </InspectorField>
           </div>
-          <InspectorField label="Spacing">
+          <InspectorField label={t('canvas.spacing')}>
             <div class="grid grid-cols-2 gap-2">
               <InspectorNumberField
-                label="Line height"
+                label={t('canvas.lineHeight')}
                 icon={<Letter>LH</Letter>}
                 value={lineHeightRatio(styles())}
                 min={0.5}
@@ -271,7 +274,7 @@ export function ElementProperties(props: ElementPropertiesProps) {
                 }
               />
               <InspectorNumberField
-                label="Letter spacing"
+                label={t('canvas.letterSpacing')}
                 icon={<Letter>LS</Letter>}
                 value={pixels(styles()['letter-spacing']) ?? 0}
                 min={-50}
@@ -284,15 +287,15 @@ export function ElementProperties(props: ElementPropertiesProps) {
               />
             </div>
           </InspectorField>
-          <InspectorField label="Color">
+          <InspectorField label={t('canvas.color')}>
             <InspectorColorField
               canvasColors={props.colors}
-              label="Text"
+              label={t('canvas.text')}
               value={colorToHex(styles().color)}
               onChange={(color) => props.onStyle('color', color)}
             />
           </InspectorField>
-          <InspectorField label="Align">
+          <InspectorField label={t('canvas.align')}>
             <TextAlignGroup
               alignments={TEXT_ALIGNMENTS}
               value={styles()['text-align']}
@@ -303,32 +306,32 @@ export function ElementProperties(props: ElementPropertiesProps) {
       </Show>
 
       <Show when={props.picked.tag === 'img' && !props.picked.imported}>
-        <InspectorSection title="Image">
+        <InspectorSection title={t('canvas.image')}>
           <Show when={props.onReplaceImage}>
             {(replace) => (
               <Button size="sm" variant="secondary" onClick={() => replace()()}>
-                Replace image
+                {t('canvas.replaceImage')}
               </Button>
             )}
           </Show>
-          <InspectorField label="Description">
+          <InspectorField label={t('canvas.description')}>
             <Input
               size="sm"
-              aria-label="Image description"
+              aria-label={t('canvas.imageDescription')}
               value={props.source?.attributes.alt ?? ''}
               onChange={(event) =>
                 props.onAttribute('alt', event.currentTarget.value || null)
               }
             />
           </InspectorField>
-          <InspectorField label="Fit">
+          <InspectorField label={t('canvas.fit')}>
             <InspectorSelect
-              label="Image fit"
+              label={t('canvas.imageFit')}
               value={styles()['object-fit'] ?? written('object-fit') ?? 'fill'}
               options={[
-                { value: 'fill', label: 'Stretch' },
-                { value: 'cover', label: 'Fill' },
-                { value: 'contain', label: 'Fit' },
+                { value: 'fill', label: t('canvas.stretch') },
+                { value: 'cover', label: t('canvas.fill') },
+                { value: 'contain', label: t('canvas.fit') },
               ]}
               onChange={(fit) => props.onStyle('object-fit', fit)}
             />
@@ -337,11 +340,11 @@ export function ElementProperties(props: ElementPropertiesProps) {
       </Show>
 
       <Show when={props.picked.tag === 'a' && !props.picked.imported}>
-        <InspectorSection title="Link">
-          <InspectorField label="Address">
+        <InspectorSection title={t('canvas.link')}>
+          <InspectorField label={t('canvas.address')}>
             <Input
               size="sm"
-              aria-label="Link address"
+              aria-label={t('canvas.linkAddress')}
               value={props.source?.attributes.href ?? ''}
               onChange={(event) =>
                 props.onAttribute('href', event.currentTarget.value || null)
@@ -352,15 +355,17 @@ export function ElementProperties(props: ElementPropertiesProps) {
       </Show>
 
       <Show when={!props.picked.imported}>
-        <InspectorSection title="Size">
+        <InspectorSection title={t('canvas.size')}>
           <SizeField
-            label="Width"
+            label={t('canvas.width')}
+            letter="W"
             written={written('width')}
             computed={pixels(styles().width)}
             onChange={(value) => props.onStyle('width', value)}
           />
           <SizeField
-            label="Height"
+            label={t('canvas.height')}
+            letter="H"
             written={written('height')}
             computed={pixels(styles().height)}
             onChange={(value) => props.onStyle('height', value)}
@@ -368,7 +373,7 @@ export function ElementProperties(props: ElementPropertiesProps) {
         </InspectorSection>
 
         <Show when={styles().position === 'absolute'}>
-          <InspectorSection title="Position">
+          <InspectorSection title={t('canvas.position')}>
             <div class="grid grid-cols-2 gap-2">
               <InspectorNumberField
                 label="X"
@@ -392,11 +397,11 @@ export function ElementProperties(props: ElementPropertiesProps) {
           </InspectorSection>
         </Show>
 
-        <InspectorSection title="Layout">
+        <InspectorSection title={t('canvas.layout')}>
           <div class="grid grid-cols-2 gap-2">
-            <InspectorField label="Padding">
+            <InspectorField label={t('canvas.padding')}>
               <InspectorNumberField
-                label="Padding"
+                label={t('canvas.padding')}
                 icon={<Letter>P</Letter>}
                 value={uniformSides(styles(), 'padding')}
                 min={0}
@@ -405,9 +410,9 @@ export function ElementProperties(props: ElementPropertiesProps) {
                 onChange={(value) => props.onStyle('padding', `${value}px`)}
               />
             </InspectorField>
-            <InspectorField label="Margin">
+            <InspectorField label={t('canvas.margin')}>
               <InspectorNumberField
-                label="Margin"
+                label={t('canvas.margin')}
                 icon={<Letter>M</Letter>}
                 value={uniformSides(styles(), 'margin')}
                 min={-2000}
@@ -419,19 +424,19 @@ export function ElementProperties(props: ElementPropertiesProps) {
           </div>
         </InspectorSection>
 
-        <InspectorSection title="Appearance">
-          <InspectorField label="Fill">
+        <InspectorSection title={t('canvas.appearance')}>
+          <InspectorField label={t('canvas.fill')}>
             <InspectorColorField
               canvasColors={props.colors}
-              label="Fill"
+              label={t('canvas.fill')}
               value={colorToHex(styles()['background-color'])}
               onChange={(color) => props.onStyle('background', color)}
             />
           </InspectorField>
           <div class="grid grid-cols-2 gap-2">
-            <InspectorField label="Opacity">
+            <InspectorField label={t('canvas.opacity')}>
               <InspectorNumberField
-                label="Opacity"
+                label={t('canvas.opacity')}
                 icon={<Letter>%</Letter>}
                 value={Math.round(Number(styles().opacity ?? 1) * 100)}
                 min={0}
@@ -443,9 +448,9 @@ export function ElementProperties(props: ElementPropertiesProps) {
                 }
               />
             </InspectorField>
-            <InspectorField label="Radius">
+            <InspectorField label={t('canvas.radius')}>
               <InspectorNumberField
-                label="Corner radius"
+                label={t('canvas.cornerRadius')}
                 icon={<Letter>R</Letter>}
                 value={pixels(styles()['border-top-left-radius'])}
                 min={0}
@@ -457,10 +462,10 @@ export function ElementProperties(props: ElementPropertiesProps) {
               />
             </InspectorField>
           </div>
-          <InspectorField label="Border">
+          <InspectorField label={t('canvas.border')}>
             <div class="grid grid-cols-[5rem_1fr] gap-2">
               <InspectorNumberField
-                label="Border width"
+                label={t('canvas.borderWidth')}
                 icon={<Letter>B</Letter>}
                 value={
                   styles()['border-top-style'] === 'none'
@@ -481,7 +486,7 @@ export function ElementProperties(props: ElementPropertiesProps) {
               />
               <InspectorColorField
                 canvasColors={props.colors}
-                label="Border"
+                label={t('canvas.border')}
                 value={colorToHex(styles()['border-top-color'])}
                 onChange={(color) =>
                   props.onStyle(

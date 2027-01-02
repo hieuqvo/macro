@@ -1,4 +1,5 @@
 import { EntityAppearanceTrigger } from '@app/features/entity-appearance/entity-appearance';
+import { t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import {
   SplitHeaderLeft,
@@ -38,7 +39,7 @@ export function TopBar(props: DatabaseHeaderProps) {
             <Show
               when={props.detail}
               fallback={
-                <Skeleton.Root label="Loading database">
+                <Skeleton.Root label={t('databasePage.loadingDatabase')}>
                   <Skeleton.Box radius="sm" class="size-4" />
                 </Skeleton.Root>
               }
@@ -55,7 +56,7 @@ export function TopBar(props: DatabaseHeaderProps) {
             <Show
               when={props.detail}
               fallback={
-                <Skeleton.Root label="Loading database">
+                <Skeleton.Root label={t('databasePage.loadingDatabase')}>
                   <Skeleton.Line size="sm" width={120} />
                 </Skeleton.Root>
               }
@@ -104,13 +105,13 @@ export function TopBar(props: DatabaseHeaderProps) {
         <SplitPermissionsBadge />
       </SplitHeaderRight>
       <SplitHeaderRight>
-        <HeaderActionGroup label="Database actions">
+        <HeaderActionGroup label={t('databasePage.databaseActions')}>
           <ButtonGroup.Button
             variant="ghost"
             size="sm"
             class="gap-1.5"
             disabled={props.openingChat || !props.detail}
-            aria-label="Database AI"
+            aria-label={t('databasePage.databaseAi')}
             aria-busy={props.openingChat}
             onClick={props.onOpenChat}
           >
@@ -127,7 +128,7 @@ export function TopBar(props: DatabaseHeaderProps) {
 function TabsSkeleton() {
   return (
     <Skeleton.Root
-      label="Loading tables"
+      label={t('databasePage.loadingTables')}
       class="ml-2 flex items-center gap-1.5"
     >
       <Skeleton.Box radius="full" class="h-7 w-20" />

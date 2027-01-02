@@ -93,10 +93,8 @@ export function PipelineImport(props: {
               )}
             </Show>
             <PipelineImportFailures
-              addLabel={
-                props.pipeline.recordType === 'company'
-                  ? 'Add deal'
-                  : 'Add contact'
+              adding={
+                props.pipeline.recordType === 'company' ? 'deal' : 'contact'
               }
               failures={result()?.invalid}
             />

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { thrownResultErrorHasCode } from '@core/util/result';
 import { schema } from '@loro-mirror/core';
@@ -100,8 +101,8 @@ function serializeSnapshot<T>(
 // the message names none of them.
 function openFailure(cause: unknown): string {
   if (thrownResultErrorHasCode(cause, 'NETWORK_ERROR'))
-    return "Couldn't connect to open this canvas. Check your connection and try again.";
-  return cause instanceof Error ? cause.message : 'Unable to open this canvas.';
+    return t('canvas.couldnTConnectOpenCanvas');
+  return cause instanceof Error ? cause.message : t('canvas.unableOpenCanvas');
 }
 
 /** Durable scene ownership uses the same engine, WAL and transport as documents. */
@@ -131,7 +132,7 @@ export function createCanvasSession(options: CanvasSessionOptions) {
           return err([
             {
               code: LoroManagerError.ImportFailed,
-              message: 'Local canvas changes must be saved before recovery.',
+              message: t('canvas.localCanvasChangesMustSaved'),
             },
           ]);
         resetting = true;
@@ -141,8 +142,7 @@ export function createCanvasSession(options: CanvasSessionOptions) {
         if (result.isErr()) {
           setState({
             t: 'error',
-            message:
-              'Unable to recover the shared canvas. Local changes were preserved.',
+            message: t('canvas.unableRecoverSharedCanvasLocal'),
           });
           return result;
         }
@@ -156,20 +156,17 @@ export function createCanvasSession(options: CanvasSessionOptions) {
         if (!disposed && resetting)
           setState({
             t: 'error',
-            message:
-              'Unable to recover canvas changes. Your local data was preserved.',
+            message: t('canvas.unableRecoverCanvasChangesYour'),
           });
         else if (!disposed)
-          setFailure(
-            'Unable to recover canvas changes. Keep this tab open and download a copy.'
-          );
+          setFailure(t('canvas.unableRecoverCanvasChangesKeep'));
         return err([
           {
             code: LoroManagerError.ImportFailed,
             message:
               cause instanceof Error
                 ? cause.message
-                : 'Canvas recovery failed.',
+                : t('canvas.canvasRecoveryFailed'),
           },
         ]);
       } finally {
@@ -240,9 +237,7 @@ export function createCanvasSession(options: CanvasSessionOptions) {
           failedUpdates.delete(update);
         } catch {
           failedUpdates.add(update);
-          setFailure(
-            'Canvas changes could not be saved locally. Keep this tab open.'
-          );
+          setFailure(t('canvas.canvasChangesCouldNotSaved'));
         } finally {
           setAppends((value) => value - 1);
         }
@@ -320,7 +315,9 @@ export function createCanvasSession(options: CanvasSessionOptions) {
       setState({
         t: 'error',
         message:
-          cause instanceof Error ? cause.message : 'Invalid shared canvas.',
+          cause instanceof Error
+            ? cause.message
+            : t('canvas.invalidSharedCanvas'),
       });
     }
   });
@@ -336,7 +333,9 @@ export function createCanvasSession(options: CanvasSessionOptions) {
         setState({
           t: 'error',
           message:
-            cause instanceof Error ? cause.message : 'Invalid shared canvas.',
+            cause instanceof Error
+              ? cause.message
+              : t('canvas.invalidSharedCanvas'),
         });
       }
     });
@@ -448,9 +447,7 @@ export function createCanvasSession(options: CanvasSessionOptions) {
     } catch (cause) {
       span?.error(cause);
       if (!disposed && started)
-        setFailure(
-          'Live canvas sync is unavailable. Local changes are preserved.'
-        );
+        setFailure(t('canvas.liveCanvasSyncUnavailableLocal'));
       else if (!disposed) setState({ t: 'error', message: openFailure(cause) });
     }
   }
@@ -469,7 +466,7 @@ export function createCanvasSession(options: CanvasSessionOptions) {
           setFailure(
             cause instanceof Error
               ? cause.message
-              : 'Unable to reconnect to this canvas.'
+              : t('canvas.unableReconnectCanvas')
           );
       }
     };

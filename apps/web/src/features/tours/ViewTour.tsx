@@ -247,7 +247,7 @@ function McpConnectAction(props: {
 function ConnectButton(props: { label: string; onClick: () => void }) {
   return (
     <Button variant="secondary" size="sm" onClick={props.onClick}>
-      Connect {props.label}
+      {t('viewTours.connectNamed', { name: props.label })}
     </Button>
   );
 }

@@ -5,6 +5,7 @@
  * slide editor, through an engine whose slide indexes address them.
  */
 
+import { t } from '@app/lib/i18n';
 import type { PlaceholderKind } from '@core/pptx-engine/types';
 import { createSignal } from 'solid-js';
 import type { PresentationEngine } from '../context/pptx-editor-context';
@@ -115,7 +116,7 @@ export function createMasterView(options: MasterViewOptions) {
     if (!target || !deck) return;
     const blocker = deleteBlocker(deck, target);
     if (blocker) {
-      options.notifyError(`${blocker}, so it cannot be deleted.`);
+      options.notifyError(t('deckText.cannotDelete', { reason: blocker }));
       return;
     }
     editor.stopEditing();

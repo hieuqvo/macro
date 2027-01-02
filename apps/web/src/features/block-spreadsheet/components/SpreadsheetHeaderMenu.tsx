@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ContextMenuContent, MenuItem } from '@core/component/ContextMenu';
 import { ContextMenu } from '@kobalte/core/context-menu';
 import type { JSX } from 'solid-js';
@@ -32,8 +33,7 @@ export function SpreadsheetHeaderMenu(props: {
   onRestoreFocus: () => void;
 }) {
   let pending: HeaderAction | undefined;
-  const label = () =>
-    `${props.count} ${props.axis}${props.count === 1 ? '' : 's'}`;
+
   const item = (text: string, action: HeaderAction, writable = true) => (
     <Show when={menuOffers(action, props.hiddenActions)}>
       <MenuItem
@@ -82,30 +82,59 @@ export function SpreadsheetHeaderMenu(props: {
             });
           }}
         >
-          {item('Cut', 'cut')}
-          {item('Copy', 'copy', false)}
-          {item('Paste', 'paste')}
-          {item('Paste values only', 'paste-values')}
+          {item(t('sheet.cut'), 'cut')}
+          {item(t('sheet.copy'), 'copy', false)}
+          {item(t('sheet.paste'), 'paste')}
+          {item(t('sheet.pasteValues'), 'paste-values')}
           <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
           {item(
-            `Insert ${label()} ${props.axis === 'row' ? 'above' : 'left'}`,
+            props.axis === 'row'
+              ? t('sheet.insertRowsAbove', { count: props.count })
+              : t('sheet.insertColumnsLeft', { count: props.count }),
             'insert-before'
           )}
           {item(
-            `Insert ${label()} ${props.axis === 'row' ? 'below' : 'right'}`,
+            props.axis === 'row'
+              ? t('sheet.insertRowsBelow', { count: props.count })
+              : t('sheet.insertColumnsRight', { count: props.count }),
             'insert-after'
           )}
           <Show when={!props.canChangeStructure && !props.readonly}>
             <div class="max-w-64 px-3 py-1 text-xs text-ink-muted">
-              Reconnect to insert or delete rows or columns.
+              {t('sheet.reconnectAxis')}
             </div>
           </Show>
-          {item(`Delete ${label()}`, 'delete')}
-          {item(`Clear ${label()}`, 'clear-values')}
-          {item(`Hide ${label()}`, 'hide')}
-          {item(`Unhide all ${props.axis}s`, 'unhide')}
-          {item(`Resize ${label()}…`, 'resize')}
-          {item('Fit to data', 'autofit')}
+          {item(
+            props.axis === 'row'
+              ? t('sheet.deleteRows', { count: props.count })
+              : t('sheet.deleteColumns', { count: props.count }),
+            'delete'
+          )}
+          {item(
+            props.axis === 'row'
+              ? t('sheet.clearRows', { count: props.count })
+              : t('sheet.clearColumns', { count: props.count }),
+            'clear-values'
+          )}
+          {item(
+            props.axis === 'row'
+              ? t('sheet.hideRows', { count: props.count })
+              : t('sheet.hideColumns', { count: props.count }),
+            'hide'
+          )}
+          {item(
+            props.axis === 'row'
+              ? t('sheet.unhideRows')
+              : t('sheet.unhideColumns'),
+            'unhide'
+          )}
+          {item(
+            props.axis === 'row'
+              ? t('sheet.resizeRows', { count: props.count })
+              : t('sheet.resizeColumns', { count: props.count }),
+            'resize'
+          )}
+          {item(t('sheet.fitToData'), 'autofit')}
           <Show
             when={
               props.axis === 'column' &&
@@ -113,8 +142,8 @@ export function SpreadsheetHeaderMenu(props: {
             }
           >
             <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
-            {item('Sort sheet A to Z', 'sort-asc')}
-            {item('Sort sheet Z to A', 'sort-desc')}
+            {item(t('sheet.sortSheetAsc'), 'sort-asc')}
+            {item(t('sheet.sortSheetDesc'), 'sort-desc')}
           </Show>
         </ContextMenuContent>
       </ContextMenu.Portal>

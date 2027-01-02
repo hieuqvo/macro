@@ -8,6 +8,7 @@
 
 import { type Point, zoomLabel } from '@app/features/block-fig/core/camera';
 import { paletteColor } from '@app/features/block-fig/primitives/create-peer-overlays';
+import { t as translate } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import type { IRect } from '@core/psd-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -71,13 +72,13 @@ import { TextEditor, type TypeTarget } from './text-editor';
 function readOnlyReason(mode: string, depth: number): string {
   const name = match(mode)
     .with('cmyk', () => 'CMYK')
-    .with('lab', () => 'Lab')
-    .with('multichannel', () => 'Multichannel')
-    .with('indexed', () => 'Indexed Color')
-    .with('bitmap', () => 'Bitmap')
-    .with('duotone', () => 'Duotone')
+    .with('lab', () => translate('design.lab'))
+    .with('multichannel', () => translate('design.multichannel'))
+    .with('indexed', () => translate('design.indexedColor'))
+    .with('bitmap', () => translate('design.bitmap'))
+    .with('duotone', () => translate('design.duotone'))
     .otherwise(() => `${depth}-bit`);
-  return `This document is in ${name} mode, which opens for viewing. Convert it to 8-bit RGB to edit it.`;
+  return translate('design.documentNameModeWhichOpens', { name });
 }
 
 export function PsdEditor() {
@@ -351,7 +352,9 @@ export function PsdEditor() {
         bytes = await file.arrayBuffer();
       } catch (error) {
         Telemetry.error(error, { surface: 'psd-editor' });
-        context.notifyError(`${file.name} could not be added.`);
+        context.notifyError(
+          translate('design.nameCouldNotAdded2', { name: file.name })
+        );
         continue;
       }
       await commands.placeImage(
@@ -437,11 +440,14 @@ export function PsdEditor() {
       const detail = t
         ? `W ${Math.round((Math.abs(t.w) / Math.max(1, t.start.w)) * 100)}% · H ${Math.round((Math.abs(t.h) / Math.max(1, t.start.h)) * 100)}% · ${degrees(t)}°`
         : undefined;
-      return { label: 'Free Transform', detail };
+      return { label: translate('design.freeTransform'), detail };
     }
     if (tools.cropping() && view.tool() === 'crop') {
       const c = tools.overlay().crop;
-      return { label: 'Crop', detail: c ? `${c.w} × ${c.h} px` : undefined };
+      return {
+        label: translate('design.crop'),
+        detail: c ? `${c.w} × ${c.h} px` : undefined,
+      };
     }
     return undefined;
   };
@@ -498,10 +504,12 @@ export function PsdEditor() {
         <span class="flex-1" />
         <Show when={editor.enabled()}>
           <Button
-            aria-label="Undo"
+            aria-label={translate('design.undo')}
             variant="ghost"
             size="icon-sm"
-            tooltip={`Undo · ${IS_MAC ? '⌘Z' : 'Ctrl+Z'}`}
+            tooltip={translate('design.undoShortcut', {
+              shortcut: IS_MAC ? '⌘Z' : 'Ctrl+Z',
+            })}
             disabled={!editor.canUndo()}
             data-testid="psd-undo"
             onClick={() => fireAndForget(editor.undo(), 'psd-editor')}
@@ -509,10 +517,12 @@ export function PsdEditor() {
             <ArrowUUpLeft class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
           </Button>
           <Button
-            aria-label="Redo"
+            aria-label={translate('design.redo')}
             variant="ghost"
             size="icon-sm"
-            tooltip={`Redo · ${IS_MAC ? '⇧⌘Z' : 'Ctrl+⇧Z'}`}
+            tooltip={translate('design.redoShortcut', {
+              shortcut: IS_MAC ? '⇧⌘Z' : 'Ctrl+⇧Z',
+            })}
             disabled={!editor.canRedo()}
             data-testid="psd-redo"
             onClick={() => fireAndForget(editor.redo(), 'psd-editor')}
@@ -524,10 +534,10 @@ export function PsdEditor() {
             data-testid="psd-save-state"
             data-state={editor.saveState()}
             title={match(editor.saveState())
-              .with('saved', () => 'All changes saved')
-              .with('unsaved', () => 'Unsaved changes')
-              .with('saving', () => 'Saving…')
-              .with('error', () => 'Save failed')
+              .with('saved', () => translate('design.allChangesSaved'))
+              .with('unsaved', () => translate('design.unsavedChanges'))
+              .with('saving', () => translate('design.saving'))
+              .with('error', () => translate('design.saveFailed'))
               .exhaustive()}
           >
             {match(editor.saveState())
@@ -541,10 +551,12 @@ export function PsdEditor() {
           </span>
         </Show>
         <Button
-          aria-label="Keyboard shortcuts"
+          aria-label={translate('design.keyboardShortcuts')}
           variant="ghost"
           size="icon-sm"
-          tooltip={`Keyboard shortcuts · ${IS_MAC ? '⌘/' : 'Ctrl+/'}`}
+          tooltip={translate('design.keyboardShortcutsShortcut', {
+            shortcut: IS_MAC ? '⌘/' : 'Ctrl+/',
+          })}
           onClick={() => setShowShortcuts((s) => !s)}
         >
           <Keyboard class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
@@ -567,11 +579,13 @@ export function PsdEditor() {
         <Button
           variant="ghost"
           size="xs"
-          tooltip={`Fit on Screen · ${IS_MAC ? '⌘0' : 'Ctrl+0'}`}
+          tooltip={translate('design.fitOnScreenShortcut', {
+            shortcut: IS_MAC ? '⌘0' : 'Ctrl+0',
+          })}
           data-testid="psd-zoom-fit"
           onClick={() => commands.run.zoomFit()}
         >
-          Fit Screen
+          {translate('design.fitScreen')}
         </Button>
         <Button
           variant="ghost"
@@ -680,10 +694,14 @@ export function PsdEditor() {
               tabs={[
                 {
                   value: 'properties',
-                  label: 'Properties',
+                  label: translate('design.properties'),
                   testId: 'psd-tab-properties',
                 },
-                { value: 'color', label: 'Color', testId: 'psd-tab-color' },
+                {
+                  value: 'color',
+                  label: translate('design.color'),
+                  testId: 'psd-tab-color',
+                },
               ]}
               value={panel()}
               onChange={setPanel}
@@ -810,8 +828,8 @@ export function PsdEditor() {
         </Match>
         <Match when={commands.dialog()?.kind === 'feather'}>
           <NumberDialog
-            title="Feather Selection"
-            label="Radius"
+            title={translate('design.featherSelection')}
+            label={translate('design.radius')}
             unit="px"
             value={5}
             min={0.1}
@@ -830,8 +848,16 @@ export function PsdEditor() {
         <Match when={expandDialog()}>
           {(d) => (
             <NumberDialog
-              title={d().contract ? 'Contract Selection' : 'Expand Selection'}
-              label={d().contract ? 'Contract by' : 'Expand by'}
+              title={
+                d().contract
+                  ? translate('design.contractSelection')
+                  : translate('design.expandSelection')
+              }
+              label={
+                d().contract
+                  ? translate('design.contractBy')
+                  : translate('design.expandBy')
+              }
               unit="px"
               value={2}
               min={1}
@@ -853,8 +879,8 @@ export function PsdEditor() {
         </Match>
         <Match when={commands.dialog()?.kind === 'resolution'}>
           <NumberDialog
-            title="Resolution"
-            label="Resolution"
+            title={translate('design.resolution')}
+            label={translate('design.resolution')}
             unit="ppi"
             value={summary().resolution}
             min={1}

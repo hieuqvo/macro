@@ -1,5 +1,6 @@
 import { ViewShell, ViewSidebar } from '@app/components/view-shell';
 import { TutorialSidebarItem } from '@app/features/video-tutorials';
+import { t } from '@app/lib/i18n';
 import { SplitRouter, useNavigate, useParams } from '@app/lib/split-router';
 import { externalChatRoute, externalRoute } from '@app/routes/routes';
 import { useSplitDisplayName } from '@components/app/split-layout/layoutUtils';
@@ -31,7 +32,7 @@ const PROVIDERS = Object.values(ExternalChatProvider);
  * WhatsApp is the only provider today, so its account page is the default.
  */
 export function ExternalView() {
-  useSplitDisplayName(() => 'External');
+  useSplitDisplayName(() => t('externalView.external'));
   // Read once: the pairing id is consumed, then dropped from the URL.
   const [search, setSearch] = useSearchParams();
   const handedOffPairing = z.uuid().safeParse(search.whatsappPairing).data;
@@ -126,7 +127,7 @@ export function ExternalView() {
               id="external-chats"
               class="px-2 pt-4 pb-1 text-xs font-semibold tracking-tight text-ink-extra-muted"
             >
-              In Macro
+              {t('externalView.inMacro')}
             </h2>
             <For each={PROVIDERS}>{(provider) => inMacroChats(provider)}</For>
           </section>
@@ -147,12 +148,14 @@ export function ExternalView() {
           <ViewShell.Aside>
             <ViewSidebar.Root
               reorderId="external"
-              aria-label="External navigation"
+              aria-label={t('externalView.navigation')}
             >
               <ViewSidebar.Header>
                 <div class="flex min-w-0 items-center gap-1">
                   <ViewSidebar.CloseButton class="shrink-0" />
-                  <ViewSidebar.Title>External</ViewSidebar.Title>
+                  <ViewSidebar.Title>
+                    {t('externalView.external')}
+                  </ViewSidebar.Title>
                 </div>
               </ViewSidebar.Header>
               <ViewSidebar.Content>

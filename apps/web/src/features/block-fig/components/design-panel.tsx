@@ -1,13 +1,10 @@
-import CircleHalf from '@icon/system/regular/circle-half.svg';
-import CornersOut from '@icon/system/regular/corners-out.svg';
-import List from '@icon/system/regular/list.svg';
-import { InspectorSelect } from './inspector-select';
 /**
  * The right panel: the selected layer's properties as Figma's design panel
  * shows them (editable when `onPatch` is given), CSS as Dev Mode writes
  * it, and export. Presentational: data and actions come in as props.
  */
 
+import { t as translate } from '@app/lib/i18n';
 import type {
   EffectInfo,
   NodeInfo,
@@ -15,10 +12,13 @@ import type {
   PaintInfo,
   TextInfo,
 } from '@core/fig-engine/types';
+import CircleHalf from '@icon/system/regular/circle-half.svg';
 import Copy from '@icon/system/regular/copy.svg';
+import CornersOut from '@icon/system/regular/corners-out.svg';
 import DiamondsFour from '@icon/system/regular/diamonds-four.svg';
 import Eye from '@icon/system/regular/eye.svg';
 import EyeSlash from '@icon/system/regular/eye-slash.svg';
+import List from '@icon/system/regular/list.svg';
 import { Tabs } from '@kobalte/core/tabs';
 import { TruncatedText } from '@ui';
 import { createSignal, For, type JSX, Show } from 'solid-js';
@@ -26,6 +26,7 @@ import type { Alignment } from '../core/align';
 import type { BooleanOperation } from '../core/boolean';
 import { cssFor } from '../core/css';
 import type { StyleKind } from '../core/design-system';
+import { designLabel } from '../core/design-text';
 import { formatMeasure } from '../core/measure';
 import type { MixedInfo } from '../core/mixed';
 import { formatDashes, parseDashes } from '../core/paint';
@@ -38,6 +39,7 @@ import { CopyIconButton } from './copy-icon-button';
 import { NumberField, ParsedField, TextField } from './design-fields';
 import { EffectList } from './effect-controls';
 import { LayoutSection, PositionSection } from './geometry-sections';
+import { InspectorSelect } from './inspector-select';
 import { MixedFields } from './mixed-fields';
 import { PaintList, paintLabel, paintSwatch } from './paint-controls';
 import { Section } from './panel-section';
@@ -48,8 +50,8 @@ function CreateComponentButton(props: { onCreate: () => void }) {
   return (
     <button
       type="button"
-      aria-label="Create component"
-      title="Create component"
+      aria-label={translate('design.createComponent')}
+      title={translate('design.createComponent')}
       data-testid="fig-create-component"
       class="flex size-7 shrink-0 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink focus-visible:ring-1 focus-visible:ring-accent"
       onClick={props.onCreate}
@@ -149,14 +151,23 @@ function EffectRow(props: { effect: EffectInfo }) {
       class="flex flex-col gap-1 rounded-md bg-inset px-2 py-1"
       classList={{ 'opacity-50': !e().visible }}
     >
-      <span class="text-ink">{title(e().type)}</span>
+      <span class="text-ink">{designLabel(title(e().type))}</span>
       <Show
         when={shadow()}
-        fallback={<span class="text-ink-muted">Blur {fmt(e().radius)}</span>}
+        fallback={
+          <span class="text-ink-muted">
+            {translate('design.blur')} {fmt(e().radius)}
+          </span>
+        }
       >
         <span class="text-ink-muted tabular-nums">
-          X {fmt(e().x)} · Y {fmt(e().y)} · Blur {fmt(e().radius)} · Spread{' '}
-          {fmt(e().spread)} · #{e().color} {percent(e().alpha)}
+          {translate('design.shadowSummary', {
+            x: fmt(e().x),
+            y: fmt(e().y),
+            blur: fmt(e().radius),
+            spread: fmt(e().spread),
+            color: `#${e().color} ${percent(e().alpha)}`,
+          })}
         </span>
       </Show>
     </div>
@@ -168,22 +179,32 @@ function TextFields(props: { text: TextInfo }) {
   return (
     <>
       <Field
-        label="Font"
+        label={translate('design.font')}
         value={[t().fontFamily, t().fontStyle].filter(Boolean).join(' ')}
       />
       <div class="grid grid-cols-2 gap-1.5">
         <Show when={t().fontSize}>
-          {(size) => <Field label="Size" value={fmt(size())} />}
+          {(size) => (
+            <Field label={translate('design.size')} value={fmt(size())} />
+          )}
         </Show>
-        <Field label="Line" value={formatLineHeight(t().lineHeight)} />
+        <Field
+          label={translate('design.line')}
+          value={formatLineHeight(t().lineHeight)}
+        />
         <Show when={t().letterSpacing}>
           <Field
-            label="Letter"
+            label={translate('design.letter')}
             value={formatLetterSpacing(t().letterSpacing)}
           />
         </Show>
         <Show when={t().alignHorizontal}>
-          {(a) => <Field label="Align" value={title(a())} />}
+          {(a) => (
+            <Field
+              label={translate('design.align')}
+              value={designLabel(title(a()))}
+            />
+          )}
         </Show>
       </div>
     </>
@@ -193,9 +214,15 @@ function TextFields(props: { text: TextInfo }) {
 export type PanelTab = 'design' | 'prototype' | 'code';
 
 const PANEL_TAB_LABELS: Record<PanelTab, string> = {
-  design: 'Design',
-  prototype: 'Prototype',
-  code: 'Code',
+  get design() {
+    return translate('design.design');
+  },
+  get prototype() {
+    return translate('design.prototype');
+  },
+  get code() {
+    return translate('design.code');
+  },
 };
 /** What the Type section offers beyond the layer's own values. */
 export interface TypeOptions {
@@ -278,7 +305,7 @@ export function DesignPanel(props: {
       </div>
       <div class="flex h-10 shrink-0 items-center gap-1 border-edge-frame border-b px-3">
         <Tabs.List
-          aria-label="Inspector"
+          aria-label={translate('design.inspector')}
           class="flex min-w-0 flex-1 items-center gap-1"
         >
           <For each={tabs()}>
@@ -306,7 +333,9 @@ export function DesignPanel(props: {
       >
         <div class="flex h-14 shrink-0 items-center justify-between gap-2 border-edge-frame border-b px-3">
           <span class="min-w-0 flex-1 truncate font-medium text-sm">
-            {props.selectionCount} layers selected
+            {translate('design.layersSelectedCount', {
+              number: String(props.selectionCount),
+            })}
           </span>
           <Show when={props.onCreateComponent}>
             {(create) => <CreateComponentButton onCreate={create()} />}
@@ -365,7 +394,11 @@ export function DesignPanel(props: {
               )}
             </Show>
             <Show when={info().mainComponent}>
-              {(main) => <div class="text-ink-muted">Instance of {main()}</div>}
+              {(main) => (
+                <div class="text-ink-muted">
+                  {translate('design.instanceOf', { component: main() })}
+                </div>
+              )}
             </Show>
             <Show when={info().description}>
               {(description) => (
@@ -412,8 +445,11 @@ export function DesignPanel(props: {
               fallback={
                 <Show when={props.page}>
                   {(page) => (
-                    <Section title="Page">
-                      <Field label="Name" value={page().name} />
+                    <Section title={translate('design.page')}>
+                      <Field
+                        label={translate('design.name')}
+                        value={page().name}
+                      />
                       <div class="flex items-center gap-2 rounded-md bg-inset px-2 py-1">
                         <Show
                           when={props.onPageColor}
@@ -427,7 +463,7 @@ export function DesignPanel(props: {
                           {(onColor) => (
                             <SwatchPopover
                               swatch={`#${pageHex(page())}`}
-                              label="Canvas color"
+                              label={translate('design.canvasColor')}
                               testId="fig-page-color"
                               onOpenChange={(open) => {
                                 if (open) props.onPickerOpen?.();
@@ -442,14 +478,18 @@ export function DesignPanel(props: {
                             </SwatchPopover>
                           )}
                         </Show>
-                        <span class="text-ink-muted">Canvas color</span>
+                        <span class="text-ink-muted">
+                          {translate('design.canvasColor')}
+                        </span>
                         <span class="ml-auto font-mono text-ink-muted">
                           {pageHex(page())}
                         </span>
                       </div>
                       <Show when={props.selectionCount > 1}>
                         <span class="text-ink-muted">
-                          {props.selectionCount} layers selected
+                          {translate('design.layersSelectedCount', {
+                            number: String(props.selectionCount),
+                          })}
                         </span>
                       </Show>
                     </Section>
@@ -492,13 +532,21 @@ export function DesignPanel(props: {
                 onAddAutoLayout={props.onAddAutoLayout}
               />
               <Section
-                title="Appearance"
+                title={translate('design.appearance')}
                 actions={
                   <Show when={props.onPatch}>
                     <button
                       type="button"
-                      aria-label={info().visible ? 'Hide layer' : 'Show layer'}
-                      title={info().visible ? 'Hide layer' : 'Show layer'}
+                      aria-label={
+                        info().visible
+                          ? translate('design.hideLayer')
+                          : translate('design.showLayer')
+                      }
+                      title={
+                        info().visible
+                          ? translate('design.hideLayer')
+                          : translate('design.showLayer')
+                      }
                       data-testid="fig-appearance-visible"
                       class="flex size-6 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
                       onClick={() =>
@@ -516,21 +564,26 @@ export function DesignPanel(props: {
                 }
               >
                 <div class="grid grid-cols-2 gap-1.5">
-                  <span class="text-ink-muted text-[11px]">Opacity</span>
+                  <span class="text-ink-muted text-[11px]">
+                    {translate('design.opacity')}
+                  </span>
                   <span class="text-ink-muted text-[11px]">
                     {info().cornerRadius || hasCorners(info().type)
-                      ? 'Corner radius'
+                      ? translate('design.cornerRadius')
                       : ''}
                   </span>
                   <Show
                     when={props.onPatch}
                     fallback={
-                      <Field label="Opacity" value={percent(info().opacity)} />
+                      <Field
+                        label={translate('design.opacity')}
+                        value={percent(info().opacity)}
+                      />
                     }
                   >
                     <NumberField
                       label={<CircleHalf class="size-3.5" />}
-                      ariaLabel="Opacity"
+                      ariaLabel={translate('design.opacity')}
                       value={info().opacity}
                       percent
                       min={0}
@@ -546,7 +599,7 @@ export function DesignPanel(props: {
                       when={props.onPatch}
                       fallback={
                         <Field
-                          label="Radius"
+                          label={translate('design.radius')}
                           value={
                             info().cornerRadius
                               ? radiusLabel(info().cornerRadius!)
@@ -557,7 +610,7 @@ export function DesignPanel(props: {
                     >
                       <NumberField
                         label={<CornersOut class="size-3.5" />}
-                        ariaLabel="Corner radius"
+                        ariaLabel={translate('design.cornerRadius')}
                         value={info().cornerRadius?.top_left ?? 0}
                         min={0}
                         mixed={
@@ -577,7 +630,10 @@ export function DesignPanel(props: {
                     }
                   >
                     <div class="col-span-2">
-                      <Field label="Blend" value={title(info().blendMode)} />
+                      <Field
+                        label={translate('design.blend')}
+                        value={designLabel(title(info().blendMode))}
+                      />
                     </div>
                   </Show>
                 </div>
@@ -585,7 +641,7 @@ export function DesignPanel(props: {
               <Show when={info().text}>
                 {(t) => (
                   <Section
-                    title="Typography"
+                    title={translate('design.typography')}
                     actions={props.styleControl?.('TEXT')}
                   >
                     <Show
@@ -605,11 +661,15 @@ export function DesignPanel(props: {
                     </Show>
                     <Show when={t().fonts.length > 0}>
                       <span class="text-ink-muted">
-                        Also uses {t().fonts.join(', ')}
+                        {translate('design.alsoUses', {
+                          fonts: t().fonts.join(', '),
+                        })}
                       </span>
                     </Show>
                     <details class="mt-1 text-ink-muted">
-                      <summary class="py-1">Text content</summary>
+                      <summary class="py-1">
+                        {translate('design.textContent')}
+                      </summary>
                       <div class="relative">
                         <p
                           class="max-h-40 select-text overflow-y-auto whitespace-pre-wrap break-words rounded-md bg-inset px-2 py-1.5 text-ink"
@@ -619,7 +679,7 @@ export function DesignPanel(props: {
                           {t().truncated ? '…' : ''}
                         </p>
                         <CopyIconButton
-                          label="Copy text"
+                          label={translate('design.copyText')}
                           class="absolute top-1 right-1 rounded p-0.5 text-ink-muted hover:text-ink"
                           icon={<Copy class="size-3" />}
                           onCopy={() => props.onCopyText(t().characters)}
@@ -633,7 +693,7 @@ export function DesignPanel(props: {
                 when={props.onPatch}
                 fallback={
                   <Show when={info().fills.length > 0}>
-                    <Section title="Fill">
+                    <Section title={translate('design.fill')}>
                       <For each={[...info().fills].reverse()}>
                         {(p) => <PaintRow paint={p} />}
                       </For>
@@ -642,7 +702,7 @@ export function DesignPanel(props: {
                 }
               >
                 <Section
-                  title="Fill"
+                  title={translate('design.fill')}
                   testId="fig-fills"
                   actions={props.styleControl?.('FILL')}
                   onAdd={() =>
@@ -672,7 +732,7 @@ export function DesignPanel(props: {
               </Show>
               <Show when={props.onPatch}>
                 <Section
-                  title="Stroke"
+                  title={translate('design.stroke')}
                   testId="fig-strokes"
                   actions={props.styleControl?.('STROKE')}
                   onAdd={() =>
@@ -712,12 +772,21 @@ export function DesignPanel(props: {
                         }
                       />
                       <InspectorSelect
-                        label="Stroke alignment"
+                        label={translate('design.strokeAlignment')}
                         value={info().strokeAlign ?? 'CENTER'}
                         options={[
-                          { value: 'INSIDE', label: 'Inside' },
-                          { value: 'CENTER', label: 'Center' },
-                          { value: 'OUTSIDE', label: 'Outside' },
+                          {
+                            value: 'INSIDE',
+                            label: translate('design.inside'),
+                          },
+                          {
+                            value: 'CENTER',
+                            label: translate('design.center'),
+                          },
+                          {
+                            value: 'OUTSIDE',
+                            label: translate('design.outside'),
+                          },
                         ]}
                         onChange={(strokeAlign) =>
                           props.onPatch?.(
@@ -730,8 +799,11 @@ export function DesignPanel(props: {
                       />
                       <div class="col-span-2">
                         <ParsedField
-                          label="Dash"
-                          shown={formatDashes(info().dashPattern) || 'None'}
+                          label={translate('design.dash')}
+                          shown={
+                            formatDashes(info().dashPattern) ||
+                            translate('design.none')
+                          }
                           testId="fig-field-dash"
                           parse={(text) =>
                             text.trim().toLowerCase() === 'none'
@@ -748,23 +820,31 @@ export function DesignPanel(props: {
                 </Section>
               </Show>
               <Show when={info().strokes.length > 0 && !props.onPatch}>
-                <Section title="Stroke">
+                <Section title={translate('design.stroke')}>
                   <For each={[...info().strokes].reverse()}>
                     {(p) => <PaintRow paint={p} />}
                   </For>
                   <div class="grid grid-cols-2 gap-1.5">
                     <Show when={info().strokeWeight !== null}>
                       <Field
-                        label="Weight"
+                        label={translate('design.weight')}
                         value={fmt(info().strokeWeight ?? 0)}
                       />
                     </Show>
                     <Show when={info().strokeAlign}>
-                      {(a) => <Field label="Position" value={title(a())} />}
+                      {(a) => (
+                        <Field
+                          label={translate('design.position')}
+                          value={designLabel(title(a()))}
+                        />
+                      )}
                     </Show>
                     <Show when={info().dashPattern}>
                       {(d) => (
-                        <Field label="Dash" value={d().map(fmt).join(', ')} />
+                        <Field
+                          label={translate('design.dash')}
+                          value={d().map(fmt).join(', ')}
+                        />
                       )}
                     </Show>
                   </div>
@@ -774,7 +854,7 @@ export function DesignPanel(props: {
                 when={props.onPatch}
                 fallback={
                   <Show when={info().effects.length > 0}>
-                    <Section title="Effects">
+                    <Section title={translate('design.effects')}>
                       <For each={info().effects}>
                         {(e) => <EffectRow effect={e} />}
                       </For>
@@ -783,7 +863,7 @@ export function DesignPanel(props: {
                 }
               >
                 <Section
-                  title="Effects"
+                  title={translate('design.effects')}
                   testId="fig-effects"
                   actions={props.styleControl?.('EFFECT')}
                   onAdd={() =>
@@ -809,9 +889,14 @@ export function DesignPanel(props: {
                 </Section>
               </Show>
               <Show when={info().componentProperties.length > 0}>
-                <Section title="Properties">
+                <Section title={translate('design.properties')}>
                   <For each={info().componentProperties}>
-                    {(p) => <Field label={title(p.kind)} value={p.name} />}
+                    {(p) => (
+                      <Field
+                        label={designLabel(title(p.kind))}
+                        value={p.name}
+                      />
+                    )}
                   </For>
                 </Section>
               </Show>
@@ -842,7 +927,7 @@ function CodeTab(props: { info: NodeInfo; onCopy: (text: string) => unknown }) {
           {css()}
         </pre>
         <CopyIconButton
-          label="Copy CSS"
+          label={translate('design.copyCss')}
           class="absolute top-1 right-1 rounded p-0.5 text-ink-muted hover:text-ink"
           icon={<Copy class="size-3" />}
           onCopy={() => props.onCopy(css())}

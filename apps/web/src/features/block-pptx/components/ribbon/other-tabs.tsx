@@ -2,6 +2,7 @@
  * The Design, Slide Show, View, and Shape Format tabs.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   NumberField,
   PopoverItem,
@@ -41,6 +42,7 @@ import ShapesIcon from '@icon/system/regular/shapes.svg';
 import SquaresFour from '@icon/system/regular/squares-four.svg';
 import Stack from '@icon/system/regular/stack.svg';
 import { For, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { boxOf } from '../../core/geometry';
 import { swatchCss } from '../../core/palette';
 import { GRID_SPACINGS } from '../../core/rulers';
@@ -60,11 +62,11 @@ export function DesignTab() {
   const ro = () => env.readonly();
   return (
     <>
-      <RibbonGroup label="Variants" icon={<Palette />}>
+      <RibbonGroup label={t('deck.variants')} icon={<Palette />}>
         <RibbonPopover
           large
-          label="Theme colors"
-          text="Colors"
+          label={t('deck.themeColors')}
+          text={t('deck.colors')}
           icon={
             <span class="flex gap-px">
               <For each={accentsOf(env)}>
@@ -128,8 +130,8 @@ export function DesignTab() {
         </RibbonPopover>
         <RibbonPopover
           large
-          label="Theme fonts"
-          text="Fonts"
+          label={t('deck.themeFonts')}
+          text={t('deck.fonts')}
           icon={<span class="font-serif text-sm leading-none">Aa</span>}
           disabled={ro()}
           testId="pptx-theme-fonts"
@@ -179,8 +181,8 @@ export function DesignTab() {
         </RibbonPopover>
         <RibbonPopover
           large
-          label="Background color"
-          text="Background"
+          label={t('deck.backgroundColor')}
+          text={t('deck.background')}
           icon={<PaintBucket />}
           disabled={ro()}
           testId="pptx-background"
@@ -190,7 +192,7 @@ export function DesignTab() {
               <ColorPicker
                 themeGrid={env.themeGrid()}
                 standard={env.standardColors}
-                noneLabel="Reset to layout background"
+                noneLabel={t('deck.resetToLayoutBackground')}
                 onPick={(v) => {
                   close();
                   fireAndForget(
@@ -208,12 +210,12 @@ export function DesignTab() {
       <SlideSizeGroup>
         <RibbonTextButton
           large
-          aria-label="Format background"
+          aria-label={t('deck.formatBackground2')}
           disabled={ro()}
           onClick={() => env.openFormatPane('background')}
         >
           <PaintBrushBroad />
-          Format Background
+          {t('deck.formatBackground3')}
         </RibbonTextButton>
       </SlideSizeGroup>
     </>
@@ -246,41 +248,41 @@ export function SlideShowTab() {
   const env = useRibbon();
   return (
     <>
-      <RibbonGroup label="Start Slide Show" icon={<Play />}>
+      <RibbonGroup label={t('deck.startSlideShow')} icon={<Play />}>
         <RibbonTextButton
           large
-          aria-label="From beginning"
-          tooltip="From beginning (F5)"
+          aria-label={t('deck.fromBeginning')}
+          tooltip={t('deck.fromBeginningF5')}
           data-testid="pptx-present-start"
           onClick={() => env.present(false)}
         >
           <Play class="size-4" />
-          From beginning
+          {t('deck.fromBeginning')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="From current slide"
-          tooltip="From current slide (⇧F5)"
+          aria-label={t('deck.fromCurrentSlide')}
+          tooltip={t('deck.fromCurrentSlideShiftF5')}
           onClick={() => env.present(true)}
         >
           <ProjectorScreen class="size-4" />
-          From current slide
+          {t('deck.fromCurrentSlide')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="Presenter view"
-          tooltip="Presenter view: notes, next slide, and timer here; the show in a separate window (⌥F5)"
+          aria-label={t('deck.presenterView')}
+          tooltip={t('deck.presenterViewNotesNextSlide')}
           data-testid="pptx-present-presenter"
           onClick={() => env.present(true, true)}
         >
           <Presentation class="size-4" />
-          Presenter view
+          {t('deck.presenterView')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Set Up" icon={<EyeSlash />}>
+      <RibbonGroup label={t('deck.setUp')} icon={<EyeSlash />}>
         <RibbonTextButton
           large
-          aria-label="Hide slide"
+          aria-label={t('deck.hideSlide')}
           disabled={env.readonly()}
           onClick={() => {
             const s = env.slide();
@@ -288,7 +290,7 @@ export function SlideShowTab() {
           }}
         >
           <EyeSlash class="size-4" />
-          {env.slide()?.hidden ? 'Unhide slide' : 'Hide slide'}
+          {env.slide()?.hidden ? t('deck.unhideSlide') : t('deck.hideSlide')}
         </RibbonTextButton>
       </RibbonGroup>
     </>
@@ -303,49 +305,49 @@ export function ViewTab() {
   const percent = () => Math.round(env.zoomLevel() * 100) || undefined;
   return (
     <>
-      <RibbonGroup label="Presentation Views" icon={<Rectangle />}>
+      <RibbonGroup label={t('deck.presentationViews')} icon={<Rectangle />}>
         <RibbonTextButton
           large
-          aria-label="Normal"
+          aria-label={t('deck.normal')}
           aria-pressed={!env.sorter()}
           onClick={() => env.setSorter(false)}
         >
           <Rectangle class="size-4" />
-          Normal
+          {t('deck.normal')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="Slide Sorter"
+          aria-label={t('deck.slideSorter')}
           aria-pressed={env.sorter()}
           data-testid="pptx-tab-view-sorter"
           onClick={() => env.setSorter(true)}
         >
           <SquaresFour class="size-4" />
-          Slide Sorter
+          {t('deck.slideSorter')}
         </RibbonTextButton>
       </RibbonGroup>
       <Show when={env.openSlideMaster}>
         {(open) => (
-          <RibbonGroup label="Master Views" icon={<Layout />}>
+          <RibbonGroup label={t('deck.masterViews')} icon={<Layout />}>
             <RibbonTextButton
               large
-              aria-label="Slide Master"
-              tooltip="Slide Master: edit the slide masters and layouts"
+              aria-label={t('deck.slideMaster')}
+              tooltip={t('deck.slideMasterEditSlideMasters')}
               data-testid="pptx-view-slide-master"
               onClick={() => open()()}
             >
               <Layout class="size-4" />
-              Slide Master
+              {t('deck.slideMaster')}
             </RibbonTextButton>
           </RibbonGroup>
         )}
       </Show>
-      <RibbonGroup label="Zoom" icon={<MagnifyingGlassPlus />}>
+      <RibbonGroup label={t('deck.zoom')} icon={<MagnifyingGlassPlus />}>
         <RibbonStack>
           <RibbonRow>
             <RibbonButton
-              aria-label="Zoom out"
-              tooltip="Zoom out (⌘−)"
+              aria-label={t('deck.zoomOut')}
+              tooltip={t('deck.zoomOutCmd')}
               onClick={() =>
                 env.setZoom(Math.max(0.1, (env.zoomLevel() || 1) / 1.25))
               }
@@ -353,7 +355,7 @@ export function ViewTab() {
               <MagnifyingGlassMinus />
             </RibbonButton>
             <NumberField
-              label="Zoom"
+              label={t('deck.zoom')}
               testId="pptx-ribbon-zoom"
               unit="%"
               value={percent()}
@@ -365,8 +367,8 @@ export function ViewTab() {
               onCommit={(v) => env.setZoom(v / 100)}
             />
             <RibbonButton
-              aria-label="Zoom in"
-              tooltip="Zoom in (⌘+)"
+              aria-label={t('deck.zoomIn')}
+              tooltip={t('deck.zoomInCmd')}
               onClick={() =>
                 env.setZoom(Math.min(4, (env.zoomLevel() || 1) * 1.25))
               }
@@ -377,36 +379,36 @@ export function ViewTab() {
         </RibbonStack>
         <RibbonTextButton
           large
-          aria-label="Fit to window"
+          aria-label={t('deck.fitToWindow')}
           onClick={() => env.setZoom('fit')}
         >
           <ArrowsOut class="size-4" />
-          Fit
+          {t('deck.fit')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Show" icon={<Ruler />}>
+      <RibbonGroup label={t('deck.show')} icon={<Ruler />}>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Ruler"
+            aria-label={t('deck.ruler')}
             aria-pressed={view().ruler}
             data-testid="pptx-view-ruler"
             onClick={() => env.view.set({ ruler: !view().ruler })}
           >
             <Ruler class="size-4" />
-            Ruler
+            {t('deck.ruler')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Gridlines"
+            aria-label={t('deck.gridlines')}
             aria-pressed={view().gridlines}
             data-testid="pptx-view-gridlines"
             onClick={() => env.view.set({ gridlines: !view().gridlines })}
           >
             <GridFour class="size-4" />
-            Gridlines
+            {t('deck.gridlines')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Guides"
-            tooltip="Guides (⌥F9)"
+            aria-label={t('deck.guides')}
+            tooltip={t('deck.guidesF9')}
             aria-pressed={view().drawingGuides}
             data-testid="pptx-view-guides"
             onClick={() =>
@@ -414,21 +416,21 @@ export function ViewTab() {
             }
           >
             <GuidesIcon class="size-4" />
-            Guides
+            {t('deck.guides')}
           </RibbonTextButton>
         </RibbonStack>
         <RibbonStack>
           <RibbonPopover
-            label="Grid settings"
-            text="Grid Settings"
+            label={t('deck.gridSettings')}
+            text={t('deck.gridSettings2')}
             icon={<GearSix class="size-4" />}
             testId="pptx-view-grid-settings"
           >
             {() => (
               <div class="flex min-w-60 flex-col text-ink text-xs">
-                <PopoverLabel>Snap to</PopoverLabel>
+                <PopoverLabel>{t('deck.snapTo')}</PopoverLabel>
                 <PopoverItem
-                  label="Snap objects to grid"
+                  label={t('deck.snapObjectsToGrid')}
                   checkbox
                   active={view().snapToGrid}
                   testId="pptx-view-snap-grid"
@@ -437,9 +439,9 @@ export function ViewTab() {
                   }
                 />
                 <PopoverSeparator />
-                <PopoverLabel>Grid settings</PopoverLabel>
+                <PopoverLabel>{t('deck.gridSettings')}</PopoverLabel>
                 <label class="flex items-center justify-between gap-2 px-2 py-1">
-                  Spacing
+                  {t('deck.spacing')}
                   <select
                     class="h-7 rounded-md border border-edge-muted bg-input px-1 text-ink text-xs"
                     data-testid="pptx-view-grid-spacing"
@@ -452,21 +454,23 @@ export function ViewTab() {
                   >
                     <For each={GRID_SPACINGS}>
                       {(s) => (
-                        <option value={String(s.value)}>{s.label}</option>
+                        <option value={String(s.value)}>
+                          {deckLabel(s.label)}
+                        </option>
                       )}
                     </For>
                   </select>
                 </label>
                 <PopoverItem
-                  label="Display grid on screen"
+                  label={t('deck.displayGridOnScreen')}
                   checkbox
                   active={view().gridlines}
                   onClick={() => env.view.set({ gridlines: !view().gridlines })}
                 />
                 <PopoverSeparator />
-                <PopoverLabel>Guide settings</PopoverLabel>
+                <PopoverLabel>{t('deck.guideSettings')}</PopoverLabel>
                 <PopoverItem
-                  label="Display drawing guides on screen"
+                  label={t('deck.displayDrawingGuidesScreen')}
                   checkbox
                   active={view().drawingGuides}
                   testId="pptx-view-drawing-guides"
@@ -475,7 +479,7 @@ export function ViewTab() {
                   }
                 />
                 <PopoverItem
-                  label="Display smart guides when shapes are aligned"
+                  label={t('deck.displaySmartGuidesWhenShapes')}
                   checkbox
                   active={view().guides}
                   testId="pptx-view-smart-guides"
@@ -485,12 +489,12 @@ export function ViewTab() {
             )}
           </RibbonPopover>
           <RibbonTextButton
-            aria-label="Notes"
+            aria-label={t('deck.notes')}
             aria-pressed={env.notesVisible()}
             onClick={env.toggleNotes}
           >
             <Notepad class="size-4" />
-            Notes
+            {t('deck.notes')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
@@ -516,11 +520,11 @@ export function ShapeFormatTab() {
     swatchCss(one()?.fill?.replace('#', ''), env.deck()?.themeColors ?? []);
   return (
     <>
-      <RibbonGroup label="Insert Shapes" icon={<ShapesIcon />}>
+      <RibbonGroup label={t('deck.insertShapes')} icon={<ShapesIcon />}>
         <RibbonPopover
           large
-          label="Insert shape"
-          text="Shapes"
+          label={t('deck.insertShape')}
+          text={t('deck.shapes')}
           icon={<ShapesIcon />}
           disabled={ro()}
         >
@@ -540,15 +544,15 @@ export function ShapeFormatTab() {
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="Shape Styles"
+        label={t('deck.shapeStyles')}
         icon={<PaintBucket />}
         launcher={() => env.openFormatPane('shape')}
       >
         <ShapeStyles />
         <RibbonStack>
           <RibbonPopover
-            label="Shape fill"
-            text="Shape Fill"
+            label={t('deck.shapeFill')}
+            text={t('deck.shapeFill2')}
             icon={
               <span class="flex flex-col items-center">
                 <PaintBucket class="size-3.5" />
@@ -563,51 +567,51 @@ export function ShapeFormatTab() {
             {(close) => <FillMenu close={close} />}
           </RibbonPopover>
           <RibbonPopover
-            label="Shape outline"
-            text="Shape Outline"
+            label={t('deck.shapeOutline')}
+            text={t('deck.shapeOutline2')}
             icon={<PenNib />}
             disabled={ro()}
           >
             {(close) => <OutlineMenu close={close} />}
           </RibbonPopover>
           <ShapeEffectsMenu
-            label="Shape effects"
-            text="Shape Effects"
+            label={t('deck.shapeEffects')}
+            text={t('deck.shapeEffects2')}
             testId="pptx-shape-effects"
           />
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="WordArt Styles"
+        label={t('deck.wordartStyles')}
         launcher={() => env.openFormatPane('text')}
       >
         <TextEffectsMenu />
       </RibbonGroup>
-      <RibbonGroup label="Arrange" icon={<Stack />}>
+      <RibbonGroup label={t('deck.arrange')} icon={<Stack />}>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Bring forward"
-            tooltip="Bring forward (⌘])"
+            aria-label={t('deck.bringForward')}
+            tooltip={t('deck.bringForwardCmd')}
             disabled={ro()}
             onClick={() => c.arrange('forward')}
           >
             <ArrowUp />
-            Bring Forward
+            {t('deck.bringForward2')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Send backward"
-            tooltip="Send backward (⌘[)"
+            aria-label={t('deck.sendBackward')}
+            tooltip={t('deck.sendBackwardCmd')}
             disabled={ro()}
             onClick={() => c.arrange('backward')}
           >
             <ArrowDown />
-            Send Backward
+            {t('deck.sendBackward2')}
           </RibbonTextButton>
           <RibbonPopover
-            label="Arrange"
+            label={t('deck.arrange')}
             // Align and Rotate open beside the menu.
             class="overflow-visible"
-            text="Arrange"
+            text={t('deck.arrange')}
             icon={<Stack />}
             disabled={ro()}
           >
@@ -615,13 +619,16 @@ export function ShapeFormatTab() {
           </RibbonPopover>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Size" launcher={() => env.openFormatPane('size')}>
+      <RibbonGroup
+        label={t('deck.size')}
+        launcher={() => env.openFormatPane('size')}
+      >
         <SizeFields
           height={selectionSize(env)?.h}
           width={selectionSize(env)?.w}
           disabled={ro()}
-          heightLabel="Shape height"
-          widthLabel="Shape width"
+          heightLabel={t('deck.shapeHeight')}
+          widthLabel={t('deck.shapeWidth')}
           heightTestId="pptx-shape-height"
           widthTestId="pptx-shape-width"
           onHeight={(h) => c.resize({ h })}
@@ -647,14 +654,14 @@ function ShapeStyles() {
   return (
     <RibbonPopover
       large
-      label="Shape styles"
-      text="Styles"
+      label={t('deck.shapeStyles2')}
+      text={t('deck.styles')}
       icon={<span class="size-3 rounded-sm bg-accent" />}
       disabled={env.readonly()}
     >
       {(close) => (
         <div class="flex flex-col gap-1.5">
-          <div class="px-1 text-ink-muted text-xs">Theme styles</div>
+          <div class="px-1 text-ink-muted text-xs">{t('deck.themeStyles')}</div>
           <For each={['solid', 'outline', 'light'] as const}>
             {(kind) => (
               <div class="flex gap-1 px-1">
@@ -694,21 +701,96 @@ function ShapeStyles() {
 }
 
 const TRANSITIONS: { kind: TransitionKind; label: string }[] = [
-  { kind: 'none', label: 'None' },
-  { kind: 'morph', label: 'Morph' },
-  { kind: 'fade', label: 'Fade' },
-  { kind: 'push', label: 'Push' },
-  { kind: 'wipe', label: 'Wipe' },
-  { kind: 'split', label: 'Split' },
-  { kind: 'reveal', label: 'Reveal' },
-  { kind: 'cut', label: 'Cut' },
-  { kind: 'randomBar', label: 'Random bars' },
-  { kind: 'shape', label: 'Shape' },
-  { kind: 'uncover', label: 'Uncover' },
-  { kind: 'cover', label: 'Cover' },
-  { kind: 'zoom', label: 'Zoom' },
-  { kind: 'flash', label: 'Flash' },
-  { kind: 'dissolve', label: 'Dissolve' },
+  {
+    kind: 'none',
+    get label() {
+      return t('deck.none');
+    },
+  },
+  {
+    kind: 'morph',
+    get label() {
+      return t('deck.morph');
+    },
+  },
+  {
+    kind: 'fade',
+    get label() {
+      return t('deck.fade');
+    },
+  },
+  {
+    kind: 'push',
+    get label() {
+      return t('deck.push');
+    },
+  },
+  {
+    kind: 'wipe',
+    get label() {
+      return t('deck.wipe');
+    },
+  },
+  {
+    kind: 'split',
+    get label() {
+      return t('deck.split');
+    },
+  },
+  {
+    kind: 'reveal',
+    get label() {
+      return t('deck.reveal');
+    },
+  },
+  {
+    kind: 'cut',
+    get label() {
+      return t('deck.cut');
+    },
+  },
+  {
+    kind: 'randomBar',
+    get label() {
+      return t('deck.randomBars');
+    },
+  },
+  {
+    kind: 'shape',
+    get label() {
+      return t('deck.shape');
+    },
+  },
+  {
+    kind: 'uncover',
+    get label() {
+      return t('deck.uncover');
+    },
+  },
+  {
+    kind: 'cover',
+    get label() {
+      return t('deck.cover');
+    },
+  },
+  {
+    kind: 'zoom',
+    get label() {
+      return t('deck.zoom');
+    },
+  },
+  {
+    kind: 'flash',
+    get label() {
+      return t('deck.flash');
+    },
+  },
+  {
+    kind: 'dissolve',
+    get label() {
+      return t('deck.dissolve');
+    },
+  },
 ];
 
 /** Effect options per transition, as PowerPoint names them. */
@@ -863,7 +945,7 @@ export function TransitionsTab() {
   const options = () => EFFECT_OPTIONS[kind()];
   return (
     <>
-      <RibbonGroup label="Transition to this slide">
+      <RibbonGroup label={t('deck.transitionToThisSlide')}>
         <div class="flex items-center gap-0.5" data-testid="pptx-transitions">
           <For each={TRANSITIONS}>
             {(t) => (
@@ -883,7 +965,7 @@ export function TransitionsTab() {
               >
                 {/* Icons line up whether a name takes one line or two. */}
                 <TransitionIcon kind={t.kind} />
-                {t.label}
+                {deckLabel(t.label)}
               </button>
             )}
           </For>
@@ -892,9 +974,9 @@ export function TransitionsTab() {
           {(list) => (
             <RibbonPopover
               large
-              label="Effect options"
-              text="Effect options"
-              icon={<span class="sr-only">Effect options</span>}
+              label={t('deck.effectOptions')}
+              text={t('deck.effectOptions')}
+              icon={<span class="sr-only">{t('deck.effectOptions')}</span>}
               disabled={ro()}
             >
               {(close) => (
@@ -902,7 +984,7 @@ export function TransitionsTab() {
                   <For each={list()}>
                     {([direction, label]) => (
                       <PopoverItem
-                        label={label}
+                        label={deckLabel(label)}
                         active={current()?.direction === direction}
                         onClick={() => {
                           close();
@@ -920,14 +1002,14 @@ export function TransitionsTab() {
           )}
         </Show>
       </RibbonGroup>
-      <RibbonGroup label="Timing">
+      <RibbonGroup label={t('deck.timing')}>
         <RibbonStack>
           <div class="flex items-center gap-1 text-ink-muted text-xs">
             <span class="w-14 px-1" aria-hidden="true">
-              Duration
+              {t('deck.duration')}
             </span>
             <NumberField
-              label="Duration (seconds)"
+              label={t('deck.durationSeconds')}
               unit="s"
               value={(current()?.durationMs ?? 0) / 1000 || undefined}
               min={0.01}
@@ -948,7 +1030,7 @@ export function TransitionsTab() {
             />
           </div>
           <RibbonTextButton
-            aria-label="Apply to all"
+            aria-label={t('deck.applyToAll')}
             disabled={ro()}
             data-testid="pptx-transition-all"
             onClick={() =>
@@ -959,11 +1041,13 @@ export function TransitionsTab() {
             }
           >
             <Stack />
-            Apply To All
+            {t('deck.applyToAll2')}
           </RibbonTextButton>
         </RibbonStack>
         <RibbonStack>
-          <span class="px-1 text-ink-muted text-xs">Advance Slide</span>
+          <span class="px-1 text-ink-muted text-xs">
+            {t('deck.advanceSlide')}
+          </span>
           <label class="flex min-h-6 items-center gap-1 px-1 text-xs">
             <input
               type="checkbox"
@@ -980,7 +1064,7 @@ export function TransitionsTab() {
                 )
               }
             />
-            On Mouse Click
+            {t('deck.onMouseClick')}
           </label>
           <div class="flex items-center gap-1">
             <label class="flex min-h-6 items-center gap-1 px-1 text-xs">
@@ -999,10 +1083,10 @@ export function TransitionsTab() {
                   )
                 }
               />
-              After
+              {t('deckText.after')}
             </label>
             <NumberField
-              label="Advance after (seconds)"
+              label={t('deck.advanceAfterSeconds')}
               unit="s"
               value={
                 current()?.advanceAfterMs !== undefined

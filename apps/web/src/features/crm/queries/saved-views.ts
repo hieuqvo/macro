@@ -1,4 +1,3 @@
-import type { CrmQueryDependencies } from './dependencies';
 /**
  * CRM saved views: named snapshots of the Customers view state.
  *
@@ -11,6 +10,7 @@ import type { CrmQueryDependencies } from './dependencies';
  *   team can open it (the link carries only view state, never data).
  */
 
+import { t } from '@app/lib/i18n';
 import { throwOnErr } from '@core/util/result';
 import type { View } from '@service-storage/generated/schemas/view';
 import { queryOptions, useMutation, useQuery } from '@tanstack/solid-query';
@@ -19,6 +19,7 @@ import { createMemo } from 'solid-js';
 import type { TeamConfigSource } from '../context/crm-sources';
 import { type CrmViewConfig, isCrmViewConfig } from '../core/saved-view';
 import type { TeamCrmSavedView } from '../core/team-config';
+import type { CrmQueryDependencies } from './dependencies';
 import { crmKeys } from './keys';
 
 export { type CrmViewConfig, isCrmViewConfig } from '../core/saved-view';
@@ -74,7 +75,7 @@ export function usePersonalCrmViews(deps: CrmQueryDependencies) {
       onSuccess: () => invalidate(),
       onError: (error: Error) => {
         console.error('Failed to save view', error);
-        deps.feedback.failure('Failed to save view');
+        deps.feedback.failure(t('crmViews.saveViewFailed'));
       },
     }),
     () => deps.client
@@ -93,7 +94,7 @@ export function usePersonalCrmViews(deps: CrmQueryDependencies) {
       onSuccess: () => invalidate(),
       onError: (error: Error) => {
         console.error('Failed to rename view', error);
-        deps.feedback.failure('Failed to rename view');
+        deps.feedback.failure(t('crmViews.renameViewFailed'));
       },
     }),
     () => deps.client
@@ -109,7 +110,7 @@ export function usePersonalCrmViews(deps: CrmQueryDependencies) {
       onSuccess: () => invalidate(),
       onError: (error: Error) => {
         console.error('Failed to delete view', error);
-        deps.feedback.failure('Failed to delete view');
+        deps.feedback.failure(t('crmViews.deleteViewFailed'));
       },
     }),
     () => deps.client
@@ -144,7 +145,7 @@ export function usePersonalCrmViews(deps: CrmQueryDependencies) {
       onSuccess: () => invalidate(),
       onError: (error: Error) => {
         console.error('Failed to set default view', error);
-        deps.feedback.failure('Failed to set default view');
+        deps.feedback.failure(t('crmViews.defaultViewFailed'));
       },
     }),
     () => deps.client
@@ -183,7 +184,7 @@ export function useTeamCrmViews(
       {
         onError: (error: Error) => {
           console.error('Failed to set default team view', error);
-          deps.feedback.failure('Failed to set default team view');
+          deps.feedback.failure(t('crmViews.defaultTeamViewFailed'));
         },
       }
     );
@@ -204,7 +205,7 @@ export function useTeamCrmViews(
       {
         onError: (error: Error) => {
           console.error('Failed to save team view', error);
-          deps.feedback.failure('Failed to save team view');
+          deps.feedback.failure(t('crmViews.saveTeamViewFailed'));
         },
       }
     );
@@ -222,7 +223,7 @@ export function useTeamCrmViews(
       {
         onError: (error: Error) => {
           console.error('Failed to delete team view', error);
-          deps.feedback.failure('Failed to delete team view');
+          deps.feedback.failure(t('crmViews.deleteTeamViewFailed'));
         },
       }
     );

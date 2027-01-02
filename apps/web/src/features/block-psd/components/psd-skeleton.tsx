@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Skeleton, type SkeletonWidth } from '@ui';
 import { For } from 'solid-js';
 
@@ -10,7 +11,7 @@ export function PsdSkeleton() {
   return (
     <div class="size-full bg-page" data-testid="psd-opening">
       <Skeleton.EditorFrame
-        label="Opening document"
+        label={t('design.openingDocument')}
         top={
           <For each={MENUS}>
             {(width) => <Skeleton.Line size="xs" width={width} />}
@@ -46,7 +47,7 @@ export function PsdSkeleton() {
 export function PsdCanvasSkeleton() {
   return (
     <Skeleton.Root
-      label="Opening document"
+      label={t('design.openingDocument')}
       class="pointer-events-none absolute inset-0 flex items-center justify-center p-8"
     >
       <Skeleton.Box aspect="4/3" class="w-[min(80%,720px)]" />

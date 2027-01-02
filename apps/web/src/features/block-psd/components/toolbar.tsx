@@ -5,6 +5,7 @@
  * swap (X) and reset (D). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { Rgb } from '@core/psd-engine/types';
 import ArrowsLeftRight from '@icon/system/regular/arrows-left-right.svg';
 import ArrowsOutCardinal from '@icon/system/regular/arrows-out-cardinal.svg';
@@ -116,7 +117,14 @@ export function Toolbar(props: {
                 type="button"
                 aria-pressed={active()}
                 aria-label={`${TOOL_LABELS[tool()]} (${group.key})`}
-                title={`${TOOL_LABELS[tool()]} · ${group.key}${toolsOf(group.key).length > 1 ? ` (⇧${group.key} cycles)` : ''}`}
+                title={
+                  toolsOf(group.key).length > 1
+                    ? t('design.toolCycles', {
+                        tool: `${TOOL_LABELS[tool()]} · ${group.key}`,
+                        key: group.key,
+                      })
+                    : `${TOOL_LABELS[tool()]} · ${group.key}`
+                }
                 data-testid={`psd-tool-${tool()}`}
                 class="relative flex size-8 items-center justify-center rounded-md"
                 classList={{
@@ -181,8 +189,8 @@ export function Toolbar(props: {
         <div class="relative size-9">
           <button
             type="button"
-            aria-label="Background color"
-            title="Background color"
+            aria-label={t('design.backgroundColor')}
+            title={t('design.backgroundColor')}
             data-testid="psd-background-color"
             class="absolute right-0 bottom-0 size-5 rounded-sm border border-edge shadow-sm"
             style={{ 'background-color': css(props.background) }}
@@ -190,8 +198,8 @@ export function Toolbar(props: {
           />
           <button
             type="button"
-            aria-label="Foreground color"
-            title="Foreground color"
+            aria-label={t('design.foregroundColor')}
+            title={t('design.foregroundColor')}
             data-testid="psd-foreground-color"
             class="absolute top-0 left-0 size-5 rounded-sm border border-edge shadow-sm"
             style={{ 'background-color': css(props.foreground) }}
@@ -201,8 +209,8 @@ export function Toolbar(props: {
         <div class="flex items-center gap-1">
           <button
             type="button"
-            aria-label="Default colors (D)"
-            title="Default colors · D"
+            aria-label={t('design.defaultColorsD')}
+            title={t('design.defaultColorsD2')}
             data-testid="psd-default-colors"
             class="relative size-3.5"
             onClick={() => props.onResetColors()}
@@ -219,8 +227,8 @@ export function Toolbar(props: {
           </button>
           <button
             type="button"
-            aria-label="Swap colors (X)"
-            title="Swap colors · X"
+            aria-label={t('design.swapColorsX')}
+            title={t('design.swapColorsX2')}
             data-testid="psd-swap-colors"
             class="text-ink-muted hover:text-ink"
             onClick={() => props.onSwapColors()}

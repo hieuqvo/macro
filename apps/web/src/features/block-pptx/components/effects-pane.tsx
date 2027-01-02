@@ -5,6 +5,7 @@
  * crop), both reading the selection's current values from the outline.
  */
 
+import { t } from '@app/lib/i18n';
 import { PaneGroup } from '@core/component/OfficeSidePane/group';
 import type {
   EffectsOutline,
@@ -16,6 +17,7 @@ import CaretDown from '@icon/system/regular/caret-down.svg';
 import { Popover } from '@kobalte/core/popover';
 import { Button } from '@ui/components/Button';
 import { createMemo, createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 import { shadowPreset } from '../core/effects';
 import { swatchCss } from '../core/palette';
 import { NO_CROP, RECOLOR_ROWS, recolorLabel } from '../core/picture';
@@ -84,12 +86,12 @@ function ShadowGroup(props: EffectGroupProps) {
   const shadow = () => props.effects?.shadow;
   const presetLabel = () => {
     const s = shadow();
-    if (!s) return 'No Shadow';
-    return (s.preset && shadowPreset(s.preset)?.label) || 'Custom';
+    if (!s) return t('deck.noShadow');
+    return deckLabel((s.preset && shadowPreset(s.preset)?.label) || 'Custom');
   };
   return (
     <PaneGroup
-      title="Shadow"
+      title={t('deck.shadow')}
       testId="pptx-pane-shadow"
       open={!!shadow()}
       toggle={{
@@ -99,7 +101,7 @@ function ShadowGroup(props: EffectGroupProps) {
           props.set({ shadow: on ? 'outerBottomRight' : 'none' }),
       }}
     >
-      <PaneRow label="Presets">
+      <PaneRow label={t('deck.presets')}>
         <PresetsButton
           label={presetLabel()}
           testId="pptx-pane-shadow-presets"
@@ -118,7 +120,7 @@ function ShadowGroup(props: EffectGroupProps) {
         </PresetsButton>
       </PaneRow>
       <PaneColor
-        label="Color"
+        label={t('deck.color')}
         value={shadow()?.color}
         colors={props.colors}
         disabled={props.readonly}
@@ -128,7 +130,7 @@ function ShadowGroup(props: EffectGroupProps) {
         }}
       />
       <PaneSlider
-        label="Transparency"
+        label={t('deck.transparency')}
         unit="%"
         min={0}
         max={100}
@@ -138,7 +140,7 @@ function ShadowGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ shadow: { transparency: v / 100 } }, g)}
       />
       <PaneSlider
-        label="Size"
+        label={t('deck.size')}
         unit="%"
         min={1}
         max={200}
@@ -148,7 +150,7 @@ function ShadowGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ shadow: { sizePct: v } }, g)}
       />
       <PaneSlider
-        label="Blur"
+        label={t('deck.blur')}
         unit="pt"
         min={0}
         max={100}
@@ -158,7 +160,7 @@ function ShadowGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ shadow: { blurPt: v } }, g)}
       />
       <PaneSlider
-        label="Angle"
+        label={t('deck.angle')}
         unit="°"
         min={0}
         max={359}
@@ -168,7 +170,7 @@ function ShadowGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ shadow: { angleDeg: v } }, g)}
       />
       <PaneSlider
-        label="Distance"
+        label={t('deck.distance')}
         unit="pt"
         min={0}
         max={200}
@@ -187,7 +189,7 @@ function ReflectionGroup(props: EffectGroupProps) {
     swatchCss('accent1', props.colors.themeColors) ?? '#4472C4';
   return (
     <PaneGroup
-      title="Reflection"
+      title={t('deck.reflection')}
       testId="pptx-pane-reflection"
       open={!!reflection()}
       toggle={{
@@ -197,9 +199,9 @@ function ReflectionGroup(props: EffectGroupProps) {
           props.set({ reflection: on ? 'tightTouching' : 'none' }),
       }}
     >
-      <PaneRow label="Presets">
+      <PaneRow label={t('deck.presets')}>
         <PresetsButton
-          label={reflection() ? 'Reflection' : 'No Reflection'}
+          label={reflection() ? t('deck.reflection') : t('deck.noReflection')}
           testId="pptx-pane-reflection-presets"
           disabled={props.readonly}
         >
@@ -217,7 +219,7 @@ function ReflectionGroup(props: EffectGroupProps) {
         </PresetsButton>
       </PaneRow>
       <PaneSlider
-        label="Transparency"
+        label={t('deck.transparency')}
         unit="%"
         min={0}
         max={100}
@@ -229,7 +231,7 @@ function ReflectionGroup(props: EffectGroupProps) {
         }
       />
       <PaneSlider
-        label="Size"
+        label={t('deck.size')}
         unit="%"
         min={1}
         max={100}
@@ -239,7 +241,7 @@ function ReflectionGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ reflection: { sizePct: v } }, g)}
       />
       <PaneSlider
-        label="Distance"
+        label={t('deck.distance')}
         unit="pt"
         min={0}
         max={100}
@@ -249,7 +251,7 @@ function ReflectionGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ reflection: { distancePt: v } }, g)}
       />
       <PaneSlider
-        label="Blur"
+        label={t('deck.blur')}
         unit="pt"
         min={0}
         max={100}
@@ -266,7 +268,7 @@ function GlowGroup(props: EffectGroupProps) {
   const glow = () => props.effects?.glow;
   return (
     <PaneGroup
-      title="Glow"
+      title={t('deck.glow')}
       testId="pptx-pane-glow"
       open={!!glow()}
       toggle={{
@@ -276,9 +278,13 @@ function GlowGroup(props: EffectGroupProps) {
           props.set({ glow: on ? { sizePt: 5, color: 'accent1' } : 'none' }),
       }}
     >
-      <PaneRow label="Presets">
+      <PaneRow label={t('deck.presets')}>
         <PresetsButton
-          label={glow() ? `${glow()?.sizePt} pt glow` : 'No Glow'}
+          label={
+            glow()
+              ? t('deckText.glowPoints', { size: String(glow()?.sizePt ?? '') })
+              : t('deck.noGlow')
+          }
           testId="pptx-pane-glow-presets"
           disabled={props.readonly}
         >
@@ -296,7 +302,7 @@ function GlowGroup(props: EffectGroupProps) {
         </PresetsButton>
       </PaneRow>
       <PaneColor
-        label="Color"
+        label={t('deck.color')}
         value={glow()?.color}
         colors={props.colors}
         disabled={props.readonly}
@@ -306,7 +312,7 @@ function GlowGroup(props: EffectGroupProps) {
         }}
       />
       <PaneSlider
-        label="Size"
+        label={t('deck.size')}
         unit="pt"
         min={0}
         max={150}
@@ -316,7 +322,7 @@ function GlowGroup(props: EffectGroupProps) {
         onApply={(v, g) => props.set({ glow: { sizePt: v } }, g)}
       />
       <PaneSlider
-        label="Transparency"
+        label={t('deck.transparency')}
         unit="%"
         min={0}
         max={100}
@@ -335,7 +341,7 @@ function SoftEdgeGroup(props: EffectGroupProps) {
     swatchCss('accent1', props.colors.themeColors) ?? '#4472C4';
   return (
     <PaneGroup
-      title="Soft edges"
+      title={t('deck.softEdges2')}
       testId="pptx-pane-soft-edges"
       open={!!softEdge()}
       toggle={{
@@ -344,9 +350,13 @@ function SoftEdgeGroup(props: EffectGroupProps) {
         onChange: (on) => props.set({ softEdge: on ? { sizePt: 5 } : 'none' }),
       }}
     >
-      <PaneRow label="Presets">
+      <PaneRow label={t('deck.presets')}>
         <PresetsButton
-          label={softEdge() ? `${softEdge()?.sizePt} Point` : 'No Soft Edges'}
+          label={
+            softEdge()
+              ? t('deckText.points', { size: String(softEdge()?.sizePt ?? '') })
+              : t('deck.noSoftEdges')
+          }
           testId="pptx-pane-soft-edge-presets"
           disabled={props.readonly}
         >
@@ -366,7 +376,7 @@ function SoftEdgeGroup(props: EffectGroupProps) {
         </PresetsButton>
       </PaneRow>
       <PaneSlider
-        label="Size"
+        label={t('deck.size')}
         unit="pt"
         min={0}
         max={100}
@@ -442,13 +452,16 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
         when={picture()}
         fallback={
           <p class="p-3 text-ink-muted text-xs">
-            Select a picture to adjust it.
+            {t('deck.selectPictureAdjust')}
           </p>
         }
       >
-        <PaneGroup title="Picture Corrections" testId="pptx-pane-corrections">
+        <PaneGroup
+          title={t('deck.pictureCorrections')}
+          testId="pptx-pane-corrections"
+        >
           <PaneSlider
-            label="Brightness"
+            label={t('deck.brightness')}
             unit="%"
             min={-100}
             max={100}
@@ -458,7 +471,7 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
             onApply={(v, g) => c.formatPicture({ brightness: v / 100 }, g)}
           />
           <PaneSlider
-            label="Contrast"
+            label={t('deck.contrast')}
             unit="%"
             min={-100}
             max={100}
@@ -480,13 +493,13 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
                 )
               }
             >
-              Reset
+              {t('deck.reset')}
             </Button>
           </div>
         </PaneGroup>
-        <PaneGroup title="Picture Color" testId="pptx-pane-color">
+        <PaneGroup title={t('deck.pictureColor')} testId="pptx-pane-color">
           <PaneSelect<PictureRecolor>
-            label="Recolor"
+            label={t('deck.recolor')}
             value={info()?.recolor ?? 'none'}
             options={recolorOptions()}
             disabled={ro()}
@@ -497,11 +510,11 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
           />
         </PaneGroup>
         <PaneGroup
-          title="Picture Transparency"
+          title={t('deck.pictureTransparency')}
           testId="pptx-pane-transparency-group"
         >
           <PaneSlider
-            label="Transparency"
+            label={t('deck.transparency')}
             unit="%"
             min={0}
             max={100}
@@ -511,17 +524,17 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
             onApply={(v, g) => c.formatPicture({ transparency: v / 100 }, g)}
           />
         </PaneGroup>
-        <PaneGroup title="Crop" testId="pptx-pane-crop">
+        <PaneGroup title={t('deck.crop')} testId="pptx-pane-crop">
           <p class="text-ink-muted text-xs">
-            Percent of the picture cut off each side (negative adds space).
+            {t('deck.percentPictureCutOffEach')}
           </p>
           <For
             each={
               [
-                ['Left', 'left'],
-                ['Top', 'top'],
-                ['Right', 'right'],
-                ['Bottom', 'bottom'],
+                [t('deck.left'), 'left'],
+                [t('deck.top'), 'top'],
+                [t('deck.right'), 'right'],
+                [t('deck.bottom'), 'bottom'],
               ] as const
             }
           >
@@ -553,7 +566,7 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
                 fireAndForget(c.fitPictures('fill'), 'pptx-editor')
               }
             >
-              Fill
+              {t('deck.fill')}
             </Button>
             <Button
               size="sm"
@@ -561,7 +574,7 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
               disabled={ro()}
               onClick={() => fireAndForget(c.fitPictures('fit'), 'pptx-editor')}
             >
-              Fit
+              {t('deck.fit')}
             </Button>
           </div>
         </PaneGroup>
@@ -573,7 +586,7 @@ export function PicturePaneSections(props: { env: RibbonEnv }) {
             data-testid="pptx-pane-picture-reset"
             onClick={() => fireAndForget(c.resetPictures(true), 'pptx-editor')}
           >
-            Reset Picture & Size
+            {t('deck.resetPictureAndSize')}
           </Button>
         </div>
       </Show>

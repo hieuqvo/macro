@@ -3,6 +3,7 @@
  * groups, and re-exports of the shared popover and field primitives.
  */
 
+import { t } from '@app/lib/i18n';
 import ArrowUpRight from '@icon/system/regular/arrow-up-right.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import SquaresFour from '@icon/system/regular/squares-four.svg';
@@ -382,7 +383,7 @@ export function SizeFields(props: {
     <RibbonStack>
       <div class="flex items-center gap-1.5 text-ink-muted text-xs">
         <span class="w-11" aria-hidden="true">
-          Height
+          {t('deck.height')}
         </span>
         <NumberField
           label={props.heightLabel}
@@ -398,7 +399,7 @@ export function SizeFields(props: {
       </div>
       <div class="flex items-center gap-1.5 text-ink-muted text-xs">
         <span class="w-11" aria-hidden="true">
-          Width
+          {t('deck.width')}
         </span>
         <NumberField
           label={props.widthLabel}
@@ -519,8 +520,10 @@ export function RibbonGroup(props: {
               <Button
                 variant="ghost"
                 size="icon-xs"
-                aria-label={`${props.label} options`}
-                tooltip={`${props.label} options`}
+                aria-label={t('sharedParts.labelOptions', {
+                  label: props.label,
+                })}
+                tooltip={t('sharedParts.labelOptions', { label: props.label })}
                 class="absolute right-0 size-4 rounded-sm"
                 onClick={() => launch()()}
               >

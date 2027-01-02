@@ -19,19 +19,25 @@ const VIEW_HOTKEYS = [
   {
     hotkey: 'd',
     token: TOKENS.calendar.view.day,
-    description: 'Day view',
+    get description() {
+      return t('calendarExtras.day');
+    },
     view: 'timeGridDay',
   },
   {
     hotkey: 'w',
     token: TOKENS.calendar.view.week,
-    description: 'Week view',
+    get description() {
+      return t('calendarExtras.week');
+    },
     view: 'timeGridWeek',
   },
   {
     hotkey: 'm',
     token: TOKENS.calendar.view.month,
-    description: 'Month view',
+    get description() {
+      return t('calendarExtras.month');
+    },
     view: 'dayGridMonth',
   },
 ] as const satisfies ReadonlyArray<{
@@ -79,7 +85,7 @@ export function useCalendarHotkeys(handlers: CalendarHotkeyHandlers) {
       scopeId: handlers.scopeId,
       hotkey: ['p', 'k', 'arrowleft'],
       hotkeyToken: TOKENS.calendar.period.previous,
-      description: 'Previous period',
+      description: t('calendarExtras.previous'),
       keyDownHandler: (event) => {
         if (!canPageWithKey(event)) return false;
         fireAndForget(
@@ -96,7 +102,7 @@ export function useCalendarHotkeys(handlers: CalendarHotkeyHandlers) {
       scopeId: handlers.scopeId,
       hotkey: ['n', 'j', 'arrowright'],
       hotkeyToken: TOKENS.calendar.period.next,
-      description: 'Next period',
+      description: t('calendarExtras.next'),
       keyDownHandler: (event) => {
         if (!canPageWithKey(event)) return false;
         fireAndForget(
@@ -113,7 +119,7 @@ export function useCalendarHotkeys(handlers: CalendarHotkeyHandlers) {
       scopeId: handlers.scopeId,
       hotkey: 't',
       hotkeyToken: TOKENS.calendar.period.today,
-      description: 'Go to today',
+      description: t('calendarExtras.goToday'),
       keyDownHandler: () => {
         handlers.navigateToToday();
         return true;

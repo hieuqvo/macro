@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { registerHotkey, useHotkeyDOMScope } from '@core/hotkey/hotkeys';
 import { createFocusManager } from '@kobalte/utils';
 import { type Accessor, createEffect, onCleanup, untrack } from 'solid-js';
@@ -60,7 +61,7 @@ export function createHoverCardKeyboard(options: HoverCardKeyboardOptions) {
   registerHotkey({
     scopeId,
     hotkey: 'tab',
-    description: 'Move into the open card',
+    description: t('sharedParts.moveIntoOpenCard'),
     hide: true,
     condition: options.open,
     keyDownHandler: () => {
@@ -74,7 +75,7 @@ export function createHoverCardKeyboard(options: HoverCardKeyboardOptions) {
   registerHotkey({
     scopeId,
     hotkey: 'escape',
-    description: 'Close the card, keep the trigger',
+    description: t('sharedParts.closeCardKeepTrigger'),
     hide: true,
     condition: options.open,
     keyDownHandler: () => {

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { InputSnapshot } from '@channel/Input';
 import { buildPostMessageSendPayload } from '@channel/Input/message-payload';
 import { SplitHeaderRight } from '@components/app/split-layout/components/SplitHeader';
@@ -61,9 +62,24 @@ const COMMENT_FILTER_OPTIONS: Array<{
   value: CommentFilter;
   label: string;
 }> = [
-  { value: 'open', label: 'Open' },
-  { value: 'resolved', label: 'Resolved' },
-  { value: 'all', label: 'All' },
+  {
+    value: 'open',
+    get label() {
+      return t('sheet.filterOpen');
+    },
+  },
+  {
+    value: 'resolved',
+    get label() {
+      return t('sheet.resolved');
+    },
+  },
+  {
+    value: 'all',
+    get label() {
+      return t('sheet.all');
+    },
+  },
 ];
 
 /** Production wiring for spreadsheet discussions on the shared message store. */
@@ -178,7 +194,7 @@ export function SpreadsheetComments(props: {
       .workbook()
       .find((sheet) => sheet.id === value.sheetId);
     if (!sheet) {
-      setError('This comment refers to a sheet that has been deleted.');
+      setError(t('sheet.commentSheetGone'));
       return;
     }
     const [start, end = start] = value.range.split(':');
@@ -190,7 +206,7 @@ export function SpreadsheetComments(props: {
       first.row >= sheet.layout.rowCount ||
       last.row >= sheet.layout.rowCount
     ) {
-      setError('The cells referenced by this comment are no longer available.');
+      setError(t('sheet.commentCellsGone'));
       return;
     }
     setError('');
@@ -370,11 +386,11 @@ export function SpreadsheetComments(props: {
           size="sm"
           variant="ghost"
           onClick={toggle}
-          aria-label="Comments"
+          aria-label={t('sheet.comments')}
           aria-expanded={open()}
         >
           <ChatIcon class="size-4" />
-          <span class="hidden sm:inline">Comments</span>
+          <span class="hidden sm:inline">{t('sheet.comments')}</span>
           <Show when={count()}>
             <span class="text-xs">{count()}</span>
           </Show>
@@ -387,9 +403,9 @@ export function SpreadsheetComments(props: {
         <Show when={open()}>
           <PaneShell
             ref={setPanel}
-            title="Comments"
-            ariaLabel="Spreadsheet comments"
-            closeLabel="Close comments"
+            title={t('sheet.comments')}
+            ariaLabel={t('sheet.spreadsheetComments')}
+            closeLabel={t('sheet.closeComments')}
             testId="spreadsheet-comments-pane"
             width="wide"
             onClose={closePanel}
@@ -397,21 +413,21 @@ export function SpreadsheetComments(props: {
             <div class="p-3">
               <Show when={query.isPending}>
                 <Skeleton.List
-                  label="Loading comments"
+                  label={t('sheet.loadingComments')}
                   variant="message"
                   count={3}
                 />
               </Show>
               <Show when={query.isError}>
                 <p role="alert" class="text-sm">
-                  Could not load comments.{' '}
+                  {t('sheet.commentsFailed')}{' '}
                   <button
                     class="underline"
                     onClick={() =>
                       fireAndForget(query.refetch(), 'spreadsheet-comments')
                     }
                   >
-                    Try again
+                    {t('sheet.tryAgain')}
                   </button>
                 </p>
               </Show>
@@ -423,13 +439,13 @@ export function SpreadsheetComments(props: {
               <Suspense
                 fallback={
                   <Skeleton.List
-                    label="Loading comments"
+                    label={t('sheet.loadingComments')}
                     variant="message"
                     count={3}
                   />
                 }
               >
-                <section aria-label="Cell comments">
+                <section aria-label={t('sheet.cellComments')}>
                   <div class="mb-3">
                     <Tabs
                       touch="segmented"
@@ -437,13 +453,12 @@ export function SpreadsheetComments(props: {
                       options={COMMENT_FILTER_OPTIONS}
                       onChange={setCommentFilter}
                       size="sm"
-                      aria-label="Filter cell comments"
+                      aria-label={t('sheet.filterComments')}
                     />
                   </div>
                   <Show when={selectionThreads().length === 0}>
                     <p class="py-3 text-sm text-ink-muted">
-                      No cell comments yet. Select cells in the sheet to add
-                      one.
+                      {t('sheet.noComments')}
                     </p>
                   </Show>
                   <Show
@@ -453,7 +468,9 @@ export function SpreadsheetComments(props: {
                     }
                   >
                     <p class="py-3 text-sm text-ink-muted">
-                      No {commentFilter()} cell comments.
+                      {commentFilter() === 'open'
+                        ? t('sheet.noOpenComments')
+                        : t('sheet.noResolvedComments')}
                     </p>
                   </Show>
                   <For
@@ -469,7 +486,7 @@ export function SpreadsheetComments(props: {
                         const sheet = props.store
                           .workbook()
                           .find((sheet) => sheet.id === value.sheetId);
-                        return `${sheet?.name ?? value.sheetName} · ${value.range}${sheet ? '' : ' (deleted sheet)'}`;
+                        return `${sheet?.name ?? value.sheetName} · ${value.range}${sheet ? '' : ` ${t('sheet.deletedSheet')}`}`;
                       };
                       return (
                         <>
@@ -492,7 +509,7 @@ export function SpreadsheetComments(props: {
                     canModerate={isOwner()}
                     link={{ type: 'spreadsheet', id: props.documentId }}
                     targetId={discussionTarget()}
-                    label="Discussion"
+                    label={t('sheet.discussion')}
                   />
                 </div>
               </Suspense>

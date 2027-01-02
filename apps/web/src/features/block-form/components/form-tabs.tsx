@@ -1,12 +1,28 @@
+import { t } from '@app/lib/i18n';
 import { TabSelector } from '@ui';
 import { For } from 'solid-js';
 
 export type FormTab = 'build' | 'responses' | 'share';
 
 const TABS: { value: FormTab; label: string }[] = [
-  { value: 'build', label: 'Build' },
-  { value: 'responses', label: 'Responses' },
-  { value: 'share', label: 'Settings' },
+  {
+    value: 'build',
+    get label() {
+      return t('formSettings.build');
+    },
+  },
+  {
+    value: 'responses',
+    get label() {
+      return t('formSettings.responses');
+    },
+  },
+  {
+    value: 'share',
+    get label() {
+      return t('formSettings.settings');
+    },
+  },
 ];
 
 export function FormTabs(props: {
@@ -26,7 +42,7 @@ export function FormTabs(props: {
         }}
         class="min-w-0"
       >
-        <TabSelector.List aria-label="Form">
+        <TabSelector.List aria-label={t('formSettings.form')}>
           <For each={TABS}>
             {(tab) => (
               <TabSelector.Tab

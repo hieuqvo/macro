@@ -4,6 +4,7 @@
  * names.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   Adjustment,
   AdjustmentType,
@@ -35,22 +36,54 @@ export const ADJUSTMENT_TYPES = [
 export type EditableAdjustment = (typeof ADJUSTMENT_TYPES)[number];
 
 export const ADJUSTMENT_LABELS: Record<AdjustmentType, string> = {
-  brightnessContrast: 'Brightness/Contrast',
-  levels: 'Levels',
-  curves: 'Curves',
-  exposure: 'Exposure',
-  vibrance: 'Vibrance',
-  hueSaturation: 'Hue/Saturation',
-  colorBalance: 'Color Balance',
-  blackWhite: 'Black & White',
-  photoFilter: 'Photo Filter',
-  channelMixer: 'Channel Mixer',
-  invert: 'Invert',
-  posterize: 'Posterize',
-  threshold: 'Threshold',
-  gradientMap: 'Gradient Map',
-  selectiveColor: 'Selective Color',
-  other: 'Adjustment',
+  get brightnessContrast() {
+    return t('design.brightnessContrast');
+  },
+  get levels() {
+    return t('design.levels');
+  },
+  get curves() {
+    return t('design.curves');
+  },
+  get exposure() {
+    return t('design.exposure');
+  },
+  get vibrance() {
+    return t('design.vibrance');
+  },
+  get hueSaturation() {
+    return t('design.hueSaturation');
+  },
+  get colorBalance() {
+    return t('design.colorBalance');
+  },
+  get blackWhite() {
+    return t('design.blackAndWhite');
+  },
+  get photoFilter() {
+    return t('design.photoFilter');
+  },
+  get channelMixer() {
+    return t('design.channelMixer');
+  },
+  get invert() {
+    return t('design.invert');
+  },
+  get posterize() {
+    return t('design.posterize');
+  },
+  get threshold() {
+    return t('design.threshold');
+  },
+  get gradientMap() {
+    return t('design.gradientMap');
+  },
+  get selectiveColor() {
+    return t('design.selectiveColor');
+  },
+  get other() {
+    return t('design.adjustment');
+  },
 };
 
 export const IDENTITY_LEVELS: LevelsChannel = {

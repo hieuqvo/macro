@@ -1,4 +1,3 @@
-import { InspectorSelect } from './inspector-select';
 /**
  * Variables in the design panel: the color variable a fill or stroke is
  * bound to (with a picker of the file's color variables and "Detach
@@ -7,6 +6,7 @@ import { InspectorSelect } from './inspector-select';
  * in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   CollectionInfo,
   ModeChoice,
@@ -20,6 +20,7 @@ import { Popover } from '@kobalte/core/popover';
 import { Layer, TruncatedText } from '@ui';
 import { createSignal, For, Show } from 'solid-js';
 import { splitStyleName } from '../core/design-system';
+import { InspectorSelect } from './inspector-select';
 import { Section } from './panel-section';
 import { PropertyRow } from './property-controls';
 
@@ -90,8 +91,8 @@ export function VariableControl(props: {
         <Show when={props.bound && props.onBind}>
           <button
             type="button"
-            aria-label="Detach variable"
-            title="Detach variable"
+            aria-label={t('design.detachVariable')}
+            title={t('design.detachVariable')}
             class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
             data-testid={`fig-variable-detach-${props.kind}`}
             onClick={() => props.onBind?.(undefined)}
@@ -110,8 +111,8 @@ export function VariableControl(props: {
             }}
           >
             <Popover.Trigger
-              aria-label="Color variables"
-              title="Apply color variable"
+              aria-label={t('design.colorVariables')}
+              title={t('design.applyColorVariable')}
               class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
               data-testid={`fig-variable-picker-${props.kind}`}
             >
@@ -121,7 +122,7 @@ export function VariableControl(props: {
               <Layer depth={3}>
                 <Popover.Content
                   class="menu-surface fig-editor-theme z-modal flex max-h-96 w-60 flex-col p-2 text-xs outline-none"
-                  aria-label="Color variables"
+                  aria-label={t('design.colorVariables')}
                   onKeyDown={(e: KeyboardEvent) => {
                     if (!e.metaKey && !e.ctrlKey) e.stopPropagation();
                   }}
@@ -129,7 +130,7 @@ export function VariableControl(props: {
                 >
                   <input
                     class="mb-2 rounded-md bg-input px-2 py-1 text-ink outline-none placeholder:text-ink-placeholder"
-                    placeholder="Search variables"
+                    placeholder={t('design.searchVariables')}
                     value={query()}
                     onInput={(e) => setQuery(e.currentTarget.value)}
                   />
@@ -138,7 +139,7 @@ export function VariableControl(props: {
                       when={any()}
                       fallback={
                         <p class="px-2 py-1 text-ink-muted">
-                          No color variables.
+                          {t('design.noColorVariables')}
                         </p>
                       }
                     >
@@ -190,7 +191,7 @@ export function VariableModes(props: {
 }) {
   return (
     <Show when={props.modes.length > 0}>
-      <Section title="Variable modes" testId="fig-variable-modes">
+      <Section title={t('design.variableModes')} testId="fig-variable-modes">
         <For each={props.modes}>
           {(m) => (
             <PropertyRow label={m.collection.name}>
@@ -200,7 +201,7 @@ export function VariableModes(props: {
                 disabled={!props.onMode}
                 testId={`fig-variable-mode-${m.collection.name.replace(/\s+/g, '-')}`}
                 options={[
-                  { value: '', label: 'Auto' },
+                  { value: '', label: t('design.auto') },
                   ...m.modes.map((mode) => ({
                     value: mode.id,
                     label: mode.name,
@@ -224,7 +225,7 @@ export function VariablesList(props: {
 }) {
   return (
     <Show when={props.collections.some((c) => c.variables.length > 0)}>
-      <Section title="Variables" testId="fig-variables">
+      <Section title={t('design.variables')} testId="fig-variables">
         <For each={props.collections.filter((c) => c.variables.length > 0)}>
           {(c) => (
             <div
@@ -241,7 +242,7 @@ export function VariablesList(props: {
                 >
                   {c.modes.length === 1
                     ? c.modes[0]?.name
-                    : `${c.modes.length} modes`}
+                    : t('design.numberModes', { number: c.modes.length })}
                 </span>
               </div>
               <For each={c.variables}>

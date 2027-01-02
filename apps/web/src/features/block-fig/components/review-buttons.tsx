@@ -3,6 +3,7 @@
  * threads, and Present (⌥⌘↵). Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import ChatCircle from '@icon/system/regular/chat-circle.svg';
 import Play from '@icon/system/regular/play.svg';
 import { CountBadge } from '@ui/components/Badge';
@@ -18,7 +19,9 @@ export function CommentButton(props: {
       {(c) => (
         <Button
           aria-label={
-            c().unread > 0 ? `Comment (C), ${c().unread} unread` : 'Comment (C)'
+            c().unread > 0
+              ? t('design.commentCNumberUnread', { number: c().unread })
+              : t('design.commentC')
           }
           variant="ghost"
           size={c().unread > 0 ? 'md' : 'icon-md'}
@@ -28,7 +31,7 @@ export function CommentButton(props: {
               ? 'rounded-lg bg-accent text-accent-contrast'
               : 'rounded-lg'
           }
-          tooltip="Comment · C"
+          tooltip={t('design.commentC2')}
           data-testid="fig-tool-comment"
           onClick={() => c().onToggle()}
         >
@@ -43,10 +46,12 @@ export function CommentButton(props: {
 export function PresentButton(props: { mac: boolean; onPresent: () => void }) {
   return (
     <Button
-      aria-label="Present"
+      aria-label={t('design.present')}
       variant="ghost"
       size="icon-md"
-      tooltip={`Present · ${props.mac ? '⌥⌘↵' : 'Ctrl+Alt+Enter'}`}
+      tooltip={t('design.presentShortcut', {
+        shortcut: props.mac ? '⌥⌘↵' : 'Ctrl+Alt+Enter',
+      })}
       data-testid="fig-present-button"
       onClick={() => props.onPresent()}
     >

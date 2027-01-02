@@ -1,4 +1,5 @@
 /** Keep the editor's geometry stable through download, sync and decoding. */
+import { t } from '@app/lib/i18n';
 import './editor-theme.css';
 import { Skeleton, type SkeletonWidth } from '@ui';
 import { For } from 'solid-js';
@@ -12,7 +13,7 @@ export function FigOpening() {
       data-testid="fig-opening"
     >
       <Skeleton.Root
-        label="Opening design"
+        label={t('design.openingDesign')}
         class="flex size-full min-h-0 min-w-0"
       >
         <div class="flex w-[280px] shrink-0 flex-col border-edge-frame border-r bg-page">
@@ -20,15 +21,15 @@ export function FigOpening() {
             <Skeleton.Line size="xs" width={112} />
           </div>
           <div class="flex h-10 items-center gap-4 border-edge-frame border-b px-4">
-            <span>File</span>
-            <span>Assets</span>
+            <span>{t('design.file')}</span>
+            <span>{t('design.assets')}</span>
           </div>
           <div class="border-edge-frame border-b p-4">
-            Pages
+            {t('design.pages')}
             <Skeleton.Box radius="sm" class="mt-4 h-7 w-full" />
           </div>
           <div class="flex flex-col gap-3 p-4">
-            Layers
+            {t('design.layers')}
             <For each={LAYER_WIDTHS}>
               {(width) => <Skeleton.Line size="xs" width={width} />}
             </For>
@@ -40,8 +41,8 @@ export function FigOpening() {
         <div class="w-[240px] shrink-0 border-edge-frame border-l bg-page">
           <div class="h-12" />
           <div class="flex h-10 items-center gap-4 border-edge-frame border-b px-4">
-            <span>Design</span>
-            <span>Prototype</span>
+            <span>{t('design.design')}</span>
+            <span>{t('design.prototype')}</span>
           </div>
           <div class="flex flex-col gap-3 p-4">
             <Skeleton.Line size="xs" width={48} />
@@ -62,7 +63,7 @@ export function FigLoadingStatus() {
       data-testid="fig-loading-status"
     >
       <Skeleton.Root
-        label="Opening design"
+        label={t('design.openingDesign')}
         class="flex w-full items-center justify-center p-12"
       >
         <Skeleton.Box aspect="4/3" radius="sm" class="w-full max-w-xl" />

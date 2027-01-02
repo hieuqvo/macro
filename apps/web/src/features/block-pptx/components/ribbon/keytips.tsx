@@ -11,6 +11,7 @@ import { createSolidMachine } from '@macro-inc/machine/solid';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import { Portal } from 'solid-js/web';
 import { match } from 'ts-pattern';
+import { englishLabel } from '../../core/deck-text';
 import {
   assignKeyTips,
   type KeyTipLevel,
@@ -51,7 +52,7 @@ function labelOf(element: HTMLElement) {
     (element instanceof HTMLInputElement
       ? element.closest('label')?.textContent
       : element.textContent);
-  return (label ?? '').trim().replace(/…$/, '');
+  return englishLabel((label ?? '').trim()).replace(/…$/, '');
 }
 
 /** The controls a level's KeyTips go on, outermost only, in reading order. */

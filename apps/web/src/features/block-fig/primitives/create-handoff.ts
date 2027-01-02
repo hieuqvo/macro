@@ -5,6 +5,7 @@
  * selection and the layers inside it with presets).
  */
 
+import { t } from '@app/lib/i18n';
 import type { FigEngine } from '@core/fig-engine/client';
 import type {
   Exportable,
@@ -45,7 +46,7 @@ export function createHandoff(options: {
   const exportSelection = async (settings?: ExportSetting[]) => {
     const selected = viewer.selected().map((s) => s.id);
     if (selected.length === 0) {
-      context.notifyHint('Select a layer to export');
+      context.notifyHint(t('design.selectLayerExport'));
       return;
     }
     try {
@@ -69,7 +70,7 @@ export function createHandoff(options: {
       });
       context.download(file.blob, file.name);
     } catch (e) {
-      fail(e, 'Export failed');
+      fail(e, t('design.exportFailed'));
     }
   };
 
@@ -81,7 +82,7 @@ export function createHandoff(options: {
       });
       context.download(file.blob, file.name);
     } catch (e) {
-      fail(e, 'Export failed');
+      fail(e, t('design.exportFailed'));
     }
   };
 
@@ -89,10 +90,10 @@ export function createHandoff(options: {
   const exportFramesPdf = async () => {
     try {
       const pdf = await engine.exportFramesPdf(viewer.page());
-      const page = viewer.pages[viewer.page()]?.name ?? 'Page';
+      const page = viewer.pages[viewer.page()]?.name ?? t('design.page');
       context.download(pdf, `${context.fileName()} - ${page}.pdf`);
     } catch (e) {
-      fail(e, 'Export failed');
+      fail(e, t('design.exportFailed'));
     }
   };
 

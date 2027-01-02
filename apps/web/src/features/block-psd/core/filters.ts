@@ -3,6 +3,7 @@
  * starting settings.
  */
 
+import { t } from '@app/lib/i18n';
 import type { FilterSpec } from '@core/psd-engine/types';
 
 export type FilterKind =
@@ -13,11 +14,21 @@ export type FilterKind =
   | 'motionBlur';
 
 export const FILTER_TITLES: Record<FilterKind, string> = {
-  gaussianBlur: 'Gaussian Blur',
-  unsharpMask: 'Unsharp Mask',
-  addNoise: 'Add Noise',
-  mosaic: 'Mosaic',
-  motionBlur: 'Motion Blur',
+  get gaussianBlur() {
+    return t('design.gaussianBlur');
+  },
+  get unsharpMask() {
+    return t('design.unsharpMask');
+  },
+  get addNoise() {
+    return t('design.addNoise');
+  },
+  get mosaic() {
+    return t('design.mosaic');
+  },
+  get motionBlur() {
+    return t('design.motionBlur');
+  },
 };
 
 export const FILTER_KINDS = Object.keys(FILTER_TITLES) as FilterKind[];

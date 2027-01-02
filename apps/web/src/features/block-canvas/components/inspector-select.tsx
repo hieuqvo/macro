@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Select, SelectFieldTrigger, TruncatedText } from '@ui';
 import { inputClasses } from '@ui/components/Input';
 import { createMemo, type JSX } from 'solid-js';
@@ -36,7 +37,7 @@ export function InspectorSelect<T extends string>(props: {
       value={options().find((option) => option.value === props.value) ?? null}
       optionValue="value"
       optionTextValue="label"
-      placeholder="Mixed"
+      placeholder={t('canvas.mixed')}
       // Choosing the value already shown changes nothing, so writes nothing.
       onChange={(option) =>
         option && option.value !== props.value && props.onChange(option.value)

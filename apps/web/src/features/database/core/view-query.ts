@@ -4,6 +4,7 @@
  */
 
 import { moveBeside } from '@app/components/list/columns/move-beside';
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import type {
   Conjunction,
@@ -69,9 +70,15 @@ function choice(label: string, operator: FilterOperator): FilterOperatorChoice {
   return { id: operatorId(operator), label, operator };
 }
 
-const PRESENCE = [
-  choice('is empty', { kind: 'presence', operator: 'isEmpty' }),
-  choice('is not empty', { kind: 'presence', operator: 'isNotEmpty' }),
+const presence = (): FilterOperatorChoice[] => [
+  choice(t('databaseMessages.isEmpty'), {
+    kind: 'presence',
+    operator: 'isEmpty',
+  }),
+  choice(t('databaseMessages.isNotEmpty'), {
+    kind: 'presence',
+    operator: 'isNotEmpty',
+  }),
 ];
 
 /**
@@ -84,67 +91,133 @@ export function filterOperators(
   return match(columnValueKind(column))
     .returnType<FilterOperatorChoice[]>()
     .with('text', () => [
-      choice('contains', { kind: 'text', operator: 'contains' }),
-      choice('does not contain', { kind: 'text', operator: 'doesNotContain' }),
-      choice('is', { kind: 'text', operator: 'is' }),
-      choice('is not', { kind: 'text', operator: 'isNot' }),
-      choice('starts with', { kind: 'text', operator: 'startsWith' }),
-      choice('ends with', { kind: 'text', operator: 'endsWith' }),
-      ...PRESENCE,
+      choice(t('databaseMessages.contains'), {
+        kind: 'text',
+        operator: 'contains',
+      }),
+      choice(t('databaseMessages.doesNotContain'), {
+        kind: 'text',
+        operator: 'doesNotContain',
+      }),
+      choice(t('databaseMessages.is'), { kind: 'text', operator: 'is' }),
+      choice(t('databaseMessages.isNot'), { kind: 'text', operator: 'isNot' }),
+      choice(t('databaseMessages.startsWith'), {
+        kind: 'text',
+        operator: 'startsWith',
+      }),
+      choice(t('databaseMessages.endsWith'), {
+        kind: 'text',
+        operator: 'endsWith',
+      }),
+      ...presence(),
     ])
     .with('number', () => [
-      choice('is', { kind: 'number', operator: 'is' }),
-      choice('is not', { kind: 'number', operator: 'isNot' }),
-      choice('is greater than', { kind: 'number', operator: 'greaterThan' }),
-      choice('is at least', { kind: 'number', operator: 'greaterThanOrEqual' }),
-      choice('is less than', { kind: 'number', operator: 'lessThan' }),
-      choice('is at most', { kind: 'number', operator: 'lessThanOrEqual' }),
-      ...PRESENCE,
+      choice(t('databaseMessages.is'), { kind: 'number', operator: 'is' }),
+      choice(t('databaseMessages.isNot'), {
+        kind: 'number',
+        operator: 'isNot',
+      }),
+      choice(t('databaseMessages.greaterThan'), {
+        kind: 'number',
+        operator: 'greaterThan',
+      }),
+      choice(t('databaseMessages.atLeast'), {
+        kind: 'number',
+        operator: 'greaterThanOrEqual',
+      }),
+      choice(t('databaseMessages.lessThan'), {
+        kind: 'number',
+        operator: 'lessThan',
+      }),
+      choice(t('databaseMessages.atMost'), {
+        kind: 'number',
+        operator: 'lessThanOrEqual',
+      }),
+      ...presence(),
     ])
     .with('date', () => [
-      choice('is before', { kind: 'date', operator: 'before' }),
-      choice('is after', { kind: 'date', operator: 'after' }),
-      choice('is on or before', { kind: 'date', operator: 'onOrBefore' }),
-      choice('is on or after', { kind: 'date', operator: 'onOrAfter' }),
-      ...PRESENCE,
+      choice(t('databaseMessages.before'), {
+        kind: 'date',
+        operator: 'before',
+      }),
+      choice(t('databaseMessages.after'), { kind: 'date', operator: 'after' }),
+      choice(t('databaseMessages.onOrBefore'), {
+        kind: 'date',
+        operator: 'onOrBefore',
+      }),
+      choice(t('databaseMessages.onOrAfter'), {
+        kind: 'date',
+        operator: 'onOrAfter',
+      }),
+      ...presence(),
     ])
     .with('dateRange', () => [
-      choice('contains', { kind: 'dateRange', operator: 'contains' }),
-      choice('does not contain', {
+      choice(t('databaseMessages.contains'), {
+        kind: 'dateRange',
+        operator: 'contains',
+      }),
+      choice(t('databaseMessages.doesNotContain'), {
         kind: 'dateRange',
         operator: 'doesNotContain',
       }),
-      choice('starts after', { kind: 'dateRange', operator: 'startsAfter' }),
-      choice('starts on or before', {
+      choice(t('databaseMessages.startsAfter'), {
+        kind: 'dateRange',
+        operator: 'startsAfter',
+      }),
+      choice(t('databaseMessages.startsOnOrBefore'), {
         kind: 'dateRange',
         operator: 'startsOnOrBefore',
       }),
-      choice('ends before', { kind: 'dateRange', operator: 'endsBefore' }),
-      choice('ends on or after', {
+      choice(t('databaseMessages.endsBefore'), {
+        kind: 'dateRange',
+        operator: 'endsBefore',
+      }),
+      choice(t('databaseMessages.endsOnOrAfter'), {
         kind: 'dateRange',
         operator: 'endsOnOrAfter',
       }),
-      ...PRESENCE,
+      ...presence(),
     ])
     .with('checkbox', () => [
-      choice('is checked', { kind: 'checkbox', checked: true }),
-      choice('is unchecked', { kind: 'checkbox', checked: false }),
+      choice(t('databaseMessages.checked'), {
+        kind: 'checkbox',
+        checked: true,
+      }),
+      choice(t('databaseMessages.unchecked'), {
+        kind: 'checkbox',
+        checked: false,
+      }),
     ])
     .with('options', () =>
       column.isMultiSelect
         ? [
-            choice('has any of', { kind: 'options', operator: 'hasAny' }),
-            choice('has all of', { kind: 'options', operator: 'hasAll' }),
-            choice('has none of', { kind: 'options', operator: 'hasNone' }),
-            ...PRESENCE,
+            choice(t('databaseMessages.hasAny'), {
+              kind: 'options',
+              operator: 'hasAny',
+            }),
+            choice(t('databaseMessages.hasAll'), {
+              kind: 'options',
+              operator: 'hasAll',
+            }),
+            choice(t('databaseMessages.hasNone'), {
+              kind: 'options',
+              operator: 'hasNone',
+            }),
+            ...presence(),
           ]
         : [
-            choice('is any of', { kind: 'options', operator: 'isAnyOf' }),
-            choice('is none of', { kind: 'options', operator: 'isNoneOf' }),
-            ...PRESENCE,
+            choice(t('databaseMessages.isAnyOf'), {
+              kind: 'options',
+              operator: 'isAnyOf',
+            }),
+            choice(t('databaseMessages.isNoneOf'), {
+              kind: 'options',
+              operator: 'isNoneOf',
+            }),
+            ...presence(),
           ]
     )
-    .with('entities', () => PRESENCE)
+    .with('entities', () => presence())
     .exhaustive();
 }
 

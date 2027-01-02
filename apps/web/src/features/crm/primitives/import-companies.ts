@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { parseCsv } from '@core/util/csv';
 import { type Span, Telemetry } from '@macro-inc/observability';
 import { createSignal, onCleanup } from 'solid-js';
@@ -33,7 +34,7 @@ function importedPipelineName(fileName: string) {
     fileName
       .replace(/\.csv$/i, '')
       .trim()
-      .slice(0, MAX_PIPELINE_NAME) || 'Imported companies'
+      .slice(0, MAX_PIPELINE_NAME) || t('crmTransfer.defaultName')
   );
 }
 
@@ -104,7 +105,7 @@ export function createCompanyImport(
     target = undefined;
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
-      setError('Choose a CSV smaller than 5 MB.');
+      setError(t('crmTransfer.tooBig'));
       return;
     }
     try {
@@ -130,7 +131,7 @@ export function createCompanyImport(
       if (fields)
         setPipelineData({ ...fields, name: importedPipelineName(file.name) });
     } catch {
-      setError('Could not read that file. Please try again.');
+      setError(t('crmTransfer.unreadable'));
     }
   }
   async function importRow(row: CompanyImportRow, parent: Span) {
@@ -219,12 +220,12 @@ export function createCompanyImport(
     setRows((all) => all.filter((row) => failed.has(row)));
     setPending(false);
     const messages = [
-      failed.size
-        ? `${failed.size} could not be imported. They may use an unsupported domain, such as gmail.com. Successful rows will not be retried.`
-        : '',
+      failed.size ? t('crmTransfer.importFailed', { count: failed.size }) : '',
       pipelineSaved
         ? ''
-        : `Could not add ${pipelineData()?.fields.join(', ')} to the pipeline. Import again to retry.`,
+        : t('crmTransfer.retryPipeline', {
+            fields: pipelineData()?.fields.join(', ') ?? '',
+          }),
     ];
     setError(messages.filter(Boolean).join(' '));
   }

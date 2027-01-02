@@ -4,6 +4,7 @@
  * offer to use the fonts installed on this computer. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import type { FontUse } from '@core/fig-engine/types';
 import WarningCircle from '@icon/system/regular/warning-circle.svg';
 import X from '@icon/system/regular/x.svg';
@@ -29,21 +30,19 @@ export function MissingFonts(props: {
           <WarningCircle class="size-3.5 shrink-0 text-warning" />
           <span class="flex-1">
             {families().length === 1
-              ? 'Missing font'
-              : `${families().length} missing fonts`}
+              ? t('design.missingFont')
+              : t('design.numberMissingFonts', { number: families().length })}
           </span>
           <button
             type="button"
-            aria-label="Dismiss"
+            aria-label={t('design.dismiss')}
             class="rounded p-0.5 text-ink-muted hover:text-ink"
             onClick={() => setOpen(false)}
           >
             <X class="size-3" />
           </button>
         </div>
-        <p class="text-ink-muted">
-          Text in these fonts stays as it is; edited, it shows in Inter.
-        </p>
+        <p class="text-ink-muted">{t('design.textTheseFontsStaysAs')}</p>
         <ul class="flex flex-col gap-0.5">
           <For each={expanded() ? props.fonts : props.fonts.slice(0, 4)}>
             {(f) => (
@@ -59,7 +58,7 @@ export function MissingFonts(props: {
             class="self-start text-ink-muted hover:text-ink"
             onClick={() => setExpanded(true)}
           >
-            {props.fonts.length - 4} more
+            {t('design.moreCount', { number: props.fonts.length - 4 })}
           </button>
         </Show>
         <Show when={props.canUseLocal}>
@@ -69,7 +68,7 @@ export function MissingFonts(props: {
             data-testid="fig-use-local-fonts"
             onClick={() => props.onUseLocal()}
           >
-            Use fonts on this computer
+            {t('design.useFontsComputer')}
           </button>
         </Show>
       </div>

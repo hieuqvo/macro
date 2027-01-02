@@ -3,6 +3,7 @@
  * slide, and the in-place animation preview.
  */
 
+import { t } from '@app/lib/i18n';
 import { PaneShell } from '@core/component/OfficeSidePane/frame';
 import type {
   AnimationOutline,
@@ -25,6 +26,7 @@ import {
   clickSteps,
   groupLength,
 } from '../core/animation-timeline';
+import { deckLabel } from '../core/deck-text';
 import { AnimationIcon } from './ribbon/animations-tab';
 import type { RibbonEnv } from './ribbon/ribbon';
 import { ShowCanvas } from './show-canvas';
@@ -45,10 +47,16 @@ function findShape(
 /** What a pane row says the animation acts on. */
 function targetName(slide: SlideOutline, a: AnimationOutline): string {
   const shape = findShape(slide.shapes, a.shapeId);
-  const name = shape?.name ?? `Shape ${a.shapeId}`;
+  const name =
+    shape?.name ?? t('deckText.shapeNumber', { number: String(a.shapeId) });
   if (a.paragraph === undefined) return name;
   const text = shape?.paragraphs?.[a.paragraph]?.text.trim();
-  return text ? `${name}: ${text}` : `${name}: paragraph ${a.paragraph + 1}`;
+  return text
+    ? `${name}: ${text}`
+    : t('deckText.paragraphOf', {
+        shape: name,
+        number: String(a.paragraph + 1),
+      });
 }
 
 export function AnimationPane(props: {
@@ -64,7 +72,7 @@ export function AnimationPane(props: {
   const numbers = () => clickNumbers(animations());
   return (
     <PaneShell
-      title="Animation Pane"
+      title={t('deck.animationPane2')}
       testId="pptx-animation-pane"
       onClose={props.onClose}
     >
@@ -77,14 +85,14 @@ export function AnimationPane(props: {
           onClick={anim.preview}
         >
           <Play class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-          Play All
+          {t('deck.playAll')}
         </Button>
         <div class="flex-1" />
         <Button
-          aria-label="Move earlier"
+          aria-label={t('deck.moveEarlier')}
           size="icon-sm"
           variant="ghost"
-          tooltip="Move Earlier"
+          tooltip={t('deck.moveEarlier2')}
           disabled={ro() || (anim.picked() ?? 0) === 0}
           onClick={() => {
             const i = anim.picked();
@@ -98,10 +106,10 @@ export function AnimationPane(props: {
           <ArrowUp class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
         </Button>
         <Button
-          aria-label="Move later"
+          aria-label={t('deck.moveLater')}
           size="icon-sm"
           variant="ghost"
-          tooltip="Move Later"
+          tooltip={t('deck.moveLater2')}
           disabled={
             ro() ||
             anim.picked() === undefined ||
@@ -122,14 +130,13 @@ export function AnimationPane(props: {
       <div
         class="min-h-0 flex-1 overflow-y-auto p-1"
         role={animations().length > 0 ? 'listbox' : undefined}
-        aria-label={animations().length > 0 ? 'Animations' : undefined}
+        aria-label={animations().length > 0 ? t('deck.animations') : undefined}
       >
         <Show
           when={animations().length > 0}
           fallback={
             <p class="p-3 text-ink-muted text-xs">
-              Select an object on the slide and pick an effect on the Animations
-              tab to animate it.
+              {t('deck.selectObjectSlidePickEffect')}
             </p>
           }
         >
@@ -164,15 +171,20 @@ export function AnimationPane(props: {
                   </Show>
                 </span>
                 <AnimationIcon class={a.class} />
-                <span class="min-w-0 flex-1 truncate" title={effectLabel(a)}>
+                <span
+                  class="min-w-0 flex-1 truncate"
+                  title={deckLabel(effectLabel(a))}
+                >
                   {targetName(env.slide()!, a)}
                 </span>
-                <span class="shrink-0 text-ink-muted">{effectLabel(a)}</span>
+                <span class="shrink-0 text-ink-muted">
+                  {deckLabel(effectLabel(a))}
+                </span>
                 <Show when={!ro()}>
                   <button
                     type="button"
                     class="hidden rounded p-0.5 text-ink-muted hover:text-ink group-hover:block"
-                    aria-label="Remove animation"
+                    aria-label={t('deck.removeAnimation')}
                     data-testid="pptx-animation-remove"
                     onClick={(e) => {
                       e.stopPropagation();

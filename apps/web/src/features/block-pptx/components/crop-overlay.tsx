@@ -7,6 +7,7 @@
  * the image. Enter, Esc, a click outside, or Crop again commit the crop.
  */
 
+import { t } from '@app/lib/i18n';
 import type { ShapeOutline } from '@core/pptx-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
@@ -224,7 +225,7 @@ export function CropOverlay(props: {
         fireAndForget(crop.commit(), 'pptx-editor');
         return;
       }
-      if (e.key.startsWith('Arrow') && !e.metaKey && !e.ctrlKey) {
+      if (e.key.startsWith(t('deck.arrow')) && !e.metaKey && !e.ctrlKey) {
         // Arrows move the image under the frame.
         e.preventDefault();
         e.stopPropagation();

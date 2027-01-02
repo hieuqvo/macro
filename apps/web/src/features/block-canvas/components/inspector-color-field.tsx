@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Popover } from '@kobalte/core/popover';
 import { ColorPicker, InputGroup, Layer } from '@ui';
 import { PALETTE_COLORS } from '@ui/utils/palette';
@@ -5,10 +6,30 @@ import { createSignal, For, Show } from 'solid-js';
 import { readSwatchColor } from '../primitives/read-swatch-color';
 
 const swatches = [
-  { label: 'None', value: 'transparent' },
-  { label: 'Ink', value: 'var(--color-ink)' },
-  { label: 'Surface', value: 'var(--color-panel)' },
-  { label: 'Accent', value: 'var(--color-accent)' },
+  {
+    get label() {
+      return t('canvas.none');
+    },
+    value: 'transparent',
+  },
+  {
+    get label() {
+      return t('canvas.ink');
+    },
+    value: 'var(--color-ink)',
+  },
+  {
+    get label() {
+      return t('canvas.surface');
+    },
+    value: 'var(--color-panel)',
+  },
+  {
+    get label() {
+      return t('canvas.accent');
+    },
+    value: 'var(--color-accent)',
+  },
   ...PALETTE_COLORS.map((color) => ({
     label: color[0].toUpperCase() + color.slice(1),
     value: `var(--color-${color})`,
@@ -40,7 +61,7 @@ function SwatchRow(props: {
   return (
     <div
       role="group"
-      aria-label={`${props.label} colors`}
+      aria-label={t('canvas.labelColors', { label: props.label })}
       class="-mx-1 flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 scrollbar-hidden"
     >
       <For each={values()}>
@@ -85,7 +106,7 @@ export function InspectorColorField(props: {
     if (named()) return named();
     if (!props.value) return '';
     if (props.value.startsWith('#')) return props.value.slice(1).toUpperCase();
-    return 'Custom';
+    return t('canvas.custom');
   };
   return (
     <div class="space-y-2">
@@ -102,7 +123,7 @@ export function InspectorColorField(props: {
             }}
           >
             <Popover.Trigger
-              aria-label={`${props.label} color picker`}
+              aria-label={t('canvas.labelColorPicker', { label: props.label })}
               class="block rounded-sm p-0 outline-none"
             >
               <span
@@ -120,7 +141,9 @@ export function InspectorColorField(props: {
             <Popover.Portal>
               <Layer depth={3}>
                 <Popover.Content
-                  aria-label={`${props.label} color picker`}
+                  aria-label={t('canvas.labelColorPicker', {
+                    label: props.label,
+                  })}
                   class="menu-surface z-modal max-h-[min(calc(100vh-2rem),var(--kb-popper-content-available-height))] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto p-4"
                 >
                   <ColorPicker.Root
@@ -138,20 +161,26 @@ export function InspectorColorField(props: {
                     <div class="flex items-center gap-2">
                       <ColorPicker.Preview />
                       <ColorPicker.Input
-                        aria-label={`${props.label} picker hex color`}
+                        aria-label={t('canvas.labelPickerHexColor', {
+                          label: props.label,
+                        })}
                       />
                       <span class="text-[10px] text-ink-muted">HEX</span>
                     </div>
                     <For
                       each={[
                         {
-                          title: 'Palette',
-                          label: `${props.label} palette`,
+                          title: t('canvas.palette'),
+                          label: t('canvas.labelPalette', {
+                            label: props.label,
+                          }),
                           colors: swatches,
                         },
                         {
-                          title: 'On this canvas',
-                          label: `${props.label} canvas colors`,
+                          title: t('canvas.onThisCanvas'),
+                          label: t('canvas.labelCanvasColors', {
+                            label: props.label,
+                          }),
                           colors: props.canvasColors.map((value) => ({
                             value,
                             label:
@@ -201,7 +230,9 @@ export function InspectorColorField(props: {
                             </For>
                           </div>
                           {section.colors.length === 0 && (
-                            <p class="text-xs text-ink-muted">No colors yet</p>
+                            <p class="text-xs text-ink-muted">
+                              {t('canvas.noColorsYet')}
+                            </p>
                           )}
                         </div>
                       )}
@@ -214,9 +245,11 @@ export function InspectorColorField(props: {
         </InputGroup.Addon>
         <InputGroup.Input
           onClick={(event) => event.currentTarget.select()}
-          aria-label={`${props.label} color`}
+          aria-label={t('canvas.labelColor', { label: props.label })}
           aria-invalid={invalid()}
-          placeholder={props.value === undefined ? 'Mixed' : display()}
+          placeholder={
+            props.value === undefined ? t('canvas.mixed') : display()
+          }
           spellcheck={false}
           class="text-xs"
           value={display()}
@@ -241,12 +274,12 @@ export function InspectorColorField(props: {
           }}
         />
         <InputGroup.Addon align="inline-end" class="text-[10px]">
-          {named() ? 'Palette' : 'HEX'}
+          {named() ? t('canvas.palette') : 'HEX'}
         </InputGroup.Addon>
       </InputGroup>
       {invalid() && (
         <p class="text-[10px] text-failure" role="alert">
-          Enter a 3, 4, 6, or 8 digit hex color.
+          {t('canvas.enter3468')}
         </p>
       )}
       <Show when={props.swatchRow}>

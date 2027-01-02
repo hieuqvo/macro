@@ -66,7 +66,9 @@ function agentName(session: {
   if (!harness) return undefined;
   const known = harnessDisplayName(harness);
   const base = known === harness ? harnessTitle(harness) : known;
-  return base.endsWith(t('agentChip.agent')) ? base : `${base} Agent`;
+  return base.endsWith('Agent')
+    ? base
+    : t('sharedParts.nameAgent', { name: base });
 }
 
 /**

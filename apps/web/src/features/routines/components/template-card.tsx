@@ -19,7 +19,7 @@ export function TemplateCard(props: {
   return (
     <Card
       variant="raised"
-      aria-label={`Routine template: ${props.name}`}
+      aria-label={t('routineEditor.templateNamed', { name: props.name })}
       class="mt-2 max-w-xl"
       role="article"
     >
@@ -27,7 +27,7 @@ export function TemplateCard(props: {
         <Card.Metadata class="flex-nowrap items-start gap-x-1.5">
           <ClockCounterIcon class="size-4 shrink-0" />
           <span class="min-w-0 [overflow-wrap:anywhere]">
-            Routine template by {props.authorName}
+            {t('routineEditor.templateBy', { name: props.authorName })}
           </span>
         </Card.Metadata>
         <Card.Title>{props.name}</Card.Title>
@@ -49,9 +49,7 @@ export function TemplateCard(props: {
       </Show>
       <Card.Footer>
         <Card.Metadata>
-          {props.activeCount === 1
-            ? 'Active for 1 person'
-            : `Active for ${props.activeCount} people`}
+          {t('routineEditor.activeCount', { count: props.activeCount })}
         </Card.Metadata>
         <Card.Actions>
           <Button variant="secondary" size="sm" onClick={() => props.onView()}>

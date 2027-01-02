@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type GoalSeekRequest,
   type GoalSeekResult,
@@ -17,12 +18,13 @@ export function resolveGoalSeekReference(
   activeSheetId: string
 ): { sheetId: string; address: string } | { message: string } {
   const parsed = parseGoalSeekReference(text);
-  if (!parsed) return { message: 'Enter a cell such as B12 or Inputs!B12.' };
+  if (!parsed) return { message: t('sheet.goalCell') };
   if (!parsed.sheet) return { sheetId: activeSheetId, address: parsed.address };
   const sheet = sheets.find(
     (entry) => entry.name.toLowerCase() === parsed.sheet?.toLowerCase()
   );
-  if (!sheet) return { message: `There is no sheet named ${parsed.sheet}.` };
+  if (!sheet)
+    return { message: t('sheet.noSheetNamed', { name: parsed.sheet }) };
   return { sheetId: sheet.id, address: parsed.address };
 }
 
@@ -88,7 +90,7 @@ export function createGoalSeek(source: {
     }
     const goalValue = parseGoalValue(goal());
     if (goalValue === undefined) {
-      setMessage('Enter the value the formula should reach.');
+      setMessage(t('sheet.goalValue'));
       return;
     }
     const changeTarget = resolveGoalSeekReference(
@@ -104,7 +106,7 @@ export function createGoalSeek(source: {
       setTarget.sheetId === changeTarget.sheetId &&
       setTarget.address === changeTarget.address
     ) {
-      setMessage('Set cell and the changing cell have to be different cells.');
+      setMessage(t('sheet.goalSameCell'));
       return;
     }
     setMessage('');
@@ -129,7 +131,7 @@ export function createGoalSeek(source: {
       const result = await source.seek(next);
       if (current !== operation) return;
       if (source.revision() !== revision) {
-        setMessage('The sheet changed while Goal Seek was running. Try again.');
+        setMessage(t('sheet.goalChanged'));
         return;
       }
       if (result.status === 'invalid') {
@@ -140,7 +142,9 @@ export function createGoalSeek(source: {
       setSolution(result);
     } catch (error) {
       if (current !== operation) return;
-      setMessage(error instanceof Error ? error.message : 'Goal Seek failed.');
+      setMessage(
+        error instanceof Error ? error.message : t('sheet.goalFailed')
+      );
     } finally {
       if (current === operation) setSeeking(false);
     }
@@ -151,7 +155,7 @@ export function createGoalSeek(source: {
     if (!found) return;
     if (source.revision() !== solvedRevision) {
       setSolution(undefined);
-      setMessage('The sheet changed while Goal Seek was running. Try again.');
+      setMessage(t('sheet.goalChanged'));
       return;
     }
     const rejected = source.apply(

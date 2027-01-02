@@ -7,6 +7,8 @@
  * live; a slider drag is one undo step.
  */
 
+import { designLabel } from '@app/features/block-fig/core/design-text';
+import { t } from '@app/lib/i18n';
 import type {
   Adjustment,
   Effects,
@@ -66,21 +68,71 @@ const STYLES = [
 ];
 
 const EFFECT_LISTS: { key: keyof Effects; label: string }[] = [
-  { key: 'dropShadows', label: 'Drop Shadow' },
-  { key: 'innerShadows', label: 'Inner Shadow' },
-  { key: 'outerGlows', label: 'Outer Glow' },
-  { key: 'innerGlows', label: 'Inner Glow' },
-  { key: 'bevels', label: 'Bevel & Emboss' },
-  { key: 'satins', label: 'Satin' },
-  { key: 'colorOverlays', label: 'Color Overlay' },
-  { key: 'gradientOverlays', label: 'Gradient Overlay' },
-  { key: 'patternOverlays', label: 'Pattern Overlay' },
-  { key: 'strokes', label: 'Stroke' },
+  {
+    key: 'dropShadows',
+    get label() {
+      return t('design.dropShadow2');
+    },
+  },
+  {
+    key: 'innerShadows',
+    get label() {
+      return t('design.innerShadow2');
+    },
+  },
+  {
+    key: 'outerGlows',
+    get label() {
+      return t('design.outerGlow');
+    },
+  },
+  {
+    key: 'innerGlows',
+    get label() {
+      return t('design.innerGlow');
+    },
+  },
+  {
+    key: 'bevels',
+    get label() {
+      return t('design.bevelAndEmboss');
+    },
+  },
+  {
+    key: 'satins',
+    get label() {
+      return t('design.satin');
+    },
+  },
+  {
+    key: 'colorOverlays',
+    get label() {
+      return t('design.colorOverlay');
+    },
+  },
+  {
+    key: 'gradientOverlays',
+    get label() {
+      return t('design.gradientOverlay');
+    },
+  },
+  {
+    key: 'patternOverlays',
+    get label() {
+      return t('design.patternOverlay');
+    },
+  },
+  {
+    key: 'strokes',
+    get label() {
+      return t('design.stroke');
+    },
+  },
 ];
 
 /** A PostScript name's family and style ("Inter-BoldItalic"). */
 function splitFont(postscript: string): { family: string; style: string } {
-  const [base, suffix = 'Regular'] = postscript.split('-');
+  const [base, suffix = t('design.regular')] = postscript.split('-');
   const family = base.replace(/([a-z])([A-Z])/g, '$1 $2');
   const style =
     suffix
@@ -115,11 +167,14 @@ export function PropertiesPanel(props: {
       <Show
         when={info()}
         fallback={
-          <Section title="Properties">
+          <Section title={t('design.properties')}>
             <p class="text-ink-muted text-xs">
               {editor.summary().width} × {editor.summary().height} px ·{' '}
               {Math.round(editor.summary().resolution)} ppi ·{' '}
-              {editor.summary().mode.toUpperCase()} {editor.summary().depth}-bit
+              {t('design.bitDepth', {
+                mode: editor.summary().mode.toUpperCase(),
+                depth: editor.summary().depth,
+              })}
             </p>
           </Section>
         }
@@ -206,10 +261,11 @@ export function PropertiesPanel(props: {
               </Match>
               <Match when={layer().smartObject}>
                 {(object) => (
-                  <Section title="Smart Object">
+                  <Section title={t('design.smartObject')}>
                     <p class="text-ink-muted text-xs">
-                      {object().fileName ?? 'Embedded content'} · drawn from its
-                      stored pixels.
+                      {t('design.fromStoredPixels', {
+                        name: object().fileName ?? t('design.embeddedContent'),
+                      })}
                     </p>
                   </Section>
                 )}
@@ -217,9 +273,9 @@ export function PropertiesPanel(props: {
             </Switch>
             <Show when={layer().mask}>
               {(mask) => (
-                <Section title="Mask" testId="psd-properties-mask">
+                <Section title={t('design.mask')} testId="psd-properties-mask">
                   <SliderField
-                    label="Density"
+                    label={t('design.density')}
                     value={Math.round(mask().density * 100)}
                     min={0}
                     max={100}
@@ -235,7 +291,7 @@ export function PropertiesPanel(props: {
                     }
                   />
                   <SliderField
-                    label="Feather"
+                    label={t('design.feather')}
                     value={mask().feather}
                     min={0}
                     max={250}
@@ -252,7 +308,7 @@ export function PropertiesPanel(props: {
                     }
                   />
                   <CheckField
-                    label="Enabled"
+                    label={t('design.enabled')}
                     checked={!mask().disabled}
                     disabled={!editable()}
                     onChange={(on) =>
@@ -269,9 +325,12 @@ export function PropertiesPanel(props: {
             </Show>
             <Show when={layer().effects}>
               {(effects) => (
-                <Section title="Layer Style" testId="psd-properties-effects">
+                <Section
+                  title={t('design.layerStyle')}
+                  testId="psd-properties-effects"
+                >
                   <CheckField
-                    label="Effects on"
+                    label={t('design.effectsOn')}
                     checked={effects().enabled}
                     disabled={!editable()}
                     onChange={(enabled) =>
@@ -328,14 +387,14 @@ export function PropertiesPanel(props: {
 }
 
 function titleOf(layer: LayerInfo): string {
-  if (layer.text) return 'Type Layer';
-  if (layer.kind === 'shape') return 'Shape Layer';
-  if (layer.fill) return 'Fill Layer';
-  if (layer.adjustment) return 'Adjustment Layer';
-  if (layer.artboard) return 'Artboard';
-  if (layer.kind === 'group') return 'Group';
-  if (layer.smartObject) return 'Smart Object';
-  return layer.background ? 'Background' : 'Pixel Layer';
+  if (layer.text) return t('design.typeLayer');
+  if (layer.kind === 'shape') return t('design.shapeLayer');
+  if (layer.fill) return t('design.fillLayer');
+  if (layer.adjustment) return t('design.adjustmentLayer');
+  if (layer.artboard) return t('design.artboard');
+  if (layer.kind === 'group') return t('design.group');
+  if (layer.smartObject) return t('design.smartObject');
+  return layer.background ? t('design.background') : t('design.pixelLayer');
 }
 
 function TextSection(props: {
@@ -373,9 +432,9 @@ function TextSection(props: {
     </button>
   );
   return (
-    <Section title="Character" testId="psd-properties-text">
+    <Section title={t('design.character')} testId="psd-properties-text">
       <SelectField
-        label="Font"
+        label={t('design.font')}
         value={font().family}
         options={families().map((f) => ({ value: f, label: f }))}
         disabled={!props.editable}
@@ -385,9 +444,9 @@ function TextSection(props: {
         }
       />
       <SelectField
-        label="Style"
+        label={t('design.style')}
         value={STYLES.includes(font().style) ? font().style : 'Regular'}
-        options={STYLES.map((s) => ({ value: s, label: s }))}
+        options={STYLES.map((s) => ({ value: s, label: designLabel(s) }))}
         disabled={!props.editable}
         testId="psd-text-style"
         onChange={(s) =>
@@ -396,7 +455,7 @@ function TextSection(props: {
       />
       <div class="flex items-center gap-3">
         <NumberField
-          label="Size"
+          label={t('design.size')}
           value={style()?.size ?? 24}
           min={1}
           max={1296}
@@ -408,7 +467,7 @@ function TextSection(props: {
           onChange={(size) => set({ size }, 'size')}
         />
         <NumberField
-          label="Leading"
+          label={t('design.leading')}
           value={style()?.leading ?? Math.round((style()?.size ?? 24) * 1.2)}
           min={0}
           max={5000}
@@ -420,7 +479,7 @@ function TextSection(props: {
         />
       </div>
       <SliderField
-        label="Tracking"
+        label={t('design.tracking')}
         value={style()?.tracking ?? 0}
         min={-1000}
         max={10000}
@@ -430,19 +489,31 @@ function TextSection(props: {
         onChange={(tracking, done) => set({ tracking }, 'tracking', done)}
       />
       <ColorSwatch
-        label="Color"
+        label={t('design.color')}
         color={style()?.color ?? { r: 0, g: 0, b: 0 }}
         disabled={!props.editable}
         testId="psd-text-color"
         onChange={(color: Rgb, done) => set({ color }, 'color', done)}
       />
       <div class="flex items-center gap-1">
-        {alignButton('left', 'Left align', <TextAlignLeft class="size-4" />)}
-        {alignButton('center', 'Center', <TextAlignCenter class="size-4" />)}
-        {alignButton('right', 'Right align', <TextAlignRight class="size-4" />)}
+        {alignButton(
+          'left',
+          t('design.leftAlign'),
+          <TextAlignLeft class="size-4" />
+        )}
+        {alignButton(
+          'center',
+          t('design.center'),
+          <TextAlignCenter class="size-4" />
+        )}
+        {alignButton(
+          'right',
+          t('design.rightAlign'),
+          <TextAlignRight class="size-4" />
+        )}
         <span class="flex-1" />
         <CheckField
-          label="Faux Bold"
+          label={t('design.fauxBold')}
           checked={style()?.fauxBold ?? false}
           disabled={!props.editable}
           onChange={(fauxBold) => set({ fauxBold }, 'bold')}
@@ -450,19 +521,19 @@ function TextSection(props: {
       </div>
       <div class="flex items-center gap-3">
         <CheckField
-          label="Italic"
+          label={t('design.italic')}
           checked={style()?.fauxItalic ?? false}
           disabled={!props.editable}
           onChange={(fauxItalic) => set({ fauxItalic }, 'italic')}
         />
         <CheckField
-          label="Underline"
+          label={t('design.underline')}
           checked={style()?.underline ?? false}
           disabled={!props.editable}
           onChange={(underline) => set({ underline }, 'underline')}
         />
         <CheckField
-          label="Strike"
+          label={t('design.strike')}
           checked={style()?.strikethrough ?? false}
           disabled={!props.editable}
           onChange={(strikethrough) => set({ strikethrough }, 'strike')}
@@ -475,12 +546,12 @@ function TextSection(props: {
           data-testid="psd-text-edit"
           onClick={() => props.onEdit()}
         >
-          Edit text…
+          {t('design.editText')}
         </button>
       </Show>
       <Show when={props.text.warped}>
         <p class="text-ink-muted text-xs">
-          Warped text shows as Photoshop drew it until it is edited.
+          {t('design.warpedTextShowsAsPhotoshop')}
         </p>
       </Show>
     </Section>
@@ -497,17 +568,21 @@ function FillSection(props: {
   return (
     <>
       <Section
-        title={props.layer.kind === 'shape' ? 'Shape Fill' : 'Fill'}
+        title={
+          props.layer.kind === 'shape'
+            ? t('design.shapeFill')
+            : t('design.fill')
+        }
         testId="psd-properties-fill"
       >
         <SelectField
-          label="Type"
+          label={t('design.type')}
           value={props.fill.type}
           options={[
-            { value: 'solid', label: 'Solid Color' },
-            { value: 'gradient', label: 'Gradient' },
+            { value: 'solid', label: t('design.solidColor') },
+            { value: 'gradient', label: t('design.gradient') },
             ...(props.fill.type === 'pattern'
-              ? [{ value: 'pattern' as const, label: 'Pattern' }]
+              ? [{ value: 'pattern' as const, label: t('design.pattern') }]
               : []),
           ]}
           disabled={!props.editable}
@@ -539,7 +614,7 @@ function FillSection(props: {
           <Match when={props.fill.type === 'solid' && props.fill}>
             {(f) => (
               <ColorSwatch
-                label="Color"
+                label={t('design.color')}
                 color={(f() as Extract<Fill, { type: 'solid' }>).color}
                 disabled={!props.editable}
                 testId="psd-fill-color"
@@ -558,7 +633,7 @@ function FillSection(props: {
               return (
                 <>
                   <ColorSwatch
-                    label="From"
+                    label={t('design.from')}
                     color={endColor(g(), 'first')}
                     disabled={!props.editable}
                     testId="psd-gradient-from"
@@ -567,7 +642,7 @@ function FillSection(props: {
                     }
                   />
                   <ColorSwatch
-                    label="To"
+                    label={t('design.to')}
                     color={endColor(g(), 'last')}
                     disabled={!props.editable}
                     testId="psd-gradient-to"
@@ -576,14 +651,14 @@ function FillSection(props: {
                     }
                   />
                   <SelectField
-                    label="Style"
+                    label={t('design.style')}
                     value={g().kind}
                     options={GRADIENT_KINDS}
                     disabled={!props.editable}
                     onChange={(kind) => set({ ...g(), kind }, true)}
                   />
                   <SelectField
-                    label="Method"
+                    label={t('design.method')}
                     value={g().method ?? 'classic'}
                     options={GRADIENT_METHODS}
                     disabled={!props.editable}
@@ -591,7 +666,7 @@ function FillSection(props: {
                     onChange={(method) => set({ ...g(), method }, true)}
                   />
                   <SliderField
-                    label="Angle"
+                    label={t('design.angle')}
                     value={g().angle}
                     min={-180}
                     max={180}
@@ -605,13 +680,13 @@ function FillSection(props: {
           </Match>
           <Match when={props.fill.type === 'pattern'}>
             <p class="text-ink-muted text-xs">
-              A pattern fill, kept as the file has it.
+              {t('design.patternFillKeptAsFile')}
             </p>
           </Match>
         </Switch>
       </Section>
       <Show when={props.layer.kind === 'shape'}>
-        <Section title="Stroke" testId="psd-properties-stroke">
+        <Section title={t('design.stroke')} testId="psd-properties-stroke">
           <Show
             when={props.layer.stroke}
             fallback={
@@ -640,14 +715,14 @@ function FillSection(props: {
                   )
                 }
               >
-                Add stroke
+                {t('design.addStroke')}
               </button>
             }
           >
             {(stroke) => (
               <>
                 <CheckField
-                  label="Stroke on"
+                  label={t('design.strokeOn')}
                   checked={stroke().enabled}
                   disabled={!props.editable}
                   onChange={(enabled) =>
@@ -655,7 +730,7 @@ function FillSection(props: {
                   }
                 />
                 <SliderField
-                  label="Width"
+                  label={t('design.width')}
                   value={stroke().width}
                   min={0}
                   max={288}
@@ -670,7 +745,7 @@ function FillSection(props: {
                 <Show when={stroke().fill.type === 'solid' && stroke().fill}>
                   {(f) => (
                     <ColorSwatch
-                      label="Color"
+                      label={t('design.color')}
                       color={(f() as Extract<Fill, { type: 'solid' }>).color}
                       disabled={!props.editable}
                       onChange={(color, done) =>

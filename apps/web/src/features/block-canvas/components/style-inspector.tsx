@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Corners from '@icon/system/regular/corners-out.svg';
 import Drop from '@icon/system/regular/drop.svg';
 import Line from '@icon/system/regular/line-segment.svg';
@@ -28,11 +29,11 @@ export function StyleInspector(props: {
 }) {
   return (
     <>
-      <InspectorSection title="Appearance">
+      <InspectorSection title={t('canvas.appearance')}>
         <div class="grid grid-cols-2 gap-2">
-          <InspectorField label="Opacity">
+          <InspectorField label={t('canvas.opacity')}>
             <InspectorNumberField
-              label="Opacity (%)"
+              label={t('canvas.opacityPercent')}
               icon={<Drop class="size-3" />}
               value={
                 props.value('opacity') === undefined
@@ -46,9 +47,9 @@ export function StyleInspector(props: {
             />
           </InspectorField>
           <Show when={props.corners}>
-            <InspectorField label="Corner radius">
+            <InspectorField label={t('canvas.cornerRadius')}>
               <InspectorNumberField
-                label="Corner radius"
+                label={t('canvas.cornerRadius')}
                 icon={<Corners class="size-3" />}
                 value={props.value('cornerRadius')}
                 max={500}
@@ -60,9 +61,9 @@ export function StyleInspector(props: {
         </div>
       </InspectorSection>
       <Show when={props.fill || props.text}>
-        <InspectorSection title="Fill">
+        <InspectorSection title={t('canvas.fill')}>
           <InspectorColorField
-            label={props.text ? 'Text' : 'Fill'}
+            label={props.text ? t('canvas.text') : t('canvas.fill')}
             canvasColors={props.canvasColors}
             swatchRow={props.swatchRows}
             value={props.value(props.text ? 'stroke' : 'fill')}
@@ -73,18 +74,18 @@ export function StyleInspector(props: {
         </InspectorSection>
       </Show>
       <Show when={props.stroke}>
-        <InspectorSection title="Stroke">
+        <InspectorSection title={t('canvas.stroke')}>
           <InspectorColorField
-            label="Stroke"
+            label={t('canvas.stroke')}
             canvasColors={props.canvasColors}
             swatchRow={props.swatchRows}
             value={props.value('stroke')}
             onChange={(stroke) => props.onChange({ stroke })}
           />
           <div class="grid grid-cols-2 gap-2">
-            <InspectorField label="Weight">
+            <InspectorField label={t('canvas.weight')}>
               <InspectorNumberField
-                label="Stroke width"
+                label={t('canvas.strokeWidth')}
                 icon={<Line class="size-3" />}
                 value={props.value('strokeWidth')}
                 max={40}
@@ -94,15 +95,15 @@ export function StyleInspector(props: {
               />
             </InspectorField>
             <Show when={props.strokePattern}>
-              <InspectorField label="Style">
+              <InspectorField label={t('canvas.style')}>
                 <InspectorSelect
-                  label="Stroke style"
+                  label={t('canvas.strokeStyle')}
                   value={props.value('strokeStyle')}
                   renderIcon={(style) => <StrokeStyleIcon style={style} />}
                   options={[
-                    { value: 'solid', label: 'Solid' },
-                    { value: 'dashed', label: 'Dashed' },
-                    { value: 'dotted', label: 'Dotted' },
+                    { value: 'solid', label: t('canvas.solid') },
+                    { value: 'dashed', label: t('canvas.dashed') },
+                    { value: 'dotted', label: t('canvas.dotted') },
                   ]}
                   onChange={(strokeStyle) => props.onChange({ strokeStyle })}
                 />

@@ -4,6 +4,7 @@
  * what PowerPoint's Slide Master tab says and allows for each.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   DeckOutline,
   MasterLayoutOutline,
@@ -83,14 +84,14 @@ export function pageSlideIds(page: MasterPage): number[] {
  */
 export function pageTooltip(deck: DeckOutline, page: MasterPage): string {
   const name = page.layout
-    ? `${page.layout.name} Layout`
-    : `${page.master.name || 'Office Theme'} Slide Master`;
+    ? t('deckText.layoutTitle', { name: page.layout.name })
+    : t('deckText.masterTitle', { name: page.master.name || 'Office Theme' });
   const numbers = pageSlideIds(page)
     .map((id) => deck.slides.findIndex((s) => s.id === id) + 1)
     .filter((n) => n > 0);
   return numbers.length === 0
-    ? `${name}: used by no slides`
-    : `${name}: used by slide(s) ${slideRanges(numbers)}`;
+    ? t('deckText.unusedPage', { name: name })
+    : t('deckText.usedPage', { name: name, slides: slideRanges(numbers) });
 }
 
 /** Why a page cannot be deleted, or `undefined` when it can be. */
@@ -99,13 +100,11 @@ export function deleteBlocker(
   page: MasterPage
 ): string | undefined {
   if (pageSlideIds(page).length > 0)
-    return page.layout
-      ? 'Slides use this layout'
-      : "Slides use this master's layouts";
+    return page.layout ? t('deckText.layoutInUse') : t('deckText.masterInUse');
   if (page.layout && page.master.layouts.length <= 1)
-    return 'A slide master keeps at least one layout';
+    return t('deckText.lastLayout');
   if (!page.layout && (deck.masters?.length ?? 0) <= 1)
-    return 'The presentation keeps at least one slide master';
+    return t('deckText.lastMaster');
   return undefined;
 }
 

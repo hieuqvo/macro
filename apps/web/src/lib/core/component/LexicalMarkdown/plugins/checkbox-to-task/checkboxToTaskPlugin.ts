@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { $isListItemNode } from '@lexical/list';
 import { $createDocumentMentionNode } from '@macro-inc/lexical-core';
@@ -55,7 +56,8 @@ async function createTaskFromCheckbox(
     return err({
       tag: 'ApiError',
       nodeKey: checkbox.nodeKey,
-      message: error instanceof Error ? error.message : 'Unknown error',
+      message:
+        error instanceof Error ? error.message : t('aiChat.unknownError'),
     });
   }
 }

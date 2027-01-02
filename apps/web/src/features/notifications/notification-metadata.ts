@@ -639,11 +639,12 @@ export function shouldShowNotificationTarget(n: UnifiedNotification): boolean {
 }
 
 /** An access level inside a sentence: "requested edit access". */
-export function accessLevelName(level: RequestedAccessLevel): string {
+export function accessLevelName(level: RequestedAccessLevel | 'owner'): string {
   return match(level)
     .with('view', () => t('notificationText.levelView'))
     .with('comment', () => t('notificationText.levelComment'))
     .with('edit', () => t('notificationText.levelEdit'))
+    .with('owner', () => t('notificationText.levelOwner'))
     .exhaustive(() => level);
 }
 

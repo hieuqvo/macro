@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { UserIcon } from '@core/component/UserIcon';
 import { useUserId } from '@core/context/user';
 import { getDisplayName } from '@core/user';
@@ -170,7 +171,7 @@ function ProfileBot(props: {
   const name = () => {
     const found = settled();
     if (found) return botOwnerName(found);
-    return found === null || profile.isError ? 'Bot' : '';
+    return found === null || profile.isError ? t('entityViews.bot') : '';
   };
   return (
     <BotFace
@@ -236,10 +237,11 @@ function TeamOwner(props: {
   const name = () => {
     if (queryReadyGate(teams)) {
       return (
-        teams.data.find((team) => team.id === props.teamId)?.name ?? 'Team'
+        teams.data.find((team) => team.id === props.teamId)?.name ??
+        t('entityViews.team')
       );
     }
-    return teams.isError ? 'Team' : '';
+    return teams.isError ? t('entityViews.team') : '';
   };
   return (
     <TeamBadge

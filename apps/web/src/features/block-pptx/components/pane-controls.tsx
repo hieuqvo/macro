@@ -16,6 +16,7 @@ import {
   selectTriggerClasses,
 } from '@ui/components/Select';
 import { createSignal, type JSX, onCleanup, Show } from 'solid-js';
+import { deckLabel } from '../core/deck-text';
 import { type Swatch, swatchCss } from '../core/palette';
 import { ColorPicker } from './ribbon/color-picker';
 
@@ -249,7 +250,9 @@ export function PaneSelect<T extends string>(props: {
                 </span>
               )}
             </Show>
-            <Select.ItemLabel>{item.item.rawValue.label}</Select.ItemLabel>
+            <Select.ItemLabel>
+              {deckLabel(item.item.rawValue.label)}
+            </Select.ItemLabel>
           </Select.Item>
         )}
       >
@@ -269,7 +272,9 @@ export function PaneSelect<T extends string>(props: {
                     </span>
                   )}
                 </Show>
-                <span class="truncate">{state.selectedOption().label}</span>
+                <span class="truncate">
+                  {deckLabel(state.selectedOption().label)}
+                </span>
               </span>
             )}
           </Select.Value>

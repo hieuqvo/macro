@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { isMacroId } from '@core/user/macroId';
 import { Show } from 'solid-js';
 import { DisplayName } from '../components/DisplayName';
@@ -18,7 +19,7 @@ export function SearchSender(props: SearchSenderProps) {
   return (
     <Show when={senderId()}>
       {(id) => (
-        <Show when={isMacroId(id())} fallback="Guest">
+        <Show when={isMacroId(id())} fallback={t('entityViews.guest')}>
           <DisplayName id={id()} format="firstName" />
         </Show>
       )}

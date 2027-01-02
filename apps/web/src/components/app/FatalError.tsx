@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ResetIcon from '@icon/system/regular/arrow-clockwise.svg';
 import HomeIcon from '@icon/system/regular/house.svg';
 import { Telemetry } from '@macro-inc/observability';
@@ -10,7 +11,7 @@ interface FatalErrorProps {
 }
 
 export function FatalError(props: FatalErrorProps) {
-  Telemetry.error(props.error || 'Unknown error', {
+  Telemetry.error(props.error || t('aiChat.unknownError'), {
     url: window.location.href,
   });
 
@@ -20,7 +21,7 @@ export function FatalError(props: FatalErrorProps) {
         <div class="p-6 sm:p-8 font-sans">
           <div class="text-center">
             <h1 class="text-ink text-lg/7 font-semibold mb-4">
-              Something went terribly wrong
+              {t('sharedParts.somethingWentTerriblyWrong')}
             </h1>
 
             <Show when={props.error} keyed>
@@ -34,8 +35,7 @@ export function FatalError(props: FatalErrorProps) {
             </Show>
 
             <p class="text-ink-muted text-sm mb-6">
-              We apologize for the inconvenience. Please try again or contact
-              support.
+              {t('sharedParts.weApologizeInconveniencePleaseTry')}
             </p>
 
             <div class="flex flex-row gap-3 justify-center">
@@ -48,7 +48,7 @@ export function FatalError(props: FatalErrorProps) {
                 <HomeIcon class="size-4" /> Home
               </Button>
               <Button variant="secondary" onClick={props.reset}>
-                <ResetIcon class="size-4" /> Try Again
+                <ResetIcon class="size-4" /> {t('channel.tryAgain')}
               </Button>
             </div>
           </div>

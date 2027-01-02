@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   advanceClipboardGeneration,
   base64ToBlob,
@@ -161,9 +162,7 @@ export function createDrawingActions(options: {
       { rows: sheet.layout.rowCount, columns: sheet.layout.columnCount }
     );
     if (!region) {
-      options.setNotice(
-        'Select the cells to chart, or a cell in a table of data.'
-      );
+      options.setNotice(t('sheet.selectToChart'));
       return;
     }
     const layout = guessLayout(region, value, type);
@@ -174,7 +173,7 @@ export function createDrawingActions(options: {
     }
     const chart = chartFromLayout(type, sheet.name, layout);
     if (!chart) {
-      options.setNotice('The selected cells have no values to chart.');
+      options.setNotice(t('sheet.nothingToChart'));
       return;
     }
     // A chart of one series is titled with its name, as in Excel.
@@ -220,7 +219,7 @@ export function createDrawingActions(options: {
     const targetSheetId = options.store.activeSheetId();
     const isOffice = options.store.isOfficeWorkbook();
     if (!isOffice && file.size > MAX_IMAGE_BYTES * 4) {
-      options.setNotice('Choose an image up to 2 MB.');
+      options.setNotice(t('sheet.imageLimit'));
       return;
     }
     let normalized: File;
@@ -233,7 +232,7 @@ export function createDrawingActions(options: {
         'bmp',
       ]);
     } catch {
-      options.setNotice('Choose a PNG, JPEG, GIF, WebP or BMP image.');
+      options.setNotice(t('sheet.imageTypes'));
       return;
     }
     if (
@@ -263,7 +262,7 @@ export function createDrawingActions(options: {
 
     if (isOffice) {
       if (!options.documentId) {
-        options.setNotice('Unable to upload image for this workbook.');
+        options.setNotice(t('sheet.imageUploadUnavailable'));
         return;
       }
       const upload = options.uploadAsset ?? uploadOfficeAsset;
@@ -276,7 +275,7 @@ export function createDrawingActions(options: {
         );
       } catch (error) {
         options.setNotice(
-          error instanceof Error ? error.message : 'Unable to upload image.'
+          error instanceof Error ? error.message : t('sheet.imageUploadFailed')
         );
         return;
       }
@@ -307,7 +306,7 @@ export function createDrawingActions(options: {
       } catch (error) {
         URL.revokeObjectURL(previewUrl);
         options.setNotice(
-          error instanceof Error ? error.message : 'Unable to insert image.'
+          error instanceof Error ? error.message : t('sheet.imageInsertFailed')
         );
         return;
       }
@@ -321,12 +320,12 @@ export function createDrawingActions(options: {
     }
 
     if (normalized.size > MAX_IMAGE_BYTES) {
-      options.setNotice('Choose an image up to 2 MB.');
+      options.setNotice(t('sheet.imageLimit'));
       return;
     }
     const image = storedImage(new Uint8Array(await normalized.arrayBuffer()));
     if (!image) {
-      options.setNotice('Choose a PNG, JPEG, GIF, WebP or BMP image.');
+      options.setNotice(t('sheet.imageTypes'));
       return;
     }
     const id = uniqueId('image');
@@ -407,7 +406,7 @@ export function createDrawingActions(options: {
         settings.firstColumn !== before.firstColumn);
     if (dataChanged) {
       const target = parseChartReference(settings.range.trim());
-      if (!target) return 'Enter the cells to chart, like A1:C7.';
+      if (!target) return t('sheet.enterChartCells');
       const type = settings.type ?? 'column';
       const layout = {
         range: target,
@@ -423,8 +422,7 @@ export function createDrawingActions(options: {
         layout,
         chart
       );
-      if (!rebuilt)
-        return 'Those cells have no values beside their names and labels.';
+      if (!rebuilt) return t('sheet.noChartValues');
       chart = rebuilt;
     } else if (settings.type && settings.type !== before?.type) {
       const changed = withChartType(chart, settings.type);

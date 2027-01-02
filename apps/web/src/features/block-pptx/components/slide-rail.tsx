@@ -4,6 +4,7 @@
  * duplicate, hide, and delete together. With `grid` it is the slide sorter.
  */
 
+import { t } from '@app/lib/i18n';
 import type { SlideOutline } from '@core/pptx-engine/types';
 import { onElementConnect } from '@core/util/onElementConnect';
 import ChatIcon from '@icon/system/regular/chat.svg';
@@ -34,8 +35,8 @@ function SlideCommentsBadge(props: { slide: SlideOutline }) {
   return (
     <Show when={count() > 0}>
       <span
-        title={count() === 1 ? '1 comment' : `${count()} comments`}
-        aria-label={count() === 1 ? '1 comment' : `${count()} comments`}
+        title={t('deckText.commentCount', { count: count() })}
+        aria-label={t('deckText.commentCount', { count: count() })}
         data-testid="pptx-thumbnail-comments"
       >
         <ChatIcon class="size-3" />
@@ -261,7 +262,7 @@ export function SlideRail(props: SlideRailProps) {
 
   return (
     <nav
-      aria-label="Slides"
+      aria-label={t('deck.slides')}
       data-testid={props.grid ? 'pptx-slide-sorter' : 'pptx-slide-rail'}
       class="flex shrink-0 bg-panel"
       classList={{
@@ -388,7 +389,20 @@ export function SlideRail(props: SlideRailProps) {
                   ref={(el) => watchThumbnail(el, slide.id)}
                   type="button"
                   data-testid="pptx-thumbnail"
-                  aria-label={`Slide ${i() + 1}${slide.title ? `: ${slide.title}` : ''}${slide.hidden ? ', hidden' : ''}${props.selectedIds.length > 1 && isSelected(slide.id) ? ', selected' : ''}`}
+                  aria-label={[
+                    slide.title
+                      ? t('deckText.slideNumberTitle', {
+                          number: String(i() + 1),
+                          title: slide.title,
+                        })
+                      : t('deckText.slideNumber', { number: String(i() + 1) }),
+                    slide.hidden && t('deckText.hidden'),
+                    props.selectedIds.length > 1 &&
+                      isSelected(slide.id) &&
+                      t('deckText.selected'),
+                  ]
+                    .filter(Boolean)
+                    .join(', ')}
                   aria-current={i() === props.current ? 'true' : undefined}
                   tabIndex={i() === entry() ? 0 : -1}
                   data-pptx-region-focus={i() === entry() || undefined}
@@ -424,7 +438,7 @@ export function SlideRail(props: SlideRailProps) {
                   <div class="flex items-center justify-between px-0.5 text-ink-muted text-xs">
                     <span class="flex items-center gap-1 tabular-nums">
                       {i() + 1}
-                      <Show when={slide.hidden}> (hidden)</Show>
+                      <Show when={slide.hidden}> {t('deck.hidden')}</Show>
                       <SlideCommentsBadge slide={slide} />
                     </span>
                     <Show
@@ -432,7 +446,11 @@ export function SlideRail(props: SlideRailProps) {
                         slide.transition && slide.transition.kind !== 'none'
                       }
                     >
-                      <span title={`Transition: ${slide.transition?.kind}`}>
+                      <span
+                        title={t('leftovers.transitionKind', {
+                          kind: slide.transition?.kind ?? '',
+                        })}
+                      >
                         ★
                       </span>
                     </Show>
@@ -441,21 +459,25 @@ export function SlideRail(props: SlideRailProps) {
                 <Show when={!props.readonly && !props.grid && !props.strip}>
                   <div class="absolute top-1 right-1 hidden flex-col gap-0.5 rounded-md bg-surface/90 p-0.5 shadow group-hover:flex group-focus-within:flex">
                     <Button
-                      aria-label="Duplicate slide"
+                      aria-label={t('deck.duplicateSlide')}
                       tabIndex={-1}
                       size="icon-xs"
                       variant="ghost"
-                      tooltip="Duplicate slide"
+                      tooltip={t('deck.duplicateSlide')}
                       onClick={() => props.onDuplicate(slide.id)}
                     >
                       <CopyIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
                     </Button>
                     <Button
-                      aria-label={slide.hidden ? 'Show slide' : 'Hide slide'}
+                      aria-label={
+                        slide.hidden ? t('deck.showSlide') : t('deck.hideSlide')
+                      }
                       tabIndex={-1}
                       size="icon-xs"
                       variant="ghost"
-                      tooltip={slide.hidden ? 'Show slide' : 'Hide slide'}
+                      tooltip={
+                        slide.hidden ? t('deck.showSlide') : t('deck.hideSlide')
+                      }
                       onClick={() => props.onToggleHidden(slide)}
                     >
                       {slide.hidden ? (
@@ -466,11 +488,11 @@ export function SlideRail(props: SlideRailProps) {
                     </Button>
                     <Show when={props.slides.length > 1}>
                       <Button
-                        aria-label="Delete slide"
+                        aria-label={t('deck.deleteSlide')}
                         tabIndex={-1}
                         size="icon-xs"
                         variant="ghost"
-                        tooltip="Delete slide"
+                        tooltip={t('deck.deleteSlide')}
                         onClick={() => props.onDelete([slide.id])}
                       >
                         <TrashIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
@@ -503,22 +525,22 @@ export function SlideRail(props: SlideRailProps) {
       <Show when={!props.readonly && !props.grid && !props.strip}>
         <div class="border-edge-muted border-t p-2">
           <Button
-            aria-label="New slide"
+            aria-label={t('deck.newSlide')}
             size="sm"
             variant="secondary"
             class="w-full"
             onClick={props.onAdd}
           >
             <PlusIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-            New slide
+            {t('deck.newSlide')}
           </Button>
         </div>
       </Show>
       <Show when={!props.readonly && props.strip}>
         <div class="shrink-0 pr-3">
           <Button
-            aria-label="New slide"
-            tooltip="New slide"
+            aria-label={t('deck.newSlide')}
+            tooltip={t('deck.newSlide')}
             size="icon-md"
             variant="secondary"
             onClick={props.onAdd}

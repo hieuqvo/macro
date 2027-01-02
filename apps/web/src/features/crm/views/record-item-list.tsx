@@ -178,7 +178,7 @@ export function RecordItemList(props: {
   const space = registerHotkey({
     hotkey: 'space',
     scopeId: gridScopeId,
-    description: 'Open item',
+    description: t('crmViews.openItem'),
     condition: () => gridHasFocus() && list.focus.key() !== undefined,
     keyDownHandler: () =>
       list.activate.current({ reason: 'keyboard' }) !== undefined,
@@ -211,7 +211,7 @@ export function RecordItemList(props: {
             when={!props.panel}
             fallback={
               <CrmListRetry
-                message="Couldn't load this list."
+                message={t('crmViews.listFailed')}
                 onRetry={retry}
                 inline
               />
@@ -235,13 +235,13 @@ export function RecordItemList(props: {
                     when={!props.panel}
                     fallback={
                       <p class="text-xs text-ink-muted">
-                        {props.empty ?? 'No items yet.'}
+                        {props.empty ?? t('crmViews.noItemsDot')}
                       </p>
                     }
                   >
                     {props.emptyContent ?? (
                       <CrmListEmpty
-                        title="No items yet"
+                        title={t('crmViews.noItems')}
                         description={props.empty}
                       />
                     )}
@@ -249,7 +249,7 @@ export function RecordItemList(props: {
                 }
               >
                 <CrmListSearchEmpty
-                  title="No matching items"
+                  title={t('crmViews.noMatchingItems')}
                   onClearSearch={props.onClearSearch}
                 />
               </Show>
@@ -259,14 +259,14 @@ export function RecordItemList(props: {
               when={props.source.isFetchNextPageError}
               fallback={
                 <CrmListSkeleton
-                  label="Searching more items"
+                  label={t('crmViews.searchingItems')}
                   count={2}
                   panel={props.panel}
                 />
               }
             >
               <CrmListRetry
-                message="Couldn't load more."
+                message={t('crmViews.moreFailed')}
                 onRetry={() => props.source.fetchNextPage()}
                 inline={props.panel}
               />
@@ -296,14 +296,14 @@ export function RecordItemList(props: {
                     }
                     fallback={
                       <CrmListSearchEmpty
-                        title="No matching items."
+                        title={t('crmViews.noMatchingItemsDot')}
                         onClearSearch={props.onClearSearch}
                       />
                     }
                   >
                     <Show when={!props.source.isFetchNextPageError}>
                       <CrmListSkeleton
-                        label="Searching more items"
+                        label={t('crmViews.searchingItems')}
                         count={2}
                         panel={props.panel}
                       />
@@ -402,7 +402,7 @@ export function RecordItemList(props: {
             when={!props.source.isFetchNextPageError}
             fallback={
               <CrmListRetry
-                message="Couldn't load more."
+                message={t('crmViews.moreFailed')}
                 onRetry={() => props.source.fetchNextPage()}
                 inline={props.panel}
               />
@@ -413,7 +413,7 @@ export function RecordItemList(props: {
             </Show>
             <Show when={!contained() && props.source.isFetchingNextPage}>
               <CrmListSkeleton
-                label="Loading more items"
+                label={t('crmViews.loadingMore')}
                 count={2}
                 panel={props.panel}
               />

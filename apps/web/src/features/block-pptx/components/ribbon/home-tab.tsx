@@ -2,6 +2,7 @@
  * The Home tab: clipboard, slides, font, paragraph, drawing, and editing.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   ColorBarIcon,
   NumberField,
@@ -67,6 +68,7 @@ import TextSuperscript from '@icon/system/regular/text-superscript.svg';
 import TextUnderline from '@icon/system/regular/text-underline.svg';
 import Trash from '@icon/system/regular/trash.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { CHARACTER_SPACINGS } from '../../core/formatting';
 import { swatchCss } from '../../core/palette';
 import type { AlignMode } from '../../core/selection';
@@ -80,13 +82,48 @@ import { ShapeGallery } from './shape-gallery';
 import { TextDirectionMenu } from './text-direction';
 
 const BULLETS: { char: string; label: string }[] = [
-  { char: '•', label: 'Filled round' },
-  { char: '○', label: 'Hollow round' },
-  { char: '▪', label: 'Filled square' },
-  { char: '□', label: 'Hollow square' },
-  { char: '➢', label: 'Arrow' },
-  { char: '✓', label: 'Check mark' },
-  { char: '–', label: 'Dash' },
+  {
+    char: '•',
+    get label() {
+      return t('deck.filledRound');
+    },
+  },
+  {
+    char: '○',
+    get label() {
+      return t('deck.hollowRound');
+    },
+  },
+  {
+    char: '▪',
+    get label() {
+      return t('deck.filledSquare');
+    },
+  },
+  {
+    char: '□',
+    get label() {
+      return t('deck.hollowSquare');
+    },
+  },
+  {
+    char: '➢',
+    get label() {
+      return t('deck.arrow');
+    },
+  },
+  {
+    char: '✓',
+    get label() {
+      return t('deck.checkMark');
+    },
+  },
+  {
+    char: '–',
+    get label() {
+      return t('deck.dash');
+    },
+  },
 ];
 
 const NUMBERING: { scheme: string; label: string; sample: string }[] = [
@@ -111,20 +148,28 @@ export function ArrangeMenu(props: { close: () => void }) {
     fn();
   };
   const alignItems: { mode: AlignMode; label: string; icon: JSX.Element }[] = [
-    { mode: 'left', label: 'Align left', icon: <AlignLeft /> },
-    { mode: 'center', label: 'Align center', icon: <AlignCenterHorizontal /> },
-    { mode: 'right', label: 'Align right', icon: <AlignRight /> },
-    { mode: 'top', label: 'Align top', icon: <AlignTop /> },
-    { mode: 'middle', label: 'Align middle', icon: <AlignCenterVertical /> },
-    { mode: 'bottom', label: 'Align bottom', icon: <AlignBottom /> },
+    { mode: 'left', label: t('deck.alignLeft'), icon: <AlignLeft /> },
+    {
+      mode: 'center',
+      label: t('deck.alignCenter'),
+      icon: <AlignCenterHorizontal />,
+    },
+    { mode: 'right', label: t('deck.alignRight'), icon: <AlignRight /> },
+    { mode: 'top', label: t('deck.alignTop'), icon: <AlignTop /> },
+    {
+      mode: 'middle',
+      label: t('deck.alignMiddle'),
+      icon: <AlignCenterVertical />,
+    },
+    { mode: 'bottom', label: t('deck.alignBottom'), icon: <AlignBottom /> },
     {
       mode: 'distributeH',
-      label: 'Distribute horizontally',
+      label: t('deck.distributeHorizontally'),
       icon: <AlignCenterHorizontal />,
     },
     {
       mode: 'distributeV',
-      label: 'Distribute vertically',
+      label: t('deck.distributeVertically'),
       icon: <AlignCenterVertical />,
     },
   ];
@@ -143,7 +188,7 @@ export function ArrangeMenu(props: { close: () => void }) {
       }}
     >
       <PopoverItem
-        label="Selection Pane…"
+        label={t('deck.selectionPane')}
         icon={<Stack />}
         hint="⌥F10"
         checkbox
@@ -151,61 +196,65 @@ export function ArrangeMenu(props: { close: () => void }) {
         testId="pptx-selection-pane-toggle"
         onClick={run(env.selectionPane.toggle)}
       />
-      <PopoverLabel>Order objects</PopoverLabel>
+      <PopoverLabel>{t('deck.orderObjects')}</PopoverLabel>
       <PopoverItem
-        label="Bring to front"
+        label={t('deck.bringToFront')}
         disabled={count() === 0}
         icon={<ArrowLineUp />}
         hint="⇧⌘]"
         onClick={run(() => c.arrange('front'))}
       />
       <PopoverItem
-        label="Send to back"
+        label={t('deck.sendToBack')}
         disabled={count() === 0}
         icon={<ArrowLineDown />}
         hint="⇧⌘["
         onClick={run(() => c.arrange('back'))}
       />
       <PopoverItem
-        label="Bring forward"
+        label={t('deck.bringForward')}
         disabled={count() === 0}
         icon={<ArrowUp />}
         hint="⌘]"
         onClick={run(() => c.arrange('forward'))}
       />
       <PopoverItem
-        label="Send backward"
+        label={t('deck.sendBackward')}
         disabled={count() === 0}
         icon={<ArrowDown />}
         hint="⌘["
         onClick={run(() => c.arrange('backward'))}
       />
-      <PopoverLabel>Group objects</PopoverLabel>
+      <PopoverLabel>{t('deck.groupObjects')}</PopoverLabel>
       <PopoverItem
-        label="Group"
+        label={t('deck.group')}
         icon={<Stack />}
         hint="⌘G"
         disabled={count() < 2}
         onClick={run(() => c.group())}
       />
       <PopoverItem
-        label="Ungroup"
+        label={t('deck.ungroup')}
         icon={<Stack />}
         hint="⇧⌘G"
         disabled={!env.selection().some((s) => s.kind === 'group')}
         onClick={run(() => c.ungroup())}
       />
-      <PopoverLabel>Position objects</PopoverLabel>
+      <PopoverLabel>{t('deck.positionObjects')}</PopoverLabel>
       <FlyoutItem
         id="align"
-        label="Align"
+        label={t('deck.align')}
         icon={<AlignLeft />}
         testId="pptx-arrange-align"
         open={flyout}
         setOpen={setFlyout}
         disabled={count() === 0}
         content={() => (
-          <div class="flex min-w-48 flex-col" role="menu" aria-label="Align">
+          <div
+            class="flex min-w-48 flex-col"
+            role="menu"
+            aria-label={t('deck.align')}
+          >
             <For each={alignItems}>
               {(item) => (
                 <PopoverItem
@@ -225,31 +274,35 @@ export function ArrangeMenu(props: { close: () => void }) {
       />
       <FlyoutItem
         id="rotate"
-        label="Rotate"
+        label={t('deck.rotate')}
         icon={<ArrowClockwise />}
         testId="pptx-arrange-rotate"
         open={flyout}
         setOpen={setFlyout}
         disabled={count() === 0}
         content={() => (
-          <div class="flex min-w-48 flex-col" role="menu" aria-label="Rotate">
+          <div
+            class="flex min-w-48 flex-col"
+            role="menu"
+            aria-label={t('deck.rotate')}
+          >
             <PopoverItem
-              label="Rotate right 90°"
+              label={t('deck.rotateRight90Degrees')}
               icon={<ArrowClockwise />}
               onClick={run(() => c.rotate('right90'))}
             />
             <PopoverItem
-              label="Rotate left 90°"
+              label={t('deck.rotateLeft90Degrees')}
               icon={<ArrowCounterClockwise />}
               onClick={run(() => c.rotate('left90'))}
             />
             <PopoverItem
-              label="Flip vertical"
+              label={t('deck.flipVertical')}
               icon={<FlipVertical />}
               onClick={run(() => c.rotate('flipV'))}
             />
             <PopoverItem
-              label="Flip horizontal"
+              label={t('deck.flipHorizontal')}
               icon={<FlipHorizontal />}
               onClick={run(() => c.rotate('flipH'))}
             />
@@ -273,7 +326,7 @@ export function OutlineMenu(props: { close: () => void }) {
       <ColorPicker
         themeGrid={env.themeGrid()}
         standard={env.standardColors}
-        noneLabel="No outline"
+        noneLabel={t('deck.noOutline')}
         onPick={(v) =>
           run(() =>
             fireAndForget(
@@ -283,7 +336,7 @@ export function OutlineMenu(props: { close: () => void }) {
           )
         }
       />
-      <PopoverLabel>Weight</PopoverLabel>
+      <PopoverLabel>{t('deck.weight')}</PopoverLabel>
       <div class="grid grid-cols-4 gap-0.5">
         <For each={[0.25, 0.5, 0.75, 1, 1.5, 2.25, 3, 4.5, 6]}>
           {(w) => (
@@ -303,7 +356,7 @@ export function OutlineMenu(props: { close: () => void }) {
           )}
         </For>
       </div>
-      <PopoverLabel>Dashes</PopoverLabel>
+      <PopoverLabel>{t('deck.dashes')}</PopoverLabel>
       <div class="grid grid-cols-4 gap-0.5">
         <For
           each={[
@@ -341,16 +394,16 @@ export function OutlineMenu(props: { close: () => void }) {
           )}
         </For>
       </div>
-      <PopoverLabel>Arrows</PopoverLabel>
+      <PopoverLabel>{t('deck.arrows')}</PopoverLabel>
       <div class="grid grid-cols-3 gap-0.5">
         <For
           each={[
-            ['none', 'none', 'No arrows'],
-            ['none', 'triangle', 'Arrow at end'],
-            ['triangle', 'none', 'Arrow at start'],
-            ['triangle', 'triangle', 'Arrows at both ends'],
-            ['none', 'stealth', 'Stealth arrow'],
-            ['oval', 'oval', 'Round ends'],
+            ['none', 'none', t('deck.noArrows')],
+            ['none', 'triangle', t('deck.arrowAtEnd')],
+            ['triangle', 'none', t('deck.arrowAtStart')],
+            ['triangle', 'triangle', t('deck.arrowsAtBothEnds')],
+            ['none', 'stealth', t('deck.stealthArrow')],
+            ['oval', 'oval', t('deck.roundEnds')],
           ]}
         >
           {([head, tail, label]) => (
@@ -399,7 +452,7 @@ export function OutlineMenu(props: { close: () => void }) {
         </For>
       </div>
       <PopoverItem
-        label="More outline options…"
+        label={t('deck.moreOutlineOptions')}
         onClick={() => run(() => env.openFormatPane('shape'))}
       />
     </div>
@@ -413,7 +466,7 @@ export function FillMenu(props: { close: () => void }) {
       <ColorPicker
         themeGrid={env.themeGrid()}
         standard={env.standardColors}
-        noneLabel="No fill"
+        noneLabel={t('deck.noFill')}
         testId="pptx-fill-colors"
         onPick={(v) => {
           props.close();
@@ -421,7 +474,7 @@ export function FillMenu(props: { close: () => void }) {
         }}
       />
       <PopoverItem
-        label="Gradient and more fill options…"
+        label={t('deck.gradientMoreFillOptions')}
         onClick={() => {
           props.close();
           env.openFormatPane('shape');
@@ -454,35 +507,35 @@ export function HomeTab() {
   const colors = () => env.deck()?.themeColors ?? [];
   return (
     <>
-      <RibbonGroup label="Clipboard" icon={<ClipboardIcon />}>
+      <RibbonGroup label={t('deck.clipboard')} icon={<ClipboardIcon />}>
         <RibbonLargeButton
-          label="Paste"
+          label={t('deck.paste')}
           icon={<ClipboardIcon />}
-          tooltip="Paste (⌘V)"
+          tooltip={t('deck.pasteCmdV')}
           disabled={ro()}
           onClick={env.paste}
         />
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Cut"
-            tooltip="Cut (⌘X)"
+            aria-label={t('deck.cut')}
+            tooltip={t('deck.cutCmdX')}
             disabled={ro()}
             onClick={env.cut}
           >
             <Scissors />
-            Cut
+            {t('deck.cut')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Copy"
-            tooltip="Copy (⌘C)"
+            aria-label={t('deck.copy')}
+            tooltip={t('deck.copyCmdC')}
             onClick={env.copy}
           >
             <CopyIcon />
-            Copy
+            {t('deck.copy')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Format Painter"
-            tooltip="Format Painter: click to paint once, double-click to keep painting (⇧⌘C / ⇧⌘V)"
+            aria-label={t('deck.formatPainter')}
+            tooltip={t('deck.formatPainterClickPaintOnce')}
             disabled={ro() || env.selection().length === 0}
             aria-pressed={env.formatPainter.active()}
             data-testid="pptx-format-painter"
@@ -495,24 +548,24 @@ export function HomeTab() {
             }
           >
             <PaintBrush />
-            Format Painter
+            {t('deck.formatPainter')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Slides" icon={<Plus />}>
+      <RibbonGroup label={t('deck.slides')} icon={<Plus />}>
         <RibbonSplitButton
-          label="New slide"
+          label={t('deck.newSlide')}
           icon={<Plus />}
-          tooltip="New slide (⌘M)"
+          tooltip={t('deck.newSlideCmdM')}
           disabled={ro()}
           testId="pptx-new-slide"
           onClick={() => fireAndForget(c.addSlide(), 'pptx-editor')}
-          menuLabel="New slide with layout"
+          menuLabel={t('deck.newSlideWithLayout')}
           menuTestId="pptx-new-slide-layout"
         >
           {(close) => (
             <div class="flex max-h-[60vh] min-w-56 flex-col overflow-y-auto">
-              <PopoverLabel>Layouts</PopoverLabel>
+              <PopoverLabel>{t('deck.layouts')}</PopoverLabel>
               <For each={env.deck()?.layouts ?? []}>
                 {(layout) => (
                   <PopoverItem
@@ -529,8 +582,8 @@ export function HomeTab() {
         </RibbonSplitButton>
         <RibbonStack>
           <RibbonPopover
-            label="Layout"
-            text="Layout"
+            label={t('deck.layout')}
+            text={t('deck.layout')}
             icon={<LayoutIcon />}
             disabled={ro()}
           >
@@ -554,16 +607,16 @@ export function HomeTab() {
           <SectionMenu />
           <RibbonRow>
             <RibbonButton
-              aria-label="Duplicate slide"
-              tooltip="Duplicate slide"
+              aria-label={t('deck.duplicateSlide')}
+              tooltip={t('deck.duplicateSlide')}
               disabled={ro()}
               onClick={() => fireAndForget(c.duplicateSlide(), 'pptx-editor')}
             >
               <CopySimple />
             </RibbonButton>
             <RibbonButton
-              aria-label="Delete slide"
-              tooltip="Delete slide"
+              aria-label={t('deck.deleteSlide')}
+              tooltip={t('deck.deleteSlide')}
               disabled={ro() || (env.deck()?.slides.length ?? 0) <= 1}
               onClick={() => {
                 const s = env.slide();
@@ -576,7 +629,7 @@ export function HomeTab() {
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="Font"
+        label={t('deck.font2')}
         icon={<TextAa />}
         launcher={() => env.openFormatPane('text')}
       >
@@ -596,8 +649,8 @@ export function HomeTab() {
               onPick={(size, keepFocus) => c.setFontSize(size, keepFocus)}
             />
             <RibbonButton
-              aria-label="Increase font size"
-              tooltip="Increase font size (⇧⌘>)"
+              aria-label={t('deck.increaseFontSize')}
+              tooltip={t('deck.increaseFontSizeShiftCmd')}
               disabled={!text()}
               onClick={() => fireAndForget(c.stepSize(1), 'pptx-editor')}
             >
@@ -609,8 +662,8 @@ export function HomeTab() {
               </span>
             </RibbonButton>
             <RibbonButton
-              aria-label="Decrease font size"
-              tooltip="Decrease font size (⇧⌘<)"
+              aria-label={t('deck.decreaseFontSize')}
+              tooltip={t('deck.decreaseFontSizeShiftCmd')}
               disabled={!text()}
               onClick={() => fireAndForget(c.stepSize(-1), 'pptx-editor')}
             >
@@ -622,8 +675,8 @@ export function HomeTab() {
               </span>
             </RibbonButton>
             <RibbonButton
-              aria-label="Clear formatting"
-              tooltip="Clear all formatting"
+              aria-label={t('deck.clearFormatting')}
+              tooltip={t('deck.clearAllFormatting')}
               disabled={!text()}
               onClick={() => fireAndForget(c.clearFormatting(), 'pptx-editor')}
             >
@@ -632,8 +685,8 @@ export function HomeTab() {
           </RibbonRow>
           <RibbonRow>
             <RibbonButton
-              aria-label="Bold"
-              tooltip="Bold (⌘B)"
+              aria-label={t('deck.bold')}
+              tooltip={t('deck.boldCmdB')}
               data-testid="pptx-bold"
               disabled={!text()}
               aria-pressed={text() && f().bold}
@@ -642,8 +695,8 @@ export function HomeTab() {
               <TextB />
             </RibbonButton>
             <RibbonButton
-              aria-label="Italic"
-              tooltip="Italic (⌘I)"
+              aria-label={t('deck.italic')}
+              tooltip={t('deck.italicCmdI')}
               disabled={!text()}
               aria-pressed={text() && f().italic}
               onClick={() => fireAndForget(c.toggle('italic'), 'pptx-editor')}
@@ -651,8 +704,8 @@ export function HomeTab() {
               <TextItalic />
             </RibbonButton>
             <RibbonButton
-              aria-label="Underline"
-              tooltip="Underline (⌘U)"
+              aria-label={t('deck.underline')}
+              tooltip={t('deck.underlineCmdU')}
               disabled={!text()}
               aria-pressed={text() && f().underline}
               onClick={() =>
@@ -662,8 +715,8 @@ export function HomeTab() {
               <TextUnderline />
             </RibbonButton>
             <RibbonButton
-              aria-label="Strikethrough"
-              tooltip="Strikethrough"
+              aria-label={t('deck.strikethrough')}
+              tooltip={t('deck.strikethrough')}
               disabled={!text()}
               aria-pressed={text() && f().strike}
               onClick={() => fireAndForget(c.toggle('strike'), 'pptx-editor')}
@@ -671,8 +724,8 @@ export function HomeTab() {
               <TextStrikethrough />
             </RibbonButton>
             <RibbonButton
-              aria-label="Superscript"
-              tooltip="Superscript (⇧⌘=)"
+              aria-label={t('deck.superscript')}
+              tooltip={t('deck.superscriptShiftCmd')}
               disabled={!text()}
               aria-pressed={text() && (f().baseline ?? 0) > 0}
               onClick={() =>
@@ -682,8 +735,8 @@ export function HomeTab() {
               <TextSuperscript />
             </RibbonButton>
             <RibbonButton
-              aria-label="Subscript"
-              tooltip="Subscript (⌘=)"
+              aria-label={t('deck.subscript')}
+              tooltip={t('deck.subscriptCmd')}
               disabled={!text()}
               aria-pressed={text() && (f().baseline ?? 0) < 0}
               onClick={() =>
@@ -693,7 +746,7 @@ export function HomeTab() {
               <TextSubscript />
             </RibbonButton>
             <RibbonPopover
-              label="Text highlight color"
+              label={t('deck.textHighlightColor')}
               disabled={!text()}
               icon={
                 <ColorBarIcon
@@ -706,7 +759,7 @@ export function HomeTab() {
                 <ColorPicker
                   themeGrid={[]}
                   standard={env.standardColors}
-                  noneLabel="No color"
+                  noneLabel={t('deck.noColor')}
                   onPick={(v) => {
                     close();
                     fireAndForget(c.setHighlight(v), 'pptx-editor');
@@ -715,7 +768,7 @@ export function HomeTab() {
               )}
             </RibbonPopover>
             <RibbonPopover
-              label="Font color"
+              label={t('deck.fontColor')}
               testId="pptx-text-color"
               disabled={!text()}
               icon={
@@ -745,15 +798,15 @@ export function HomeTab() {
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="Paragraph"
+        label={t('deck.paragraph2')}
         icon={<TextAlignLeft />}
         launcher={() => env.openFormatPane('text')}
       >
         <RibbonStack>
           <RibbonRow>
             <RibbonButton
-              aria-label="Bullets"
-              tooltip="Bullets"
+              aria-label={t('deck.bullets')}
+              tooltip={t('deck.bullets')}
               disabled={!text()}
               aria-pressed={text() && f().bullet}
               onClick={() => fireAndForget(c.toggleBullets(), 'pptx-editor')}
@@ -761,14 +814,14 @@ export function HomeTab() {
               <ListBullets />
             </RibbonButton>
             <RibbonPopover
-              label="Bullet styles"
-              icon={<span class="sr-only">Bullet styles</span>}
+              label={t('deck.bulletStyles')}
+              icon={<span class="sr-only">{t('deck.bulletStyles')}</span>}
               disabled={!text()}
             >
               {(close) => (
                 <div class="flex min-w-48 flex-col">
                   <PopoverItem
-                    label="None"
+                    label={t('deck.none')}
                     // An empty icon keeps the label in line with the styles'.
                     icon={<span />}
                     onClick={() => {
@@ -798,16 +851,16 @@ export function HomeTab() {
               )}
             </RibbonPopover>
             <RibbonButton
-              aria-label="Numbering"
-              tooltip="Numbering"
+              aria-label={t('deck.numbering')}
+              tooltip={t('deck.numbering')}
               disabled={!text()}
               onClick={() => fireAndForget(c.toggleNumbering(), 'pptx-editor')}
             >
               <ListNumbers />
             </RibbonButton>
             <RibbonPopover
-              label="Numbering styles"
-              icon={<span class="sr-only">Numbering styles</span>}
+              label={t('deck.numberingStyles')}
+              icon={<span class="sr-only">{t('deck.numberingStyles')}</span>}
               disabled={!text()}
             >
               {(close) => (
@@ -835,23 +888,23 @@ export function HomeTab() {
               )}
             </RibbonPopover>
             <RibbonButton
-              aria-label="Decrease list level"
-              tooltip="Decrease list level (⇧Tab)"
+              aria-label={t('deck.decreaseListLevel')}
+              tooltip={t('deck.decreaseListLevelShiftTab')}
               disabled={!text()}
               onClick={() => fireAndForget(c.indent(-1), 'pptx-editor')}
             >
               <TextOutdent />
             </RibbonButton>
             <RibbonButton
-              aria-label="Increase list level"
-              tooltip="Increase list level (Tab)"
+              aria-label={t('deck.increaseListLevel')}
+              tooltip={t('deck.increaseListLevelTab')}
               disabled={!text()}
               onClick={() => fireAndForget(c.indent(1), 'pptx-editor')}
             >
               <TextIndent />
             </RibbonButton>
             <RibbonPopover
-              label="Line spacing"
+              label={t('deck.lineSpacing')}
               icon={<ArrowsVertical class="size-3.5" />}
               disabled={!text()}
             >
@@ -874,7 +927,7 @@ export function HomeTab() {
                   </For>
                   <PopoverSeparator />
                   <PopoverItem
-                    label="Line spacing options…"
+                    label={t('deck.lineSpacingOptions')}
                     onClick={() => {
                       close();
                       env.openFormatPane('text');
@@ -888,10 +941,10 @@ export function HomeTab() {
             <For
               each={
                 [
-                  ['left', 'Align left (⌘L)', TextAlignLeft],
-                  ['center', 'Center (⌘E)', TextAlignCenter],
-                  ['right', 'Align right (⌘R)', TextAlignRight],
-                  ['justify', 'Justify (⌘J)', TextAlignJustify],
+                  ['left', t('deck.alignLeftCmdL'), TextAlignLeft],
+                  ['center', t('deck.centerCmdE'), TextAlignCenter],
+                  ['right', t('deck.alignRightCmdR'), TextAlignRight],
+                  ['justify', t('deck.justifyCmdJ'), TextAlignJustify],
                 ] as const
               }
             >
@@ -908,7 +961,7 @@ export function HomeTab() {
               )}
             </For>
             <RibbonPopover
-              label="Align text"
+              label={t('deck.alignText')}
               icon={<AlignCenterVertical class="size-3.5" />}
               disabled={!text()}
             >
@@ -917,9 +970,9 @@ export function HomeTab() {
                   <For
                     each={
                       [
-                        ['top', 'Top', AlignTop],
-                        ['middle', 'Middle', AlignCenterVertical],
-                        ['bottom', 'Bottom', AlignBottom],
+                        ['top', t('deck.top'), AlignTop],
+                        ['middle', t('deck.middle'), AlignCenterVertical],
+                        ['bottom', t('deck.bottom'), AlignBottom],
                       ] as const
                     }
                   >
@@ -950,13 +1003,13 @@ export function HomeTab() {
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="Drawing"
+        label={t('deck.drawing')}
         icon={<ShapesIcon />}
         launcher={() => env.openFormatPane('shape')}
       >
         <RibbonPopover
-          label="Shapes"
-          text="Shapes"
+          label={t('deck.shapes')}
+          text={t('deck.shapes')}
           large
           icon={<ShapesIcon />}
           disabled={ro()}
@@ -973,10 +1026,10 @@ export function HomeTab() {
           )}
         </RibbonPopover>
         <RibbonPopover
-          label="Arrange"
+          label={t('deck.arrange')}
           // Align and Rotate open beside the menu.
           class="overflow-visible"
-          text="Arrange"
+          text={t('deck.arrange')}
           large
           icon={<Stack />}
           testId="pptx-arrange"
@@ -985,8 +1038,8 @@ export function HomeTab() {
         </RibbonPopover>
         <RibbonStack>
           <RibbonPopover
-            label="Shape fill"
-            text="Shape Fill"
+            label={t('deck.shapeFill')}
+            text={t('deck.shapeFill2')}
             icon={<PaintBucket />}
             disabled={!shapes()}
             testId="pptx-fill"
@@ -994,8 +1047,8 @@ export function HomeTab() {
             {(close) => <FillMenu close={close} />}
           </RibbonPopover>
           <RibbonPopover
-            label="Shape outline"
-            text="Shape Outline"
+            label={t('deck.shapeOutline')}
+            text={t('deck.shapeOutline2')}
             icon={<PenNib />}
             disabled={!shapes()}
             testId="pptx-outline"
@@ -1004,32 +1057,32 @@ export function HomeTab() {
           </RibbonPopover>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Editing" icon={<MagnifyingGlass />}>
+      <RibbonGroup label={t('deck.editing')} icon={<MagnifyingGlass />}>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Find"
-            tooltip="Find (⌘F)"
+            aria-label={t('deck.find')}
+            tooltip={t('deck.findCmdF')}
             onClick={() => env.find(false)}
           >
             <MagnifyingGlass />
-            Find
+            {t('deck.find')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Replace"
-            tooltip="Replace (⌘H)"
+            aria-label={t('deck.replace')}
+            tooltip={t('deck.replaceCmdH')}
             disabled={ro()}
             onClick={() => env.find(true)}
           >
             <ArrowsLeftRight />
-            Replace
+            {t('deck.replace')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Select all"
-            tooltip="Select all (⌘A)"
+            aria-label={t('deck.selectAll')}
+            tooltip={t('deck.selectAllCmdA')}
             onClick={() => c.selectAll()}
           >
             <SelectionAll />
-            Select All
+            {t('deck.selectAll2')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
@@ -1049,7 +1102,7 @@ function CharacterSpacingMenu(props: {
   const preset = () => CHARACTER_SPACINGS.some((s) => s.value === props.value);
   return (
     <RibbonPopover
-      label="Character spacing"
+      label={t('deck.characterSpacing')}
       testId="pptx-char-spacing"
       disabled={props.disabled}
       icon={<ArrowsHorizontal class="size-4" />}
@@ -1062,7 +1115,7 @@ function CharacterSpacingMenu(props: {
             <For each={CHARACTER_SPACINGS}>
               {(s) => (
                 <PopoverItem
-                  label={s.label}
+                  label={deckLabel(s.label)}
                   active={props.value === s.value}
                   testId={`pptx-char-spacing-${s.value}`}
                   onClick={() => {
@@ -1074,16 +1127,16 @@ function CharacterSpacingMenu(props: {
             </For>
             <PopoverSeparator />
             <PopoverItem
-              label="Custom…"
+              label={t('deck.custom')}
               active={!preset()}
               testId="pptx-char-spacing-more"
               onClick={() => setCustom(true)}
             />
             <Show when={custom()}>
               <div class="flex items-center justify-between gap-3 py-1 pr-1 pl-8 text-ink-muted text-xs">
-                <span>Spacing</span>
+                <span>{t('deck.spacing')}</span>
                 <NumberField
-                  label="Character spacing"
+                  label={t('deck.characterSpacing')}
                   unit="pt"
                   value={props.value}
                   min={-100}

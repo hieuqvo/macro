@@ -22,6 +22,15 @@ import {
   SubRoutineDefinition,
 } from './routine-sub-routine';
 
+/** The AI calls of one run, by what starts it. */
+const COST = {
+  email: 'routineEditor.costEmail',
+  task: 'routineEditor.costTask',
+  document: 'routineEditor.costDocument',
+  message: 'routineEditor.costMessage',
+  run: 'routineEditor.costRun',
+} as const;
+
 /**
  * What a run costs, for the Steps heading: the routine page puts it on its
  * line, as other pages put a section's controls.
@@ -40,9 +49,7 @@ export function RoutineStepsSummary(props: {
       ? 1
       : 0);
   const cost = () =>
-    calls()
-      ? `${calls()} AI ${calls() === 1 ? 'call' : 'calls'} per ${subject() ?? 'run'}`
-      : undefined;
+    calls() ? t(COST[subject() ?? 'run'], { count: calls() }) : undefined;
   return (
     <Show when={cost()}>
       {(text) => <span class="text-xs text-ink-muted">{text()}</span>}

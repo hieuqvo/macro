@@ -1,4 +1,5 @@
 import type { ChatSummary } from '@app/features/external-chat/core/chat';
+import { t } from '@app/lib/i18n';
 
 /**
  * The viewer's own WhatsApp chats whose earlier messages wait for their
@@ -20,9 +21,7 @@ export function waitingForPhone(
 
 /** What the prompt asks, naming the chat when there is one. */
 export function historyPromptText(chats: readonly ChatSummary[]): string {
-  const what =
-    chats.length === 1
-      ? `the earlier messages of ${chats[0]?.name}`
-      : `earlier messages of ${chats.length} chats`;
-  return `Open WhatsApp on your phone and keep it open, then import ${what}.`;
+  return chats.length === 1
+    ? t('whatsappLink.historyOne', { name: chats[0]?.name ?? '' })
+    : t('whatsappLink.historyMany', { count: chats.length });
 }

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Copy from '@icon/system/regular/copy.svg';
 import { CopyButton, Tabs } from '@ui';
 import { createUniqueId, Show } from 'solid-js';
@@ -17,21 +18,21 @@ export function AudiencePanel(props: {
     <section class="flex flex-col gap-3 text-sm" aria-labelledby={titleId}>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <h3 id={titleId} class="font-medium text-ink">
-          Who can respond
+          {t('formSettings.whoCanRespond')}
         </h3>
         <Tabs<FormAudience>
           touch="segmented"
-          aria-label="Who can respond"
+          aria-label={t('formSettings.whoCanRespond')}
           value={props.audience}
           options={[
             {
               value: 'members',
-              label: 'Invited people',
+              label: t('formSettings.invited'),
               disabled: !props.canChange || props.pending,
             },
             {
               value: 'public',
-              label: 'Anyone with the link',
+              label: t('formSettings.anyone'),
               disabled: !props.canChange || props.pending,
             },
           ]}
@@ -40,11 +41,11 @@ export function AudiencePanel(props: {
       </div>
       <p class="text-sm text-ink-muted">
         {props.audience === 'public'
-          ? 'Anyone with the link can fill out this form. No sign-in needed.'
-          : 'Only people you’ve shared this form with can fill it out.'}
+          ? t('formSettings.anyoneHelp')
+          : t('formSettings.invitedHelp')}
       </p>
       <Show when={!props.canChange}>
-        <p class="text-xs text-ink-muted">Only the owner can change this.</p>
+        <p class="text-xs text-ink-muted">{t('formSettings.ownerOnly')}</p>
       </Show>
       <CopyButton
         variant="secondary"
@@ -60,7 +61,7 @@ export function AudiencePanel(props: {
         }}
         icon={<Copy class="size-4" />}
       >
-        Copy form link
+        {t('formSettings.copyFormLink')}
       </CopyButton>
     </section>
   );

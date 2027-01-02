@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { currentModelId } from '@core/component/AI/constant/model';
 import { Skeleton } from '@ui/components/Skeleton';
 import {
@@ -38,9 +39,15 @@ type Props = RoutineExecutionPickerProps & {
 };
 
 function savedSelection(target: RoutineTarget): string {
-  if (target.kind === 'model') return `Model: ${currentModelId(target.model)}`;
-  const label = `Agent: ${target.agentId}`;
-  return target.modelOverride ? `${label} · ${target.modelOverride}` : label;
+  if (target.kind === 'model')
+    return t('routineEditor.modelSelection', {
+      name: currentModelId(target.model),
+    });
+  return t('routineEditor.agentSelection', {
+    name: target.modelOverride
+      ? `${target.agentId} · ${target.modelOverride}`
+      : target.agentId,
+  });
 }
 
 /** Keep query suspension and discovery failures local to the selector, not the editor. */
@@ -52,17 +59,18 @@ export function RoutineExecutionPickerBoundary(props: {
     <ErrorBoundary
       fallback={(_, reset) => (
         <div role="status" class="text-xs text-ink-muted">
-          {savedSelection(props.target)}. Could not load model and agent
-          choices. Your selection is unchanged.
+          {t('routineEditor.choicesFailed', {
+            selection: savedSelection(props.target),
+          })}
           <button type="button" class="ml-2 underline" onClick={reset}>
-            Retry choices
+            {t('routineEditor.retryChoices')}
           </button>
         </div>
       )}
     >
       <Suspense
         fallback={
-          <Skeleton.Root label="Loading model and agent choices">
+          <Skeleton.Root label={t('routineEditor.loadingChoices')}>
             <Skeleton.Box radius="full" class="h-7 w-40" />
           </Skeleton.Root>
         }
@@ -93,23 +101,24 @@ export function RoutineExecutionPickerView(props: Props): JSX.Element {
   const catalog = props.createModels(selected);
   const warning = (): string | undefined => {
     if (props.rosterError) {
-      return 'Could not load agents. Your saved selection is unchanged.';
+      return t('routineEditor.agentsFailed');
     }
     // Still loading: the picker's own rows show it, and nothing is wrong yet.
     if (props.rosterLoading) return;
-    if (!selected())
-      return 'Warning: the saved selection is missing or no longer accessible.';
+    if (!selected()) return t('routineEditor.selectionMissing');
     if (props.availabilityLoading) return;
     if (selected()?.unavailableReason)
-      return `Warning: ${selected()?.unavailableReason}.`;
+      return t('routineEditor.warning', {
+        reason: selected()?.unavailableReason ?? '',
+      });
     const id = model();
     if (!id) return;
     const models = catalog.models();
     if (models.some((option) => option.id === id)) return;
     if (models.length === 0 && catalog.pending?.()) return;
     if (models.length === 0)
-      return `Cannot verify model "${id}". ${catalog.message()}`;
-    return `Warning: model "${id}" is not available from this machine. Your selection is unchanged.`;
+      return t('routineEditor.cannotVerify', { id, reason: catalog.message() });
+    return t('routineEditor.modelMissing', { id });
   };
 
   function select(agent: RosterAgent, override?: string): void {
@@ -129,7 +138,7 @@ export function RoutineExecutionPickerView(props: Props): JSX.Element {
   return (
     <div
       role="group"
-      aria-label="Routine model or agent"
+      aria-label={t('routineEditor.modelOrAgent')}
       class="min-w-0 max-w-full"
     >
       <AgentModelPicker

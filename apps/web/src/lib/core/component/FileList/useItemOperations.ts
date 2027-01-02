@@ -37,17 +37,21 @@ export const useItemOperations = createSingletonRoot(() => {
   );
   const bulkDelete = createCallback(async (items: Item[]) => {
     const result = await toast.promise(bulkDeleteOp(items), {
-      loading: `Deleting ${items.length} ${items.length === 1 ? 'item' : 'items'}...`,
+      loading: t('sharedParts.deletingItems', { count: items.length }),
       success: ({ failedItems }) => {
         if (failedItems.length > 0) {
-          return `Failed to delete ${failedItems.length} ${failedItems.length === 1 ? 'item' : 'items'}`;
+          return t('sharedParts.deleteItemsFailed', {
+            count: failedItems.length,
+          });
         }
         return items.length === 5 && DEV_MODE_ENV
           ? 'PENTAKILL'
-          : `Successfully deleted ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+          : t('sharedParts.deletedItems', { count: items.length });
       },
       error: (error) =>
-        `Failed to delete items: ${error.message || 'Unknown error'}`,
+        t('sharedParts.failedDeleteItemsError', {
+          error: error.message || t('aiChat.unknownError'),
+        }),
       toastTypeDeterminer: (result) =>
         result.failedItems.length > 0 ? ToastType.FAILURE : ToastType.SUCCESS,
     });
@@ -58,24 +62,28 @@ export const useItemOperations = createSingletonRoot(() => {
     async (args: { itemType: ItemType; id: string; itemName: string }) => {
       const success = await permanentlyDeleteOp(args);
       if (success) {
-        toast.success(`${args.itemName} deleted`);
+        toast.success(t('sharedParts.nameDeleted', { name: args.itemName }));
       } else {
-        toast.failure('Unable to delete item');
+        toast.failure(t('sharedParts.unableToDeleteItem'));
       }
     }
   );
 
   const bulkPermanentlyDelete = createCallback(async (items: Item[]) => {
     const result = await toast.promise(bulkPermanentlyDeleteOp(items), {
-      loading: `Deleting ${items.length} ${items.length === 1 ? 'item' : 'items'}...`,
+      loading: t('sharedParts.deletingItems', { count: items.length }),
       success: ({ failedItems }) => {
         if (failedItems.length > 0) {
-          return `Failed to delete ${failedItems.length} ${failedItems.length === 1 ? 'item' : 'items'}.`;
+          return t('sharedParts.deleteItemsFailedSentence', {
+            count: failedItems.length,
+          });
         }
-        return `Successfully deleted ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+        return t('sharedParts.deletedItems', { count: items.length });
       },
       error: (error) =>
-        `Failed to delete items: ${error.message || 'Unknown error'}`,
+        t('sharedParts.failedDeleteItemsError', {
+          error: error.message || t('aiChat.unknownError'),
+        }),
       toastTypeDeterminer: (result) =>
         result.failedItems.length > 0 ? ToastType.FAILURE : ToastType.SUCCESS,
     });

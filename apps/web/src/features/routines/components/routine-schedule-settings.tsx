@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { DatePickerUI } from '@core/component/DatePicker/DatePickerUI';
 import { isModality } from '@core/mobile/inputModality';
 import { WEEKDAY_OPTIONS } from '@core/util/cron';
@@ -8,7 +9,7 @@ import CaretLeftIcon from '@icon/system/regular/caret-left.svg';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
 import { Button, cn, Input, Tabs } from '@ui';
-import { addDays, format } from 'date-fns';
+import { addDays } from 'date-fns';
 import { createSignal, For, type JSX, onMount, Show } from 'solid-js';
 import {
   type ScheduleTriggerDraft,
@@ -22,10 +23,34 @@ function zoneLabel(zone: string) {
   return zone.replace(/_/g, ' ');
 }
 
+/** A date's time of day, e.g. "9:00 AM". */
+function clock(date: Date) {
+  return new Intl.DateTimeFormat(formatLocale(), {
+    timeStyle: 'short',
+  }).format(date);
+}
+
+/** e.g. "Jan 5, 9:00 AM". */
+function shortDateTime(date: Date) {
+  return new Intl.DateTimeFormat(formatLocale(), {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date);
+}
+
+/** e.g. "Jan 5, 2026". */
+function longDate(date: Date) {
+  return new Intl.DateTimeFormat(formatLocale(), {
+    dateStyle: 'medium',
+  }).format(date);
+}
+
 /** A stored `HH:mm` time as people read it, e.g. "9:00 AM". */
 function clockTime(time: string) {
   const date = new Date(`2000-01-01T${time}`);
-  return Number.isFinite(date.getTime()) ? format(date, 'h:mm a') : time;
+  return Number.isFinite(date.getTime()) ? clock(date) : time;
 }
 
 /** A labelled field of a trigger panel. */
@@ -82,7 +107,7 @@ function RunOnceSettings(props: {
               onClick={() => setCalendar(false)}
             >
               <CaretLeftIcon class="size-3.5" />
-              Type a date instead
+              {t('routineEditor.typeDate')}
             </Button>
             <div class="[&>div]:w-full [&>div]:p-0">
               <DatePickerUI
@@ -100,8 +125,8 @@ function RunOnceSettings(props: {
       >
         <Input
           ref={inputRef}
-          aria-label="Run once date"
-          placeholder="Tomorrow 9am, in 2 hours…"
+          aria-label={t('routineEditor.runOnceDate')}
+          placeholder={t('routineEditor.datePlaceholder')}
           value={search()}
           onInput={(e) => setSearch(e.currentTarget.value)}
           onKeyDown={(e) => {
@@ -111,7 +136,10 @@ function RunOnceSettings(props: {
             }
           }}
         />
-        <div class="-mx-1.5 grid gap-0.5" aria-label="Suggested dates">
+        <div
+          class="-mx-1.5 grid gap-0.5"
+          aria-label={t('routineEditor.suggestedDates')}
+        >
           <For each={options()}>
             {(option) => (
               <button
@@ -124,14 +152,14 @@ function RunOnceSettings(props: {
               >
                 <span>{option.displayText}</span>
                 <span class="text-xs text-ink-muted">
-                  {format(option.date, 'MMM d, h:mm a')}
+                  {shortDateTime(option.date)}
                 </span>
               </button>
             )}
           </For>
           <Show when={search() && !options().length}>
             <p class="px-2 py-1.5 text-xs text-ink-muted">
-              Try “tomorrow 9am”, or pick a date.
+              {t('routineEditor.tryDate')}
             </p>
           </Show>
           <button
@@ -140,19 +168,23 @@ function RunOnceSettings(props: {
             onClick={() => setCalendar(true)}
           >
             <CalendarIcon class="size-4 shrink-0 text-ink-muted" />
-            Custom date and time…
+            {t('routineEditor.customDate')}
           </button>
         </div>
       </Show>
       <p role="status" class="text-xs leading-4 text-ink-muted">
         <Show
           when={selected()}
-          fallback={`Runs once, in ${zoneLabel(props.trigger.timezone)}`}
+          fallback={t('routineEditor.runsOnceIn', {
+            zone: zoneLabel(props.trigger.timezone),
+          })}
         >
           {(date) => (
             <>
-              Run on {format(date(), 'MMM d, yyyy · h:mm a')} ·{' '}
-              {zoneLabel(props.trigger.timezone)}
+              {t('routineEditor.runOn', {
+                when: `${longDate(date())} · ${clock(date())}`,
+                zone: zoneLabel(props.trigger.timezone),
+              })}
             </>
           )}
         </Show>
@@ -189,32 +221,32 @@ function RecurringSettings(props: {
       when={choosingZone()}
       fallback={
         <div class="grid gap-3.5">
-          <Field label="Describe it">
+          <Field label={t('routineEditor.describeIt')}>
             <div class="relative">
               <Input
                 ref={inputRef}
-                aria-label="Describe schedule"
-                placeholder="every weekday at 9am"
+                aria-label={t('routineEditor.describeSchedule')}
+                placeholder={t('routineEditor.schedulePlaceholder')}
                 value={words()}
                 onInput={(e) => describe(e.currentTarget.value)}
                 class="pr-8"
               />
               <Show when={parsed()}>
                 <CheckIcon
-                  aria-label="Understood"
+                  aria-label={t('routineEditor.understood')}
                   class="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-success"
                 />
               </Show>
             </div>
             <Show when={words() && !parsed()}>
               <span class="text-xs text-ink-muted">
-                Try “every day at 9am”, or set it below.
+                {t('routineEditor.trySchedule')}
               </span>
             </Show>
           </Field>
-          <Field label="Repeat">
+          <Field label={t('routineEditor.repeat')}>
             <Tabs
-              aria-label="Repeat"
+              aria-label={t('routineEditor.repeat')}
               size="sm"
               options={triggerFrequencies
                 .filter((item) => item.value !== 'once')
@@ -230,11 +262,11 @@ function RecurringSettings(props: {
             />
           </Field>
           <Show when={props.trigger.frequency === 'week'}>
-            <Field label="On">
+            <Field label={t('routineEditor.on')}>
               <div
                 class="flex gap-1.5"
                 role="group"
-                aria-label="Days of the week"
+                aria-label={t('routineEditor.daysOfWeek')}
               >
                 <For each={WEEKDAY_OPTIONS}>
                   {(day) => (
@@ -271,26 +303,26 @@ function RecurringSettings(props: {
             </Field>
           </Show>
           <Show when={props.trigger.frequency === 'custom'}>
-            <Field label="Cron expression">
+            <Field label={t('routineEditor.cronExpression')}>
               <Input
-                aria-label="Cron expression"
+                aria-label={t('routineEditor.cronExpression')}
                 value={props.trigger.cron}
                 onInput={(e) => props.onChange({ cron: e.currentTarget.value })}
                 class="font-mono"
               />
               <span class="text-xs leading-4 text-ink-muted">
-                Seconds, minutes, hours, day, month, weekday, optional year.
+                {t('routineEditor.cronHelp')}
               </span>
             </Field>
           </Show>
           <div class="grid grid-cols-2 gap-2.5">
             <Show when={props.trigger.frequency === 'month'}>
-              <Field label="Day of month" class="col-span-2">
+              <Field label={t('routineEditor.dayOfMonth')} class="col-span-2">
                 <Input
                   type="number"
                   min="1"
                   max="31"
-                  aria-label="Day of month"
+                  aria-label={t('routineEditor.dayOfMonth')}
                   value={props.trigger.dayOfMonth}
                   onInput={(e) =>
                     props.onChange({ dayOfMonth: e.currentTarget.value })
@@ -299,9 +331,9 @@ function RecurringSettings(props: {
               </Field>
             </Show>
             <Show when={hasTime()}>
-              <Field label="At">
+              <Field label={t('routineEditor.at')}>
                 <Input
-                  aria-label="Run time"
+                  aria-label={t('routineEditor.runTime')}
                   placeholder="9:00 AM"
                   value={timeText()}
                   onInput={(e) => {
@@ -318,14 +350,16 @@ function RecurringSettings(props: {
               </Field>
             </Show>
             <Field
-              label="Time zone"
+              label={t('routineEditor.timeZone')}
               class={hasTime() ? undefined : 'col-span-2'}
             >
               <Button
                 ref={zoneButton}
                 variant="outline"
                 size="md"
-                aria-label={`Time zone: ${zoneLabel(props.trigger.timezone)}`}
+                aria-label={t('routineEditor.timeZoneValue', {
+                  zone: zoneLabel(props.trigger.timezone),
+                })}
                 class="w-full justify-between"
                 onClick={() => setChoosingZone(true)}
               >
@@ -376,12 +410,12 @@ function TimezoneChoices(props: {
         onClick={props.onBack}
       >
         <CaretLeftIcon class="size-3.5" />
-        Back to schedule
+        {t('routineEditor.backToSchedule')}
       </Button>
       <Input
         ref={inputRef}
-        aria-label="Search time zones"
-        placeholder="Search time zones…"
+        aria-label={t('routineEditor.searchZones')}
+        placeholder={t('routineEditor.searchZonesPlaceholder')}
         value={search()}
         onInput={(e) => setSearch(e.currentTarget.value)}
         onKeyDown={(e) => {
@@ -391,7 +425,10 @@ function TimezoneChoices(props: {
           }
         }}
       />
-      <div class="-mx-1.5 max-h-56 overflow-y-auto" aria-label="Time zones">
+      <div
+        class="-mx-1.5 max-h-56 overflow-y-auto"
+        aria-label={t('routineEditor.timeZones')}
+      >
         <For each={options()}>
           {(zone) => (
             <button
@@ -408,7 +445,7 @@ function TimezoneChoices(props: {
           )}
         </For>
         <Show when={!options().length}>
-          <p class="p-2 text-xs text-ink-muted">No matching time zones</p>
+          <p class="p-2 text-xs text-ink-muted">{t('routineEditor.noZones')}</p>
         </Show>
       </div>
     </div>

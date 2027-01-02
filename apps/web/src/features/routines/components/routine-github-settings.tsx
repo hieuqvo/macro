@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ToggleSwitch } from '@ui';
 import { createSignal, For, Show } from 'solid-js';
 import type {
@@ -72,27 +73,31 @@ export function RoutineGithubSettings(props: {
   return (
     <div class="grid gap-3">
       <NameList
-        label="GitHub events"
-        placeholder="Any event"
-        description="Names GitHub sends, like workflow_run, pull_request or push."
+        label={t('routineEditor.githubEvents')}
+        placeholder={t('routineEditor.anyEvent')}
+        description={t('routineEditor.githubEventsHelp')}
         value={props.selector.events}
         onChange={(events) => change({ events })}
       />
       <NameList
-        label="Actions"
-        placeholder="Any action"
-        description="Like completed, opened or closed. Events such as push have none."
+        label={t('routineEditor.actions')}
+        placeholder={t('routineEditor.anyAction')}
+        description={t('routineEditor.actionsHelp')}
         value={props.selector.actions}
         onChange={(actions) => change({ actions })}
       />
       <div class="grid gap-1">
-        <span class="text-xs font-medium">Repositories</span>
+        <span class="text-xs font-medium">
+          {t('routineEditor.repositories')}
+        </span>
         <input
-          aria-label="Search repositories"
+          aria-label={t('routineEditor.searchRepositories')}
           placeholder={
             props.selector.repositories.length
-              ? `${props.selector.repositories.length} selected · search…`
-              : 'All repositories · search to narrow…'
+              ? t('routineEditor.selectedSearch', {
+                  count: props.selector.repositories.length,
+                })
+              : t('routineEditor.allRepositoriesSearch')
           }
           value={search()}
           onInput={(e) => setSearch(e.currentTarget.value)}
@@ -102,19 +107,22 @@ export function RoutineGithubSettings(props: {
           <Show
             when={!props.repositories.loading}
             fallback={
-              <RoutinePickerSkeleton label="Loading repositories" count={3} />
+              <RoutinePickerSkeleton
+                label={t('routineEditor.loadingRepositories')}
+                count={3}
+              />
             }
           >
             <Show when={props.repositories.error}>
               <p class="p-2 text-xs text-failure">
-                Your repositories couldn’t be listed.
+                {t('routineEditor.repositoriesFailed')}
               </p>
             </Show>
             <Show
               when={options().length}
               fallback={
                 <p class="p-2 text-xs text-ink-muted">
-                  Install Macro’s GitHub app to watch a repository.
+                  {t('routineEditor.installApp')}
                 </p>
               }
             >
@@ -135,15 +143,12 @@ export function RoutineGithubSettings(props: {
         </div>
       </div>
       <ToggleSwitch
-        label="Also run for bots and apps"
+        label={t('routineEditor.botsToo')}
         checked={props.selector.includeBots}
         onChange={(includeBots) => change({ includeBots })}
       />
       <Show when={props.selector.includeBots}>
-        <p class="text-xs text-ink-muted">
-          Includes Macro’s own app: make sure what this routine does on GitHub
-          doesn’t trigger it again.
-        </p>
+        <p class="text-xs text-ink-muted">{t('routineEditor.botsHelp')}</p>
       </Show>
     </div>
   );

@@ -1,11 +1,10 @@
-import { t } from '@app/lib/i18n';
+import { formatLocale, t } from '@app/lib/i18n';
 import { formatTimeZoneAbbreviation } from '@core/util/date';
 import ClockIcon from '@icon/system/regular/clock.svg';
 import HashIcon from '@icon/system/regular/hash.svg';
 import UserPlus from '@icon/system/regular/user-plus.svg';
 import { cn, HoverCard } from '@ui';
 import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
-import { format } from 'date-fns/format';
 import { isThisYear } from 'date-fns/isThisYear';
 import { isToday } from 'date-fns/isToday';
 import { isTomorrow } from 'date-fns/isTomorrow';
@@ -64,7 +63,7 @@ export function CreatedByBadgeSmall(props: { ownerId: string }) {
     <HoverCard
       content={
         <div class="flex items-center gap-1.5 text-xs">
-          <span>Created by</span>
+          <span>{t('entityViews.createdBy')}</span>
           <OwnerLabel
             ownerId={props.ownerId}
             suppressClick
@@ -81,18 +80,33 @@ export function CreatedByBadgeSmall(props: { ownerId: string }) {
 }
 
 export function DraftBadge() {
-  return <Badge class="text-warning border-edge-muted px-2">draft</Badge>;
+  return (
+    <Badge class="text-warning border-edge-muted px-2">
+      {t('entityViews.draft')}
+    </Badge>
+  );
 }
 
+const dateText = (time: Date, options: Intl.DateTimeFormatOptions) =>
+  time.toLocaleDateString(formatLocale(), options);
+
+const clockText = (time: Date) =>
+  time.toLocaleTimeString(formatLocale(), {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+
 function scheduledSendLabel(time: Date): string {
-  const clock = format(time, 'h:mm a');
-  if (isToday(time)) return `Today, ${clock}`;
-  if (isTomorrow(time)) return `Tomorrow, ${clock}`;
+  const clock = clockText(time);
+  if (isToday(time)) return `${t('common.today')}, ${clock}`;
+  if (isTomorrow(time)) return `${t('entityViews.tomorrow')}, ${clock}`;
   // Only an upcoming send reads as a weekday; an overdue one keeps its date.
   const daysAway = differenceInCalendarDays(time, new Date());
-  if (daysAway > 0 && daysAway < 7) return format(time, 'EEE, h:mm a');
-  if (isThisYear(time)) return format(time, 'MMM d, h:mm a');
-  return format(time, 'MMM d, yyyy');
+  if (daysAway > 0 && daysAway < 7)
+    return `${dateText(time, { weekday: 'short' })}, ${clock}`;
+  if (isThisYear(time))
+    return `${dateText(time, { month: 'short', day: 'numeric' })}, ${clock}`;
+  return dateText(time, { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 /** When a scheduled row sends; list layouts show it in the timestamp slot. */
@@ -108,8 +122,15 @@ export function ScheduledBadge(props: { sendTime: string }) {
           : 'text-accent border-accent/20'
       )}
       title={[
-        overdue() ? 'Overdue scheduled send' : 'Scheduled to send',
-        format(sendTime(), "EEE, MMM d, yyyy 'at' h:mm a"),
+        t(overdue() ? 'entityViews.overdueSend' : 'entityViews.scheduledSend', {
+          day: dateText(sendTime(), {
+            weekday: 'short',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          }),
+          time: clockText(sendTime()),
+        }),
         formatTimeZoneAbbreviation(sendTime()),
       ]
         .filter(Boolean)

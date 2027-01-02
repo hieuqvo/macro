@@ -16,8 +16,8 @@ import {
   announceAlreadyConnected,
   announceConsentCancelled,
   announceLinkedInbox,
-  INBOX_CHANGED_MESSAGE,
-  INBOX_IDENTITY_CONFLICT_MESSAGE,
+  inboxChangedMessage,
+  inboxIdentityConflictMessage,
 } from '@core/email-link/link-outcome';
 import {
   consumeInboxLinkReturn,
@@ -57,8 +57,8 @@ import {
   Switch,
 } from 'solid-js';
 
-const FINISH_FAILED_MESSAGE =
-  'Failed to finish connecting your account. Please try again from Settings.';
+const finishFailedMessage = () =>
+  t('sharedParts.failedFinishConnectingYourAccount');
 
 type EmailAuthParams = {
   callbackPath: string;
@@ -129,8 +129,8 @@ function EmailSignupCallback(props: Pick<EmailAuthParams, 'successPath'>) {
           onSuccess();
           return;
         }
-        toast.alert('Failed to connect email', {
-          subtext: 'Select email permissions on sign-in to enable',
+        toast.alert(t('sharedParts.failedToConnectEmail'), {
+          subtext: t('sharedParts.selectEmailPermissionsSignEnable'),
         });
         navigateToSuccess();
       });
@@ -207,14 +207,13 @@ function FinishingConnection(props: { onBack: () => void }) {
       >
         <Spinner decorative class="size-6 text-accent" />
         <h1 class="text-sm font-semibold text-ink">
-          Finishing account connection…
+          {t('sharedParts.finishingAccountConnection')}
         </h1>
         <p class="text-sm text-ink-muted">
-          We’re applying your Google permissions. Calendar events may take a few
-          minutes to sync after you return.
+          {t('sharedParts.weReApplyingYourGoogle')}
         </p>
         <Button variant="secondary" size="sm" onClick={props.onBack}>
-          Back to app
+          {t('sharedParts.backToApp')}
         </Button>
       </div>
     </div>
@@ -230,16 +229,15 @@ function FinishingConnection(props: { onBack: () => void }) {
 function promptForEmailAccess(scopes: ConsentScopes | undefined) {
   const toastId = toast.custom(
     {
-      title: 'Email access required',
+      title: t('sharedParts.emailAccessRequired'),
       icon: EnvelopeIcon,
       color: 'var(--color-failure)',
       titleColor: 'var(--color-failure)',
       dismissLabel: t('common.maybeLater'),
-      content: () =>
-        "Macro connects an account's email and calendar together, so keep the email permissions checked. The account was not connected.",
+      content: () => t('sharedParts.macroConnectsAccountSEmail'),
       actions: [
         {
-          label: 'Try again',
+          label: t('common.tryAgain'),
           icon: ArrowCounterClockwise,
           onClick: () => {
             toast.dismiss(toastId);
@@ -263,15 +261,15 @@ function promptForEmailAccess(scopes: ConsentScopes | undefined) {
 function announceLinkExpired(scopes: ConsentScopes | undefined) {
   const toastId = toast.custom(
     {
-      title: 'Account not connected',
+      title: t('sharedParts.accountNotConnected'),
       icon: EnvelopeIcon,
       color: 'var(--color-failure)',
       titleColor: 'var(--color-failure)',
       dismissLabel: t('common.maybeLater'),
-      content: () => 'That sign-in expired before it finished.',
+      content: () => t('sharedParts.signExpiredBeforeFinished'),
       actions: [
         {
-          label: 'Connect again',
+          label: t('sharedParts.connectAgain'),
           icon: ArrowCounterClockwise,
           onClick: () => {
             toast.dismiss(toastId);
@@ -466,41 +464,37 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
         if (err.tag === 'PaymentRequired') {
           track('payment_required');
           toast.failure(
-            'A professional subscription is required to add another inbox.'
+            t('sharedParts.professionalSubscriptionRequiredAddAnother')
           );
           navigateAfterLink();
           return;
         }
         if (err.tag === 'InboxBeingRemoved') {
           track('inbox_being_removed');
-          toast.failure(
-            'This inbox is still being removed. Try again in a few minutes.'
-          );
+          toast.failure(t('sharedParts.inboxStillBeingRemovedTry'));
           navigateAfterLink();
           return;
         }
         if (err.tag === 'IdentityConflict') {
           track('identity_conflict');
-          toast.failure(INBOX_IDENTITY_CONFLICT_MESSAGE);
+          toast.failure(inboxIdentityConflictMessage());
           navigateAfterLink();
           return;
         }
         if (err.tag === 'Changed') {
           track('changed');
-          toast.failure(INBOX_CHANGED_MESSAGE);
+          toast.failure(inboxChangedMessage());
           navigateAfterLink();
           return;
         }
         if (err.tag === 'NoGmailGrant') {
           track('no_gmail_grant');
-          toast.failure(
-            'Gmail access was not granted. Please allow all requested permissions and try again.'
-          );
+          toast.failure(t('sharedParts.gmailAccessWasNotGranted'));
           navigateAfterLink();
           return;
         }
         track('failed');
-        toast.failure('Failed to add inbox');
+        toast.failure(t('sharedParts.failedToAddInbox'));
         navigateAfterLink();
       }
     );
@@ -518,7 +512,7 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     } catch {
       trackOutcome('exception');
       if (disposed) return;
-      toast.failure(FINISH_FAILED_MESSAGE);
+      toast.failure(finishFailedMessage());
       navigateAfterLink();
     }
   };
@@ -539,7 +533,7 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     } catch (error) {
       interaction.span.error(error);
       trackOutcome('exception', interaction.span);
-      toast.failure(FINISH_FAILED_MESSAGE);
+      toast.failure(finishFailedMessage());
     } finally {
       interaction.end();
     }
@@ -570,13 +564,13 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     }
     if (error === IDENTITY_CONFLICT_ERROR) {
       trackOutcome('identity_conflict');
-      toast.failure(INBOX_IDENTITY_CONFLICT_MESSAGE);
+      toast.failure(inboxIdentityConflictMessage());
       navigateAfterLink();
       return;
     }
     if (error !== ADMIN_CONSENT_REQUIRED_ERROR) {
       trackOutcome('failed');
-      toast.failure('Failed to connect your account. Please try again.');
+      toast.failure(t('sharedParts.failedConnectYourAccountPlease'));
       navigateAfterLink();
       return;
     }
@@ -608,7 +602,7 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     }
 
     if (notice === ADMIN_CONSENT_GRANTED_NOTICE) {
-      toast.success('Approved. Try connecting again.');
+      toast.success(t('sharedParts.approvedTryConnectingAgain'));
       openAddInboxFlow();
       navigateAfterLink();
       return;
@@ -619,7 +613,7 @@ function EmailLinkCallbackHandler(props: Pick<EmailAuthParams, 'successPath'>) {
     }
     if (!linkId) {
       trackOutcome('missing_link_id');
-      toast.failure('Missing link id in callback URL');
+      toast.failure(t('leftovers.missingLinkIdCallbackUrl'));
       navigateToSuccess();
       return;
     }

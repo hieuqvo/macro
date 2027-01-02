@@ -4,6 +4,7 @@
  * PowerPoint.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   PopoverLabel,
@@ -14,6 +15,7 @@ import { fireAndForget } from '@core/util/fireAndForget';
 import PencilSimple from '@icon/system/regular/pencil-simple.svg';
 import ShapesIcon from '@icon/system/regular/shapes.svg';
 import { createSignal, For, type JSX, Show } from 'solid-js';
+import { deckLabel } from '../../core/deck-text';
 import { canEditPoints as pointsOf } from '../../primitives/create-edit-points';
 import { useRibbon } from './ribbon';
 import { ShapeGallery } from './shape-gallery';
@@ -96,11 +98,36 @@ function MergeIcon(props: { mode: MergeMode }) {
 }
 
 const MERGES: { mode: MergeMode; label: string }[] = [
-  { mode: 'union', label: 'Union' },
-  { mode: 'combine', label: 'Combine' },
-  { mode: 'fragment', label: 'Fragment' },
-  { mode: 'intersect', label: 'Intersect' },
-  { mode: 'subtract', label: 'Subtract' },
+  {
+    mode: 'union',
+    get label() {
+      return t('deck.union');
+    },
+  },
+  {
+    mode: 'combine',
+    get label() {
+      return t('deck.combine');
+    },
+  },
+  {
+    mode: 'fragment',
+    get label() {
+      return t('deck.fragment');
+    },
+  },
+  {
+    mode: 'intersect',
+    get label() {
+      return t('deck.intersect');
+    },
+  },
+  {
+    mode: 'subtract',
+    get label() {
+      return t('deck.subtract');
+    },
+  },
 ];
 
 /** Edit Shape: Change Shape (the preset gallery) and Edit Points. */
@@ -117,8 +144,8 @@ export function EditShapeMenu() {
   };
   return (
     <RibbonPopover
-      label="Edit Shape"
-      text="Edit Shape"
+      label={t('deck.editShape')}
+      text={t('deck.editShape')}
       icon={<PencilSimple class="size-3.5" />}
       disabled={!canChange()}
       testId="pptx-edit-shape"
@@ -132,14 +159,14 @@ export function EditShapeMenu() {
             fallback={
               <div class="flex min-w-48 flex-col">
                 <PopoverItem
-                  label="Change Shape"
+                  label={t('deck.changeShape')}
                   icon={<ShapesIcon />}
                   hint="▸"
                   testId="pptx-change-shape"
                   onClick={() => setGallery(true)}
                 />
                 <PopoverItem
-                  label="Edit Points"
+                  label={t('deck.editPoints')}
                   icon={<PencilSimple />}
                   checkbox
                   active={!!geometry()?.editingPoints()}
@@ -189,19 +216,19 @@ export function MergeShapesMenu() {
   };
   return (
     <RibbonPopover
-      label="Merge Shapes"
-      text="Merge Shapes"
+      label={t('deck.mergeShapes')}
+      text={t('deck.mergeShapes')}
       icon={<MergeIcon mode="union" />}
       disabled={!enabled()}
       testId="pptx-merge-shapes"
     >
       {(close) => (
         <div class="flex min-w-44 flex-col">
-          <PopoverLabel>Merge Shapes</PopoverLabel>
+          <PopoverLabel>{t('deck.mergeShapes')}</PopoverLabel>
           <For each={MERGES}>
             {(m) => (
               <PopoverItem
-                label={m.label}
+                label={deckLabel(m.label)}
                 icon={<MergeIcon mode={m.mode} />}
                 testId={`pptx-merge-${m.mode}`}
                 onClick={() => {

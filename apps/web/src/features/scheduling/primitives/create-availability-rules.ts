@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { deepEqual } from '@core/util/compareUtils';
 import { type Accessor, createSignal } from 'solid-js';
 import {
@@ -89,7 +90,7 @@ export function createAvailabilityRules(props: {
   const openDates = (dates: string[]) => {
     if (props.disabled() || hasChanges()) return;
     if (!dates.length || dates.some((date) => !validAvailabilityDate(date))) {
-      setIssue({ message: 'Choose valid override dates.', mergeable: false });
+      setIssue({ message: t('scheduleHours.validDates'), mergeable: false });
       return;
     }
     const selected = [...new Set(dates)].sort();
@@ -123,7 +124,7 @@ export function createAvailabilityRules(props: {
     if (!current || props.disabled()) return false;
     if (!current.ranges) {
       setIssue({
-        message: 'Choose hours for the selected dates.',
+        message: t('scheduleHours.chooseHours'),
         mergeable: false,
       });
       return false;
@@ -155,7 +156,7 @@ export function createAvailabilityRules(props: {
         : (hoursIssue ??
           (overlap
             ? {
-                message: 'Available hours and time off cannot overlap.',
+                message: t('bookingLinks.availableTimeOff'),
                 mergeable: false,
               }
             : undefined));
@@ -171,7 +172,7 @@ export function createAvailabilityRules(props: {
       }));
     }
     close();
-    setNotice('Availability updated.');
+    setNotice(t('scheduleHours.updated'));
     return true;
   };
   const clearHours = (): boolean => {
@@ -203,13 +204,13 @@ export function createAvailabilityRules(props: {
       }));
     }
     close();
-    setNotice('Hours cleared.');
+    setNotice(t('scheduleHours.hoursCleared'));
     return true;
   };
   const removeOverride = (date: string) => {
     if (props.disabled() || hasChanges()) return;
     if (!validAvailabilityDate(date)) {
-      setIssue({ message: 'Choose a valid override date.', mergeable: false });
+      setIssue({ message: t('scheduleHours.validDate'), mergeable: false });
       return;
     }
     props.onChange((schedule) => ({
@@ -219,7 +220,7 @@ export function createAvailabilityRules(props: {
       ),
     }));
     if (draft()?.kind === 'dates') close();
-    setNotice('Weekly hours restored.');
+    setNotice(t('scheduleHours.restored'));
   };
   const clearAll = () => {
     if (props.disabled()) return;
@@ -233,7 +234,7 @@ export function createAvailabilityRules(props: {
       overrides: [],
     }));
     if (draft()) close();
-    setNotice('Availability cleared.');
+    setNotice(t('scheduleHours.cleared'));
   };
   return {
     draft,

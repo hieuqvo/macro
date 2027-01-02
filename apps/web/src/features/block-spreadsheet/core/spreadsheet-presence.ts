@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { SpreadsheetSelection } from './spreadsheet-document';
 
 export type SpreadsheetPeer = {
@@ -55,7 +56,7 @@ export function spreadsheetCursors(
           name:
             peer.name ||
             peer.userId?.replace(/^macro\|/, '').split('@')[0] ||
-            'Anonymous',
+            t('sheet.anonymous'),
           color: `var(--color-${color})`,
           selection: { anchor, focus },
         },

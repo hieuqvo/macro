@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type ChartGrouping,
   type ChartKind,
@@ -196,9 +197,8 @@ export function chartTypeProblem(
   series: number
 ): string | undefined {
   if (definitionOf(type)?.kind === 'stock' && (series < 3 || series > 4))
-    return 'A stock chart needs three or four series: high, low and close, or open, high, low and close.';
-  if (type === 'combo' && series < 2)
-    return 'A combo chart needs at least two series: columns, and a line on the secondary axis.';
+    return t('sheet.stockSeries');
+  if (type === 'combo' && series < 2) return t('sheet.comboSeries');
 }
 
 export type CellBounds = {

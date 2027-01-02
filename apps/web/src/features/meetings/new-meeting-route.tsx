@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useCallContext } from '@channel/Call/CallContext';
 import { CallOverlay } from '@channel/Call/CallOverlay';
 import { getMeetingUrl } from '@channel/Call/call-link';
@@ -60,7 +61,7 @@ function NewMeetingSetup(props: {
     prepareRoom: prepareMeeting,
     cancelRoom: cancelMeetingPreparation,
     create: (preparationId) =>
-      create.mutateAsync({ title: 'Quick Call', preparationId }),
+      create.mutateAsync({ title: t('meetings.quickCall'), preparationId }),
     invite: (shareToken, userIds) =>
       invite.mutateAsync({ shareToken, userIds }),
   });
@@ -93,7 +94,7 @@ function NewMeetingSetup(props: {
     });
   const source = (): MeetingPageState => ({
     kind: 'ready',
-    title: meeting.isSuccess ? meeting.data.title : 'Quick Call',
+    title: meeting.isSuccess ? meeting.data.title : t('meetings.quickCall'),
     scheduledStart: null,
     scheduledEnd: null,
     channelId: null,
@@ -112,7 +113,9 @@ function NewMeetingSetup(props: {
           disabled={draft.inviting()}
           onClick={() => fireAndForget(draft.ring(), 'meetings')}
         >
-          {draft.inviting() ? 'Sending…' : 'Retry invites'}
+          {draft.inviting()
+            ? t('meetings.sending')
+            : t('meetings.retryInvites')}
         </Button>
       </div>
     </Show>
@@ -185,7 +188,9 @@ function NewMeetingSetup(props: {
             ...preferences,
             ...meetingConnectMetadata(mediaPath(), {
               callId: credentials.callId,
-              title: meeting.isSuccess ? meeting.data.title : 'Quick Call',
+              title: meeting.isSuccess
+                ? meeting.data.title
+                : t('meetings.quickCall'),
             }),
           });
           if (call.isInCall() && call.activeCallId() === credentials.callId) {
@@ -266,13 +271,15 @@ export function NewMeetingRoute(props: {
               when={authenticated() === false}
               fallback={<MeetingSkeleton class="w-full" />}
             >
-              <h1 class="text-2xl font-semibold">Sign in to start a call</h1>
+              <h1 class="text-2xl font-semibold">
+                {t('meetings.signInToStart')}
+              </h1>
               <Button
                 variant="ghost"
                 class="bg-hover"
                 onClick={() => navigate('/login?redirect=%2Fmeet%2Fnew')}
               >
-                Sign in
+                {t('meetings.signIn')}
               </Button>
             </Show>
           </div>

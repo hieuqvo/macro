@@ -79,6 +79,7 @@ import { useSoupFilterPersistence } from '@app/features/next-soup/use-soup-filte
 import { deduplicateEntities } from '@app/features/next-soup/utils';
 import { withEntityNotifications } from '@app/features/soup/entity-notifications';
 import { useFeatureFlag } from '@app/lib/analytics/posthog';
+import { t } from '@app/lib/i18n';
 import { makeFlaggedPersisted } from '@app/preferences/make-flagged-persisted';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import { useEntryState } from '@components/app/split-layout/entry-state';
@@ -101,6 +102,7 @@ import {
   isWithNotification,
   unreadFilterFn,
 } from '@entity';
+import { systemOptionLabel } from '@property/utils/system-labels';
 import { useQueryClient } from '@queries/client';
 import {
   createLocalDraftSource,
@@ -1680,7 +1682,10 @@ export const createSoupViewState = (props: SoupViewContextProviderProps) => {
     groupQueryFor(groupKey)?.error() ?? null;
 
   const buildGroupMeta = (group: ApiGroupMeta): GroupMeta => {
-    const resolvedLabel = getPropertyOptionLabel(group.key) ?? group.label;
+    const resolvedLabel =
+      systemOptionLabel(group.key) ??
+      getPropertyOptionLabel(group.key) ??
+      group.label;
     return {
       key: group.key,
       value: group.key,
@@ -1786,7 +1791,7 @@ export const createSoupViewState = (props: SoupViewContextProviderProps) => {
       const group: GroupMeta = {
         key,
         value: key,
-        label: 'Saved on this device',
+        label: t('soupList.savedDevice'),
         count: recovery.length,
         isExpanded: () => soup.grouping.isExpanded(key),
         toggle: () => soup.grouping.toggle(key),

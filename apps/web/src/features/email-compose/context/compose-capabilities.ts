@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { RecipientSourceFactory } from '@core/user/recipient-source';
 import type { LexicalEditor } from 'lexical';
 import type { Accessor } from 'solid-js';
@@ -68,9 +69,7 @@ export class DraftPersistRejected extends Error {
  */
 export class DraftDiscardChangedElsewhere extends Error {
   constructor() {
-    super(
-      'This draft changed in another tab. Reopen it to discard the latest version.'
-    );
+    super(t('smallNotices.draftChanged'));
     this.name = 'DraftDiscardChangedElsewhere';
   }
 }

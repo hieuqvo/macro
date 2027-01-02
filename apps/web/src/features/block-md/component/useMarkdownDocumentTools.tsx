@@ -88,7 +88,7 @@ export function useMarkdownDocumentTools() {
       ? ([
           {
             group: 'sharing' as const,
-            label: 'Copy Branch Name',
+            label: t('mdDoc.copyBranch'),
             icon: GitBranch,
             action: copyBranchName,
             copy: true,
@@ -99,7 +99,7 @@ export function useMarkdownDocumentTools() {
       ? ([
           {
             group: 'sharing' as const,
-            label: 'Copy as markdown',
+            label: t('mdDoc.copyMarkdown'),
             icon: Copy,
             action: copyAsMarkdown,
             copy: true,
@@ -108,7 +108,7 @@ export function useMarkdownDocumentTools() {
       : []),
     {
       group: 'file',
-      label: 'Download',
+      label: t('mdDoc.download'),
       icon: Download,
       action: downloadAsMarkdownText,
     },
@@ -119,7 +119,7 @@ export function useMarkdownDocumentTools() {
   const actions = {
     history: {
       group: 'file',
-      label: 'History',
+      label: t('mdDoc.historyShort'),
       icon: ClockCounterClockwise,
       condition: () => isFeatureEnabled(enableHistoryComponent),
       action: () => history.enter(),
@@ -139,12 +139,12 @@ export function useMarkdownDocumentTools() {
       action: () => setMarkdownWideMode((wide) => !wide),
     },
     askMacro: {
-      label: 'Ask Macro',
+      label: t('mdDoc.askMacro'),
       icon: ChatWithAgentIcon,
       action: () => openChatWithAgent(chatEntity()),
     },
     codeActions: {
-      label: 'Code Actions',
+      label: t('mdDoc.codeActions'),
       icon: TerminalWindowIcon,
       action: () => {},
       condition: () => isTask,
@@ -152,7 +152,7 @@ export function useMarkdownDocumentTools() {
     },
     share: {
       group: 'sharing',
-      label: 'Share',
+      label: t('mdDoc.share'),
       icon: IconLink,
       action: openShare,
       focusTarget: getShareDrawerRecipientInput,

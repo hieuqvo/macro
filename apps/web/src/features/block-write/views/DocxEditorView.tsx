@@ -507,14 +507,14 @@ export function DocxEditorView(props: DocxEditorViewProps) {
       try {
         const normalized = await normalizeImageForEngine(
           file,
-          file.name || 'Picture',
+          file.name || t('wordDoc.picture'),
           ['png', 'jpeg', 'gif']
         );
         const data = await blobToBase64(normalized);
         ops.push({
           op: 'insertImage',
           data,
-          description: file.name || 'Picture',
+          description: file.name || t('wordDoc.picture'),
         });
       } catch {
         failed++;

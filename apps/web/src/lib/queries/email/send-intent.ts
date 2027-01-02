@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   EmailSendAttemptFieldsFragment,
   SendEmailAttemptInput,
@@ -259,7 +260,7 @@ export function usableEmailSendIntents(
   setStorageWarning(
     valid.length === rows.length
       ? undefined
-      : 'A saved email needs recovery. Its contents are preserved on this device. Contact support before clearing storage.'
+      : t('sharedParts.savedEmailNeedsRecoveryIts')
   );
   return valid;
 }

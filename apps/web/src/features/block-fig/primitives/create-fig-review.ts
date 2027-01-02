@@ -4,6 +4,7 @@
  * (C, ⌥⌘↵, Escape leaving the comment tool).
  */
 
+import { t } from '@app/lib/i18n';
 import type { FigEngine } from '@core/fig-engine/client';
 import type { PrototypeInfo } from '@core/fig-engine/prototype-types';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -91,7 +92,7 @@ export function createFigReview(options: {
     if (!info) return;
     const start = frame ?? presentStart(info, await selectedScreen());
     if (!start) {
-      context.notifyHint('Add a frame to present');
+      context.notifyHint(t('design.addFramePresent'));
       return;
     }
     comments?.setActive(false);
@@ -107,7 +108,7 @@ export function createFigReview(options: {
       setPresenting({ info, page: p, start: frame });
       return;
     }
-    context.notifyError('That frame is no longer in this design');
+    context.notifyError(t('design.frameNoLongerDesign'));
   };
 
   onMount(() => {
@@ -123,7 +124,7 @@ export function createFigReview(options: {
       await navigator.clipboard.writeText(link);
       return true;
     } catch {
-      context.notifyError('Could not copy the link');
+      context.notifyError(t('design.couldNotCopyLink'));
       return false;
     }
   };

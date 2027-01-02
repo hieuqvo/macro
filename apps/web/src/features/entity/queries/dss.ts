@@ -1,13 +1,9 @@
-import {
-  type Span,
-  Telemetry,
-  type TraceContext,
-} from '@macro-inc/observability';
 /** Document-storage mutations used by entity surfaces. */
 
 import { databaseEntityMessage } from '@app/features/database/core/write-failure';
 import { scheduledActionKeys } from '@app/features/routines/queries/keys';
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import { trashDatabase } from '@block-database/queries/trash-database';
 import {
   canDuplicateItemType,
@@ -16,6 +12,11 @@ import {
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { throwOnErr } from '@core/util/result';
+import {
+  type Span,
+  Telemetry,
+  type TraceContext,
+} from '@macro-inc/observability';
 import { deleteAgentSession } from '@queries/agent-session/entity-mutations';
 import {
   currentQueryAccount,
@@ -369,7 +370,9 @@ export function createBulkDeleteDssItemsMutation() {
         context?.searchSnapshot.rollback();
       }
       console.error(`Failed to delete dss items`, entities, error);
-      toast.failure(partialFailure ? error.message : 'Failed to delete items');
+      toast.failure(
+        partialFailure ? error.message : t('entityViews.deleteFailed')
+      );
     },
   }));
 }
@@ -651,7 +654,7 @@ function invalidateAfterMove(
   failed?: boolean
 ) {
   if (failed) {
-    toast.failure('Failed to move item');
+    toast.failure(t('entityViews.moveFailed'));
   }
 
   // Destination folder's list queries don't contain the entities yet, so match by project id in the key
@@ -739,7 +742,7 @@ function useDssFolderMove<Variables extends object>(
           const hasProjects = entities.some(({ type }) => type === 'project');
           if (projectId !== null)
             return invalidateAfterMove(projectId, hasProjects, failed);
-          if (failed) toast.failure('Failed to remove items from folder');
+          if (failed) toast.failure(t('entityViews.removeFailed'));
           invalidateSoupQueriesReferencing(context?.sourceProjectIds ?? []);
           queryClient.invalidateQueries({ queryKey: ['entity'] });
           if (hasProjects)

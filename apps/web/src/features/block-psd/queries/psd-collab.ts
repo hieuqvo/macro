@@ -5,6 +5,7 @@
  * stored `.psd` stays the base every person opens.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { schema } from '@loro-mirror/core';
 import { createAwareness } from '@macro-inc/collaboration/collab/awareness';
@@ -240,14 +241,13 @@ export function createPsdCollabSession(
     if (disposed) return;
     const version = documentFormat(manager.doc);
     if (version === undefined) {
-      setState({ t: 'error', message: 'This document is empty.' });
+      setState({ t: 'error', message: t('design.thisDocumentIsEmpty') });
       return;
     }
     if (version > PSD_FORMAT_VERSION) {
       setState({
         t: 'error',
-        message:
-          'This document was edited by a newer version of Macro. Reload to open it.',
+        message: t('design.documentWasEditedByNewer'),
       });
       return;
     }
@@ -271,7 +271,7 @@ export function createPsdCollabSession(
       : await manager.initializeFromSnapshot(initial.snapshot);
     if (disposed) return;
     if (result.isErr()) {
-      setState({ t: 'error', message: 'This document could not be shared.' });
+      setState({ t: 'error', message: t('design.documentCouldNotShared') });
       return;
     }
     if (!started) await start();
@@ -316,7 +316,7 @@ export function createPsdCollabSession(
       if (!started)
         setState({
           t: 'error',
-          message: 'Unable to connect to this document.',
+          message: t('design.unableConnectDocument'),
         });
       return;
     }
@@ -331,7 +331,7 @@ export function createPsdCollabSession(
     } catch (cause) {
       console.error('[psd] collaboration failed to resync', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'This document could not be shared.' });
+        setState({ t: 'error', message: t('design.documentCouldNotShared') });
     }
   }
 
@@ -341,7 +341,7 @@ export function createPsdCollabSession(
     } catch (cause) {
       console.error('[psd] collaboration failed to open', cause);
       if (!disposed)
-        setState({ t: 'error', message: 'Unable to share this document.' });
+        setState({ t: 'error', message: t('design.unableShareDocument') });
     }
   }
   fireAndForget(open(), 'psd-collab');

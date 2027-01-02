@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { BlockToolbar } from '@components/app/block-toolbar';
 import {
   SplitHeaderLeft,
@@ -17,7 +18,7 @@ import { type PsdHeaderProps, psdHeaderTools } from './shared/psd-header-parts';
 /** The psd block's header on desktop. */
 export function PsdHeader(props: PsdHeaderProps) {
   const documentId = useBlockId();
-  const name = useBlockDocumentName('Image');
+  const name = useBlockDocumentName(t('design.image'));
   const { ops, actions } = psdHeaderTools(props);
 
   return (

@@ -12,6 +12,7 @@
  */
 
 import type { Point } from '@app/features/block-fig/core/camera';
+import { t } from '@app/lib/i18n';
 import type { IRect, Op, SelectMode, Target } from '@core/psd-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Telemetry } from '@macro-inc/observability';
@@ -312,14 +313,14 @@ export function createCanvasTools(options: CanvasToolsOptions) {
     const row = editor.activeRow();
     const target = editor.target();
     if (!row) {
-      options.notifyError('Choose a layer to paint on.');
+      options.notifyError(t('design.chooseLayerPaint'));
       return false;
     }
     if (!paintable(row, target)) {
       options.notifyError(
         row.kind === 'pixel'
-          ? `"${row.name}" is locked against painting.`
-          : `Rasterize "${row.name}" before painting on it.`
+          ? t('design.nameLockedAgainstPainting', { name: row.name })
+          : t('design.rasterizeNameBeforePainting', { name: row.name })
       );
       return false;
     }
@@ -417,8 +418,8 @@ export function createCanvasTools(options: CanvasToolsOptions) {
     if (locked)
       return {
         blocked: locked.background
-          ? 'The Background layer cannot be moved.'
-          : `"${locked.name}" is locked in place.`,
+          ? t('design.backgroundLayerCannotMoved')
+          : t('design.nameLockedPlace', { name: locked.name }),
       };
     return { ids: rows.map((r) => r.id), copy: p.alt && rows.length > 0 };
   };
@@ -476,8 +477,8 @@ export function createCanvasTools(options: CanvasToolsOptions) {
     if (locked) {
       options.notifyError(
         locked.background
-          ? 'Convert the Background to a layer to transform it.'
-          : `"${locked.name}" is locked in place.`
+          ? t('design.convertBackgroundLayerTransform')
+          : t('design.nameLockedPlace', { name: locked.name })
       );
       return;
     }
@@ -497,7 +498,7 @@ export function createCanvasTools(options: CanvasToolsOptions) {
             }
           : r.bounds;
     if (!bounds || isEmpty(bounds)) {
-      options.notifyError('The layer is empty: there is nothing to transform.');
+      options.notifyError(t('design.layerEmptyThereNothingTransform'));
       return;
     }
     const ids = rows.map((r) => r.id);
@@ -596,8 +597,8 @@ export function createCanvasTools(options: CanvasToolsOptions) {
     if (!paintable(row, target)) {
       options.notifyError(
         row.kind === 'pixel'
-          ? `"${row.name}" is locked against painting.`
-          : `Rasterize "${row.name}" before filling it.`
+          ? t('design.nameLockedAgainstPainting', { name: row.name })
+          : t('design.rasterizeNameBeforeFilling', { name: row.name })
       );
       return undefined;
     }

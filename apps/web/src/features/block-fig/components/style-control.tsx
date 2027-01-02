@@ -5,6 +5,7 @@
  * values. Presentational: data and actions come in as props.
  */
 
+import { t } from '@app/lib/i18n';
 import type { NodeRef, StyleInfo } from '@core/fig-engine/design-types';
 import LinkBreak from '@icon/system/regular/link-break.svg';
 import Sparkle from '@icon/system/regular/sparkle.svg';
@@ -18,6 +19,7 @@ import {
   splitStyleName,
   styleTypeFor,
 } from '../core/design-system';
+import { designLabel } from '../core/design-text';
 import { paintSwatch } from './paint-controls';
 
 /** A small preview of a style: its color, "Ag" for text, a sparkle. */
@@ -96,8 +98,8 @@ export function StyleControl(props: {
       <Show when={props.applied && props.onApply}>
         <button
           type="button"
-          aria-label="Detach style"
-          title="Detach style"
+          aria-label={t('design.detachStyle')}
+          title={t('design.detachStyle')}
           class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
           data-testid={`fig-style-detach-${props.kind}`}
           onClick={() => props.onApply?.(undefined)}
@@ -113,8 +115,8 @@ export function StyleControl(props: {
           onOpenChange={(o) => (o ? setOpen(true) : close())}
         >
           <Popover.Trigger
-            aria-label={`${kind()} styles`}
-            title={`Apply ${kind()} style`}
+            aria-label={designLabel(`${kind()} styles`)}
+            title={designLabel(`Apply ${kind()} style`)}
             class="rounded p-0.5 text-ink-muted hover:bg-hover hover:text-ink"
             data-testid={`fig-style-picker-${props.kind}`}
           >
@@ -124,7 +126,7 @@ export function StyleControl(props: {
             <Layer depth={3}>
               <Popover.Content
                 class="menu-surface fig-editor-theme z-modal flex max-h-96 w-60 flex-col p-2 text-xs outline-none"
-                aria-label={`${kind()} styles`}
+                aria-label={designLabel(`${kind()} styles`)}
                 data-testid="fig-style-popover"
                 onKeyDown={(e: KeyboardEvent) => {
                   if (!e.metaKey && !e.ctrlKey) e.stopPropagation();
@@ -133,7 +135,7 @@ export function StyleControl(props: {
               >
                 <input
                   class="mb-2 rounded-md bg-input px-2 py-1 text-ink outline-none placeholder:text-ink-placeholder"
-                  placeholder="Search styles"
+                  placeholder={t('design.searchStyles')}
                   value={query()}
                   onInput={(e) => setQuery(e.currentTarget.value)}
                 />
@@ -142,7 +144,9 @@ export function StyleControl(props: {
                     each={groups()}
                     fallback={
                       <p class="px-2 py-1 text-ink-muted">
-                        No {kind() === 'stroke' ? 'color' : kind()} styles yet.
+                        {designLabel(
+                          `No ${kind() === 'stroke' ? 'color' : kind()} styles yet.`
+                        )}
                       </p>
                     }
                   >
@@ -183,7 +187,7 @@ export function StyleControl(props: {
                   <div class="mt-2 flex gap-1 border-edge-muted border-t pt-2">
                     <input
                       class="min-w-0 flex-1 rounded-md bg-input px-2 py-1 text-ink outline-none placeholder:text-ink-placeholder"
-                      placeholder="New style name"
+                      placeholder={t('design.newStyleName')}
                       data-testid="fig-style-create-name"
                       value={name()}
                       onInput={(e) => setName(e.currentTarget.value)}
@@ -198,7 +202,7 @@ export function StyleControl(props: {
                       data-testid="fig-style-create"
                       onClick={create}
                     >
-                      Create
+                      {t('design.create')}
                     </button>
                   </div>
                 </Show>

@@ -48,7 +48,7 @@ export function CompanyEmailsSection(props: {
 
   return (
     <RecordSection
-      title="Emails"
+      title={t('crmViews.emails')}
       search={search()}
       onSearchChange={setSearch}
       createAction={{

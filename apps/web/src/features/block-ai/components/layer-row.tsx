@@ -5,6 +5,7 @@
  */
 
 import { isCommitKey } from '@app/features/block-fig/core/shortcuts';
+import { t } from '@app/lib/i18n';
 import BezierCurve from '@icon/system/regular/bezier-curve.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
 import CaretRight from '@icon/system/regular/caret-right.svg';
@@ -111,7 +112,7 @@ export function LayerRowView(props: {
       <button
         type="button"
         tabIndex={-1}
-        aria-label={props.expanded ? 'Collapse' : 'Expand'}
+        aria-label={props.expanded ? t('design.collapse') : t('design.expand')}
         data-testid="ai-layer-toggle"
         class="flex size-4 shrink-0 items-center justify-center text-ink-muted"
         classList={{ invisible: props.row.children === 0 }}
@@ -128,8 +129,8 @@ export function LayerRowView(props: {
         <button
           type="button"
           tabIndex={-1}
-          aria-label="Layer color"
-          title="Layer color"
+          aria-label={t('design.layerColor')}
+          title={t('design.layerColor')}
           data-testid="ai-layer-color"
           class="size-2.5 shrink-0 rounded-[2px] border border-edge"
           style={{ 'background-color': props.color }}
@@ -178,7 +179,7 @@ export function LayerRowView(props: {
         <button
           type="button"
           tabIndex={-1}
-          aria-label={props.row.locked ? 'Unlock' : 'Lock'}
+          aria-label={props.row.locked ? t('design.unlock') : t('design.lock')}
           data-testid="ai-layer-lock"
           class="shrink-0 rounded p-0.5 text-ink-muted hover:text-ink"
           classList={{ 'invisible group-hover:visible': !props.row.locked }}
@@ -197,7 +198,7 @@ export function LayerRowView(props: {
         <button
           type="button"
           tabIndex={-1}
-          aria-label={props.row.hidden ? 'Show' : 'Hide'}
+          aria-label={props.row.hidden ? t('design.show') : t('design.hide')}
           data-testid="ai-layer-visibility"
           class="shrink-0 rounded p-0.5 text-ink-muted hover:text-ink"
           classList={{ 'invisible group-hover:visible': !props.row.hidden }}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { scaleLinear } from 'd3-scale';
 import { arc, pie } from 'd3-shape';
 import {
@@ -124,11 +125,13 @@ export function chartScene(
             line: false,
           }))
         : first?.kind === 'waterfall'
-          ? ['Increase', 'Decrease', 'Total'].map((name, index) => ({
-              name,
-              color: color(index),
-              line: false,
-            }))
+          ? [t('sheet.increase'), t('sheet.decrease'), t('sheet.total')].map(
+              (name, index) => ({
+                name,
+                color: color(index),
+                line: false,
+              })
+            )
           : first?.kind === 'pareto'
             ? [
                 ...first.series.slice(0, 1).map((series) => ({
@@ -136,7 +139,7 @@ export function chartScene(
                   color: series.color,
                   line: false,
                 })),
-                { name: 'Cumulative %', color: color(1), line: true },
+                { name: t('sheet.cumulative'), color: color(1), line: true },
               ]
             : data.plots.flatMap((plot) =>
                 plot.series
@@ -1050,7 +1053,11 @@ function stocks(
         d: `M${x},${scale(high)}V${scale(low)}`,
         stroke: 'var(--color-ink-muted)',
         strokeWidth: zoom,
-        tip: `${label}: high ${format(high)}, low ${format(low)}`,
+        tip: t('sheet.highLow', {
+          label,
+          high: format(high),
+          low: format(low),
+        }),
       });
     const open = first?.values[index] ?? null;
     const close = last?.values[index] ?? null;
@@ -1063,7 +1070,11 @@ function stocks(
         fill: close >= open ? 'var(--color-surface)' : 'var(--color-ink)',
         stroke: 'var(--color-ink)',
         strokeWidth: zoom,
-        tip: `${label}: open ${format(open)}, close ${format(close)}`,
+        tip: t('sheet.openClose', {
+          label,
+          open: format(open),
+          close: format(close),
+        }),
       });
     } else if (close !== null)
       shapes.push({
@@ -1071,7 +1082,7 @@ function stocks(
         d: `M${x},${scale(close)}H${x + width / 2}`,
         stroke: 'var(--color-ink)',
         strokeWidth: 1.5 * zoom,
-        tip: `${last?.name ?? 'Close'} · ${label}: ${format(close)}`,
+        tip: `${last?.name ?? t('sheet.closePrice')} · ${label}: ${format(close)}`,
       });
   }
 }

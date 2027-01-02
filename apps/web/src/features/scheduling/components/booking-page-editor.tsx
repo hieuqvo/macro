@@ -1,4 +1,5 @@
 import { ListHeader } from '@app/components/view-shell/ListHeader';
+import { t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import { createResizeObserver } from '@solid-primitives/resize-observer';
 import { ButtonGroup, Tabs } from '@ui';
@@ -28,10 +29,10 @@ export function BookingPageEditor(props: {
   const modeTabs = () => (
     <div class="pointer-events-auto rounded-full touch:bg-panel">
       <Tabs
-        aria-label="Booking page mode"
+        aria-label={t('bookingLinks.pageMode')}
         options={[
-          { value: 'edit', label: 'Edit' },
-          { value: 'preview', label: 'Preview' },
+          { value: 'edit', label: t('bookingLinks.edit') },
+          { value: 'preview', label: t('bookingLinks.preview') },
         ]}
         value={mode()}
         onChange={setMode}
@@ -42,33 +43,35 @@ export function BookingPageEditor(props: {
     <>
       <Show when={mode() === 'edit'}>
         <div class="pointer-events-auto flex items-center gap-2 touch:rounded-lg touch:bg-panel">
-          <HeaderActionGroup label="Booking page changes" size="md">
+          <HeaderActionGroup label={t('bookingLinks.pageChanges')} size="md">
             <Show when={props.canEdit && props.hasChanges}>
               <ButtonGroup.Button
                 type="button"
                 variant="ghost"
-                aria-label="Revert booking page changes"
+                aria-label={t('bookingLinks.revertPage')}
                 disabled={props.saving}
                 onClick={props.onRevert}
               >
-                Revert
+                {t('bookingLinks.revert')}
               </ButtonGroup.Button>
             </Show>
             <ButtonGroup.Button
               type="submit"
               variant="primary"
               aria-label={
-                props.saving ? 'Saving booking page' : 'Save booking page'
+                props.saving
+                  ? t('bookingLinks.savingPage')
+                  : t('bookingLinks.savePage')
               }
               disabled={!props.canEdit || !props.hasChanges || props.saving}
             >
-              {props.saving ? 'Saving…' : 'Save'}
+              {props.saving ? t('bookingLinks.saving') : t('bookingLinks.save')}
             </ButtonGroup.Button>
           </HeaderActionGroup>
         </div>
       </Show>
       <Show when={props.shareAction}>
-        <HeaderActionGroup label="Sharing">
+        <HeaderActionGroup label={t('bookingLinks.sharing')}>
           {props.shareAction}
         </HeaderActionGroup>
       </Show>
@@ -76,7 +79,7 @@ export function BookingPageEditor(props: {
   );
   return (
     <form
-      aria-label="Booking page details"
+      aria-label={t('bookingLinks.pageDetails')}
       aria-busy={props.saving}
       class={
         props.headerTitle
@@ -117,11 +120,11 @@ export function BookingPageEditor(props: {
       </Show>
       <Show when={props.hasChanges}>
         <span role="status" class="sr-only">
-          Unsaved changes
+          {t('bookingLinks.unsaved')}
         </span>
       </Show>
       <section
-        aria-label="Booking page preview"
+        aria-label={t('bookingLinks.pagePreview')}
         class={
           props.headerTitle
             ? 'mx-4 mb-4 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-edge-muted bg-panel'
@@ -149,13 +152,13 @@ export function BookingPageEditor(props: {
                         ? props.error.message
                         : undefined
                     }
-                    label="Display name"
+                    label={t('bookingLinks.displayName')}
                     labelClass="sr-only"
                     class="mt-3"
                   >
                     <TextInput
                       class="h-[1lh] min-h-0 border-0 bg-transparent p-0 text-3xl font-semibold tracking-tight ring-1 ring-edge-frame ring-offset-4 ring-offset-panel @min-[640px]/public-booking:text-4xl"
-                      placeholder="Your name or team name"
+                      placeholder={t('bookingLinks.namePlaceholder')}
                       disabled={!props.canEdit || props.saving}
                       value={props.profile.name}
                       onInput={(event) =>
@@ -171,7 +174,7 @@ export function BookingPageEditor(props: {
                         ? props.error.message
                         : undefined
                     }
-                    label="Introduction"
+                    label={t('bookingLinks.introduction')}
                     labelClass="sr-only"
                     class="mt-4"
                   >
@@ -194,7 +197,7 @@ export function BookingPageEditor(props: {
                       autoResize
                       rows={1}
                       class="min-h-[1lh] overflow-hidden border-0 bg-transparent p-0 text-sm leading-relaxed text-ink-muted ring-1 ring-edge-frame ring-offset-4 ring-offset-panel"
-                      placeholder="Add an introduction for your guests"
+                      placeholder={t('bookingLinks.introPlaceholder')}
                       disabled={!props.canEdit || props.saving}
                       value={props.profile.description}
                       onInput={(event) =>

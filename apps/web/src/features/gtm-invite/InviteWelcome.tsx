@@ -1,4 +1,5 @@
 import { useAnalytics } from '@app/lib/analytics/analytics-context';
+import { t } from '@app/lib/i18n';
 import { NoiseBackground } from '@core/component/NoiseBackground';
 import { useIsAuthenticated } from '@core/context/user';
 import LogoIcon from '@icon/macro-logo.svg';
@@ -140,7 +141,10 @@ export function InviteWelcome() {
 
           <Switch>
             <Match when={view().kind === 'loading'}>
-              <Skeleton.Root label="Loading invite" class="flex flex-col gap-3">
+              <Skeleton.Root
+                label={t('inviteWelcome.loading')}
+                class="flex flex-col gap-3"
+              >
                 <Skeleton.Line size="title" width={224} />
                 <Skeleton.Line size="sm" width={320} class="max-w-full" />
                 <Skeleton.Box radius="full" class="mt-2 h-10 w-40" />
@@ -152,15 +156,14 @@ export function InviteWelcome() {
                 <div class="flex flex-col gap-8">
                   <div class="flex flex-col gap-2">
                     <h1 class="text-3xl font-semibold tracking-tight text-ink">
-                      Welcome, {details().firstName}
+                      {t('inviteWelcome.welcome', {
+                        name: details().firstName,
+                      })}
                     </h1>
                     <p class="max-w-md text-sm leading-relaxed text-ink-muted">
-                      Your Macro workspace is ready to set up. Bring your email,
-                      docs, and team together in one place — and your{' '}
-                      {details().freeMonths === 1
-                        ? 'first month'
-                        : `first ${details().freeMonths} months`}{' '}
-                      of Pro {details().freeMonths === 1 ? 'is' : 'are'} on us.
+                      {t('inviteWelcome.offer', {
+                        count: details().freeMonths,
+                      })}
                     </p>
                   </div>
                   <div class="flex flex-col gap-3">
@@ -170,11 +173,13 @@ export function InviteWelcome() {
                       disabled={redeem.isPending}
                       onClick={onContinue}
                     >
-                      {redeem.isPending ? 'One moment…' : 'Continue'}
+                      {redeem.isPending
+                        ? t('inviteWelcome.moment')
+                        : t('inviteWelcome.continue')}
                       <ArrowRight class="size-5" />
                     </Button>
                     <p class="text-center text-xs text-ink/50">
-                      Already have an account?{' '}
+                      {t('inviteWelcome.haveAccount')}{' '}
                       <A
                         href="/login"
                         class="text-link underline underline-offset-2 hover:text-link-hover"
@@ -183,7 +188,7 @@ export function InviteWelcome() {
                           if (value) savePendingInviteToken(value);
                         }}
                       >
-                        Log in
+                        {t('inviteWelcome.login')}
                       </A>
                     </p>
                   </div>
@@ -193,22 +198,22 @@ export function InviteWelcome() {
 
             <Match when={view().kind === 'expired'}>
               <UnavailableInvite
-                title="This invite link has expired"
-                body="Invite links stay open for 48 hours. Ask your Macro contact for a fresh one and we'll pick up right where this one left off."
+                title={t('inviteWelcome.expired')}
+                body={t('inviteWelcome.expiredHelp')}
               />
             </Match>
 
             <Match when={view().kind === 'used'}>
               <UnavailableInvite
-                title="This invite link has already been used"
-                body="If that was you, log in to pick up where you left off. Otherwise, ask your Macro contact for a link of your own."
+                title={t('inviteWelcome.used')}
+                body={t('inviteWelcome.usedHelp')}
               />
             </Match>
 
             <Match when={view().kind === 'revoked'}>
               <UnavailableInvite
-                title="This invite link is no longer active"
-                body="Ask your Macro contact for a new link."
+                title={t('inviteWelcome.inactive')}
+                body={t('inviteWelcome.inactiveHelp')}
               />
             </Match>
 
@@ -216,8 +221,8 @@ export function InviteWelcome() {
               when={view().kind === 'invalid' || view().kind === 'missing'}
             >
               <UnavailableInvite
-                title="This invite link isn't valid"
-                body="Double-check the link you were sent, or ask your Macro contact for a new one."
+                title={t('inviteWelcome.invalid')}
+                body={t('inviteWelcome.invalidHelp')}
               />
             </Match>
           </Switch>
@@ -245,7 +250,7 @@ function UnavailableInvite(props: { title: string; body: string }) {
           size="lg"
           onClick={() => navigate('/login')}
         >
-          Log in
+          {t('inviteWelcome.login')}
         </Button>
       </div>
     </div>

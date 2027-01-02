@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { screenToWorld, textTargetAt } from '@macro-inc/graphics';
 import type { CanvasState } from './create-canvas-state';
 /** Canvas text gestures stay separate from geometric drawing and pointer capture. */
@@ -64,7 +65,7 @@ export function attachTextInput(root: HTMLElement, state: CanvasState) {
     if (
       !(target instanceof Element) ||
       target.closest(
-        '[data-canvas-document], [data-canvas-artifact], [data-canvas-text-editor], [aria-label="Text style"]'
+        `[data-canvas-document], [data-canvas-artifact], [data-canvas-text-editor], [aria-label="${t('canvas.textStyle')}"]`
       )
     )
       return;

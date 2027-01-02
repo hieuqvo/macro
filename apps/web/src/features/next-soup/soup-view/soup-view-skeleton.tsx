@@ -25,13 +25,18 @@ export function SoupViewSkeleton(props: {
 }
 
 export function RecentViewSkeleton() {
-  return <SoupViewSkeleton preferenceKey="Recent" title={t('nav.recent')} />;
+  return (
+    <SoupViewSkeleton
+      preferenceKey={t('soupList.recent')}
+      title={t('nav.recent')}
+    />
+  );
 }
 
 export function SearchViewSkeleton() {
   return (
     <SoupViewSkeleton
-      preferenceKey="Search"
+      preferenceKey={t('soupList.search')}
       title={t('nav.search')}
       searchPlaceholder={t('nav.search')}
     />

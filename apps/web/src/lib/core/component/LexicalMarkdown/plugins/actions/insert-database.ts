@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { recordMention, untrackMention } from '@core/signal/mention';
 import { isFocusUnclaimed } from '@core/util/unclaimedFocus';
@@ -162,7 +163,7 @@ export async function insertNewDatabase(
     editor.update(() => {
       const placeholder = $createAwaitNode({
         awaitId: nanoid(),
-        text: 'Creating database…',
+        text: t('markdownEditor.creatingDatabase'),
       });
       $insertNodes([placeholder]);
       placeholderKey = placeholder.getKey();
@@ -175,7 +176,7 @@ export async function insertNewDatabase(
     const name = UNTITLED_DATABASE_NAME;
     const created = await createDatabase({ name, source: 'slash-menu' });
     if (created.isErr()) {
-      toast.failure('Your database could not be created. Try again.');
+      toast.failure(t('markdownEditor.databasePickerCreateFailed'));
       return;
     }
 

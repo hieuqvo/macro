@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import { type AddRefusal, addFailureMessage } from './add';
 
@@ -29,23 +30,14 @@ export type NewChatFailure =
 /** Specific words for each failure; never a catch-all. */
 export function newChatFailureMessage(failure: NewChatFailure): string {
   return match(failure)
-    .with(
-      { reason: 'invalid-number' },
-      () => 'Enter the full number, starting with + and the country code.'
+    .with({ reason: 'invalid-number' }, () => t('whatsappLink.invalidNumber'))
+    .with({ reason: 'not-on-whatsapp' }, ({ phoneNumber }) =>
+      t('whatsappLink.notOnWhatsapp', { phoneNumber })
     )
-    .with(
-      { reason: 'not-on-whatsapp' },
-      ({ phoneNumber }) => `${phoneNumber} isn't on WhatsApp.`
-    )
-    .with(
-      { reason: 'no-answer' },
-      () =>
-        "WhatsApp didn't answer. Check that your phone is online, then try again."
-    )
+    .with({ reason: 'no-answer' }, () => t('whatsappLink.noAnswer'))
     .with(
       { reason: 'lookup-refused', refusal: { reason: 'rate-limited' } },
-      () =>
-        "You've looked up many numbers recently. WhatsApp blocks accounts that check too many, so try again in an hour."
+      () => t('whatsappLink.lookupLimit')
     )
     .with({ reason: 'lookup-refused' }, { reason: 'add-refused' }, (failed) =>
       addFailureMessage(failed.refusal)

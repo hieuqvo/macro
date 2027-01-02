@@ -1,4 +1,5 @@
 /** Less-used typography controls, opened beside the inspector. */
+import { t } from '@app/lib/i18n';
 import type { TextInfo } from '@core/fig-engine/types';
 import SlidersHorizontal from '@icon/system/regular/sliders-horizontal.svg';
 import TextItalic from '@icon/system/regular/text-italic.svg';
@@ -6,6 +7,7 @@ import TextStrikethrough from '@icon/system/regular/text-strikethrough.svg';
 import TextUnderline from '@icon/system/regular/text-underline.svg';
 import X from '@icon/system/regular/x.svg';
 import { Popover } from '@kobalte/core/popover';
+import { designLabel } from '../core/design-text';
 import type { MixedTextField } from '../core/rich-text';
 import { parseStyle, styleName } from '../core/type';
 import type { Patch } from '../primitives/create-fig-editor';
@@ -36,8 +38,8 @@ export function TypeSettings(props: {
   return (
     <Popover placement="left-start" gutter={24} anchorRef={props.anchor}>
       <Popover.Trigger
-        aria-label="Type settings"
-        title="Type settings"
+        aria-label={t('design.typeSettings')}
+        title={t('design.typeSettings')}
         data-testid="fig-type-settings"
         class="flex size-7 items-center justify-center rounded text-ink-muted hover:bg-hover hover:text-ink"
       >
@@ -46,28 +48,30 @@ export function TypeSettings(props: {
       <Popover.Portal>
         <Popover.Content
           class="menu-surface fig-editor-theme z-modal w-64 p-3 text-xs outline-none"
-          aria-label="Type settings"
+          aria-label={t('design.typeSettings')}
           onKeyDown={(e) => {
             if (!e.metaKey && !e.ctrlKey) e.stopPropagation();
           }}
           onPointerDown={(e) => e.stopPropagation()}
         >
           <div class="mb-3 flex items-center justify-between">
-            <Popover.Title class="font-medium">Type settings</Popover.Title>
+            <Popover.Title class="font-medium">
+              {t('design.typeSettings')}
+            </Popover.Title>
             <Popover.CloseButton
-              aria-label="Close type settings"
+              aria-label={t('design.closeTypeSettings')}
               class="rounded p-1 hover:bg-hover"
             >
               <X class="size-3.5" />
             </Popover.CloseButton>
           </div>
           <div class="flex flex-col gap-2">
-            <span class="text-ink-muted">Decoration</span>
+            <span class="text-ink-muted">{t('design.decoration')}</span>
             <div class="flex gap-1 rounded-md bg-inset p-1">
               <button
                 type="button"
-                aria-label="Italic"
-                title="Italic"
+                aria-label={t('design.italic')}
+                title={t('design.italic')}
                 data-testid="fig-italic"
                 aria-pressed={!props.mixed?.has('fontStyle') && style().italic}
                 class="flex h-7 flex-1 items-center justify-center rounded text-ink-muted hover:text-ink aria-pressed:bg-hover aria-pressed:text-ink"
@@ -82,8 +86,8 @@ export function TypeSettings(props: {
               </button>
               <button
                 type="button"
-                aria-label="Underline"
-                title="Underline"
+                aria-label={t('design.underline')}
+                title={t('design.underline')}
                 data-testid="fig-underline"
                 aria-pressed={decoration() === 'UNDERLINE'}
                 class="flex h-7 flex-1 items-center justify-center rounded text-ink-muted hover:text-ink aria-pressed:bg-hover aria-pressed:text-ink"
@@ -93,8 +97,8 @@ export function TypeSettings(props: {
               </button>
               <button
                 type="button"
-                aria-label="Strikethrough"
-                title="Strikethrough"
+                aria-label={t('design.strikethrough')}
+                title={t('design.strikethrough')}
                 data-testid="fig-strikethrough"
                 aria-pressed={decoration() === 'STRIKETHROUGH'}
                 class="flex h-7 flex-1 items-center justify-center rounded text-ink-muted hover:text-ink aria-pressed:bg-hover aria-pressed:text-ink"
@@ -104,9 +108,9 @@ export function TypeSettings(props: {
               </button>
             </div>
             <label class="flex flex-col gap-1">
-              <span class="text-ink-muted">Letter case</span>
+              <span class="text-ink-muted">{t('design.letterCase')}</span>
               <InspectorSelect
-                label="Case"
+                label={t('design.case')}
                 testId="fig-text-case"
                 value={
                   props.mixed?.has('case')
@@ -115,19 +119,28 @@ export function TypeSettings(props: {
                 }
                 options={[
                   ...(props.mixed?.has('case')
-                    ? [{ value: 'mixed', label: 'Mixed', disabled: true }]
+                    ? [
+                        {
+                          value: 'mixed',
+                          label: t('design.mixed'),
+                          disabled: true,
+                        },
+                      ]
                     : []),
-                  ...CASES.map(([value, label]) => ({ value, label })),
+                  ...CASES.map(([value, label]) => ({
+                    value,
+                    label: designLabel(label),
+                  })),
                 ]}
                 onChange={(value) =>
                   props.onPatch({ textCase: value as Patch['textCase'] }, false)
                 }
               />
             </label>
-            <span class="text-ink-muted">Paragraph spacing</span>
+            <span class="text-ink-muted">{t('design.paragraphSpacing')}</span>
             <NumberField
               label="¶"
-              ariaLabel="Paragraph spacing"
+              ariaLabel={t('design.paragraphSpacing')}
               value={props.text.paragraphSpacing ?? 0}
               min={0}
               testId="fig-field-paragraph-spacing"

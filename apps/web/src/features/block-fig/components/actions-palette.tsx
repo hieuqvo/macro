@@ -3,6 +3,7 @@
  * shortcut, searched by name, run with Enter. It opens above the toolbar.
  */
 
+import { t } from '@app/lib/i18n';
 import MagnifyingGlass from '@icon/system/regular/magnifying-glass.svg';
 import { createSignal, For, onMount, Show } from 'solid-js';
 import { paletteActions } from '../core/palette';
@@ -73,7 +74,7 @@ export function ActionsPalette(props: {
   return (
     <div
       role="dialog"
-      aria-label="Actions"
+      aria-label={t('design.actions2')}
       data-testid="fig-actions"
       class="menu-surface absolute inset-x-4 bottom-16 z-20 mx-auto flex max-h-[60%] max-w-md flex-col overflow-hidden text-xs"
       onPointerDown={(e) => e.stopPropagation()}
@@ -91,7 +92,7 @@ export function ActionsPalette(props: {
           aria-expanded="true"
           aria-controls="fig-actions-list"
           aria-activedescendant={`fig-action-${active()}`}
-          placeholder="Search actions"
+          placeholder={t('design.searchActions')}
           class="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-placeholder"
           data-testid="fig-actions-input"
           value={query()}
@@ -137,7 +138,7 @@ export function ActionsPalette(props: {
         </For>
         <Show when={results().length === 0}>
           <div class="px-2 py-3 text-center text-ink-muted">
-            No matching actions
+            {t('design.noMatchingActions')}
           </div>
         </Show>
       </div>

@@ -69,7 +69,7 @@ export function MarkdownSidePanelSections() {
       />
       <SidePanel.Section
         id="properties"
-        title="Properties"
+        title={t('mdDoc.properties')}
         defaultOpen
         order={25}
         render={(renderSection) => (
@@ -140,7 +140,7 @@ function DetailsGrid(props: {
     >
       <Show when={props.folder()}>
         {(folder) => (
-          <EntityMetadataRow label="Folder">
+          <EntityMetadataRow label={t('mdDoc.folder')}>
             <FolderLink projectId={folder().id} projectName={folder().name} />
           </EntityMetadataRow>
         )}
@@ -271,10 +271,10 @@ function StatsSectionContent() {
       {(stats) => (
         <Wordcount.Root stats={stats()}>
           <div class="mt-2 flex flex-col gap-2">
-            <EntityMetadataRow label="Words">
+            <EntityMetadataRow label={t('mdDoc.words')}>
               <Wordcount.Words />
             </EntityMetadataRow>
-            <EntityMetadataRow label="Characters">
+            <EntityMetadataRow label={t('mdDoc.characters')}>
               <Wordcount.Characters />
             </EntityMetadataRow>
           </div>
@@ -304,7 +304,10 @@ function NotificationsSectionConditional(props: { entity: Entity }) {
       <SidePanel.Section
         id="notifications"
         title={
-          <SidePanel.CountTitle label="Notifications" count={unreadCount()} />
+          <SidePanel.CountTitle
+            label={t('mdDoc.notifications')}
+            count={unreadCount()}
+          />
         }
         order={40}
       >
@@ -332,7 +335,9 @@ function ReferencesSectionConditional(props: { documentId: string }) {
     <Show when={count() > 0}>
       <SidePanel.Section
         id="references"
-        title={<SidePanel.CountTitle label="References" count={count()} />}
+        title={
+          <SidePanel.CountTitle label={t('mdDoc.references')} count={count()} />
+        }
         order={33}
       >
         <div class="text-xs">

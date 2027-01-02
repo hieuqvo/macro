@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import ShareFat from '@icon/share.svg';
 import DownloadSimple from '@icon/system/regular/download-simple.svg';
 import { Button, Spinner } from '@ui';
@@ -17,8 +19,12 @@ export function UnknownContent(props: {
           when={props.convertingTo}
           fallback={
             <div class="text-center text-lg">
-              No preview available for{' '}
-              <span class="text-ink-muted">{props.fileName}</span>
+              <RichMessage
+                message={t('fileFallback.noPreview', { name: props.fileName })}
+                tags={{
+                  file: (text) => <span class="text-ink-muted">{text}</span>,
+                }}
+              />
             </div>
           }
         >
@@ -29,8 +35,15 @@ export function UnknownContent(props: {
             >
               <Spinner decorative />
               <div>
-                Converting <span class="text-ink-muted">{props.fileName}</span>{' '}
-                to a {convertingTo()}…
+                <RichMessage
+                  message={t('fileFallback.converting', {
+                    name: props.fileName,
+                    kind: convertingTo(),
+                  })}
+                  tags={{
+                    file: (text) => <span class="text-ink-muted">{text}</span>,
+                  }}
+                />
               </div>
             </div>
           )}
@@ -38,11 +51,11 @@ export function UnknownContent(props: {
 
         <div class="flex flex-row items-center gap-2">
           <Button variant="primary" onClick={props.onShare}>
-            <ShareFat class="size-4" /> Share
+            <ShareFat class="size-4" /> {t('fileFallback.share')}
           </Button>
 
           <Button variant="primary" onClick={props.onDownload}>
-            <DownloadSimple class="size-4" /> Download
+            <DownloadSimple class="size-4" /> {t('fileFallback.download')}
           </Button>
         </div>
       </div>

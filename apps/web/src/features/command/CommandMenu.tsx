@@ -362,7 +362,7 @@ export function CommandMenuInner(props: CommandMenuInnerProps) {
             >
               <Suspense
                 fallback={
-                  <Skeleton.Root label="Opening composer">
+                  <Skeleton.Root label={t('leftovers.openingComposer')}>
                     <Skeleton.Box radius="lg" class="h-20 w-full" />
                   </Skeleton.Root>
                 }
@@ -407,7 +407,7 @@ function CommandComposerMenu(
   registerHotkey({
     scopeId,
     hotkey: 'escape',
-    description: 'Close command menu',
+    description: t('leftovers.closeCommandMenu'),
     runWithInputFocused: true,
     hide: true,
     keyDownHandler: (event) => {
@@ -1065,7 +1065,7 @@ function CommandSearchMenu(
                 }}
               >
                 <Tabs
-                  aria-label="Result categories"
+                  aria-label={t('leftovers.resultCategories')}
                   size="sm"
                   options={categoryTabs()}
                   value={categoryFilter()}

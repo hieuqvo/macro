@@ -1,4 +1,5 @@
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import type { DatabaseOp } from '@core/database-sql/generated/types';
 import { catchToResult, throwOnErr } from '@core/util/result';
 import { Telemetry } from '@macro-inc/observability';
@@ -136,7 +137,7 @@ export function createPipelineApi(
   const initial = currentPipeline();
   const failure = () => ({
     kind: 'fetch' as const,
-    message: 'Could not read this pipeline.',
+    message: t('crmViews.readPipelineFailed'),
   });
   const schema = pipelineSchemaOptions(storage, initial.id);
   const shared = () =>

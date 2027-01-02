@@ -1,5 +1,3 @@
-import { InspectorSelect } from './inspector-select';
-
 /**
  * Figma's color picker: a saturation and brightness square, hue and
  * opacity sliders, the eyedropper (where the browser has one), the value
@@ -8,6 +6,7 @@ import { InspectorSelect } from './inspector-select';
  * one drag is one undo step. Presentational.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import Eyedropper from '@icon/system/regular/eyedropper.svg';
 import { Slider } from '@kobalte/core/slider';
@@ -24,6 +23,7 @@ import {
   parseField,
 } from '../core/color';
 import { isCommitKey } from '../core/shortcuts';
+import { InspectorSelect } from './inspector-select';
 
 /** The browser's EyeDropper API (Chromium), where available. */
 interface EyeDropperApi {
@@ -148,8 +148,14 @@ export function ColorPicker(props: {
         ref={area}
         role="slider"
         tabIndex={0}
-        aria-label="Saturation and brightness"
-        aria-valuetext={`${Math.round(color().s * 100)}% saturation, ${Math.round(color().v * 100)}% brightness`}
+        aria-label={t('design.saturationAndBrightness')}
+        aria-valuetext={t(
+          'design.saturationPercentSaturationBrightnessPercent',
+          {
+            saturation: Math.round(color().s * 100),
+            brightness: Math.round(color().v * 100),
+          }
+        )}
         data-testid="fig-color-area"
         class="relative h-44 w-full touch-none rounded-md outline-none"
         style={{
@@ -197,8 +203,8 @@ export function ColorPicker(props: {
         <Show when={eyeDropper()}>
           <button
             type="button"
-            aria-label="Pick a color from the screen"
-            title="Eyedropper"
+            aria-label={t('design.pickColorFromScreen')}
+            title={t('design.eyedropper')}
             data-testid="fig-color-eyedropper"
             class="rounded p-1 text-ink-muted hover:bg-hover hover:text-ink"
             onClick={() => fireAndForget(pickFromScreen(), 'fig-editor')}
@@ -212,7 +218,7 @@ export function ColorPicker(props: {
             maxValue={360}
             step={1}
             value={[color().h]}
-            aria-label="Hue"
+            aria-label={t('design.hue')}
             class="relative flex h-3 w-full touch-none select-none items-center"
             data-testid="fig-color-hue"
             onChange={([h]) => {
@@ -242,7 +248,7 @@ export function ColorPicker(props: {
               maxValue={100}
               step={1}
               value={[Math.round(color().a * 100)]}
-              aria-label="Opacity"
+              aria-label={t('design.opacity')}
               class="relative flex h-3 w-full touch-none select-none items-center"
               data-testid="fig-color-alpha"
               onChange={([a]) => {
@@ -273,7 +279,7 @@ export function ColorPicker(props: {
       </div>
       <div class="flex items-center gap-1">
         <InspectorSelect
-          label="Color format"
+          label={t('design.colorFormat')}
           testId="fig-color-format"
           class="w-18 shrink-0"
           value={format()}
@@ -299,7 +305,7 @@ export function ColorPicker(props: {
         <Show when={!props.opaque}>
           <ValueField
             value={`${Math.round(color().a * 100)}%`}
-            label="Opacity"
+            label={t('design.opacity')}
             testId="fig-color-alpha-field"
             class="w-12 shrink-0"
             onCommit={(text) => {
@@ -315,7 +321,7 @@ export function ColorPicker(props: {
       </div>
       <Show when={props.swatches && props.swatches.length > 0}>
         <div class="flex flex-col gap-1.5 border-edge-muted border-t pt-2">
-          <span class="text-ink-muted">On this page</span>
+          <span class="text-ink-muted">{t('design.onThisPage')}</span>
           <div class="flex flex-wrap gap-1.5">
             <For each={props.swatches}>
               {(hex) => (
