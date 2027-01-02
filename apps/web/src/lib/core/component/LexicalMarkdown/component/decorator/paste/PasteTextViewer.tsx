@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import { isMobileWidth } from '@core/mobile/mobileWidth';
 import Copy from '@icon/system/regular/copy.svg';
@@ -29,8 +30,8 @@ export function PasteTextViewer(props: {
           variant="ghost"
           size="icon-sm"
           class="text-ink-extra-muted/50"
-          tooltip="Copy"
-          aria-label="Copy"
+          tooltip={t('teamInvite.copy')}
+          aria-label={t('teamInvite.copy')}
           onClick={() => props.onCopy()}
           icon={
             <Copy class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />

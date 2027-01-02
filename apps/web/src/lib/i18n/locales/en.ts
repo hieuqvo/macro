@@ -189,6 +189,7 @@ import settingsTeam from './en/settings-team';
 import setup from './en/setup';
 import setupPlan from './en/setup-plan';
 import shareDialog from './en/share-dialog';
+import sharedParts from './en/shared-parts';
 import sheetMessage from './en/sheet-message';
 import shortcutSheet from './en/shortcut-sheet';
 import signup from './en/signup';
@@ -360,6 +361,7 @@ export default {
   deckShape,
   canvas,
   design,
+  sharedParts,
   setup,
   setupPlan,
   agentCreator,

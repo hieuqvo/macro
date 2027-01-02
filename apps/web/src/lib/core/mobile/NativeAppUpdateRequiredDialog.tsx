@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { getNativeMobilePlatform } from '@core/util/platform';
 import { Button, Dialog, Surface } from '@ui';
@@ -19,9 +20,8 @@ export function NativeAppUpdateRequiredDialog(props: {
     setLinkFailed(!(await openNativeUpdateLink(platform)));
     setOpening(false);
   }
-  const title = 'Update Macro App required';
-  const description =
-    'There is a new version of Macro App available. Please update your app. You may experience degraded service until the app is updated.';
+  const title = t('sharedParts.updateMacroAppRequired');
+  const description = t('sharedParts.thereNewVersionMacroApp');
 
   return (
     <Dialog
@@ -43,11 +43,11 @@ export function NativeAppUpdateRequiredDialog(props: {
             </Dialog.Description>
           </div>
           <p class="text-sm text-ink-extra-muted">
-            If the store is unavailable, close this dialog and try again later.
+            {t('sharedParts.ifStoreUnavailableCloseDialog')}
           </p>
           <Show when={linkFailed()}>
             <p role="alert" class="text-sm text-ink">
-              Unable to open the store. Please try again later.
+              {t('sharedParts.unableOpenStorePleaseTry')}
             </p>
           </Show>
           <div class="flex justify-end gap-2">
@@ -58,7 +58,7 @@ export function NativeAppUpdateRequiredDialog(props: {
                 disabled={opening()}
                 onClick={() => fireAndForget(openStore(), 'native-update-link')}
               >
-                Update app
+                {t('sharedParts.updateApp')}
               </Button>
             </Show>
             <Show when={props.onRestart}>
@@ -67,11 +67,11 @@ export function NativeAppUpdateRequiredDialog(props: {
                 size="sm"
                 onClick={() => props.onRestart?.()}
               >
-                Restart to update
+                {t('settingsNativeApp.restartToUpdate')}
               </Button>
             </Show>
             <Button onClick={props.onClose} variant="secondary" size="sm">
-              OK
+              {t('emailCompose.ok')}
             </Button>
           </div>
         </div>

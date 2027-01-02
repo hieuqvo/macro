@@ -1,4 +1,5 @@
 /** Replace Macro booking-link-mention elements with portable HTML links. */
+import { t } from '@app/lib/i18n';
 export function convertBookingLinkMentionsToLinks(root: ParentNode): void {
   const mentionElements = root.querySelectorAll<HTMLElement>(
     '[data-booking-link-mention="true"]'
@@ -10,7 +11,7 @@ export function convertBookingLinkMentionsToLinks(root: ParentNode): void {
       element.getAttribute('data-booking-label') ||
       element.getAttribute('data-booking-slug') ||
       element.textContent ||
-      'Booking link';
+      t('bookingLinks.bookingLink');
 
     if (!url) return;
 

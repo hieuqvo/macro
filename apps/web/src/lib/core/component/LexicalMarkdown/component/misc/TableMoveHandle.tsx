@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ScopedPortal } from '@core/component/ScopedPortal';
 import clickOutside from '@core/directive/clickOutside';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -69,22 +70,30 @@ type MenuItem = {
 // 2×2 grid: column inserts side by side on top, row inserts below.
 const INSERT_ITEMS: MenuItem[] = [
   {
-    label: 'Insert column left',
+    get label() {
+      return t('wordDoc.columnLeft');
+    },
     icon: ColumnsPlusLeftIcon,
     action: () => $insertTableColumnAtSelection(false),
   },
   {
-    label: 'Insert column right',
+    get label() {
+      return t('wordDoc.columnRight');
+    },
     icon: ColumnsPlusRightIcon,
     action: () => $insertTableColumnAtSelection(true),
   },
   {
-    label: 'Insert row below',
+    get label() {
+      return t('wordDoc.rowBelow');
+    },
     icon: RowsPlusBottomIcon,
     action: () => $insertTableRowAtSelection(true),
   },
   {
-    label: 'Insert row above',
+    get label() {
+      return t('wordDoc.rowAbove');
+    },
     icon: RowsPlusTopIcon,
     action: () => $insertTableRowAtSelection(false),
   },
@@ -93,12 +102,16 @@ const INSERT_ITEMS: MenuItem[] = [
 // Bottom row: delete the row/column the selection is in.
 const DELETE_ITEMS: MenuItem[] = [
   {
-    label: 'Delete row',
+    get label() {
+      return t('wordDoc.deleteRow');
+    },
     icon: RowsIcon,
     action: () => $deleteTableRowAtSelection(),
   },
   {
-    label: 'Delete column',
+    get label() {
+      return t('databaseGrid.deleteColumn');
+    },
     icon: ColumnsIcon,
     action: () => $deleteTableColumnAtSelection(),
   },
@@ -542,7 +555,7 @@ export function TableMoveHandle() {
             <button
               ref={setHandleElem}
               type="button"
-              aria-label="Move cells"
+              aria-label={t('sharedParts.moveCells')}
               class="fixed z-20 flex size-6 -translate-x-[calc(100%-3px)] -translate-y-[3px] items-center justify-center rounded-full border border-edge bg-surface text-ink-muted shadow-sm touch-none"
               classList={{
                 'cursor-grab': !dragging(),
@@ -559,8 +572,8 @@ export function TableMoveHandle() {
               {(corner) => (
                 <button
                   type="button"
-                  aria-label="Delete table"
-                  title="Delete table"
+                  aria-label={t('databaseGrid.deleteTable')}
+                  title={t('databaseGrid.deleteTable')}
                   class="fixed z-20 flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-edge bg-surface text-failure shadow-sm active:border-failure active:bg-failure active:text-surface"
                   style={{ left: `${corner().x}px`, top: `${corner().y}px` }}
                   onPointerDown={(e) => e.preventDefault()}
@@ -596,12 +609,12 @@ export function TableMoveHandle() {
                 <Show when={anchorCellMerged()}>
                   <button
                     type="button"
-                    aria-label="Split cell"
+                    aria-label={t('mdDoc.splitCell')}
                     class="col-span-2 flex items-center justify-center gap-1.5 rounded-md py-2 ring-1 ring-edge active:bg-accent/10 text-ink-muted"
                     onClick={() => runMenuAction(() => $unmergeCell())}
                   >
                     <CornersOutIcon class="size-4" />
-                    <span class="text-xs">Split cell</span>
+                    <span class="text-xs">{t('mdDoc.splitCell')}</span>
                   </button>
                 </Show>
               </div>

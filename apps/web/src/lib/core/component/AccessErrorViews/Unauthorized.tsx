@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useIsAuthenticated } from '@core/auth';
 import { useEmail } from '@core/context/user';
 import NoAccessGraphic from '@design/empty-state-no-access.svg';
@@ -35,11 +36,16 @@ export default function Unauthorized(
 
   const title = () =>
     props.messages?.title ??
-    `You don't have access to this ${props.noun ?? 'file'}`;
+    t('sharedParts.youDonTHaveAccess', {
+      noun: props.noun ?? t('sharedParts.fileNoun'),
+    });
   const description = () => {
     const email = currentUserEmail();
     if (!email) return undefined;
-    return props.messages?.signedIn(email) ?? `Signed in as ${email}`;
+    return (
+      props.messages?.signedIn(email) ??
+      t('sharedParts.signedInAsEmail', { email })
+    );
   };
 
   return (

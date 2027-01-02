@@ -1,4 +1,5 @@
 import type { EntityAppearance } from '@app/features/entity-appearance/core/appearance';
+import { t } from '@app/lib/i18n';
 import type { BlockAlias, BlockName } from '@core/block';
 import { fileTypeToBlockName } from '@core/constant/allBlocks';
 import type { EntityItem, QuickAccessItem } from '@core/context/quickAccess';
@@ -124,7 +125,7 @@ const getItemName = (item: CombinedEntity): string => {
     case 'channel':
       return item.data.name ?? '';
     case 'email':
-      return item.data.name ?? 'No Subject';
+      return item.data.name ?? t('entityViews.noSubject');
     case 'date':
       return item.data.displayFormat;
     case 'group':
@@ -231,7 +232,7 @@ async function _handleEmailMention(
   ) {
     mentionId = recordMention(blockId, 'document', email.id);
   }
-  const itemName = email.name ?? 'No Subject';
+  const itemName = email.name ?? t('entityViews.noSubject');
 
   onEmailMention?.(email);
 

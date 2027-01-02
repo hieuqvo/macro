@@ -1,4 +1,5 @@
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import type { CodeFileExtension } from '@block-code/util/languageSupport';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { cacheSessionGeneration } from '@graphql-cache/session-generation';
@@ -356,7 +357,7 @@ export async function createCodeFileFromText({
       return err([
         {
           code: 'UNSUPPORTED_LANGUAGE',
-          message: `${language} is not supported by the code block`,
+          message: t('sharedParts.languageNotSupportedByCode', { language }),
         },
       ]);
 
@@ -365,7 +366,7 @@ export async function createCodeFileFromText({
       return err([
         {
           code: 'UNSUPPORTED_LANGUAGE',
-          message: `Could not find file extension for language: ${language}`,
+          message: t('sharedParts.couldNotFindFileExtension', { language }),
         },
       ]);
     }
@@ -375,7 +376,9 @@ export async function createCodeFileFromText({
     return err([
       {
         code: 'UNSUPPORTED_EXTENSION',
-        message: `${finalExtension ?? 'undefined'} is not supported by the code block`,
+        message: t('sharedParts.languageNotSupportedByCode', {
+          language: finalExtension ?? 'undefined',
+        }),
       },
     ]);
 
@@ -383,7 +386,7 @@ export async function createCodeFileFromText({
 
   const maybeCode = await storageServiceClient.createDocument({
     projectId,
-    documentName: title ?? 'New Code File',
+    documentName: title ?? t('sharedParts.newCodeFile'),
     fileType: finalExtension,
     sha: sha,
   });
@@ -404,7 +407,9 @@ export async function createCodeFileFromText({
     type: mimeType,
   });
   if (uploadResult.isErr())
-    return err([{ code: 'SERVER_ERROR', message: 'Failed to upload file' }]);
+    return err([
+      { code: 'SERVER_ERROR', message: t('sharedParts.failedToUploadFile') },
+    ]);
   fireAndForget(
     postNewHistoryItem('document', document.metadata.documentId),
     'create-entity'
@@ -413,7 +418,7 @@ export async function createCodeFileFromText({
     generation,
     itemId: document.metadata.documentId,
     itemType: 'document',
-    name: title ?? 'New Code File',
+    name: title ?? t('sharedParts.newCodeFile'),
     fileType: finalExtension,
   });
   refreshCreatedSoupEntity(document.metadata.documentId, 'document');
@@ -436,11 +441,11 @@ export async function createCanvasFile(args: {
 }) {
   const generation = cacheSessionGeneration.capture();
   const result = await storageServiceClient.createCanvasDocument({
-    documentName: args.title ?? 'New Canvas',
+    documentName: args.title ?? t('fileFallback.newCanvas'),
     projectId: args.projectId,
   });
   fireAndForget(invalidateUserQuota(), 'create-entity');
-  if (result.isErr()) return { error: 'Canvas creation failed.' };
+  if (result.isErr()) return { error: t('sharedParts.canvasCreationFailed') };
   const { documentId, documentMetadata, token } = result.value;
   seedDocumentLoadBundle(
     documentId,
@@ -455,7 +460,7 @@ export async function createCanvasFile(args: {
     generation,
     itemId: documentId,
     itemType: 'document',
-    name: args.title ?? 'New Canvas',
+    name: args.title ?? t('fileFallback.newCanvas'),
     fileType: 'canvas',
   });
   refreshCreatedSoupEntity(documentId, 'document');
@@ -482,13 +487,14 @@ export async function createCanvasFileFromJsonString(args: {
   const sha = await contentHash(buffer);
 
   const maybeCanvas = await storageServiceClient.createDocument({
-    documentName: title ?? 'New Canvas',
+    documentName: title ?? t('fileFallback.newCanvas'),
     fileType: 'canvas',
     sha: sha,
     projectId,
   });
   fireAndForget(invalidateUserQuota(), 'create-entity');
-  if (maybeCanvas.isErr()) return { error: 'Document creation failed.' };
+  if (maybeCanvas.isErr())
+    return { error: t('sharedParts.documentCreationFailed') };
   const canvas = maybeCanvas.value;
 
   const uploadResult = await uploadToPresignedUrl({
@@ -498,7 +504,8 @@ export async function createCanvasFileFromJsonString(args: {
     type: 'application/x-macro-canvas',
   });
 
-  if (uploadResult.isErr()) return { error: 'Failed to upload file.' };
+  if (uploadResult.isErr())
+    return { error: t('sharedParts.failedToUploadFile2') };
 
   fireAndForget(
     postNewHistoryItem('document', canvas.metadata.documentId),
@@ -508,7 +515,7 @@ export async function createCanvasFileFromJsonString(args: {
     generation,
     itemId: canvas.metadata.documentId,
     itemType: 'document',
-    name: title ?? 'New Canvas',
+    name: title ?? t('fileFallback.newCanvas'),
     fileType: 'canvas',
   });
   refreshCreatedSoupEntity(canvas.metadata.documentId, 'document');
@@ -531,7 +538,7 @@ export async function createStaticFile(file: File): Promise<string> {
     content_type: contentType,
   });
   fireAndForget(invalidateUserQuota(), 'create-entity');
-  if (result.isErr()) throw new Error('Failed to upload file');
+  if (result.isErr()) throw new Error(t('sharedParts.failedToUploadFile'));
 
   const { upload_url, id } = result.value;
   const uploadResult = await staticFileClient.uploadToPresignedUrl({
@@ -540,7 +547,7 @@ export async function createStaticFile(file: File): Promise<string> {
     contentType,
   });
   if (!uploadResult.success) {
-    throw new Error('Failed to upload file');
+    throw new Error(t('sharedParts.failedToUploadFile'));
   }
   return id;
 }

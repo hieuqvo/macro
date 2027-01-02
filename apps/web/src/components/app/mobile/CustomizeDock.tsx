@@ -1,4 +1,5 @@
 import { DragSessionSensors } from '@app/components/drag-drop/drag-session-sensors';
+import { t } from '@app/lib/i18n';
 import CaretLeftIcon from '@icon/system/regular/caret-left.svg';
 import DotsSixVerticalIcon from '@icon/system/regular/dots-six-vertical.svg';
 import {
@@ -50,8 +51,11 @@ function DockOrderRow(props: {
         type="button"
         variant="ghost"
         size="icon-lg"
-        aria-label={`Reorder ${props.view.label}`}
-        aria-description={`Position ${props.index + 1} of ${props.count}. Drag, or use the up and down arrow keys.`}
+        aria-label={t('sharedParts.reorderLabel', { label: props.view.label })}
+        aria-description={t('sharedParts.positionPositionCountDragUse', {
+          position: props.index + 1,
+          count: props.count,
+        })}
         class="flex size-14 shrink-0 cursor-grab touch-none data-[touch-pressed]:bg-ink/10 select-none items-center justify-center rounded-2xl text-ink-muted active:cursor-grabbing keyboard-focus:focus-visible:outline-2 keyboard-focus:focus-visible:outline-accent [-webkit-touch-callout:none]"
         onPointerDown={(event) => event.stopPropagation()}
         onContextMenu={(event) => event.preventDefault()}
@@ -91,14 +95,15 @@ function DockOrderList(props: {
         <SortableProvider ids={props.views.map((view) => view.id)}>
           <div class="flex flex-col gap-1">
             <div class="px-2 pb-2 pt-1 text-xs font-medium text-ink-muted">
-              In dock · {props.visibleCount}
+              {t('sharedParts.inDock')} {props.visibleCount}
             </div>
             <For each={props.views}>
               {(view, index) => (
                 <>
                   <Show when={index() === props.visibleCount}>
                     <div class="mt-3 border-t border-edge px-2 pb-2 pt-4 text-xs font-medium text-ink-muted">
-                      In More · {props.views.length - props.visibleCount}
+                      {t('sharedParts.inMore')}{' '}
+                      {props.views.length - props.visibleCount}
                     </div>
                   </Show>
                   <DockOrderRow
@@ -147,7 +152,12 @@ export function CustomizeDock(props: {
     if (!view) return;
     props.onMove(from, to);
     setAnnouncement(
-      `${view.label} moved to position ${to + 1}, ${to < props.visibleCount ? 'in dock' : 'in More'}.`
+      t(
+        to < props.visibleCount
+          ? 'sharedParts.movedInDock'
+          : 'sharedParts.movedInMore',
+        { label: view.label, position: String(to + 1) }
+      )
     );
   };
   return (
@@ -156,7 +166,7 @@ export function CustomizeDock(props: {
         <Button
           type="button"
           ref={backButton}
-          aria-label="Back to More views"
+          aria-label={t('sharedParts.backToMoreViews')}
           variant="ghost"
           size="icon-lg"
           class="size-11"
@@ -165,21 +175,20 @@ export function CustomizeDock(props: {
           <CaretLeftIcon class="size-5" />
         </Button>
         <MobileDrawer.Title class="flex-1 text-lg font-semibold">
-          Customize dock
+          {t('mobile.customizeDock')}
         </MobileDrawer.Title>
         <MobileDrawer.Close
           as={Button}
           variant="ghost"
-          aria-label="Done"
+          aria-label={t('viewMenus.done')}
           class="min-h-11 px-3 text-sm font-medium text-accent"
         >
-          Done
+          {t('viewMenus.done')}
         </MobileDrawer.Close>
       </div>
       <MobileDrawer.Description class="px-6 pb-4 text-sm text-ink-muted">
-        Drag a handle to reorder. {props.visibleCount} app{' '}
-        {props.visibleCount === 1 ? 'fits' : 'buttons fit'} in your dock at this
-        size. Search and More stay fixed. Changes save automatically.
+        {t('sharedParts.dragHandleReorder')}{' '}
+        {t('sharedParts.dockFits', { count: props.visibleCount })}
       </MobileDrawer.Description>
       <span role="status" class="sr-only">
         {announcement()}

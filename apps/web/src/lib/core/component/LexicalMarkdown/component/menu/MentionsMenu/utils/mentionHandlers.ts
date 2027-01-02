@@ -38,10 +38,10 @@ import { getBlockNameFromEntity } from './entityUtils';
 function entityDisplayName(item: EntityItem): string {
   const name = item.data.name;
   if (name) return name;
-  if (item.bucket === 'email') return 'No Subject';
+  if (item.bucket === 'email') return t('entityViews.noSubject');
   if (item.bucket === 'crm_company') {
     const domain = (item.data as CrmCompanyEntity).domains?.[0]?.domain;
-    return domain ?? 'Unknown company';
+    return domain ?? t('sharedParts.unknownCompany');
   }
   return '';
 }
@@ -329,7 +329,7 @@ async function handleDatabaseRowMention(
   const { id, databaseId, tableId, title } = item.data;
   dependencies.editor.dispatchCommand(INSERT_DOCUMENT_MENTION_COMMAND, {
     documentId: id,
-    documentName: title || 'Untitled row',
+    documentName: title || t('mentionMenu.untitledRow'),
     blockName: 'database_row',
     blockParams: { databaseId, tableId },
   });

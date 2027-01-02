@@ -6,6 +6,7 @@
  * buttons.
  */
 
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import { Tabs } from '@ui';
 import { Button, type ButtonProps } from '@ui/components/Button';
@@ -95,7 +96,7 @@ export function OfficeCommandSheet(props: {
   return (
     <OfficeSheet
       keepFocus={props.keepFocus}
-      label="Commands"
+      label={t('skillMenu.commands')}
       testId={props.testId}
       onClose={props.onClose}
     >
@@ -130,7 +131,7 @@ export function OfficePhoneBar(props: {
   return (
     <div
       role="toolbar"
-      aria-label="Edit"
+      aria-label={t('deck.edit')}
       class="flex h-14 shrink-0 items-center justify-around border-edge-muted border-t bg-panel px-2 pb-[var(--safe-bottom,0px)]"
       data-testid={props.testId}
       onPointerDown={hold}

@@ -3,6 +3,7 @@ import {
   EntityPropertiesSection,
   EntityTagsSection,
 } from '@app/features/property/side-panel/properties';
+import { t } from '@app/lib/i18n';
 import { useBlockId } from '@core/block';
 import { openDocument } from '@core/component/LexicalMarkdown/component/core/BlockLink';
 import { useCanEdit } from '@core/signal/permissions';
@@ -77,7 +78,7 @@ export function FilePropertiesSection(props: { order?: number }) {
   return (
     <SidePanel.Section
       id="properties"
-      title="Properties"
+      title={t('emailReading.properties')}
       defaultOpen
       order={props.order}
       render={(renderSection) => (
@@ -97,7 +98,7 @@ export function DocumentFilePropertiesSection(props: {
   return (
     <SidePanel.Section
       id="properties"
-      title="Properties"
+      title={t('emailReading.properties')}
       defaultOpen
       order={props.order}
       render={(renderSection) => (
@@ -173,7 +174,7 @@ function DetailsSectionContent(props: { documentId: string }) {
         })()}
       >
         {(folder) => (
-          <EntityMetadataRow label="Folder">
+          <EntityMetadataRow label={t('notificationEvents.folder')}>
             <FolderLink projectId={folder().id} projectName={folder().name} />
           </EntityMetadataRow>
         )}

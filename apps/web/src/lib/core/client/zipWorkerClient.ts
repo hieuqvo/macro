@@ -1,4 +1,5 @@
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import {
   trackUpload,
   type UploadProgressHandle,
@@ -55,13 +56,20 @@ export class DirectoryFileCountExceededError extends Error {
     count?: number
   ) {
     if (directoryName && count) {
-      return `Folder ${directoryName} has ${count} files. Limit: ${limit} files.`;
+      return t('sharedParts.folderNameHasTotalFiles', {
+        name: directoryName,
+        total: count,
+        limit,
+      });
     } else if (directoryName) {
-      return `Folder ${directoryName} exceeds the file count limit of ${limit} files.`;
+      return t('sharedParts.folderNameExceedsFileCount', {
+        name: directoryName,
+        limit,
+      });
     } else if (count) {
-      return `Folder has ${count} files. Limit: ${limit} files.`;
+      return t('sharedParts.folderHasTotalFilesLimit', { total: count, limit });
     }
-    return `Folder exceeds the file count limit of ${limit} files.`;
+    return t('sharedParts.folderExceedsFileCountLimit', { limit });
   }
 
   override toString() {
@@ -93,7 +101,10 @@ export class DirectoryFileSizeExceededError extends Error {
   }
 
   private static toString(limit: number, directoryName: string) {
-    return `Folder ${directoryName} exceeds the size limit of ${humanFileSize(limit)}.`;
+    return t('sharedParts.folderNameExceedsSizeLimit', {
+      name: directoryName,
+      size: humanFileSize(limit),
+    });
   }
 
   override toString() {

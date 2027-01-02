@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { isNativeMobilePlatform } from '@core/mobile/isNativeMobilePlatform';
 
 let layer = 0;
@@ -21,15 +22,15 @@ const MarkdownEditorErrorDescriptions: Record<
   () => string
 > = {
   [MarkdownEditorErrors.EMPTY_SOURCE]: () =>
-    'No document content could be found.',
+    t('sharedParts.noDocumentContentCouldFound'),
   [MarkdownEditorErrors.JSON_PARSE_ERROR]: () =>
-    'Parse error. Invalid document JSON.',
+    t('sharedParts.parseErrorInvalidDocumentJson'),
   // The native mobile app has no way to refresh a page, so tell those users to
   // relaunch the app instead.
   [MarkdownEditorErrors.VERSION_MISMATCH_ERROR]: () =>
     isNativeMobilePlatform()
-      ? 'Close and re-open the app to edit this document. It may have been updated using a newer version of Macro.'
-      : 'Refresh the page to edit this document. It may have been updated using a newer version of Macro.',
+      ? t('sharedParts.closeReOpenAppEdit')
+      : t('sharedParts.refreshPageEditDocumentMay'),
   [MarkdownEditorErrors.STAGING_VERSION_MISMATCH_ERROR]: () =>
     'This doc has been updated on an incompatible version of staging. If you are seeing this message, please open the document on staging to edit.',
 };

@@ -104,7 +104,7 @@ export function BrandingPanel(props: {
           onUpload={() => upload('logo')}
           onRemove={() =>
             fireAndForget(
-              props.onChange({ logoFileId: null }, 'The logo'),
+              props.onChange({ logoFileId: null }, t('formSettings.whatLogo')),
               'form-branding'
             )
           }
@@ -133,7 +133,10 @@ export function BrandingPanel(props: {
           onUpload={() => upload('cover')}
           onRemove={() =>
             fireAndForget(
-              props.onChange({ coverFileId: null }, 'The cover image'),
+              props.onChange(
+                { coverFileId: null },
+                t('formSettings.whatCover')
+              ),
               'form-branding'
             )
           }

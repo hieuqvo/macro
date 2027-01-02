@@ -809,7 +809,10 @@ export function DocumentPreviewContent(props: DocumentPreviewContentProps) {
       eventId: target.eventId,
       // An untitled event still copies as a mention, under the same
       // '(No title)' label it carries everywhere else.
-      title: previewed?.title || props.documentInfo.name || '(No title)',
+      title:
+        previewed?.title ||
+        props.documentInfo.name ||
+        t('notificationText.noTitle'),
       occurrenceKey:
         previewed && !previewed.isRecurring ? undefined : target.occurrenceKey,
     };

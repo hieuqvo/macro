@@ -4,6 +4,7 @@
  * to a bottom sheet on phones (`SheetPaneFrame`).
  */
 
+import { t } from '@app/lib/i18n';
 import X from '@icon/system/regular/x.svg';
 import { Button } from '@ui/components/Button';
 import { cn } from '@ui/utils/classname';
@@ -40,7 +41,7 @@ export interface PaneFrameProps {
 
 /** A pane docked on the right side of an office editor (desktop and wide tablets). */
 export function SidePaneFrame(props: PaneFrameProps) {
-  const closeLabel = () => props.closeLabel ?? 'Close';
+  const closeLabel = () => props.closeLabel ?? t('common.close');
   return (
     <aside
       ref={(el) => props.ref?.(el)}

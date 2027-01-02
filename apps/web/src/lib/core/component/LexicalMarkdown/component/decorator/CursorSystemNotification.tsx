@@ -19,6 +19,7 @@
 import { usePullRequestOpener } from '@app/features/block-pr/hooks/usePullRequestOpener';
 import { githubDisplayLogin } from '@app/features/block-pr/util/githubMarkdown';
 import { parseGithubPrUrl } from '@app/features/block-pr/util/prKey';
+import { t } from '@app/lib/i18n';
 import { openExternalUrl } from '@core/util/url';
 import { useSplitNavigationHandler } from '@core/util/useSplitNavigationHandler';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
@@ -55,9 +56,11 @@ export function sourceLabel(source: string): string {
     .with('github', () => 'GitHub')
     .with('slack', () => 'Slack')
     .with('linear', () => 'Linear')
-    .with('timer', () => 'Timer')
+    .with('timer', () => t('entityIcons.icon_timer'))
     .otherwise(() =>
-      source ? source.charAt(0).toUpperCase() + source.slice(1) : 'System'
+      source
+        ? source.charAt(0).toUpperCase() + source.slice(1)
+        : t('settingsAppearance.system')
     );
 }
 
@@ -75,7 +78,7 @@ function sourceIcon(source: string): Component<{ class?: string }> {
  * types read as their words.
  */
 export function kindLabel(subscriptionType: string | undefined): string {
-  if (!subscriptionType) return 'Notification';
+  if (!subscriptionType) return t('notificationsInbox.kindOther');
   return match(subscriptionType)
     .with('github:ci', 'github:ci:branch', 'github:ci:pr', () => 'CI checks')
     .with(
@@ -84,11 +87,11 @@ export function kindLabel(subscriptionType: string | undefined): string {
       P.string.startsWith('github:pull_request:'),
       () => 'Pull request'
     )
-    .with('slack:thread', () => 'Thread reply')
-    .with('slack:channel', () => 'Channel message')
-    .with('linear:issue', () => 'Issue update')
-    .with('linear:comment', () => 'Issue comment')
-    .with('timer', () => 'Timer')
+    .with('slack:thread', () => t('sharedParts.threadReply'))
+    .with('slack:channel', () => t('agentCards.channelMessage'))
+    .with('linear:issue', () => t('sharedParts.issueUpdate'))
+    .with('linear:comment', () => t('sharedParts.issueComment'))
+    .with('timer', () => t('entityIcons.icon_timer'))
     .otherwise((type) => {
       const words = type.split(/[:_-]+/).filter(Boolean);
       const label = words.slice(1).join(' ') || words.join(' ');
@@ -103,7 +106,7 @@ export function kindLabel(subscriptionType: string | undefined): string {
 export function eventLabel(attributes: Record<string, string>): string {
   const kind = kindLabel(attributes.subscriptionType);
   return kind === 'Pull request' && attributes.commentUrl
-    ? 'Pull request comment'
+    ? t('sharedParts.pullRequestComment')
     : kind;
 }
 
@@ -284,7 +287,12 @@ export function details(attributes: Record<string, string>): Detail[] {
   const link = attributes.url ?? attributes.link ?? attributes.commentUrl;
   if (link) {
     const href = safeHttpUrl(link);
-    if (href) chips.push({ label: 'Open', icon: ArrowUpRightIcon, href });
+    if (href)
+      chips.push({
+        label: t('universalInput.open'),
+        icon: ArrowUpRightIcon,
+        href,
+      });
   }
   for (const [name, value] of Object.entries(attributes)) {
     if (FEATURED.has(name) || !value) continue;
@@ -427,7 +435,9 @@ export function CursorSystemNotification(
       variant="raised"
       role="region"
       data-system-notification={props.source}
-      aria-label={`${sourceLabel(props.source)} notification`}
+      aria-label={t('sharedParts.sourceNotification', {
+        source: sourceLabel(props.source),
+      })}
       class="my-1.5 max-w-full overflow-hidden"
     >
       <div class="flex items-start gap-3 px-3 pt-3">
@@ -533,7 +543,7 @@ export function CursorSystemNotification(
               onMouseDown={(event: MouseEvent) => event.preventDefault()}
               onClick={() => setExpanded(!expanded())}
             >
-              {expanded() ? 'Show less' : 'Show more'}
+              {expanded() ? t('common.showLess') : t('common.showMore')}
             </Button>
           </Show>
         </div>

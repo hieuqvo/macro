@@ -121,8 +121,8 @@ function ConnectChip(
         data-connect-target={props.target}
         aria-label={
           props.connected()
-            ? `${props.name} connected`
-            : `Connect ${props.name}`
+            ? t('sharedParts.nameConnected', { name: props.name })
+            : t('sharedParts.connectName', { name: props.name })
         }
         class={cn(
           'pointer-events-auto inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 align-middle text-xs font-medium',
@@ -140,7 +140,14 @@ function ConnectChip(
         onClick={handleClick}
       >
         {props.icon}
-        <Show when={props.connected()} fallback={<>Connect {props.name}</>}>
+        <Show
+          when={props.connected()}
+          fallback={
+            <>
+              {t('agentStrips.connect')} {props.name}
+            </>
+          }
+        >
           {props.name} connected
         </Show>
         <Show when={!props.connected()}>

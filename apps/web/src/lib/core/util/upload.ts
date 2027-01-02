@@ -9,6 +9,7 @@
 
 import { analytics } from '@app/lib/analytics';
 import type { UploadErrorReason } from '@app/lib/analytics/app-events';
+import { t } from '@app/lib/i18n';
 import { groupPickedFolderFiles } from '@core/client/folderUploadPaths';
 import {
   DirectoryFileCountExceededError,
@@ -155,7 +156,10 @@ class FileSizeExceededError extends Error {
   }
 
   private static toString(sizeString: string, fileName: string) {
-    return `File ${fileName} exceeds the size limit of ${sizeString}.`;
+    return t('sharedParts.fileNameExceedsSizeLimit', {
+      name: fileName,
+      size: sizeString,
+    });
   }
 
   toString() {
@@ -168,7 +172,10 @@ class UnsupportedFileTypeError extends Error {
   public fileType: string;
 
   constructor(fileName: string, fileType: string) {
-    const message = `File type ${fileType} is not supported for ${fileName}`;
+    const message = t('sharedParts.fileTypeTypeNotSupported', {
+      type: fileType,
+      name: fileName,
+    });
     super(message);
     this.name = 'UnsupportedFileTypeError';
     this.fileName = fileName;
@@ -284,8 +291,8 @@ function formatUploadFailureMessage(
 ): string {
   if (originalError instanceof DocumentNameTooLongError) {
     return originalError.maxLength != null
-      ? `Name too long (max ${originalError.maxLength} characters)`
-      : 'Name too long';
+      ? t('sharedParts.nameTooLongMaxLimit', { limit: originalError.maxLength })
+      : t('sharedParts.nameTooLong');
   }
   if (
     originalError instanceof NativeRequestTooLargeError ||
@@ -296,25 +303,25 @@ function formatUploadFailureMessage(
 
   switch (details.reason) {
     case 'scope_denied':
-      return `Couldn't upload ${fileName} from this app version. Update Macro, or upload it from your browser.`;
+      return t('sharedParts.couldnTUploadNameFrom', { name: fileName });
     case 'network':
     case 'docx_job_failed':
-      return `Couldn't upload ${fileName}. Check your connection and try again.`;
+      return t('sharedParts.couldnTUploadNameCheck', { name: fileName });
     case 'http':
       if (details.httpStatus === 401) {
-        return `Couldn't upload ${fileName}. Sign in again and try again.`;
+        return t('sharedParts.couldnTUploadNameSign', { name: fileName });
       }
       if (details.httpStatus === 413) {
-        return `${fileName} is too large to upload.`;
+        return t('sharedParts.nameTooLargeUpload', { name: fileName });
       }
       if (details.httpStatus != null && details.httpStatus >= 500) {
-        return `Couldn't upload ${fileName} due to a server error. Try again in a moment.`;
+        return t('sharedParts.couldnTUploadNameDue', { name: fileName });
       }
-      return `Couldn't upload ${fileName}. Please try again.`;
+      return t('sharedParts.couldnTUploadNamePlease', { name: fileName });
     case 'aborted':
-      return `Upload cancelled: ${fileName}`;
+      return t('sharedParts.uploadCancelledName', { name: fileName });
     default:
-      return `Couldn't upload ${fileName}. Please try again.`;
+      return t('sharedParts.couldnTUploadNamePlease', { name: fileName });
   }
 }
 
@@ -561,7 +568,7 @@ export async function uploadFiles(
     .filter((result) => !result.pending);
 
   successfulUploads.forEach((result) => {
-    toast.success(`Uploaded ${result.name}`);
+    toast.success(t('sharedParts.uploadedName', { name: result.name }));
   });
 
   const failedUploads = uploadResults.filter((result) => result.failed);
@@ -594,8 +601,8 @@ function handleUploadError(error: Error): void {
     const { maxLength } = nameTooLong;
     toast.failure(
       maxLength != null
-        ? `Name too long (max ${maxLength} characters)`
-        : 'Name too long'
+        ? t('sharedParts.nameTooLongMaxLimit', { limit: maxLength })
+        : t('sharedParts.nameTooLong')
     );
     return;
   }
@@ -616,7 +623,7 @@ function handleUploadError(error: Error): void {
   ) {
     toast.failure(error.toString());
   } else {
-    toast.failure('Upload failed. Please try again.');
+    toast.failure(t('fileFallback.uploadFailed'));
   }
 }
 

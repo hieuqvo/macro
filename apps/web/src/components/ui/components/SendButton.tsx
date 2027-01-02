@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowUp from '@icon/system/bold/arrow-up-bold.svg';
 import { Spinner } from '@ui/components/Spinner';
 import { children, Show, splitProps } from 'solid-js';
@@ -38,8 +39,8 @@ export function SendButton(props: SendButtonProps) {
       finish="flat"
       size="icon-md"
       draggable={false}
-      aria-label={local['aria-label'] ?? 'Send'}
-      tooltip={local.tooltip ?? 'Send'}
+      aria-label={local['aria-label'] ?? t('emailCompose.send')}
+      tooltip={local.tooltip ?? t('emailCompose.send')}
       class={cn(
         'border-0',
         local.appearance === 'composer' &&

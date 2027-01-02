@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { createSignal } from 'solid-js';
 
 const DAILY_LIMIT = 5;
@@ -24,65 +25,116 @@ export type PaywallMessageMetadata = {
 
 export const PaywallMessages: Record<PaywallKey, PaywallMessageMetadata> = {
   [PaywallKey.PROJECT_LIMIT]: {
-    title: 'Folder limit reached',
-    description:
-      'Upgrade to create more folders and keep organizing your workspace.',
+    get title() {
+      return t('sharedParts.folderLimitReached');
+    },
+    get description() {
+      return t('sharedParts.upgradeCreateMoreFoldersKeep');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/drive',
-    learnMoreSubject: 'folders',
+    get learnMoreSubject() {
+      return t('sharedParts.learnFolders');
+    },
   },
   [PaywallKey.FILE_LIMIT]: {
-    title: 'File limit reached',
-    description: 'Upgrade for more storage and room for all of your documents.',
+    get title() {
+      return t('sharedParts.fileLimitReached');
+    },
+    get description() {
+      return t('sharedParts.upgradeMoreStorageRoomAll');
+    },
   },
   [PaywallKey.CHAT_LIMIT]: {
-    title: 'Chat limit reached',
-    description:
-      'Upgrade to keep creating agent chats with access to every AI model.',
+    get title() {
+      return t('sharedParts.chatLimitReached');
+    },
+    get description() {
+      return t('sharedParts.upgradeKeepCreatingAgentChats');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/agents',
-    learnMoreSubject: 'agents',
+    get learnMoreSubject() {
+      return t('sharedParts.learnAgents');
+    },
   },
   [PaywallKey.IMAGE_LIMIT]: {
-    title: 'Image processing limit reached',
-    description: `You’ve used ${DAILY_LIMIT} AI image processing requests today. Upgrade for higher limits.`,
+    get title() {
+      return t('sharedParts.imageProcessingLimitReached');
+    },
+    get description() {
+      return t('sharedParts.youVeUsedLimitAi', { limit: DAILY_LIMIT });
+    },
     learnMoreUrl: 'https://docs.macro.com/product/agents',
-    learnMoreSubject: 'agents',
+    get learnMoreSubject() {
+      return t('sharedParts.learnAgents');
+    },
   },
   [PaywallKey.O1_LIMIT]: {
-    title: 'Smart models require Pro or Max',
-    description: 'Upgrade to use Macro’s most capable AI models.',
+    get title() {
+      return t('sharedParts.smartModelsRequireProMax');
+    },
+    get description() {
+      return t('sharedParts.upgradeUseMacroSMost');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/agents',
-    learnMoreSubject: 'agents',
+    get learnMoreSubject() {
+      return t('sharedParts.learnAgents');
+    },
   },
   [PaywallKey.CANVAS_CLIKED]: {
-    title: 'AI canvases require Pro or Max',
-    description:
-      'Upgrade to generate diagrams, whiteboards, and visual drafts with AI.',
+    get title() {
+      return t('sharedParts.aiCanvasesRequireProMax');
+    },
+    get description() {
+      return t('sharedParts.upgradeGenerateDiagramsWhiteboardsVisual');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/canvas',
-    learnMoreSubject: 'canvases',
+    get learnMoreSubject() {
+      return t('sharedParts.learnCanvases');
+    },
   },
   [PaywallKey.SAVED_PROMPT]: {
-    title: 'Saved prompts require Pro or Max',
-    description: 'Upgrade to save reusable prompts for faster workflows.',
+    get title() {
+      return t('sharedParts.savedPromptsRequireProMax');
+    },
+    get description() {
+      return t('sharedParts.upgradeSaveReusablePromptsFaster');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/snippets',
-    learnMoreSubject: 'saved prompts',
+    get learnMoreSubject() {
+      return t('sharedParts.savedPrompts');
+    },
   },
   [PaywallKey.MULTI_INBOX]: {
-    title: 'Connect more inboxes',
-    description: 'Upgrade your plan to connect more than two inboxes.',
+    get title() {
+      return t('sharedParts.connectMoreInboxes');
+    },
+    get description() {
+      return t('sharedParts.upgradeYourPlanConnectMore');
+    },
     learnMoreUrl: 'https://docs.macro.com/product/home',
-    learnMoreSubject: 'multiple inboxes',
+    get learnMoreSubject() {
+      return t('sharedParts.multipleInboxes');
+    },
   },
   [PaywallKey.TEAMS]: {
-    title: 'Collaborate with your team',
-    description:
-      'Upgrade to create a team, invite members, and manage access together.',
+    get title() {
+      return t('sharedParts.collaborateWithYourTeam');
+    },
+    get description() {
+      return t('sharedParts.upgradeCreateTeamInviteMembers');
+    },
     learnMoreUrl: 'https://docs.macro.com/account/teams',
-    learnMoreSubject: 'teams',
+    get learnMoreSubject() {
+      return t('sharedParts.learnTeams');
+    },
   },
   [PaywallKey.ROUTINE_LIMIT]: {
-    title: 'Routine limit reached',
-    description:
-      'Upgrade to keep more routines active at once, or pause one you no longer need.',
+    get title() {
+      return t('sharedParts.routineLimitReached');
+    },
+    get description() {
+      return t('sharedParts.upgradeKeepMoreRoutinesActive');
+    },
   },
 };
 

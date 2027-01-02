@@ -342,7 +342,10 @@ function InlinePreview(props: {
                   data-block-name={props.blockName}
                   data-document-name={props.documentName}
                 >
-                  <Show when={props.documentName} fallback="Unknown">
+                  <Show
+                    when={props.documentName}
+                    fallback={t('emailReading.unknownSender')}
+                  >
                     {(name) => name().replaceAll('\n', ' ').trim()}
                   </Show>
                   <MentionAccessories
@@ -437,10 +440,10 @@ function InlinePreview(props: {
         )}
       </Match>
       <Match when={(item() as PreviewItemNoAccess).access === 'no_access'}>
-        <MentionContainer icon={<EyeSlashDuo />} text="No Access" />
+        <MentionContainer icon={<EyeSlashDuo />} text={t('prPage.noAccess')} />
       </Match>
       <Match when={(item() as PreviewItemNoAccess).access === 'does_not_exist'}>
-        <MentionContainer icon={<TrashSimple />} text="Deleted" />
+        <MentionContainer icon={<TrashSimple />} text={t('aiTools.deleted')} />
       </Match>
     </Switch>
   );
@@ -609,14 +612,14 @@ function UnavailableMentionChip(props: {
       fallback={
         <MentionContainer
           icon={<TrashSimple />}
-          text="Deleted"
+          text={t('aiTools.deleted')}
           collapsed={props.collapsed}
         />
       }
     >
       <MentionContainer
         icon={<EyeSlashDuo />}
-        text="No Access"
+        text={t('prPage.noAccess')}
         collapsed={props.collapsed}
       />
     </Show>
@@ -771,7 +774,7 @@ function RoutineLink(props: DocumentMentionProps & { resolvedName?: string }) {
   const name = () =>
     props.documentName?.replaceAll('\n', ' ').trim() ||
     props.resolvedName?.replaceAll('\n', ' ').trim() ||
-    'Routine';
+    t('agentCards.routine');
   const open = (event: MouseEvent | KeyboardEvent) => {
     event.preventDefault();
     event.stopPropagation();
@@ -825,7 +828,7 @@ function DatabaseOnlyMention(props: DocumentMentionProps) {
     );
   const detail = useDatabaseDetailQuery(() => props.documentId);
   const name = () =>
-    detail.isSuccess ? detail.data.database.name : 'Database';
+    detail.isSuccess ? detail.data.database.name : t('databasePage.database');
   const unavailable = (): PreviewItemNoAccess['access'] | undefined => {
     if (!detail.isError) return;
     const error = detail.error;
@@ -857,7 +860,7 @@ function DatabaseOnlyMention(props: DocumentMentionProps) {
           <EntityMentionLink
             documentId={props.documentId}
             blockName="database"
-            name={name() || 'Database'}
+            name={name() || t('databasePage.database')}
             icon={
               <EntityIcon
                 targetType="database"
@@ -903,8 +906,8 @@ function DatabaseOnlyMention(props: DocumentMentionProps) {
         <Button
           variant="ghost"
           size="icon-xs"
-          aria-label="Expand database"
-          tooltip="Expand database"
+          aria-label={t('sharedParts.expandDatabase')}
+          tooltip={t('sharedParts.expandDatabase')}
           on:mousedown={(event) => event.preventDefault()}
           on:click={expand}
         >
@@ -964,12 +967,15 @@ function DatabaseRowLinkMention(
   const isAuthorizing = () => !rowPreview() && detail.isPending;
   const displayName = () => {
     const row = rowPreview();
-    if (row) return row.name.replaceAll('\n', ' ').trim() || 'Untitled row';
+    if (row)
+      return (
+        row.name.replaceAll('\n', ' ').trim() || t('mentionMenu.untitledRow')
+      );
     const fallback = detail.isSuccess
       ? detail.data.database.name?.replaceAll('\n', ' ').trim() ||
         props.documentName?.replaceAll('\n', ' ').trim()
       : '';
-    return fallback || 'Database';
+    return fallback || t('databasePage.database');
   };
   const appearance = () =>
     rowPreview()?.appearance ??
@@ -1132,7 +1138,8 @@ function DatabaseRowMention(props: DocumentMentionProps) {
       <Match when={matches(item(), isDatabaseRowPreviewItem)}>
         {(row) => {
           const displayName = () =>
-            row().name.replaceAll('\n', ' ').trim() || 'Untitled row';
+            row().name.replaceAll('\n', ' ').trim() ||
+            t('mentionMenu.untitledRow');
           const contextLabel = () =>
             databaseRowContextLabel(row().databaseName, row().tableName);
           return (
@@ -1225,7 +1232,7 @@ function FormMention(props: DocumentMentionProps) {
         <EntityMentionLink
           documentId={props.documentId}
           blockName="form"
-          name={name() || 'Form'}
+          name={name() || t('formSettings.form')}
           icon={
             <EntityIcon
               targetType="form"
@@ -1381,10 +1388,10 @@ export function DocumentMentionStatic(props: DocumentMentionProps) {
     );
   }
   const name = () => {
-    if (props.blockName === 'database') return 'Database';
+    if (props.blockName === 'database') return t('databasePage.database');
     const trimmed = props.documentName?.replaceAll('\n', ' ').trim();
     if (props.blockName === 'routine' || props.blockName === 'automation') {
-      return trimmed || 'Routine';
+      return trimmed || t('agentCards.routine');
     }
     return trimmed;
   };
@@ -1594,7 +1601,7 @@ function DocumentMentionInner(props: DocumentMentionProps) {
     } else if (i.access === 'no_access') {
       setTimeout(() => {
         editor?.dispatchCommand(UPDATE_DOCUMENT_NAME_COMMAND, {
-          [props.documentId]: 'No Access',
+          [props.documentId]: t('prPage.noAccess'),
         });
       });
     } else if (i.access === 'does_not_exist') {
@@ -1602,7 +1609,7 @@ function DocumentMentionInner(props: DocumentMentionProps) {
       if (!isRecentMention()) {
         setTimeout(() => {
           editor?.dispatchCommand(UPDATE_DOCUMENT_NAME_COMMAND, {
-            [props.documentId]: 'Deleted',
+            [props.documentId]: t('aiTools.deleted'),
           });
         });
       }
@@ -1764,7 +1771,10 @@ function DocumentMentionInner(props: DocumentMentionProps) {
                 </Match>
               </Switch>
             </span>
-            <MentionTooltip show={isSelectedAsNode()} text="Open" />
+            <MentionTooltip
+              show={isSelectedAsNode()}
+              text={t('universalInput.open')}
+            />
           </span>
         }
         content={

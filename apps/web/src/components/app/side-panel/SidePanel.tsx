@@ -161,7 +161,7 @@ function Root(
       hotkey: ']',
       scopeId: splitPanel.splitHotkeyScope,
       hotkeyToken: TOKENS.block.toggleSidePanel,
-      description: 'Toggle Side Panel',
+      description: t('sharedParts.toggleSidePanel'),
       keyDownHandler: () => {
         if (!hasSections()) return false;
         toggle();
@@ -429,7 +429,7 @@ function SidePanelLayoutInner(
                       onClick={() => props.setIsOpen(false)}
                     >
                       <ArrowLeft class="size-4" />
-                      Back to content
+                      {t('sharedParts.backToContent')}
                     </Button>
                   </div>
                   <SidePanelOutlet
@@ -454,7 +454,7 @@ function SidePanelLayoutInner(
         >
           <MobileDrawer.Portal>
             <MobileDrawer.Overlay />
-            <MobileDrawer.Content aria-label="Item details">
+            <MobileDrawer.Content aria-label={t('sharedParts.itemDetails')}>
               <MobileDrawer.Handle />
               <MobileDrawer.ScrollBody>
                 <SidePanelOutlet
@@ -489,7 +489,7 @@ function SidePanelLayoutInner(
           >
             <Show when={showFloating()}>
               <aside
-                aria-label="Block details"
+                aria-label={t('sharedParts.blockDetails')}
                 inert={!showFloating()}
                 class="absolute flex max-w-full flex-col overflow-hidden rounded-xl border border-edge-frame bg-surface shadow-xl pointer-events-auto"
                 style={{
@@ -735,12 +735,12 @@ function Footer(props: ParentProps) {
   onMount(() => {
     ctx.register({
       id: 'metadata-footer',
-      title: 'Metadata',
+      title: t('sharedParts.metadata'),
       defaultOpen: false,
       footer: true,
       component: () => (
         <section
-          aria-label="Details"
+          aria-label={t('databasePage.details')}
           class="border-b border-edge-muted p-3 text-xs leading-relaxed text-ink-muted"
         >
           <Suspense fallback={<Skeleton.Section label={t('common.loading')} />}>

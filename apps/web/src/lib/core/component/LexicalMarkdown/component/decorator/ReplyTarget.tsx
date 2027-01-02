@@ -160,7 +160,10 @@ export function ReplyTarget(props: ReplyTargetDecoratorProps) {
         </Show>
       }
       text={props.displayText}
-      ariaLabel={`Replying to ${senderName()}: ${props.displayText}`}
+      ariaLabel={t('sharedParts.replyingToNameText', {
+        name: senderName(),
+        text: props.displayText,
+      })}
       disabled={!target()}
       onClick={openTarget}
       buttonAttrs={{

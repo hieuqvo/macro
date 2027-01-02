@@ -128,17 +128,21 @@ function SnapshotInner(props: SnapshotDecoratorProps) {
               size="fill"
             />
           }
-          text={props.documentName || 'Untitled'}
+          text={props.documentName || t('common.untitled')}
         />
       );
     }
 
     if (i.access === 'no_access') {
-      return <MentionContainer icon={<EyeSlashDuo />} text="No Access" />;
+      return (
+        <MentionContainer icon={<EyeSlashDuo />} text={t('prPage.noAccess')} />
+      );
     }
 
     if (i.access === 'does_not_exist') {
-      return <MentionContainer icon={<TrashSimple />} text="Deleted" />;
+      return (
+        <MentionContainer icon={<TrashSimple />} text={t('aiTools.deleted')} />
+      );
     }
 
     return (
@@ -149,7 +153,7 @@ function SnapshotInner(props: SnapshotDecoratorProps) {
             size="fill"
           />
         }
-        text={props.documentName || 'Untitled'}
+        text={props.documentName || t('common.untitled')}
       />
     );
   };
@@ -170,7 +174,10 @@ function SnapshotInner(props: SnapshotDecoratorProps) {
           >
             {renderContent()}
           </span>
-          <MentionTooltip show={isSelectedAsNode()} text="Open" />
+          <MentionTooltip
+            show={isSelectedAsNode()}
+            text={t('universalInput.open')}
+          />
         </span>
       }
       content={

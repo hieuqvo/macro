@@ -110,7 +110,7 @@ function openCreationComposer(
         onCreateStart: ({ title }: { title: string }) => {
           const handled = editor.dispatchCommand(INSERT_AWAIT_NODE_COMMAND, {
             awaitId,
-            text: `Creating ${title}`,
+            text: t('sharedParts.creatingTitle', { title }),
           });
           placeholderInserted = handled;
         },
@@ -527,7 +527,7 @@ export const ACTIONS: Action[] = [
             () => {
               const placeholder = $createAwaitNode({
                 awaitId: nanoid(),
-                text: 'Creating database…',
+                text: t('markdownEditor.creatingDatabase'),
               });
               $insertNodes([placeholder]);
               placeholderKey = placeholder.getKey();
@@ -544,7 +544,7 @@ export const ACTIONS: Action[] = [
             if ($isAwaitNode(placeholder)) placeholder.remove();
           });
           Telemetry.error('database.insert.failed', { error: String(error) });
-          toast.failure('The database could not be inserted. Try again.');
+          toast.failure(t('markdownEditor.databasePickerEmbedFailed'));
         }
       });
     },

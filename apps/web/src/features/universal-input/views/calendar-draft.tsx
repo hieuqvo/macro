@@ -165,7 +165,7 @@ export function CalendarDraft(props: {
   return (
     <div class="space-y-4" onKeyDown={submitOnModEnter}>
       <DateTimeRangeFields
-        subject="event"
+        subject={t('sharedParts.eventNoun')}
         labels={{
           startDate: t('calendar.composerEditStartDate'),
           endDate: t('calendar.composerEditEndDate'),

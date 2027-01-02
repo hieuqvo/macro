@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   systemTaskStatusId,
   type TaskStatus,
@@ -140,27 +141,57 @@ export const PRIORITY_OPTION_ID: Record<TaskPriorityBucket, string> = {
 };
 
 export const STATUS_LABELS: Record<TaskStatusBucket, string> = {
-  'not-started': 'Not started',
-  'in-progress': 'In progress',
-  'in-review': 'In review',
-  done: 'Done',
-  canceled: 'Canceled',
+  get 'not-started'() {
+    return t('sheet.sampleNotStarted');
+  },
+  get 'in-progress'() {
+    return t('databaseMessages.inProgress');
+  },
+  get 'in-review'() {
+    return t('reviewsView.stageReview');
+  },
+  get done() {
+    return t('viewMenus.done');
+  },
+  get canceled() {
+    return t('aiTools.canceled');
+  },
 };
 
 export const PRIORITY_LABELS: Record<TaskPriorityBucket | 'none', string> = {
-  urgent: 'Urgent',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
-  none: 'No priority',
+  get urgent() {
+    return t('reviewsView.priorityUrgent');
+  },
+  get high() {
+    return t('reviewsView.priorityHigh');
+  },
+  get medium() {
+    return t('reviewsView.priorityMedium');
+  },
+  get low() {
+    return t('reviewsView.priorityLow');
+  },
+  get none() {
+    return t('tasksView.noPriority');
+  },
 };
 
 export const DUE_LABELS: Record<TaskDueBucket | 'none', string> = {
-  overdue: 'Overdue',
-  today: 'Today',
-  week: 'This week',
-  later: 'Later',
-  none: 'No date',
+  get overdue() {
+    return t('emailList.overdue');
+  },
+  get today() {
+    return t('common.today');
+  },
+  get week() {
+    return t('calendar.copyAvailabilityThisWeek');
+  },
+  get later() {
+    return t('mobile.updateLater');
+  },
+  get none() {
+    return t('sharedParts.noDate');
+  },
 };
 
 export const STATUS_ORDER: TaskStatusBucket[] = [

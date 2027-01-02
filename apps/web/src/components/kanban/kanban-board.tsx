@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ScrollArea } from '@core/component/ScrollArea';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Key } from '@solid-primitives/keyed';
@@ -446,7 +447,7 @@ function Columns(props: {
         }}
         tabindex={0}
         role="region"
-        aria-label={props['aria-label'] ?? 'Kanban board'}
+        aria-label={props['aria-label'] ?? t('sharedParts.kanbanBoard')}
         data-kanban-board-viewport=""
         class="h-full overflow-x-auto overflow-y-hidden pt-1 pb-4 outline-none focus-visible:ring focus-visible:ring-inset focus-visible:ring-accent"
       >

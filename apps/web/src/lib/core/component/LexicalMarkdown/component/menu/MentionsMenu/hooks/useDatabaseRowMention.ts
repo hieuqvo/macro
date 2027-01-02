@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type DatabaseRowSearchHit,
   useDatabaseRowSearchSource,
@@ -27,7 +28,7 @@ export function databaseRowMentionItems(
         id: row.id,
         tableId: row.tableId,
         databaseId: row.databaseId,
-        title: row.title || 'Untitled row',
+        title: row.title || t('mentionMenu.untitledRow'),
         tableName: row.tableName,
         databaseName: row.databaseName,
         databaseAppearance: row.databaseAppearance,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { hapticImpact } from '@core/mobile/haptics';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -121,12 +122,12 @@ export function PullToRefresh(props: {
         // quiet unless the native monitor is certain there is no path out
         // — that case is indistinguishable from success otherwise.
         if (outcome === 'failed') {
-          toast.failure('Failed to refresh');
+          toast.failure(t('sharedParts.failedToRefresh'));
         } else if (
           outcome === 'pending' &&
           nativeNetworkStatus() === 'offline'
         ) {
-          toast.failure("You're offline");
+          toast.failure(t('emailCompose.offline'));
         }
         retract();
       }),

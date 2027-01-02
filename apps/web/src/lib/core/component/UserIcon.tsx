@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ENABLE_PROFILE_PICTURES } from '@core/constant/featureFlags';
 import { isBotPrincipalId } from '@core/constant/macroAgent';
 import { staticFileSizedUrl } from '@core/constant/servers';
@@ -57,9 +58,11 @@ function ProfileImage(props: {
   const email = createMemo(() => {
     if (props.id) {
       const id = tryMacroId(props.id);
-      return id ? macroIdToEmail(id) : props.email || 'User';
+      return id
+        ? macroIdToEmail(id)
+        : props.email || t('runtimeSharing.roleUser');
     }
-    return props.email || 'User';
+    return props.email || t('runtimeSharing.roleUser');
   });
 
   const initials = () => {

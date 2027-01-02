@@ -202,7 +202,7 @@ export function CollabMarkdownEditor(props: CollabMarkdownEditorProps) {
         </Show>
         <Show when={session.connectionError()}>
           <div class="text-alert-ink p-2 bg-alert-bg w-full border-alert/30 border mb-2">
-            Could not connect to the content.
+            {t('sharedParts.couldNotConnectContent')}
           </div>
         </Show>
         <div
@@ -226,7 +226,7 @@ export function CollabMarkdownEditor(props: CollabMarkdownEditorProps) {
             }}
             contentEditable={isContentEditable()}
             role="textbox"
-            aria-label={props.label ?? 'Document content'}
+            aria-label={props.label ?? t('mdDoc.content')}
             aria-multiline="true"
             aria-readonly={!canEdit()}
             class="ph-no-capture w-full max-w-full outline-none"
@@ -256,7 +256,7 @@ export function CollabMarkdownEditor(props: CollabMarkdownEditorProps) {
 
           <Show when={editorReady() && editorHasNoContent()}>
             <div class="pointer-events-none text-ink-placeholder absolute top-0">
-              {props.placeholder ?? 'Start typing…'}
+              {props.placeholder ?? t('sharedParts.startTyping')}
             </div>
           </Show>
 

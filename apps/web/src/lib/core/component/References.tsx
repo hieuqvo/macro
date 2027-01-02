@@ -1,5 +1,6 @@
 import { documentCommentLocation } from '@app/features/notifications/document-comment-location';
 import { openProject } from '@app/features/projects/open-project';
+import { t } from '@app/lib/i18n';
 import {
   callDetailSearch,
   callDetailSearchCodec,
@@ -329,7 +330,7 @@ export function References(props: ReferenceProps) {
         )
         .with('document', () => {
           if (!isAccessiblePreviewItem(parent) || parent.type !== 'document') {
-            toast.failure('Failed to open reference');
+            toast.failure(t('sharedParts.failedToOpenReference'));
             return;
           }
           const location = documentCommentLocation(messageId, {
@@ -361,7 +362,7 @@ export function References(props: ReferenceProps) {
             }
           )
         )
-        .otherwise(() => toast.failure('Failed to open reference'));
+        .otherwise(() => toast.failure(t('sharedParts.failedToOpenReference')));
     }
   );
 
@@ -397,7 +398,7 @@ export function References(props: ReferenceProps) {
         blockId: item.id,
       });
     } else {
-      toast.failure('Failed to open reference');
+      toast.failure(t('sharedParts.failedToOpenReference'));
     }
   };
 
@@ -413,7 +414,7 @@ export function References(props: ReferenceProps) {
       when={sortedReferences().length > 0}
       fallback={
         <div class="py-8 text-ink-muted text-sm text-center">
-          No references found
+          {t('sharedParts.noReferencesFound')}
         </div>
       }
     >
@@ -460,7 +461,7 @@ export function References(props: ReferenceProps) {
             }
             return (
               <div class="px-3 py-2 text-xs text-failure">
-                Unknown reference type
+                {t('sharedParts.unknownReferenceType')}
               </div>
             );
           }}
