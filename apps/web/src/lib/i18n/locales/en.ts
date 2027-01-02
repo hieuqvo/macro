@@ -77,6 +77,9 @@ import databasePage from './en/database-page';
 import databaseQuestions from './en/database-questions';
 import databaseTable from './en/database-table';
 import dateLabels from './en/date-labels';
+import deck from './en/deck';
+import deckShape from './en/deck-shape';
+import deckText from './en/deck-text';
 import dictation from './en/dictation';
 import diffView from './en/diff-view';
 import documentLoading from './en/document-loading';
@@ -350,6 +353,9 @@ export default {
   pdfView,
   sheet,
   sheetMessage,
+  deck,
+  deckText,
+  deckShape,
   setup,
   setupPlan,
   agentCreator,

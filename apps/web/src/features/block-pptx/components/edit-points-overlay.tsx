@@ -8,6 +8,7 @@
  * and Exit Edit Points. Esc or a click away from the outline leaves.
  */
 
+import { t } from '@app/lib/i18n';
 import { MenuItem, MenuSeparator } from '@core/component/ContextMenu';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { ContextMenu } from '@kobalte/core/context-menu';
@@ -279,12 +280,12 @@ export function EditPointsOverlay(props: {
       when={isClosed(ep.model() ?? [], ref)}
       fallback={
         <MenuItem
-          text="Close Path"
+          text={t('deck.closePath')}
           onClick={() => run((s) => closeSubpath(s, ref))}
         />
       }
     >
-      <MenuItem text="Open Path" onClick={open} />
+      <MenuItem text={t('deck.openPath')} onClick={open} />
     </Show>
   );
 
@@ -324,7 +325,7 @@ export function EditPointsOverlay(props: {
         if (next) fireAndForget(ep.commit(next, null), 'pptx-editor');
         return;
       }
-      if (e.key.startsWith('Arrow') || e.key === 'Tab') {
+      if (e.key.startsWith(t('deck.arrow')) || e.key === 'Tab') {
         // The shape stays put while its points are edited.
         e.preventDefault();
         e.stopPropagation();
@@ -454,7 +455,7 @@ export function EditPointsOverlay(props: {
               {(m) => (
                 <>
                   <MenuItem
-                    text="Delete Point"
+                    text={t('deck.deletePoint')}
                     onClick={() => {
                       const shape = ep.model();
                       const next = shape && deleteNode(shape, m().ref);
@@ -464,9 +465,9 @@ export function EditPointsOverlay(props: {
                   />
                   {pathItem(m().ref, () => run((s) => openAt(s, m().ref)))}
                   <MenuSeparator />
-                  {kindItem(m().ref, 'smooth', 'Smooth Point')}
-                  {kindItem(m().ref, 'straight', 'Straight Point')}
-                  {kindItem(m().ref, 'corner', 'Corner Point')}
+                  {kindItem(m().ref, 'smooth', t('deck.smoothPoint'))}
+                  {kindItem(m().ref, 'straight', t('deck.straightPoint'))}
+                  {kindItem(m().ref, 'corner', t('deck.cornerPoint'))}
                 </>
               )}
             </Match>
@@ -479,7 +480,7 @@ export function EditPointsOverlay(props: {
               {(m) => (
                 <>
                   <MenuItem
-                    text="Add Point"
+                    text={t('deck.addPoint')}
                     onClick={() => {
                       const shape = ep.model();
                       if (!shape) return;
@@ -491,7 +492,7 @@ export function EditPointsOverlay(props: {
                     }}
                   />
                   <MenuItem
-                    text="Delete Segment"
+                    text={t('deck.deleteSegment')}
                     onClick={() => run((s) => deleteSegment(s, m().ref))}
                   />
                   {pathItem(m().ref, () =>
@@ -503,7 +504,7 @@ export function EditPointsOverlay(props: {
                   )}
                   <MenuSeparator />
                   <MenuItem
-                    text="Straight Segment"
+                    text={t('deck.straightSegment')}
                     selectorType="checkbox"
                     closeOnSelect
                     checked={!isCurved(ep.model() ?? [], m().ref)}
@@ -512,7 +513,7 @@ export function EditPointsOverlay(props: {
                     }
                   />
                   <MenuItem
-                    text="Curved Segment"
+                    text={t('deck.curvedSegment')}
                     selectorType="checkbox"
                     closeOnSelect
                     checked={isCurved(ep.model() ?? [], m().ref)}
@@ -527,7 +528,7 @@ export function EditPointsOverlay(props: {
           <Show when={menu().kind !== 'none'}>
             <MenuSeparator />
           </Show>
-          <MenuItem text="Exit Edit Points" onClick={() => ep.exit()} />
+          <MenuItem text={t('deck.exitEditPoints')} onClick={() => ep.exit()} />
         </MenuContent>
       </ContextMenu.Portal>
     </ContextMenu>

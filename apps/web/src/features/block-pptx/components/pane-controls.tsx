@@ -1,3 +1,4 @@
+import { deckLabel } from '../core/deck-text';
 /**
  * Presentation-specific rows for the right-side format panes: a label column
  * and a fixed-width control column, with sliders filling the row between their
@@ -249,7 +250,9 @@ export function PaneSelect<T extends string>(props: {
                 </span>
               )}
             </Show>
-            <Select.ItemLabel>{item.item.rawValue.label}</Select.ItemLabel>
+            <Select.ItemLabel>
+              {deckLabel(item.item.rawValue.label)}
+            </Select.ItemLabel>
           </Select.Item>
         )}
       >
@@ -269,7 +272,9 @@ export function PaneSelect<T extends string>(props: {
                     </span>
                   )}
                 </Show>
-                <span class="truncate">{state.selectedOption().label}</span>
+                <span class="truncate">
+                  {deckLabel(state.selectedOption().label)}
+                </span>
               </span>
             )}
           </Select.Value>

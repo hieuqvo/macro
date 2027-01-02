@@ -1,3 +1,4 @@
+import { deckLabel } from '../core/deck-text';
 /**
  * Runs the shortcut table (`core/shortcuts.ts`): registered with the app's
  * hotkey system on the editor's scope, and dispatched from the editor's own
@@ -54,7 +55,7 @@ export function createPptxShortcuts(options: {
     registerHotkey({
       scopeId: options.scopeId,
       hotkey: shortcut.keys,
-      description: shortcut.description,
+      description: () => deckLabel(shortcut.description),
       // Several entries share a key (Cmd+Up nudges a shape, or moves the
       // slide when nothing is selected); each runs only where it applies.
       registrationType: 'add',

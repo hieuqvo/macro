@@ -1,4 +1,5 @@
-import { type TranslationKey, t } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
+import { fromEnglish } from '@app/lib/i18n/from-english';
 import sheetMessage from '@app/lib/i18n/locales/en/sheet-message';
 import sheet from '@app/lib/i18n/locales/en/spreadsheet';
 
@@ -37,44 +38,9 @@ export function sheetLabel(label: string): string {
   return key ? t(`sheet.${key}` as 'sheet.none') : label;
 }
 
-type Template = { key: TranslationKey; pattern: RegExp; names: string[] };
-
-const exact = new Map<string, TranslationKey>();
-const templates: Template[] = [];
-for (const [name, text] of Object.entries(sheetMessage)) {
-  const key = `sheetMessage.${name}` as TranslationKey;
-  const names = [...text.matchAll(/\{\{(\w+)\}\}/g)].map((match) => match[1]);
-  if (!names.length) exact.set(text, key);
-  else
-    templates.push({
-      key,
-      names,
-      pattern: new RegExp(
-        `^${text
-          .split(/\{\{\w+\}\}/)
-          .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
-          .join('(.+?)')}$`
-      ),
-    });
-}
-
 /**
  * A message from the workers or from `@macro-inc/spreadsheet`, where the
  * interface language is out of reach, in the interface language. They write
  * English; a message `locales/en/sheet-message.ts` does not list stays as is.
  */
-export function sheetMessageText(text: string): string {
-  const key = exact.get(text);
-  if (key) return t(key as 'sheetMessage.circular');
-  for (const template of templates) {
-    const match = template.pattern.exec(text);
-    if (match)
-      return t(
-        template.key as 'sheetMessage.circular',
-        Object.fromEntries(
-          template.names.map((name, index) => [name, match[index + 1]])
-        )
-      );
-  }
-  return text;
-}
+export const sheetMessageText = fromEnglish('sheetMessage', sheetMessage);

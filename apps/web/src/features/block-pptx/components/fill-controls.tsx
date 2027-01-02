@@ -4,6 +4,7 @@
  * Format Background dialog.
  */
 
+import { t } from '@app/lib/i18n';
 import type { FillKind } from '@core/pptx-engine/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Show } from 'solid-js';
@@ -63,24 +64,26 @@ export function FillControls(props: {
   return (
     <>
       <PaneChoice<FillChoice>
-        label="Fill"
+        label={t('deck.fill')}
         value={fillChoice(props.kind)}
         disabled={props.disabled}
         options={[
-          { value: 'none', label: 'No fill' },
-          { value: 'solid', label: 'Solid' },
-          { value: 'gradient', label: 'Gradient' },
+          { value: 'none', label: t('deck.noFill') },
+          { value: 'solid', label: t('deck.solid') },
+          { value: 'gradient', label: t('deck.gradient') },
         ]}
         onChange={(kind) => run({ kind })}
       />
       <Show when={props.kind === 'picture' || props.kind === 'pattern'}>
         <p class="text-ink-muted text-xs">
-          {props.kind === 'picture' ? 'Picture fill' : 'Pattern fill'}
+          {props.kind === 'picture'
+            ? t('deck.pictureFill')
+            : t('deck.patternFill')}
         </p>
       </Show>
       <Show when={props.allowReset}>
         <PaneCheckbox
-          label="Follow the layout's background"
+          label={t('deck.followLayoutSBackground')}
           checked={!!props.inherited}
           disabled={props.disabled || props.inherited}
           testId="pptx-background-reset"
@@ -91,7 +94,7 @@ export function FillControls(props: {
       </Show>
       <Show when={props.kind === 'solid'}>
         <PaneColor
-          label="Color"
+          label={t('deck.color')}
           value={props.color}
           colors={props.colors}
           disabled={props.disabled}
@@ -99,7 +102,7 @@ export function FillControls(props: {
           onPick={(color) => run({ kind: 'solid', color })}
         />
         <PaneSlider
-          label="Transparency"
+          label={t('deck.transparency')}
           value={props.transparency}
           min={0}
           max={100}
@@ -113,11 +116,11 @@ export function FillControls(props: {
         />
       </Show>
       <Show when={props.kind === 'gradient' && !props.gradient.linear}>
-        <p class="text-ink-muted text-xs">Radial gradient</p>
+        <p class="text-ink-muted text-xs">{t('deck.radialGradient')}</p>
       </Show>
       <Show when={props.kind === 'gradient' && props.gradient.linear}>
         <PaneColor
-          label="Start color"
+          label={t('deck.startColor')}
           value={props.gradient.start}
           colors={props.colors}
           disabled={props.disabled}
@@ -126,7 +129,7 @@ export function FillControls(props: {
           }
         />
         <PaneColor
-          label="End color"
+          label={t('deck.endColor')}
           value={props.gradient.end}
           colors={props.colors}
           disabled={props.disabled}
@@ -135,7 +138,7 @@ export function FillControls(props: {
           }
         />
         <PaneNumber
-          label="Angle"
+          label={t('deck.angle')}
           unit="°"
           value={props.gradient.angle}
           min={0}

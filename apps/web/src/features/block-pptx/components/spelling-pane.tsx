@@ -4,6 +4,7 @@
  * out like PowerPoint's; ends with "Spell check complete".
  */
 
+import { t } from '@app/lib/i18n';
 import { PaneShell } from '@core/component/OfficeSidePane/frame';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Button } from '@ui/components/Button';
@@ -19,7 +20,7 @@ export function SpellingPane(props: {
   const noAction = () => props.readonly || p.busy() || !p.current();
   return (
     <PaneShell
-      title="Spelling"
+      title={t('deck.spelling')}
       testId="pptx-spelling-pane"
       onClose={props.onClose}
     >
@@ -31,20 +32,22 @@ export function SpellingPane(props: {
             data-testid="pptx-spelling-complete"
             role="status"
           >
-            <span>Spell check complete. You're good to go!</span>
+            <span>{t('deck.spellCheckCompleteYouRe')}</span>
             <Button
               size="sm"
               variant="primary"
               data-testid="pptx-spelling-ok"
               onClick={props.onClose}
             >
-              OK
+              {t('deck.ok')}
             </Button>
           </div>
         }
       >
         <div class="flex min-h-0 flex-1 flex-col gap-2 p-3">
-          <span class="text-ink-muted text-xs">Not in Dictionary</span>
+          <span class="text-ink-muted text-xs">
+            {t('deck.notInDictionary')}
+          </span>
           <div
             class="rounded-md border border-edge-muted bg-input px-2 py-1.5 font-medium text-ink text-sm"
             data-testid="pptx-spelling-word"
@@ -59,7 +62,7 @@ export function SpellingPane(props: {
               data-testid="pptx-spelling-ignore-once"
               onClick={() => fireAndForget(p.ignoreOnce(), 'pptx-spelling')}
             >
-              Ignore Once
+              {t('deck.ignoreOnce')}
             </Button>
             <Button
               size="sm"
@@ -68,7 +71,7 @@ export function SpellingPane(props: {
               data-testid="pptx-spelling-ignore-all"
               onClick={() => fireAndForget(p.ignoreAll(), 'pptx-spelling')}
             >
-              Ignore All
+              {t('deck.ignoreAll')}
             </Button>
             <Button
               size="sm"
@@ -77,15 +80,15 @@ export function SpellingPane(props: {
               data-testid="pptx-spelling-add"
               onClick={() => fireAndForget(p.add(), 'pptx-spelling')}
             >
-              Add
+              {t('deck.add')}
             </Button>
           </div>
           <div class="mt-1 border-edge-muted border-t pt-2 text-ink-muted text-xs">
-            Suggestions
+            {t('deck.suggestions')}
           </div>
           <div
             role="listbox"
-            aria-label="Suggestions"
+            aria-label={t('deck.suggestions')}
             class="min-h-24 overflow-y-auto rounded-md border border-edge-muted bg-input p-1"
             data-testid="pptx-spelling-suggestions"
           >
@@ -93,7 +96,7 @@ export function SpellingPane(props: {
               each={p.suggestions()}
               fallback={
                 <div class="px-1.5 py-1 text-ink-muted text-xs italic">
-                  (no suggestions)
+                  {t('deck.noSuggestions')}
                 </div>
               }
             >
@@ -127,7 +130,7 @@ export function SpellingPane(props: {
               data-testid="pptx-spelling-change"
               onClick={() => fireAndForget(p.change(), 'pptx-spelling')}
             >
-              Change
+              {t('deck.change')}
             </Button>
             <Button
               size="sm"
@@ -136,11 +139,11 @@ export function SpellingPane(props: {
               data-testid="pptx-spelling-change-all"
               onClick={() => fireAndForget(p.changeAll(), 'pptx-spelling')}
             >
-              Change All
+              {t('deck.changeAll')}
             </Button>
           </div>
           <div class="mt-auto border-edge-muted border-t pt-2 text-ink-muted text-xs">
-            English (United States)
+            {t('deck.englishUnitedStates')}
           </div>
         </div>
       </Show>

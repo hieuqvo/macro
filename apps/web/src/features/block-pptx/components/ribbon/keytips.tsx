@@ -1,3 +1,4 @@
+import { englishLabel } from '../../core/deck-text';
 /**
  * PowerPoint's KeyTips on the ribbon (Windows and Linux; PowerPoint for Mac
  * has none): tap Alt (or press F10) and each tab
@@ -51,7 +52,7 @@ function labelOf(element: HTMLElement) {
     (element instanceof HTMLInputElement
       ? element.closest('label')?.textContent
       : element.textContent);
-  return (label ?? '').trim().replace(/…$/, '');
+  return englishLabel((label ?? '').trim()).replace(/…$/, '');
 }
 
 /** The controls a level's KeyTips go on, outermost only, in reading order. */

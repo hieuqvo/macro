@@ -1,3 +1,4 @@
+import { deckLabel } from '../../core/deck-text';
 /**
  * Insert ▸ SmartArt: PowerPoint's Choose a SmartArt Graphic dialog. Pick a
  * category on the left and a layout in the middle; the right side shows it
@@ -5,6 +6,7 @@
  * "[Text]" prompts.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   SmartArtCatalog,
   SmartArtPreviewSpec,
@@ -51,7 +53,7 @@ export function SmartArtDialog(props: {
   return (
     <Dialog
       open
-      aria-label="Choose a SmartArt Graphic"
+      aria-label={t('deck.chooseASmartartGraphic')}
       onOpenChange={(open) => !open && props.onClose()}
       class="w-[min(760px,96vw)]"
     >
@@ -60,12 +62,12 @@ export function SmartArtDialog(props: {
         data-testid="pptx-smartart-dialog"
       >
         <h2 class="font-semibold text-ink text-sm">
-          Choose a SmartArt Graphic
+          {t('deck.chooseASmartartGraphic')}
         </h2>
         <div class="flex h-[min(420px,60vh)] gap-3">
           <div
             role="listbox"
-            aria-label="Categories"
+            aria-label={t('deck.categories')}
             class="flex w-32 shrink-0 flex-col gap-0.5 overflow-y-auto"
           >
             <For each={CATEGORIES}>
@@ -81,14 +83,14 @@ export function SmartArtDialog(props: {
                   }}
                   onClick={() => choose(c.id)}
                 >
-                  {c.label}
+                  {deckLabel(c.label)}
                 </button>
               )}
             </For>
           </div>
           <div
             role="listbox"
-            aria-label="Layouts"
+            aria-label={t('deck.layouts')}
             class="grid min-w-0 flex-1 auto-rows-min grid-cols-3 gap-2 overflow-y-auto rounded-lg border border-edge-muted p-2"
           >
             <For each={layouts()}>
@@ -165,7 +167,7 @@ export function SmartArtDialog(props: {
                     {layout().name}
                   </div>
                   <p class="text-ink-muted text-xs leading-snug">
-                    {LAYOUT_DESCRIPTIONS[layout().short] ?? ''}
+                    {deckLabel(LAYOUT_DESCRIPTIONS[layout().short] ?? '')}
                   </p>
                 </>
               )}
@@ -174,7 +176,7 @@ export function SmartArtDialog(props: {
         </div>
         <div class="flex items-center justify-end gap-2 pt-1">
           <Button size="sm" variant="ghost" onClick={props.onClose}>
-            Cancel
+            {t('deck.cancel')}
           </Button>
           <Button
             size="sm"
@@ -183,12 +185,12 @@ export function SmartArtDialog(props: {
             disabled={!current()}
             onClick={ok}
           >
-            OK
+            {t('deck.ok')}
           </Button>
         </div>
         <Button
-          aria-label="Close"
-          tooltip="Close"
+          aria-label={t('deck.close')}
+          tooltip={t('deck.close')}
           size="icon-sm"
           variant="ghost"
           class="absolute top-3 right-3"

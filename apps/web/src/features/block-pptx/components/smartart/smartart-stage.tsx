@@ -4,6 +4,7 @@
  * tab on the graphic's edge that opens it.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   ShapeOutline,
   SmartArtNodeOutline,
@@ -98,7 +99,7 @@ function NodeEditor(props: {
   return (
     <textarea
       data-testid="pptx-smartart-node-input"
-      aria-label="SmartArt shape text"
+      aria-label={t('deck.smartartShapeText')}
       class="absolute z-10 resize-none overflow-hidden rounded-sm border-2 border-accent bg-surface/90 p-1 text-center text-ink shadow-lg outline-none"
       style={{
         left: px(box().x * props.scale),
@@ -233,9 +234,11 @@ export function SmartArtStage(props: {
           <button
             type="button"
             aria-label={
-              s().pane.open() ? 'Hide the Text Pane' : 'Show the Text Pane'
+              s().pane.open()
+                ? t('deck.hideTheTextPane')
+                : t('deck.showTheTextPane')
             }
-            title="Text Pane"
+            title={t('deck.textPane')}
             data-testid="pptx-smartart-pane-toggle"
             class="absolute z-10 flex h-8 w-3.5 items-center justify-center rounded-l-sm border border-edge bg-menu text-ink-muted shadow-sm hover:text-ink"
             style={{

@@ -1,9 +1,11 @@
+import { deckLabel } from '../../core/deck-text';
 /**
  * PowerPoint's effect galleries: Shape Effects (and Picture Effects) with
  * Shadow, Reflection, Glow, and Soft Edges flyouts, and the WordArt Text
  * Effects with Shadow and Glow. Every tile previews its effect in CSS.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonPopover,
@@ -259,10 +261,10 @@ export function ShadowGallery(props: {
       class="flex w-[172px] flex-col"
       data-testid={`${props.testPrefix}-gallery`}
     >
-      <GalleryHeading>No Shadow</GalleryHeading>
+      <GalleryHeading>{t('deck.noShadow')}</GalleryHeading>
       <div class="flex gap-1">
         <GalleryTile
-          label="No Shadow"
+          label={t('deck.noShadow')}
           testId={`${props.testPrefix}-none`}
           active={!props.current}
           onClick={() => props.onPick('none')}
@@ -273,12 +275,12 @@ export function ShadowGallery(props: {
       <For each={SHADOW_GROUPS}>
         {(group) => (
           <>
-            <GalleryHeading>{group.label}</GalleryHeading>
+            <GalleryHeading>{deckLabel(group.label)}</GalleryHeading>
             <div class="grid grid-cols-3 gap-1">
               <For each={group.presets}>
                 {(preset) => (
                   <GalleryTile
-                    label={preset.label}
+                    label={deckLabel(preset.label)}
                     testId={`${props.testPrefix}-${preset.id}`}
                     active={props.current?.preset === preset.id}
                     onClick={() => props.onPick(preset.id)}
@@ -298,7 +300,7 @@ export function ShadowGallery(props: {
       <Show when={props.onOptions}>
         <div class="mt-1.5 border-edge-muted border-t pt-1">
           <PopoverItem
-            label="Shadow Options…"
+            label={t('deck.shadowOptions')}
             testId={`${props.testPrefix}-options`}
             onClick={() => props.onOptions?.()}
           />
@@ -342,10 +344,10 @@ export function ReflectionGallery(props: {
       class="flex w-[172px] flex-col"
       data-testid={`${props.testPrefix}-gallery`}
     >
-      <GalleryHeading>No Reflection</GalleryHeading>
+      <GalleryHeading>{t('deck.noReflection')}</GalleryHeading>
       <div class="flex gap-1">
         <GalleryTile
-          label="No Reflection"
+          label={t('deck.noReflection')}
           testId={`${props.testPrefix}-none`}
           active={!props.current}
           onClick={() => props.onPick('none')}
@@ -353,12 +355,12 @@ export function ReflectionGallery(props: {
           {tile(0, 0, true)}
         </GalleryTile>
       </div>
-      <GalleryHeading>Reflection Variations</GalleryHeading>
+      <GalleryHeading>{t('deck.reflectionVariations')}</GalleryHeading>
       <div class="grid grid-cols-3 gap-1">
         <For each={REFLECTION_PRESETS}>
           {(preset) => (
             <GalleryTile
-              label={preset.label}
+              label={deckLabel(preset.label)}
               testId={`${props.testPrefix}-${preset.id}`}
               active={props.current?.preset === preset.id}
               onClick={() => props.onPick(preset.id)}
@@ -371,7 +373,7 @@ export function ReflectionGallery(props: {
       <Show when={props.onOptions}>
         <div class="mt-1.5 border-edge-muted border-t pt-1">
           <PopoverItem
-            label="Reflection Options…"
+            label={t('deck.reflectionOptions')}
             testId={`${props.testPrefix}-options`}
             onClick={() => props.onOptions?.()}
           />
@@ -382,12 +384,24 @@ export function ReflectionGallery(props: {
 }
 
 const ACCENT_NAMES: Record<string, string> = {
-  accent1: 'Accent color 1',
-  accent2: 'Accent color 2',
-  accent3: 'Accent color 3',
-  accent4: 'Accent color 4',
-  accent5: 'Accent color 5',
-  accent6: 'Accent color 6',
+  get accent1() {
+    return t('deck.accentColor1');
+  },
+  get accent2() {
+    return t('deck.accentColor2');
+  },
+  get accent3() {
+    return t('deck.accentColor3');
+  },
+  get accent4() {
+    return t('deck.accentColor4');
+  },
+  get accent5() {
+    return t('deck.accentColor5');
+  },
+  get accent6() {
+    return t('deck.accentColor6');
+  },
 };
 
 /** The colors galleries offer: the deck's theme and the standard colors. */
@@ -437,10 +451,10 @@ export function GlowGallery(props: {
     );
   return (
     <div class="flex flex-col" data-testid={`${props.testPrefix}-gallery`}>
-      <GalleryHeading>No Glow</GalleryHeading>
+      <GalleryHeading>{t('deck.noGlow')}</GalleryHeading>
       <div class="flex gap-1">
         <GalleryTile
-          label="No Glow"
+          label={t('deck.noGlow')}
           size={42}
           testId={`${props.testPrefix}-none`}
           active={!props.current}
@@ -449,7 +463,7 @@ export function GlowGallery(props: {
           {props.text ? <LetterA /> : <TileShape size={22} />}
         </GalleryTile>
       </div>
-      <GalleryHeading>Glow Variations</GalleryHeading>
+      <GalleryHeading>{t('deck.glowVariations')}</GalleryHeading>
       <div class="grid grid-cols-6 gap-1">
         <For each={GLOW_SIZES}>
           {(size) => (
@@ -481,7 +495,7 @@ export function GlowGallery(props: {
       </div>
       <div class="mt-1.5 flex flex-col border-edge-muted border-t pt-1">
         <PopoverItem
-          label="More Glow Colors"
+          label={t('deck.moreGlowColors')}
           testId={`${props.testPrefix}-more`}
           icon={
             <span class="block size-3.5 rounded-full bg-[conic-gradient(red,yellow,lime,cyan,blue,magenta,red)]" />
@@ -509,7 +523,7 @@ export function GlowGallery(props: {
         </Show>
         <Show when={props.onOptions}>
           <PopoverItem
-            label="Glow Options…"
+            label={t('deck.glowOptions')}
             testId={`${props.testPrefix}-options`}
             onClick={() => props.onOptions?.()}
           />
@@ -571,10 +585,10 @@ export function SoftEdgeGallery(props: {
       class="flex w-[172px] flex-col"
       data-testid={`${props.testPrefix}-gallery`}
     >
-      <GalleryHeading>No Soft Edges</GalleryHeading>
+      <GalleryHeading>{t('deck.noSoftEdges')}</GalleryHeading>
       <div class="flex gap-1">
         <GalleryTile
-          label="No Soft Edges"
+          label={t('deck.noSoftEdges')}
           testId={`${props.testPrefix}-none`}
           active={!props.current}
           onClick={() => props.onPick('none')}
@@ -582,12 +596,12 @@ export function SoftEdgeGallery(props: {
           {tile(0)}
         </GalleryTile>
       </div>
-      <GalleryHeading>Soft Edge Variations</GalleryHeading>
+      <GalleryHeading>{t('deck.softEdgeVariations')}</GalleryHeading>
       <div class="grid grid-cols-3 gap-1">
         <For each={SOFT_EDGE_SIZES}>
           {(size) => (
             <GalleryTile
-              label={`${size} Point`}
+              label={t('deckText.points', { size: String(size) })}
               testId={`${props.testPrefix}-${size}`}
               active={
                 !!props.current && Math.abs(props.current.sizePt - size) < 0.05
@@ -602,7 +616,7 @@ export function SoftEdgeGallery(props: {
       <Show when={props.onOptions}>
         <div class="mt-1.5 border-edge-muted border-t pt-1">
           <PopoverItem
-            label="Soft Edges Options…"
+            label={t('deck.softEdgesOptions')}
             testId={`${props.testPrefix}-options`}
             onClick={() => props.onOptions?.()}
           />
@@ -666,7 +680,7 @@ export function ShapeEffectsMenu(props: {
           items={[
             {
               id: 'shadow',
-              label: 'Shadow',
+              label: t('deck.shadow'),
               testId: 'pptx-effects-shadow',
               icon: (
                 <TileShape
@@ -688,7 +702,7 @@ export function ShapeEffectsMenu(props: {
             },
             {
               id: 'reflection',
-              label: 'Reflection',
+              label: t('deck.reflection'),
               testId: 'pptx-effects-reflection',
               icon: (
                 <span class="flex flex-col items-center">
@@ -714,7 +728,7 @@ export function ShapeEffectsMenu(props: {
             },
             {
               id: 'glow',
-              label: 'Glow',
+              label: t('deck.glow'),
               testId: 'pptx-effects-glow',
               icon: <EffectsIcon />,
               content: () => (
@@ -732,7 +746,7 @@ export function ShapeEffectsMenu(props: {
             },
             {
               id: 'soft-edges',
-              label: 'Soft Edges',
+              label: t('deck.softEdges'),
               testId: 'pptx-effects-soft-edges',
               icon: (
                 <span
@@ -787,7 +801,7 @@ export function TextEffectsMenu() {
   };
   return (
     <RibbonPopover
-      label="Text effects"
+      label={t('deck.textEffects')}
       icon={<TextEffectsIcon />}
       disabled={env.readonly() || !c.textActive()}
       testId="pptx-text-effects"
@@ -798,7 +812,7 @@ export function TextEffectsMenu() {
           items={[
             {
               id: 'shadow',
-              label: 'Shadow',
+              label: t('deck.shadow'),
               testId: 'pptx-text-effects-shadow',
               icon: (
                 <span
@@ -822,7 +836,7 @@ export function TextEffectsMenu() {
             },
             {
               id: 'glow',
-              label: 'Glow',
+              label: t('deck.glow'),
               testId: 'pptx-text-effects-glow',
               icon: <TextEffectsIcon />,
               content: () => (

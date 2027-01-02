@@ -1,8 +1,10 @@
+import { deckLabel } from '../../core/deck-text';
 /**
  * Contextual tabs for tables: Table Design (styles, shading, borders) and
  * Layout (rows, columns, merging, sizes, alignment).
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   PopoverLabel,
@@ -110,23 +112,23 @@ export function TableDesignTab(props: TableTabProps) {
   );
   return (
     <>
-      <RibbonGroup label="Table style options">
+      <RibbonGroup label={t('deck.tableStyleOptions')}>
         <div class="grid grid-flow-col grid-rows-2 gap-x-1">
-          {option('firstRow', 'Header row')}
-          {option('lastRow', 'Total row')}
-          {option('bandRow', 'Banded rows')}
-          {option('firstCol', 'First column')}
-          {option('lastCol', 'Last column')}
-          {option('bandCol', 'Banded columns')}
+          {option('firstRow', t('deck.headerRow'))}
+          {option('lastRow', t('deck.totalRow'))}
+          {option('bandRow', t('deck.bandedRows'))}
+          {option('firstCol', t('deck.firstColumn'))}
+          {option('lastCol', t('deck.lastColumn'))}
+          {option('bandCol', t('deck.bandedColumns'))}
         </div>
       </RibbonGroup>
       <Show when={props.styles.length > 0}>
-        <RibbonGroup label="Table styles">
+        <RibbonGroup label={t('deck.tableStyles')}>
           <RibbonPopover
             large
-            label="Table styles"
-            text={style()?.name ?? 'Styles'}
-            icon={<span class="sr-only">Table styles</span>}
+            label={t('deck.tableStyles')}
+            text={style()?.name ?? t('deck.styles')}
+            icon={<span class="sr-only">{t('deck.tableStyles')}</span>}
             disabled={ro()}
             testId="pptx-table-styles"
           >
@@ -153,9 +155,9 @@ export function TableDesignTab(props: TableTabProps) {
           </RibbonPopover>
         </RibbonGroup>
       </Show>
-      <RibbonGroup label="Cells">
+      <RibbonGroup label={t('deck.cells')}>
         <RibbonPopover
-          label="Shading"
+          label={t('deck.shading')}
           icon={<PaintBucket class="size-3.5" />}
           disabled={ro()}
           testId="pptx-cell-shading"
@@ -164,7 +166,7 @@ export function TableDesignTab(props: TableTabProps) {
             <ColorPicker
               themeGrid={env.themeGrid()}
               standard={env.standardColors}
-              noneLabel="No fill"
+              noneLabel={t('deck.noFill')}
               onPick={(v) => {
                 close();
                 fireAndForget(c.fillCells(v), 'pptx-editor');
@@ -173,7 +175,7 @@ export function TableDesignTab(props: TableTabProps) {
           )}
         </RibbonPopover>
         <RibbonPopover
-          label="Borders"
+          label={t('deck.borders')}
           icon={<BorderIcon edges="all" />}
           disabled={ro()}
           testId="pptx-cell-borders"
@@ -183,7 +185,7 @@ export function TableDesignTab(props: TableTabProps) {
               <For each={BORDER_EDGES}>
                 {([edges, label]) => (
                   <PopoverItem
-                    label={label}
+                    label={deckLabel(label)}
                     icon={<BorderIcon edges={edges} />}
                     onClick={() => {
                       close();
@@ -193,14 +195,14 @@ export function TableDesignTab(props: TableTabProps) {
                 )}
               </For>
               <PopoverItem
-                label="No border"
+                label={t('deck.noBorder')}
                 icon={<BorderIcon edges="none" />}
                 onClick={() => {
                   close();
                   fireAndForget(c.borderCells('all', true), 'pptx-editor');
                 }}
               />
-              <PopoverLabel>Pen</PopoverLabel>
+              <PopoverLabel>{t('deck.pen')}</PopoverLabel>
               <ColorPicker
                 themeGrid={env.themeGrid()}
                 standard={env.standardColors}
@@ -281,31 +283,31 @@ export function TableLayoutTab(props: TableTabProps) {
   const ro = () => env.readonly();
   return (
     <>
-      <RibbonGroup label="Table">
+      <RibbonGroup label={t('deck.table')}>
         <RibbonPopover
           large
-          label="Select"
-          text="Select"
-          icon={<span class="sr-only">Select</span>}
+          label={t('deck.select')}
+          text={t('deck.select')}
+          icon={<span class="sr-only">{t('deck.select')}</span>}
         >
           {(close) => (
             <div class="flex min-w-40 flex-col">
               <PopoverItem
-                label="Select row"
+                label={t('deck.selectRow')}
                 onClick={() => {
                   close();
                   props.selectRows();
                 }}
               />
               <PopoverItem
-                label="Select column"
+                label={t('deck.selectColumn')}
                 onClick={() => {
                   close();
                   props.selectColumns();
                 }}
               />
               <PopoverItem
-                label="Select table"
+                label={t('deck.selectTable')}
                 onClick={() => {
                   close();
                   props.selectTable();
@@ -315,11 +317,11 @@ export function TableLayoutTab(props: TableTabProps) {
           )}
         </RibbonPopover>
       </RibbonGroup>
-      <RibbonGroup label="Rows and columns">
+      <RibbonGroup label={t('deck.rowsAndColumns')}>
         <RibbonPopover
           large
-          label="Delete"
-          text="Delete"
+          label={t('deck.deleteLabel')}
+          text={t('deck.deleteLabel')}
           icon={<Trash class="size-3.5" />}
           disabled={ro()}
           testId="pptx-table-delete"
@@ -327,21 +329,21 @@ export function TableLayoutTab(props: TableTabProps) {
           {(close) => (
             <div class="flex min-w-40 flex-col">
               <PopoverItem
-                label="Delete columns"
+                label={t('deck.deleteColumns')}
                 onClick={() => {
                   close();
                   fireAndForget(c.deleteColumns(), 'pptx-editor');
                 }}
               />
               <PopoverItem
-                label="Delete rows"
+                label={t('deck.deleteRows')}
                 onClick={() => {
                   close();
                   fireAndForget(c.deleteRows(), 'pptx-editor');
                 }}
               />
               <PopoverItem
-                label="Delete table"
+                label={t('deck.deleteTable')}
                 onClick={() => {
                   close();
                   fireAndForget(c.deleteTable(), 'pptx-editor');
@@ -352,104 +354,104 @@ export function TableLayoutTab(props: TableTabProps) {
         </RibbonPopover>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Insert above"
+            aria-label={t('deck.insertAbove')}
             disabled={ro()}
             data-testid="pptx-insert-row-above"
             onClick={() => fireAndForget(c.insertRows('above'), 'pptx-editor')}
           >
-            Insert above
+            {t('deck.insertAbove')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Insert below"
+            aria-label={t('deck.insertBelow')}
             disabled={ro()}
             data-testid="pptx-insert-row-below"
             onClick={() => fireAndForget(c.insertRows('below'), 'pptx-editor')}
           >
-            Insert below
+            {t('deck.insertBelow')}
           </RibbonTextButton>
         </RibbonStack>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Insert left"
+            aria-label={t('deck.insertLeft')}
             disabled={ro()}
             onClick={() =>
               fireAndForget(c.insertColumns('left'), 'pptx-editor')
             }
           >
-            Insert left
+            {t('deck.insertLeft')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Insert right"
+            aria-label={t('deck.insertRight')}
             disabled={ro()}
             data-testid="pptx-insert-col-right"
             onClick={() =>
               fireAndForget(c.insertColumns('right'), 'pptx-editor')
             }
           >
-            Insert right
+            {t('deck.insertRight')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Merge">
+      <RibbonGroup label={t('deck.merge')}>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Merge cells"
+            aria-label={t('deck.mergeCells')}
             disabled={ro() || !c.canMerge()}
             data-testid="pptx-merge-cells"
             onClick={() => fireAndForget(c.mergeCells(), 'pptx-editor')}
           >
-            Merge cells
+            {t('deck.mergeCells')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Split cells"
+            aria-label={t('deck.splitCells')}
             disabled={ro() || !c.canSplit()}
             onClick={() => fireAndForget(c.splitCells(), 'pptx-editor')}
           >
-            Split cells
+            {t('deck.splitCells')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Cell Size">
+      <RibbonGroup label={t('deck.cellSize')}>
         <SizeFields
           height={c.cellSize()?.h}
           width={c.cellSize()?.w}
           disabled={ro()}
-          heightLabel="Row height"
-          widthLabel="Column width"
+          heightLabel={t('deck.rowHeight')}
+          widthLabel={t('deck.columnWidth')}
           onHeight={(h) => fireAndForget(c.setCellSize({ h }), 'pptx-editor')}
           onWidth={(w) => fireAndForget(c.setCellSize({ w }), 'pptx-editor')}
         />
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Distribute rows"
+            aria-label={t('deck.distributeRows')}
             disabled={ro()}
             onClick={() => fireAndForget(c.distributeRows(), 'pptx-editor')}
           >
-            Distribute Rows
+            {t('deck.distributeRows2')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Distribute columns"
+            aria-label={t('deck.distributeColumns')}
             disabled={ro()}
             onClick={() => fireAndForget(c.distributeColumns(), 'pptx-editor')}
           >
-            Distribute Columns
+            {t('deck.distributeColumns2')}
           </RibbonTextButton>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Alignment">
+      <RibbonGroup label={t('deck.alignment')}>
         <RibbonStack>
           <RibbonRow>
             <RibbonButton
-              aria-label="Align left"
-              tooltip="Align left"
+              aria-label={t('deck.alignLeft')}
+              tooltip={t('deck.alignLeft')}
               disabled={ro()}
               onClick={() => fireAndForget(c.alignCells('left'), 'pptx-editor')}
             >
               <TextAlignLeft />
             </RibbonButton>
             <RibbonButton
-              aria-label="Center"
-              tooltip="Center"
+              aria-label={t('deck.center')}
+              tooltip={t('deck.center')}
               disabled={ro()}
               onClick={() =>
                 fireAndForget(c.alignCells('center'), 'pptx-editor')
@@ -458,8 +460,8 @@ export function TableLayoutTab(props: TableTabProps) {
               <TextAlignCenter />
             </RibbonButton>
             <RibbonButton
-              aria-label="Align right"
-              tooltip="Align right"
+              aria-label={t('deck.alignRight')}
+              tooltip={t('deck.alignRight')}
               disabled={ro()}
               onClick={() =>
                 fireAndForget(c.alignCells('right'), 'pptx-editor')
@@ -470,16 +472,16 @@ export function TableLayoutTab(props: TableTabProps) {
           </RibbonRow>
           <RibbonRow>
             <RibbonButton
-              aria-label="Align top"
-              tooltip="Align top"
+              aria-label={t('deck.alignTop')}
+              tooltip={t('deck.alignTop')}
               disabled={ro()}
               onClick={() => fireAndForget(c.anchorCells('top'), 'pptx-editor')}
             >
               <AlignTop />
             </RibbonButton>
             <RibbonButton
-              aria-label="Center vertically"
-              tooltip="Center vertically"
+              aria-label={t('deck.centerVertically')}
+              tooltip={t('deck.centerVertically')}
               disabled={ro()}
               onClick={() =>
                 fireAndForget(c.anchorCells('middle'), 'pptx-editor')
@@ -488,8 +490,8 @@ export function TableLayoutTab(props: TableTabProps) {
               <AlignCenterVertical />
             </RibbonButton>
             <RibbonButton
-              aria-label="Align bottom"
-              tooltip="Align bottom"
+              aria-label={t('deck.alignBottom')}
+              tooltip={t('deck.alignBottom')}
               disabled={ro()}
               onClick={() =>
                 fireAndForget(c.anchorCells('bottom'), 'pptx-editor')

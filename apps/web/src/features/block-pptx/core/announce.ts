@@ -1,8 +1,10 @@
+import { deckLabel } from './deck-text';
 /**
  * What the editor tells screen readers: the stage's name and the live
  * announcement of the selection (or, with nothing selected, the slide).
  */
 
+import { t } from '@app/lib/i18n';
 import type { ShapeKind, ShapeOutline } from '@core/pptx-engine/types';
 import { match } from 'ts-pattern';
 
@@ -26,9 +28,13 @@ export function slideName(
   index: number,
   count: number,
   title?: string,
-  noun = 'Slide'
+  page: 'slide' | 'layout' = 'slide'
 ): string {
-  const base = `${noun} ${index + 1} of ${count}`;
+  const params = { number: String(index + 1), total: String(count) };
+  const base =
+    page === 'slide'
+      ? t('deckText.slideOf', params)
+      : t('deckText.layoutOf', params);
   return title ? `${base}: ${title}` : base;
 }
 
@@ -41,8 +47,11 @@ export function selectionAnnouncement(
   slide: string
 ): string {
   if (selected.length === 0) return slide;
-  if (selected.length > 1) return `${selected.length} objects selected`;
+  if (selected.length > 1)
+    return t('deckText.objectsSelected', { number: String(selected.length) });
   const shape = selected[0];
   const alt = shape.altText ? `, ${shape.altText}` : '';
-  return `${shape.name}, ${kindName(shape.kind)}${alt}, selected`;
+  return t('deckText.shapeSelected', {
+    shape: `${shape.name}, ${deckLabel(kindName(shape.kind))}${alt}`,
+  });
 }

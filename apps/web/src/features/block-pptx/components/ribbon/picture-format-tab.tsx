@@ -1,3 +1,4 @@
+import { deckLabel } from '../../core/deck-text';
 /**
  * The Picture Format contextual tab, shown while pictures are selected:
  * Corrections, Color, and Transparency galleries previewing the picture
@@ -6,6 +7,7 @@
  * picture's size.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonCaption,
@@ -61,6 +63,12 @@ import { useRibbon } from './ribbon';
 import { ShapeGallery } from './shape-gallery';
 
 /** The picture galleries preview: the first selected one. */
+/** A brightness or contrast step, marked when it changes nothing. */
+const stepLabel = (step: number) =>
+  step === 0
+    ? t('deckText.normal', { value: signedPercent(step) })
+    : signedPercent(step);
+
 function usePicture() {
   const env = useRibbon();
   return () => env.selection().find((s) => s.kind === 'picture');
@@ -132,7 +140,7 @@ function CorrectionsGallery(props: {
   });
   return (
     <div class="flex flex-col" data-testid="pptx-picture-corrections-gallery">
-      <GalleryHeading>Brightness/Contrast</GalleryHeading>
+      <GalleryHeading>{t('deck.brightnessContrast')}</GalleryHeading>
       <div class="grid grid-cols-5 gap-1">
         <For each={CORRECTION_STEPS}>
           {(contrast) => (
@@ -143,7 +151,10 @@ function CorrectionsGallery(props: {
                   image={image()}
                   look={look(brightness, contrast)}
                   size={64}
-                  label={`Brightness: ${signedPercent(brightness)}${brightness === 0 ? ' (Normal)' : ''} Contrast: ${signedPercent(contrast)}${contrast === 0 ? ' (Normal)' : ''}`}
+                  label={t('deckText.correction', {
+                    brightness: stepLabel(brightness),
+                    contrast: stepLabel(contrast),
+                  })}
                   testId={`pptx-picture-correction-${correctionKey(brightness, contrast)}`}
                   active={
                     near(props.picture.picture?.brightness, brightness) &&
@@ -164,7 +175,7 @@ function CorrectionsGallery(props: {
       </div>
       <div class="mt-1.5 flex flex-col border-edge-muted border-t pt-1">
         <PopoverItem
-          label="Reset Corrections"
+          label={t('deck.resetCorrections')}
           testId="pptx-picture-corrections-reset"
           icon={<ArrowCounterClockwise />}
           onClick={() => {
@@ -176,7 +187,7 @@ function CorrectionsGallery(props: {
           }}
         />
         <PopoverItem
-          label="Picture Corrections Options…"
+          label={t('deck.pictureCorrectionsOptions')}
           onClick={() => {
             props.close();
             env.openFormatPane('picture');
@@ -212,7 +223,7 @@ function ColorGallery(props: {
         {(row, i) => (
           <>
             <Show when={i() === 0}>
-              <GalleryHeading>Recolor</GalleryHeading>
+              <GalleryHeading>{t('deck.recolor')}</GalleryHeading>
             </Show>
             <div class="mb-1 grid grid-cols-7 gap-1">
               <For each={row.presets}>
@@ -222,7 +233,7 @@ function ColorGallery(props: {
                     image={image()}
                     look={look(preset.value)}
                     size={52}
-                    label={preset.label}
+                    label={deckLabel(preset.label)}
                     testId={`pptx-picture-recolor-${recolorKey(preset.value)}`}
                     active={
                       (props.picture.picture?.recolor ?? 'none') ===
@@ -238,7 +249,7 @@ function ColorGallery(props: {
       </For>
       <div class="mt-0.5 flex flex-col border-edge-muted border-t pt-1">
         <PopoverItem
-          label="More Variations"
+          label={t('deck.moreVariations')}
           hint="›"
           icon={
             <span class="block size-3.5 rounded-full bg-[conic-gradient(red,yellow,lime,cyan,blue,magenta,red)]" />
@@ -256,7 +267,7 @@ function ColorGallery(props: {
           </div>
         </Show>
         <PopoverItem
-          label="Picture Color Options…"
+          label={t('deck.pictureColorOptions')}
           onClick={() => {
             props.close();
             env.openFormatPane('picture');
@@ -305,7 +316,7 @@ function TransparencyGallery(props: {
       </div>
       <div class="mt-1.5 border-edge-muted border-t pt-1">
         <PopoverItem
-          label="Picture Transparency Options…"
+          label={t('deck.pictureTransparencyOptions')}
           onClick={() => {
             props.close();
             env.openFormatPane('picture');
@@ -368,21 +379,21 @@ function CropButton(props: { crop: CropMode }) {
       data-pptx-crop-toggle
     >
       <Button
-        aria-label="Crop"
+        aria-label={t('deck.crop')}
         variant="ghost"
         size="sm"
         class={cn(
           'h-7 min-h-0 gap-1 rounded-r-none rounded-l-md px-1.5 text-xs',
           props.crop.active() && 'text-accent'
         )}
-        tooltip="Crop: drag the black handles; Enter or Esc finishes"
+        tooltip={t('deck.cropDragBlackHandlesEnter')}
         aria-pressed={props.crop.active()}
         disabled={disabled()}
         data-testid="pptx-picture-crop"
         onClick={() => fireAndForget(props.crop.toggle(), 'pptx-editor')}
       >
         <CropIcon class="size-3.5" />
-        <RibbonCaption>Crop</RibbonCaption>
+        <RibbonCaption>{t('deck.crop')}</RibbonCaption>
       </Button>
       <Popover
         open={open()}
@@ -391,12 +402,12 @@ function CropButton(props: { crop: CropMode }) {
         gutter={4}
       >
         <Popover.Trigger
-          aria-label="Crop options"
+          aria-label={t('deck.cropOptions')}
           as={Button}
           variant="ghost"
           size="sm"
           class="h-7 min-h-0 rounded-r-md rounded-l-none px-0.5"
-          tooltip="Crop to shape, aspect ratio, fill, or fit"
+          tooltip={t('deck.cropShapeAspectRatioFill')}
           disabled={disabled()}
           data-testid="pptx-picture-crop-menu"
         >
@@ -404,14 +415,14 @@ function CropButton(props: { crop: CropMode }) {
         </Popover.Trigger>
         <Popover.Portal>
           <Popover.Content
-            aria-label="Crop options"
+            aria-label={t('deck.cropOptions')}
             data-ribbon-menu
             class="menu-surface z-action-menu p-2 text-xs outline-none"
             onCloseAutoFocus={(e) => e.preventDefault()}
           >
             <div class="flex min-w-44 flex-col">
               <PopoverItem
-                label="Crop"
+                label={t('deck.crop')}
                 icon={<CropIcon />}
                 testId="pptx-crop-start"
                 onClick={run(() =>
@@ -422,7 +433,7 @@ function CropButton(props: { crop: CropMode }) {
                 items={[
                   {
                     id: 'shape',
-                    label: 'Crop to Shape',
+                    label: t('deck.cropToShape'),
                     testId: 'pptx-crop-to-shape',
                     content: () => (
                       <ShapeGallery
@@ -444,7 +455,7 @@ function CropButton(props: { crop: CropMode }) {
                   },
                   {
                     id: 'aspect',
-                    label: 'Aspect Ratio',
+                    label: t('deck.aspectRatio'),
                     testId: 'pptx-crop-aspect',
                     content: () => (
                       <div class="flex min-w-32 flex-col">
@@ -455,7 +466,7 @@ function CropButton(props: { crop: CropMode }) {
                               <For each={group.ratios}>
                                 {(r) => (
                                   <PopoverItem
-                                    label={r.label}
+                                    label={deckLabel(r.label)}
                                     testId={`pptx-crop-aspect-${r.w}x${r.h}`}
                                     onClick={aspect(r.w, r.h)}
                                   />
@@ -470,14 +481,14 @@ function CropButton(props: { crop: CropMode }) {
                 ]}
               />
               <PopoverItem
-                label="Fill"
+                label={t('deck.fill')}
                 testId="pptx-crop-fill"
                 onClick={run(() =>
                   fireAndForget(c.fitPictures('fill'), 'pptx-editor')
                 )}
               />
               <PopoverItem
-                label="Fit"
+                label={t('deck.fit')}
                 testId="pptx-crop-fit"
                 onClick={run(() =>
                   fireAndForget(c.fitPictures('fit'), 'pptx-editor')
@@ -508,10 +519,10 @@ export function PictureFormatTab(props: {
   };
   return (
     <>
-      <RibbonGroup label="Adjust">
+      <RibbonGroup label={t('deck.adjust')}>
         <PictureGalleryMenu
-          label="Corrections: brightness and contrast"
-          text="Corrections"
+          label={t('deck.correctionsBrightnessAndContrast')}
+          text={t('deck.corrections')}
           icon={<Sun class="size-3.5" />}
           testId="pptx-picture-corrections"
         >
@@ -524,8 +535,8 @@ export function PictureFormatTab(props: {
           )}
         </PictureGalleryMenu>
         <PictureGalleryMenu
-          label="Color: recolor the picture"
-          text="Color"
+          label={t('deck.colorRecolorThePicture')}
+          text={t('deck.color')}
           icon={<Palette class="size-3.5" />}
           testId="pptx-picture-color"
         >
@@ -534,8 +545,8 @@ export function PictureFormatTab(props: {
           )}
         </PictureGalleryMenu>
         <PictureGalleryMenu
-          label="Transparency"
-          text="Transparency"
+          label={t('deck.transparency')}
+          text={t('deck.transparency')}
           icon={<Checkerboard class="size-3.5" />}
           testId="pptx-picture-transparency"
         >
@@ -549,18 +560,18 @@ export function PictureFormatTab(props: {
         </PictureGalleryMenu>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Change picture"
-            tooltip="Change picture: keep the size and format, use another image"
+            aria-label={t('deck.changePicture2')}
+            tooltip={t('deck.changePictureKeepSizeFormat')}
             disabled={ro() || one()?.kind !== 'picture'}
             data-testid="pptx-picture-change"
             onClick={props.onChangePicture}
           >
             <ImagesIcon />
-            Change Picture
+            {t('deck.changePicture3')}
           </RibbonTextButton>
           <RibbonPopover
-            label="Reset picture"
-            text="Reset Picture"
+            label={t('deck.resetPicture')}
+            text={t('deck.resetPicture2')}
             icon={<ArrowCounterClockwise />}
             disabled={ro()}
             testId="pptx-picture-reset"
@@ -568,7 +579,7 @@ export function PictureFormatTab(props: {
             {(close) => (
               <div class="flex min-w-52 flex-col">
                 <PopoverItem
-                  label="Reset Picture"
+                  label={t('deck.resetPicture2')}
                   hint="keeps the crop"
                   testId="pptx-picture-reset-picture"
                   onClick={() => {
@@ -577,7 +588,7 @@ export function PictureFormatTab(props: {
                   }}
                 />
                 <PopoverItem
-                  label="Reset Picture & Size"
+                  label={t('deck.resetPictureAndSize')}
                   testId="pptx-picture-reset-size"
                   onClick={() => {
                     close();
@@ -590,13 +601,13 @@ export function PictureFormatTab(props: {
         </RibbonStack>
       </RibbonGroup>
       <RibbonGroup
-        label="Picture Styles"
+        label={t('deck.pictureStyles')}
         launcher={() => env.openFormatPane('picture')}
       >
         <RibbonStack>
           <RibbonPopover
-            label="Picture border"
-            text="Picture Border"
+            label={t('deck.pictureBorder')}
+            text={t('deck.pictureBorder2')}
             icon={<PenNib />}
             disabled={ro()}
             testId="pptx-picture-border"
@@ -604,48 +615,48 @@ export function PictureFormatTab(props: {
             {(close) => <OutlineMenu close={close} />}
           </RibbonPopover>
           <ShapeEffectsMenu
-            label="Picture effects"
-            text="Picture Effects"
+            label={t('deck.pictureEffects')}
+            text={t('deck.pictureEffects2')}
             testId="pptx-picture-effects"
           />
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Accessibility">
+      <RibbonGroup label={t('deck.accessibility')}>
         <RibbonTextButton
           large
-          aria-label="Alt text"
+          aria-label={t('deck.altText')}
           disabled={ro()}
           onClick={() => env.openFormatPane('size')}
         >
           <TextAlignLeft />
-          Alt Text
+          {t('deck.altText2')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Arrange" icon={<Stack />}>
+      <RibbonGroup label={t('deck.arrange')} icon={<Stack />}>
         <RibbonStack>
           <RibbonTextButton
-            aria-label="Bring forward"
-            tooltip="Bring forward (⌘])"
+            aria-label={t('deck.bringForward')}
+            tooltip={t('deck.bringForwardCmd')}
             disabled={ro()}
             onClick={() => c.arrange('forward')}
           >
             <ArrowUp />
-            Bring Forward
+            {t('deck.bringForward2')}
           </RibbonTextButton>
           <RibbonTextButton
-            aria-label="Send backward"
-            tooltip="Send backward (⌘[)"
+            aria-label={t('deck.sendBackward')}
+            tooltip={t('deck.sendBackwardCmd')}
             disabled={ro()}
             onClick={() => c.arrange('backward')}
           >
             <ArrowDown />
-            Send Backward
+            {t('deck.sendBackward2')}
           </RibbonTextButton>
           <RibbonPopover
-            label="Arrange"
+            label={t('deck.arrange')}
             // Align and Rotate open beside the menu.
             class="overflow-visible"
-            text="Arrange"
+            text={t('deck.arrange')}
             icon={<Stack />}
             disabled={ro()}
           >
@@ -653,14 +664,17 @@ export function PictureFormatTab(props: {
           </RibbonPopover>
         </RibbonStack>
       </RibbonGroup>
-      <RibbonGroup label="Size" launcher={() => env.openFormatPane('size')}>
+      <RibbonGroup
+        label={t('deck.size')}
+        launcher={() => env.openFormatPane('size')}
+      >
         <CropButton crop={props.crop} />
         <SizeFields
           height={size()?.h}
           width={size()?.w}
           disabled={ro() || !one()}
-          heightLabel="Picture height"
-          widthLabel="Picture width"
+          heightLabel={t('deck.pictureHeight')}
+          widthLabel={t('deck.pictureWidth')}
           heightTestId="pptx-picture-height"
           widthTestId="pptx-picture-width"
           onHeight={(h) => {

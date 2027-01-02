@@ -1,9 +1,11 @@
+import { deckLabel } from '../../core/deck-text';
 /**
  * Text Direction (Home ▸ Paragraph and the table Layout tab): PowerPoint's
  * Horizontal, Rotate all text 90°, Rotate all text 270°, and Stacked, each
  * with its "ab" picture, and Text Options… for the Format pane.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonPopover,
@@ -105,7 +107,7 @@ export function TextDirectionMenu(props: {
 }) {
   return (
     <RibbonPopover
-      label="Text Direction"
+      label={t('deck.textDirection')}
       icon={<TextDirectionIcon direction="vert" class="size-3.5" />}
       disabled={props.disabled}
       testId={props.testId}
@@ -115,7 +117,7 @@ export function TextDirectionMenu(props: {
           <For each={TEXT_DIRECTIONS}>
             {(d) => (
               <PopoverItem
-                label={d.label}
+                label={deckLabel(d.label)}
                 icon={<TextDirectionIcon direction={d.value} />}
                 active={props.current === d.value}
                 testId={`${props.testId}-${d.value}`}
@@ -128,7 +130,7 @@ export function TextDirectionMenu(props: {
           </For>
           <div class="my-1 border-edge-muted border-t" />
           <PopoverItem
-            label="More Options…"
+            label={t('deck.moreOptions')}
             testId={`${props.testId}-more`}
             onClick={() => {
               close();

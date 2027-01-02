@@ -5,6 +5,7 @@
  * audience window closed, the console's copy plays the sound.
  */
 
+import { t } from '@app/lib/i18n';
 import type { MediaOutline } from '@core/pptx-engine/types';
 import Pause from '@icon/system/fill/pause-fill.svg';
 import Play from '@icon/system/fill/play-fill.svg';
@@ -172,12 +173,14 @@ export function ConsoleClip(props: {
             top: `${Math.max(props.box.y, props.box.y + props.box.h - 40)}px`,
           }}
           aria-label={
-            props.media.kind === 'video' ? 'Play video' : 'Play audio'
+            props.media.kind === 'video'
+              ? t('deck.playVideo')
+              : t('deck.playAudio')
           }
           title={
             props.media.kind === 'video'
-              ? 'Play on the audience screen'
-              : 'Play audio'
+              ? t('deck.playAudienceScreen')
+              : t('deck.playAudio')
           }
           data-testid="pptx-presenter-media-play"
           onClick={(e) => {
@@ -232,7 +235,7 @@ export function ConsoleClip(props: {
         <button
           type="button"
           class="rounded p-1 hover:bg-[white]/20"
-          aria-label={paused() ? 'Play' : 'Pause'}
+          aria-label={paused() ? t('deck.play') : t('deck.pause')}
           data-testid="pptx-presenter-media-toggle"
           onClick={toggle}
         >
@@ -243,7 +246,7 @@ export function ConsoleClip(props: {
         <button
           type="button"
           class="rounded p-1 hover:bg-[white]/20"
-          aria-label="Stop"
+          aria-label={t('deck.stop')}
           data-testid="pptx-presenter-media-stop"
           onClick={() => props.onStop()}
         >
@@ -256,7 +259,7 @@ export function ConsoleClip(props: {
           max={duration() || 0}
           step="0.1"
           value={time()}
-          aria-label="Seek"
+          aria-label={t('deck.seek')}
           data-testid="pptx-presenter-media-seek"
           onInput={(e) => {
             const el = primary();

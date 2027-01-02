@@ -6,6 +6,7 @@
  * for a catalog of thousands of families.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
@@ -38,10 +39,18 @@ import {
 const ROW_HEIGHT = 32;
 
 const SECTION_LABELS: Record<FontSectionId, string> = {
-  theme: 'Theme fonts',
-  deck: 'In this deck',
-  recent: 'Recently used',
-  all: 'All fonts',
+  get theme() {
+    return t('deck.themeFonts');
+  },
+  get deck() {
+    return t('deck.inThisDeck');
+  },
+  get recent() {
+    return t('deck.recentlyUsed');
+  },
+  get all() {
+    return t('deck.allFonts');
+  },
 };
 
 /** Kobalte's sections: each holds its rows under `options`. */
@@ -104,8 +113,9 @@ export function FontPicker(props: {
   const shown = () => {
     const value = props.value;
     if (value === THEME_HEADING_FONT)
-      return props.themeFonts?.major ?? 'Headings';
-    if (value === THEME_BODY_FONT) return props.themeFonts?.minor ?? 'Body';
+      return props.themeFonts?.major ?? t('deck.headings');
+    if (value === THEME_BODY_FONT)
+      return props.themeFonts?.minor ?? t('deck.body');
     return value ?? '';
   };
   let picked = false;
@@ -195,8 +205,8 @@ export function FontPicker(props: {
                   ref={searchRef}
                   data-testid="pptx-font-search"
                   class="min-w-0 flex-1 bg-transparent text-sm caret-accent outline-none placeholder:text-ink-placeholder"
-                  placeholder="Search fonts"
-                  aria-label="Search fonts"
+                  placeholder={t('deck.searchFonts')}
+                  aria-label={t('deck.searchFonts')}
                   onKeyDown={(event: KeyboardEvent) => {
                     // Kobalte closes on Tab without claiming it; the slide's
                     // Tab would then select the next shape.
@@ -211,7 +221,7 @@ export function FontPicker(props: {
                   when={sections().length > 0}
                   fallback={
                     <div class="px-2 py-3 text-center text-ink-muted text-xs">
-                      No fonts match “{query()}”
+                      {t('deckText.noFontsMatch', { query: query() })}
                     </div>
                   }
                 >
@@ -349,10 +359,10 @@ function FontRowNote(props: { option: FontOption }): JSX.Element {
       {() =>
         match(props.option.status)
           .with('available', () => null)
-          .with('embedded', () => note('Embedded'))
+          .with('embedded', () => note(t('deck.embedded')))
           .with('substituted', () => note('(substituted)'))
           .with('loading', () => <Spinner size="sm" decorative />)
-          .with('unavailable', () => note('Not available'))
+          .with('unavailable', () => note(t('deck.notAvailable')))
           .exhaustive()
       }
     </>

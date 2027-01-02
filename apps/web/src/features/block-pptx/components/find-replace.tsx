@@ -3,6 +3,7 @@
  * reading order, each shown selected in its shape when visited.
  */
 
+import { t } from '@app/lib/i18n';
 import { OfficeFindReplaceBar } from '@core/component/OfficeFindReplaceBar';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Button } from '@ui/components/Button';
@@ -124,7 +125,7 @@ export function FindReplace(props: {
 
   const status = () => {
     if (!query()) return '';
-    if (matches().length === 0) return 'No results';
+    if (matches().length === 0) return t('deck.noResults');
     return `${current() < 0 ? '–' : current() + 1} of ${matches().length}`;
   };
 
@@ -153,14 +154,14 @@ export function FindReplace(props: {
       findInputRef={(el) => {
         findInput = el;
       }}
-      ariaLabel="Find and replace"
-      findPlaceholder="Find"
-      findAriaLabel="Find"
-      replacePlaceholder="Replace with"
-      prevLabel="Previous"
-      nextLabel="Next"
-      closeLabel="Close"
-      replaceAllButtonLabel="All"
+      ariaLabel={t('deck.findAndReplace')}
+      findPlaceholder={t('deck.find')}
+      findAriaLabel={t('deck.find')}
+      replacePlaceholder={t('deck.replaceWith')}
+      prevLabel={t('deck.previous')}
+      nextLabel={t('deck.next')}
+      closeLabel={t('deck.close')}
+      replaceAllButtonLabel={t('deck.all')}
       testIds={{
         root: 'pptx-find',
         findInput: 'pptx-find-input',
@@ -180,7 +181,7 @@ export function FindReplace(props: {
               setCurrent(-1);
             }}
           >
-            Match case
+            {t('deck.matchCase')}
           </Button>
           <Button
             size="xs"
@@ -192,7 +193,7 @@ export function FindReplace(props: {
               setCurrent(-1);
             }}
           >
-            Whole words
+            {t('deck.wholeWords')}
           </Button>
         </>
       }

@@ -3,6 +3,7 @@
  * boxes, links.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   RibbonGroup,
@@ -40,8 +41,11 @@ export function TableGridPicker(props: {
     <div class="flex flex-col gap-1.5" data-testid="pptx-table-grid">
       <div class="px-0.5 text-ink-muted text-xs">
         {hover().rows > 0
-          ? `${hover().cols} × ${hover().rows} table`
-          : 'Insert table'}
+          ? t('deckText.tableSize', {
+              columns: String(hover().cols),
+              rows: String(hover().rows),
+            })
+          : t('deck.insertTable')}
       </div>
       <div
         class="grid gap-0.5"
@@ -56,7 +60,10 @@ export function TableGridPicker(props: {
             return (
               <button
                 type="button"
-                aria-label={`${col} by ${row} table`}
+                aria-label={t('deckText.tableSizeSpoken', {
+                  columns: String(col),
+                  rows: String(row),
+                })}
                 class="size-4 rounded-[3px] border"
                 classList={{
                   'border-accent bg-accent/25': on(),
@@ -87,13 +94,13 @@ export function InsertTab(props: {
   let audioInput!: HTMLInputElement;
   return (
     <>
-      <RibbonGroup label="Slides" icon={<Plus />}>
+      <RibbonGroup label={t('deck.slides')} icon={<Plus />}>
         <RibbonSplitButton
-          label="New slide"
+          label={t('deck.newSlide')}
           icon={<Plus />}
           disabled={ro()}
           onClick={() => fireAndForget(c.addSlide(), 'pptx-editor')}
-          menuLabel="New slide with layout"
+          menuLabel={t('deck.newSlideWithLayout')}
         >
           {(close) => (
             <div class="flex max-h-[60vh] min-w-56 flex-col overflow-y-auto">
@@ -112,11 +119,11 @@ export function InsertTab(props: {
           )}
         </RibbonSplitButton>
       </RibbonGroup>
-      <RibbonGroup label="Tables" icon={<TableIcon />}>
+      <RibbonGroup label={t('deck.tables')} icon={<TableIcon />}>
         <RibbonPopover
           large
-          label="Table"
-          text="Table"
+          label={t('deck.table')}
+          text={t('deck.table')}
           icon={<TableIcon class="size-3.5" />}
           disabled={ro()}
           testId="pptx-insert-table"
@@ -131,15 +138,15 @@ export function InsertTab(props: {
           )}
         </RibbonPopover>
       </RibbonGroup>
-      <RibbonGroup label="Images" icon={<ImageIcon />}>
+      <RibbonGroup label={t('deck.images')} icon={<ImageIcon />}>
         <RibbonTextButton
           large
-          aria-label="Pictures"
+          aria-label={t('deck.pictures')}
           disabled={ro()}
           onClick={() => fileInput.click()}
         >
           <ImageIcon class="size-4" />
-          Pictures
+          {t('deck.pictures')}
         </RibbonTextButton>
         <input
           ref={fileInput}
@@ -155,11 +162,11 @@ export function InsertTab(props: {
           }}
         />
       </RibbonGroup>
-      <RibbonGroup label="Illustrations" icon={<ShapesIcon />}>
+      <RibbonGroup label={t('deck.illustrations')} icon={<ShapesIcon />}>
         <RibbonPopover
           large
-          label="Shapes"
-          text="Shapes"
+          label={t('deck.shapes')}
+          text={t('deck.shapes')}
           icon={<ShapesIcon />}
           disabled={ro()}
           testId="pptx-insert-shape"
@@ -177,8 +184,8 @@ export function InsertTab(props: {
         {props.chartMenu ? (
           <RibbonPopover
             large
-            label="Chart"
-            text="Chart"
+            label={t('deck.chart')}
+            text={t('deck.chart')}
             icon={
               <svg viewBox="0 0 16 16" class="size-3.5">
                 <path
@@ -198,7 +205,7 @@ export function InsertTab(props: {
           <RibbonTextButton
             large
             aria-label="SmartArt"
-            tooltip="Insert a SmartArt graphic"
+            tooltip={t('deck.insertASmartartGraphic')}
             disabled={ro()}
             data-testid="pptx-insert-smartart"
             onClick={() => props.onSmartArt?.()}
@@ -208,57 +215,57 @@ export function InsertTab(props: {
           </RibbonTextButton>
         ) : null}
       </RibbonGroup>
-      <RibbonGroup label="Links" icon={<LinkIcon />}>
+      <RibbonGroup label={t('deck.links')} icon={<LinkIcon />}>
         <RibbonTextButton
           large
-          aria-label="Link"
-          tooltip="Insert link (⌘K)"
+          aria-label={t('deck.link2')}
+          tooltip={t('deck.insertLinkCmdK')}
           data-testid="pptx-insert-link"
           disabled={ro() || (!c.textActive() && env.selection().length === 0)}
           onClick={() => env.openLink()}
         >
           <LinkIcon class="size-4" />
-          Link
+          {t('deck.link2')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Comments" icon={<ChatText />}>
+      <RibbonGroup label={t('deck.comments')} icon={<ChatText />}>
         <RibbonTextButton
           large
-          aria-label="Comment"
-          tooltip="New Comment (Ctrl+Alt+M)"
+          aria-label={t('deck.comment')}
+          tooltip={t('deck.newCommentCtrlAltM')}
           disabled={ro() || !env.review}
           data-testid="pptx-insert-comment"
           onClick={() => env.review?.comments.newComment()}
         >
           <ChatText class="size-4" />
-          Comment
+          {t('deck.comment')}
         </RibbonTextButton>
       </RibbonGroup>
-      <RibbonGroup label="Text" icon={<TextT />}>
+      <RibbonGroup label={t('deck.text')} icon={<TextT />}>
         <RibbonTextButton
           large
-          aria-label="Text box"
+          aria-label={t('deck.textBox')}
           aria-pressed={c.textBoxTool.armed()}
           disabled={ro()}
           data-testid="pptx-insert-textbox"
           onClick={() => c.textBoxTool.toggle()}
         >
           <TextT class="size-4" />
-          Text box
+          {t('deck.textBox')}
         </RibbonTextButton>
         <HeaderFooterButtons />
       </RibbonGroup>
       <Show when={env.equation}>
         {(equation) => (
-          <RibbonGroup label="Symbols" icon={<Pi />}>
+          <RibbonGroup label={t('deck.symbols')} icon={<Pi />}>
             <RibbonSplitButton
-              label="Equation"
+              label={t('deck.equation')}
               icon={<Pi />}
-              tooltip="Insert an equation (Alt+=)"
+              tooltip={t('deck.insertAnEquationAlt')}
               testId="pptx-insert-equation"
               disabled={ro()}
               onClick={() => equation().start()}
-              menuLabel="Built-in equation"
+              menuLabel={t('deck.builtInEquation')}
               menuTestId="pptx-insert-equation-menu"
             >
               {(close) => (
@@ -274,28 +281,28 @@ export function InsertTab(props: {
           </RibbonGroup>
         )}
       </Show>
-      <RibbonGroup label="Media" icon={<FilmStrip />}>
+      <RibbonGroup label={t('deck.media')} icon={<FilmStrip />}>
         <RibbonTextButton
           large
-          aria-label="Video"
-          tooltip="Insert a video from this device"
+          aria-label={t('deck.video')}
+          tooltip={t('deck.insertVideoFromDevice')}
           disabled={ro()}
           data-testid="pptx-insert-video"
           onClick={() => videoInput.click()}
         >
           <FilmStrip class="size-4" />
-          Video
+          {t('deck.video')}
         </RibbonTextButton>
         <RibbonTextButton
           large
-          aria-label="Audio"
-          tooltip="Insert audio from this device"
+          aria-label={t('deck.audio')}
+          tooltip={t('deck.insertAudioFromDevice')}
           disabled={ro()}
           data-testid="pptx-insert-audio"
           onClick={() => audioInput.click()}
         >
           <SpeakerHigh class="size-4" />
-          Audio
+          {t('deck.audio')}
         </RibbonTextButton>
         <input
           ref={videoInput}
