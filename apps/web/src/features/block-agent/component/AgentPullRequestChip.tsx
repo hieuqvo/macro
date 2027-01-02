@@ -96,7 +96,9 @@ function GithubFallback(props: { url: string; number?: number }): JSX.Element {
       data-agent-pull-request={props.url}
       title={
         props.number != null
-          ? t('agentSession.openNumberOnGitHub', { number: props.number })
+          ? t('agentSession.openNumberOnGitHub', {
+              number: String(props.number),
+            })
           : t('agentSession.openPrOnGitHub')
       }
       onClick={(event) => event.stopPropagation()}
@@ -132,7 +134,7 @@ function EntityChip(props: {
           title={
             title() ??
             (props.number != null
-              ? t('agentSession.openNumber', { number: props.number })
+              ? t('agentSession.openNumber', { number: String(props.number) })
               : t('agentSession.openPr'))
           }
           {...navHandlers}

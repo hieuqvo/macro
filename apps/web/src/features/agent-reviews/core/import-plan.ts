@@ -1,9 +1,11 @@
+import { t } from '@app/lib/i18n';
 import type { NotionImportReport } from '@queries/import';
 import type { ImportDraft as SavedImportDraft } from '@service-agent-reviews/generated/types';
 import type { CrmLoss } from '@service-cognition/generated/schemas';
 import type { DriveLoss } from '@service-cognition/generated/schemas/driveLoss';
 import type { RunErrorKind } from '@service-cognition/import';
 import { match } from 'ts-pattern';
+import { countUnits, type ImportUnit } from './import-units';
 import type { Review, ReviewItem } from './review';
 
 /** What a workspace import does with one Notion object. */
@@ -127,7 +129,7 @@ export function omissionCountLabel(
   totals: ReturnType<typeof omissionTotals>
 ): string {
   const noun = omissionNoun(totals);
-  return plural(totals.total, noun, noun + 's');
+  return countUnits(totals.total, noun);
 }
 
 /** Where the import run stands, as the server reports it. */
@@ -482,13 +484,11 @@ export function sharingSummary(
     else personal += 1;
   }
   if (!onTeam) {
-    return personal > 0
-      ? `${personal} only you — you're not on a team, so nothing is shared`
-      : '';
+    return personal > 0 ? t('importPlan.noTeam', { count: personal }) : '';
   }
   return [
-    team > 0 ? `${team} shared with your team` : '',
-    personal > 0 ? `${personal} only you` : '',
+    team > 0 ? t('importPlan.sharedWithTeam', { count: team }) : '',
+    personal > 0 ? t('importPlan.personal', { count: personal }) : '',
   ]
     .filter(Boolean)
     .join(' · ');
@@ -499,7 +499,10 @@ export function alreadyInMacroSummary(entries: ImportPlanEntry[]): string {
   const copies = alreadyInMacro(entries);
   if (copies.length === 0) return '';
   const by = [...new Set(copies.map((entry) => entry.alreadyImported.by))];
-  return `${copies.length} already in Macro (imported by ${by.join(', ')})`;
+  return t('importPlan.alreadyBy', {
+    count: copies.length,
+    people: by.join(', '),
+  });
 }
 
 /** Objects the import will write once approved. */
@@ -601,76 +604,93 @@ export function planTotals(
   const already = alreadyInMacro(entries).length;
   return [
     volume.projects > 0
-      ? { label: 'Projects', value: `${volume.projects}` }
+      ? { label: t('importPlan.totalProjects'), value: `${volume.projects}` }
       : null,
     volume.pipelines > 0
-      ? { label: 'Pipelines', value: `${volume.pipelines}` }
+      ? { label: t('importPlan.totalPipelines'), value: `${volume.pipelines}` }
       : null,
     volume.companies > 0
-      ? { label: 'Companies', value: `${volume.companies}` }
+      ? { label: t('importPlan.totalCompanies'), value: `${volume.companies}` }
       : null,
     volume.contacts > 0
       ? {
-          label: source === 'attio' ? 'People' : 'Contacts',
+          label:
+            source === 'attio'
+              ? t('importPlan.totalPeople')
+              : t('importPlan.totalContacts'),
           value: `${volume.contacts}`,
         }
       : null,
-    volume.deals > 0 ? { label: 'Deals', value: `${volume.deals}` } : null,
-    volume.folders > 0
-      ? { label: 'Folders', value: `${volume.folders}` }
+    volume.deals > 0
+      ? { label: t('importPlan.totalDeals'), value: `${volume.deals}` }
       : null,
-    volume.files > 0 ? { label: 'Files', value: `${volume.files}` } : null,
+    volume.folders > 0
+      ? { label: t('importPlan.totalFolders'), value: `${volume.folders}` }
+      : null,
+    volume.files > 0
+      ? { label: t('importPlan.totalFiles'), value: `${volume.files}` }
+      : null,
     volume.tasks > 0 && volume.taskLists === 0
-      ? { label: 'Tasks', value: `${volume.tasks}` }
+      ? { label: t('importPlan.tasks'), value: `${volume.tasks}` }
       : null,
     volume.documents > 0
-      ? { label: 'Documents', value: `${volume.documents}` }
+      ? { label: t('importPlan.totalDocuments'), value: `${volume.documents}` }
       : null,
     volume.databases > 0
       ? {
-          label: 'Databases',
-          value: `${volume.databases} (${plural(volume.rows, 'row', 'rows')})`,
+          label: t('importPlan.totalDatabases'),
+          value: `${volume.databases} (${countUnits(volume.rows, 'row')})`,
         }
       : null,
     volume.taskLists > 0
       ? {
-          label: 'Task lists',
-          value: `${volume.taskLists} (${plural(volume.tasks, 'task', 'tasks')})`,
+          label: t('importPlan.totalTaskLists'),
+          value: `${volume.taskLists} (${countUnits(volume.tasks, 'task')})`,
         }
       : null,
-    skipped > 0 ? { label: 'Skipped', value: `${skipped}` } : null,
-    already > 0 ? { label: 'Already in Macro', value: `${already}` } : null,
+    skipped > 0
+      ? { label: t('importPlan.skipped'), value: `${skipped}` }
+      : null,
+    already > 0
+      ? { label: t('importPlan.alreadyInMacro'), value: `${already}` }
+      : null,
   ].filter((total): total is ImportTotal => total !== null);
 }
 
 /** How each CRM loss reads in the plan's totals; Attio's contacts are people. */
 function crmLossLabel(loss: CrmLoss, source: ImportDraft['source']): string {
-  const contacts = source === 'attio' ? 'People' : 'Contacts';
+  const contacts =
+    source === 'attio'
+      ? t('importPlan.totalPeople')
+      : t('importPlan.totalContacts');
   return (
     match(loss)
       // Attio counts deals (one per deal, an owner may hold many) whose owner
       // is no team member or no workspace member at all.
       .with('owner_not_member', () =>
         source === 'attio'
-          ? 'Deals with an unmapped owner'
-          : 'Owners not on your team'
+          ? t('importPlan.unmappedOwner')
+          : t('importPlan.ownersNotOnTeam')
       )
-      .with('deal_without_company', () => 'Deals without a company')
-      .with('deal_without_pipeline', () => 'Deals in archived pipelines')
-      .with('extra_company_links', () => 'Extra company links')
-      .with('domain_rejected', () => 'Companies without a usable domain')
-      .with('unsupported_currency', () => 'Unsupported currencies')
-      .with('additional_domains', () => 'Extra company domains')
-      .with('company_owner', () => 'Company owners')
-      .with('merged_company', () => 'Companies merged by domain')
-      .with('merged_contact', () => `${contacts} merged by email`)
-      .with(
-        'contact_without_company',
-        () => `${contacts} without their company`
+      .with('deal_without_company', () => t('importPlan.dealsNoCompany'))
+      .with('deal_without_pipeline', () =>
+        t('importPlan.dealsArchivedPipeline')
+      )
+      .with('extra_company_links', () => t('importPlan.extraCompanyLinks'))
+      .with('domain_rejected', () => t('importPlan.companiesNoDomain'))
+      .with('unsupported_currency', () => t('importPlan.unsupportedCurrencies'))
+      .with('additional_domains', () => t('importPlan.extraDomains'))
+      .with('company_owner', () => t('importPlan.companyOwners'))
+      .with('merged_company', () => t('importPlan.companiesMerged'))
+      .with('merged_contact', () =>
+        t('importPlan.contactsMerged', { contacts })
+      )
+      .with('contact_without_company', () =>
+        t('importPlan.contactsNoCompany', { contacts })
       )
       // A pipeline entry tracks a deal's company, not its people.
-      .with('deal_people', () => 'People linked to deals')
-      .with('archived_stage', () => 'Deals in archived stages')
+      .with('deal_people', () => t('importPlan.dealPeople'))
+      .with('archived_stage', () => t('importPlan.dealsArchivedStage'))
       .exhaustive()
   );
 }
@@ -689,17 +709,20 @@ export function crmTotals(
             // as deals with an unmapped owner.
             label:
               source === 'attio'
-                ? 'Workspace-member owners matched'
-                : 'Owners matched',
-            value: `${report.ownersMatched} of ${report.owners}`,
+                ? t('importPlan.workspaceOwnersMatched')
+                : t('importPlan.ownersMatched'),
+            value: t('importPlan.ownersOf', {
+              done: report.ownersMatched,
+              total: report.owners,
+            }),
           },
         ]
       : []),
     ...(report.created > 0
-      ? [{ label: 'Created', value: `${report.created}` }]
+      ? [{ label: t('importPlan.created'), value: `${report.created}` }]
       : []),
     ...(report.linked > 0
-      ? [{ label: 'Matched existing', value: `${report.linked}` }]
+      ? [{ label: t('importPlan.matchedExisting'), value: `${report.linked}` }]
       : []),
     ...report.losses.map((loss) => ({
       label: crmLossLabel(loss.loss, source),
@@ -711,15 +734,14 @@ export function crmTotals(
 /** How each Google Drive loss reads in the plan's totals. */
 function driveLossLabel(loss: DriveLoss, fileLimit: number): string {
   return match(loss)
-    .with(
-      'too_large',
-      () => `Files over ${Math.round(fileLimit / (1024 * 1024))} MB`
+    .with('too_large', () =>
+      t('importPlan.filesOver', { size: Math.round(fileLimit / (1024 * 1024)) })
     )
-    .with('unknown_size', () => 'Files Drive lists without a size')
-    .with('restricted', () => "Files their owners don't allow downloading")
-    .with('unsupported_file_type', () => 'File types Macro cannot store')
-    .with('unsupported_google_type', () => 'Forms and other Google types')
-    .with('shortcut', () => 'Shortcuts')
+    .with('unknown_size', () => t('importPlan.filesNoSize'))
+    .with('restricted', () => t('importPlan.filesRestricted'))
+    .with('unsupported_file_type', () => t('importPlan.filesUnsupported'))
+    .with('unsupported_google_type', () => t('importPlan.googleTypes'))
+    .with('shortcut', () => t('importPlan.shortcuts'))
     .exhaustive();
 }
 
@@ -730,15 +752,11 @@ function downloadSize(report: DrivePlanReport): string {
     report.bytes === 0
       ? ''
       : megabytes < 1
-        ? 'under 1 MB'
+        ? t('importPlan.underMegabyte')
         : `${Math.round(megabytes)} MB`;
   if (report.exports === 0) return size;
-  const exports = plural(
-    report.exports,
-    'Sheet or Slides deck',
-    'Sheets and Slides decks'
-  );
-  return size ? `${size} plus ${exports}` : exports;
+  const exports = countUnits(report.exports, 'deck');
+  return size ? t('importPlan.sizePlus', { size, exports }) : exports;
 }
 
 /** What a Google Drive plan leaves in Drive. */
@@ -748,17 +766,27 @@ export function driveTotals(
   if (!report) return [];
   return [
     ...(report.bytes > 0 || report.exports > 0
-      ? [{ label: 'To download', value: downloadSize(report) }]
+      ? [{ label: t('importPlan.toDownload'), value: downloadSize(report) }]
       : []),
     ...report.losses.map((loss) => ({
       label: driveLossLabel(loss.loss, report.fileLimit),
       value: `${loss.count}`,
     })),
     ...(report.outsideMyDrive > 0
-      ? [{ label: 'Outside My Drive', value: `${report.outsideMyDrive}` }]
+      ? [
+          {
+            label: t('importPlan.outsideMyDrive'),
+            value: `${report.outsideMyDrive}`,
+          },
+        ]
       : []),
     ...(report.alreadyImported > 0
-      ? [{ label: 'Already in Macro', value: `${report.alreadyImported}` }]
+      ? [
+          {
+            label: t('importPlan.alreadyInMacro'),
+            value: `${report.alreadyImported}`,
+          },
+        ]
       : []),
   ];
 }
@@ -775,11 +803,15 @@ export function planningStatus(
   if (entries.length === 0) {
     const scanned = progress?.scanned;
     return scanned
-      ? `Reading ${sourceLabel(source)}: ${plural(scanned.pages, ...scanUnits(source).items)}, ${plural(scanned.databases, ...scanUnits(source).groups)}`
-      : `Reading ${sourceLabel(source)}…`;
+      ? t('importPlan.readingCounts', {
+          source: sourceLabel(source),
+          items: countUnits(scanned.pages, scanUnits(source).item),
+          groups: countUnits(scanned.databases, scanUnits(source).group),
+        })
+      : t('importPlan.reading', { source: sourceLabel(source) });
   }
   const decided = entries.filter((entry) => entry.decision !== null).length;
-  return `Deciding what to import: ${decided} of ${entries.length} decided`;
+  return t('importPlan.decidedOf', { done: decided, total: entries.length });
 }
 
 /** e.g. "54 pages, 18 databases (405 rows), 33 tasks". */
@@ -788,28 +820,24 @@ export function volumeLabel(
   source: ImportDraft['source'] = 'notion'
 ): string {
   const parts = [
-    volume.documents > 0 ? plural(volume.documents, 'page', 'pages') : '',
+    volume.documents > 0 ? countUnits(volume.documents, 'page') : '',
     volume.databases > 0
-      ? `${plural(volume.databases, 'database', 'databases')} (${plural(volume.rows, 'row', 'rows')})`
+      ? `${countUnits(volume.databases, 'database')} (${countUnits(volume.rows, 'row')})`
       : '',
-    volume.tasks > 0 ? plural(volume.tasks, 'task', 'tasks') : '',
-    volume.projects > 0 ? plural(volume.projects, 'project', 'projects') : '',
-    volume.pipelines > 0
-      ? plural(volume.pipelines, 'pipeline', 'pipelines')
-      : '',
-    volume.companies > 0
-      ? plural(volume.companies, 'company', 'companies')
-      : '',
+    volume.tasks > 0 ? countUnits(volume.tasks, 'task') : '',
+    volume.projects > 0 ? countUnits(volume.projects, 'project') : '',
+    volume.pipelines > 0 ? countUnits(volume.pipelines, 'pipeline') : '',
+    volume.companies > 0 ? countUnits(volume.companies, 'company') : '',
     volume.contacts > 0
       ? source === 'attio'
-        ? plural(volume.contacts, 'person', 'people')
-        : plural(volume.contacts, 'contact', 'contacts')
+        ? countUnits(volume.contacts, 'person')
+        : countUnits(volume.contacts, 'contact')
       : '',
-    volume.deals > 0 ? plural(volume.deals, 'deal', 'deals') : '',
-    volume.folders > 0 ? plural(volume.folders, 'folder', 'folders') : '',
-    volume.files > 0 ? plural(volume.files, 'file', 'files') : '',
+    volume.deals > 0 ? countUnits(volume.deals, 'deal') : '',
+    volume.folders > 0 ? countUnits(volume.folders, 'folder') : '',
+    volume.files > 0 ? countUnits(volume.files, 'file') : '',
   ].filter(Boolean);
-  return parts.length > 0 ? parts.join(', ') : 'nothing';
+  return parts.length > 0 ? parts.join(', ') : t('importPlan.nothing');
 }
 
 export function planCounts(entries: ImportPlanEntry[]): ImportPlanCounts {
@@ -836,10 +864,6 @@ export function planCounts(entries: ImportPlanEntry[]): ImportPlanCounts {
   return counts;
 }
 
-function plural(count: number, one: string, many: string): string {
-  return `${count} ${count === 1 ? one : many}`;
-}
-
 /**
  * e.g. "Notion shared 56 pages and 24 databases — importing 54 pages,
  * 18 databases (405 rows), 33 tasks · 6 skipped, 1 needs you".
@@ -849,27 +873,37 @@ export function planSummary(
   volume: ImportVolume,
   source: ImportDraft['source'] = 'notion'
 ): string {
-  const shared = [
-    counts.pages > 0 ? plural(counts.pages, ...scanUnits(source).items) : '',
+  const sharedItems = [
+    counts.pages > 0 ? countUnits(counts.pages, scanUnits(source).item) : '',
     counts.databases > 0
-      ? plural(counts.databases, ...scanUnits(source).groups)
+      ? countUnits(counts.databases, scanUnits(source).group)
       : '',
-  ]
-    .filter(Boolean)
-    .join(' and ');
+  ].filter(Boolean);
+  const shared =
+    sharedItems.length === 2
+      ? t('importPlan.andItems', {
+          first: sharedItems[0],
+          last: sharedItems[1],
+        })
+      : (sharedItems[0] ?? '');
   const left = [
-    counts.skip > 0 ? `${counts.skip} skipped` : '',
-    counts.hand > 0
-      ? `${counts.hand} ${counts.hand === 1 ? 'needs' : 'need'} you`
-      : '',
+    counts.skip > 0 ? t('importPlan.skippedCount', { count: counts.skip }) : '',
+    counts.hand > 0 ? t('importPlan.needYouCount', { count: counts.hand }) : '',
   ]
     .filter(Boolean)
     .join(', ');
   return [
-    shared ? `${sourceLabel(source)} shared ${shared}` : '',
+    shared
+      ? t('importPlan.sharedItems', {
+          source: sourceLabel(source),
+          items: shared,
+        })
+      : '',
     counts.deciding > 0
-      ? 'Deciding what to import…'
-      : `importing ${volumeLabel(volume, source)}`,
+      ? t('importPlan.decidingWhat')
+      : t('importPlan.importingVolume', {
+          volume: volumeLabel(volume, source),
+        }),
   ]
     .filter(Boolean)
     .join(' — ')
@@ -982,33 +1016,33 @@ export function sourceLabel(source: ImportDraft['source']): string {
     .exhaustive();
 }
 
-/** What a source's scan counts, singular and plural, in the source's own
+/** What a source's scan counts, in the source's own
  * words: Notion pages and databases, Linear and Jira issues, Asana tasks,
  * tracker projects, HubSpot and Attio records and pipelines. */
 function scanUnits(source: ImportDraft['source']): {
-  items: [string, string];
-  groups: [string, string];
+  item: ImportUnit;
+  group: ImportUnit;
 } {
   return match(source)
     .with('notion', () => ({
-      items: ['page', 'pages'] as [string, string],
-      groups: ['database', 'databases'] as [string, string],
+      item: 'page' as const,
+      group: 'database' as const,
     }))
     .with('linear', 'jira', 'clickup', () => ({
-      items: ['issue', 'issues'] as [string, string],
-      groups: ['project', 'projects'] as [string, string],
+      item: 'issue' as const,
+      group: 'project' as const,
     }))
     .with('asana', () => ({
-      items: ['task', 'tasks'] as [string, string],
-      groups: ['project', 'projects'] as [string, string],
+      item: 'task' as const,
+      group: 'project' as const,
     }))
     .with('hubspot', 'attio', () => ({
-      items: ['record', 'records'] as [string, string],
-      groups: ['pipeline', 'pipelines'] as [string, string],
+      item: 'record' as const,
+      group: 'pipeline' as const,
     }))
     .with('google_drive', () => ({
-      items: ['item', 'items'] as [string, string],
-      groups: ['folder', 'folders'] as [string, string],
+      item: 'item' as const,
+      group: 'folder' as const,
     }))
     .exhaustive();
 }
@@ -1031,53 +1065,26 @@ export function failureCopy(
   const name = sourceLabel(source);
   const detail = match(errorKind)
     .returnType<string | null>()
-    .with(
-      'not_found',
-      () =>
-        `${name} said something in the plan is missing or isn’t shared with Macro.`
+    .with('not_found', () => t('importPlan.failNotFound', { name }))
+    .with('forbidden', () => t('importPlan.failForbidden', { name }))
+    .with('access_lost', () => t('importPlan.failAccessLost', { name: name }))
+    .with('connection_unavailable', () =>
+      t('importPlan.failConnection', { name: name })
     )
-    .with('forbidden', () => `${name} doesn’t let Macro read part of it.`)
-    .with(
-      'access_lost',
-      () =>
-        `${name} no longer accepts Macro’s connection. Reconnect ${name}, then plan the import again.`
-    )
-    .with(
-      'connection_unavailable',
-      () =>
-        `Macro couldn’t use your ${name} connection. Reconnect ${name}, then plan the import again.`
-    )
-    .with(
-      'not_connected',
-      () => `${name} isn’t connected. Connect it, then plan the import again.`
-    )
-    .with(
-      'rate_limited',
-      () =>
-        `${name} is limiting requests right now. Try again in a few minutes.`
-    )
-    .with(
-      'project_quota',
-      () => `Macro’s daily ${name} quota is used up. Try again tomorrow.`
-    )
-    .with('unreachable', () => `${name} couldn’t be reached. Try again later.`)
-    .with(
-      'usage_refused',
-      () => 'The AI work to plan it was refused. Check your plan’s usage.'
-    )
-    .with(
-      'interrupted',
-      () =>
-        'It stopped before it finished. Start it again to pick up what is left.'
-    )
-    .with('internal', () => 'Something went wrong on Macro’s side. Try again.')
+    .with('not_connected', () => t('importPlan.failNotConnected', { name }))
+    .with('rate_limited', () => t('importPlan.failRateLimited', { name }))
+    .with('project_quota', () => t('importPlan.failQuota', { name }))
+    .with('unreachable', () => t('importPlan.failUnreachable', { name }))
+    .with('usage_refused', () => t('importPlan.failUsage'))
+    .with('interrupted', () => t('importPlan.failInterrupted'))
+    .with('internal', () => t('importPlan.failInternal'))
     .with(null, () => null)
     .exhaustive();
   return {
     headline:
       stage === 'plan'
-        ? "Couldn't plan this import."
-        : "Couldn't finish this import.",
+        ? t('importPlan.planFailed')
+        : t('importPlan.writeFailed'),
     detail,
     reconnect:
       errorKind === 'access_lost' || errorKind === 'connection_unavailable',

@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /**
  * The vocabulary of a captured changes snapshot.
  *
@@ -92,7 +94,7 @@ function shortSha(sha: string | undefined): string | undefined {
 
 /** "6 files", "1 file". */
 export function describeFileCount(count: number): string {
-  return `${count} ${count === 1 ? 'file' : 'files'}`;
+  return t('sessionChanges.fileCount', { count: count });
 }
 
 /**
@@ -130,7 +132,7 @@ export function changesState(
     if (attempt?.outcome === 'failed') {
       return {
         kind: 'failed',
-        message: attempt.error ?? 'The last capture failed.',
+        message: attempt.error ?? t('sessionChanges.lastCaptureFailed'),
         previous: changeset,
       };
     }
@@ -142,14 +144,12 @@ export function changesState(
     case 'not_ready':
       return {
         kind: 'not_ready',
-        message:
-          attempt.error ??
-          'Link a GitHub pull request to this session to review its changes.',
+        message: attempt.error ?? t('sessionChanges.linkToSession'),
       };
     case 'failed':
       return {
         kind: 'failed',
-        message: attempt.error ?? 'The last capture failed.',
+        message: attempt.error ?? t('sessionChanges.lastCaptureFailed'),
         previous: undefined,
       };
     case 'captured':

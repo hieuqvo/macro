@@ -1,11 +1,17 @@
 import { openCalendarEventSplit } from '@app/features/calendar-view/open-calendar-event';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CalendarBlank from '@icon/system/regular/calendar-blank.svg';
 import { useCalendarSearchPreviewsQuery } from '@queries/calendar/mention-preview';
 import { queryReadyGate } from '@queries/gate';
 import { cn, Item, Card as UiCard } from '@ui';
 import { createMemo, For, Match, Show, Switch } from 'solid-js';
-import { eventSchedule, groupByDay, overlaps } from '../core/event-time';
+import {
+  cardLocale,
+  eventSchedule,
+  groupByDay,
+  overlaps,
+} from '../core/event-time';
 import type { AgendaEventRef } from '../core/types';
 import { eventDetail, eventOpenTarget } from './event-card';
 import { Card, CardBody, CardFooter, CardHiddenCount } from './kit/card';
@@ -57,7 +63,7 @@ export function AgendaView(props: {
     <Card
       width="standard"
       height={count() > AGENDA_ROWS ? 320 : 'auto'}
-      region={props.title ?? 'Agenda'}
+      region={props.title ?? t('agentCards.agenda')}
       data-agent-card="agenda"
     >
       <UiCard.Header>
@@ -67,11 +73,11 @@ export function AgendaView(props: {
           </Item.Media>
           <Item.Content class="gap-0">
             <UiCard.Title class="truncate">
-              {props.title ?? 'Agenda'}
+              {props.title ?? t('agentCards.agenda')}
             </UiCard.Title>
             <Show when={count() > 0}>
               <UiCard.Description>
-                {count()} {count() === 1 ? 'event' : 'events'}
+                {t('agentCards.eventCount', { count: count() })}
               </UiCard.Description>
             </Show>
           </Item.Content>
@@ -81,7 +87,7 @@ export function AgendaView(props: {
         <Switch>
           <Match when={props.state === 'error'}>
             <p class="px-2 py-2 text-xs text-ink-muted">
-              Couldn't load these events.
+              {t('agentCards.eventsLoadFailed')}
             </p>
           </Match>
           <Match when={props.state === 'loading'}>
@@ -92,7 +98,9 @@ export function AgendaView(props: {
             </div>
           </Match>
           <Match when={count() === 0}>
-            <p class="px-2 py-2 text-xs text-ink-muted">No events to show.</p>
+            <p class="px-2 py-2 text-xs text-ink-muted">
+              {t('agentCards.noEventsToShow')}
+            </p>
           </Match>
           <Match when={true}>
             <For each={props.days}>
@@ -121,9 +129,7 @@ export function AgendaView(props: {
             fallback={<CardHiddenCount total={count()} noun="events" />}
           >
             <UiCard.Metadata>
-              {props.unseen === 1
-                ? "1 event isn't on your calendar"
-                : `${props.unseen} events aren't on your calendar`}
+              {t('agentCards.notOnCalendar', { count: props.unseen ?? 0 })}
             </UiCard.Metadata>
           </Show>
         </CardFooter>
@@ -142,9 +148,9 @@ function NowLine(props: { at: Date }) {
   return (
     <div
       class="flex items-center gap-1.5 px-2 text-[11px] leading-4 font-semibold text-failure-ink"
-      aria-label="Now"
+      aria-label={t('agentCards.now')}
     >
-      {props.at.toLocaleTimeString('en-US', {
+      {props.at.toLocaleTimeString(cardLocale(), {
         hour: 'numeric',
         minute: '2-digit',
       })}
@@ -212,8 +218,10 @@ function AgendaRow(props: { row: AgendaRowView }) {
 
 /** `Today · Thu 9`, `Tomorrow · Fri 10`, or `Mon 13`. */
 function dayHeading(day: Date, label: string): string {
-  const short = `${day.toLocaleDateString('en-US', { weekday: 'short' })} ${day.getDate()}`;
-  return label === 'Today' || label === 'Tomorrow' || label === 'Yesterday'
+  const short = `${day.toLocaleDateString(cardLocale(), { weekday: 'short' })} ${day.getDate()}`;
+  return label === t('agentCards.today') ||
+    label === t('agentCards.tomorrow') ||
+    label === t('agentCards.yesterday')
     ? `${label} · ${short}`
     : short;
 }
@@ -250,12 +258,16 @@ export function Agenda(props: {
       const target = eventOpenTarget(entry.ref.occurrenceKey, entry.event);
       const row: AgendaRowView & { schedule: typeof entry.schedule } = {
         key: `${entry.ref.eventId}:${entry.ref.occurrenceKey ?? ''}`,
-        title: entry.event.title || 'Untitled event',
+        title: entry.event.title || t('agentCards.untitledEvent'),
         time: entry.schedule.time,
         past: entry.schedule.past,
         detail: eventDetail(entry.event),
         clash: clash
-          ? `Overlaps ${entries[clash.with].event.title || 'another event'} by ${clash.minutes} min`
+          ? t('agentCards.overlapsBy', {
+              title:
+                entries[clash.with].event.title || t('agentCards.anotherEvent'),
+              count: clash.minutes,
+            })
           : undefined,
         onOpen: target
           ? (click) =>

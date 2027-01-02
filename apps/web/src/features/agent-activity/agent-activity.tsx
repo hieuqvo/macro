@@ -1,4 +1,5 @@
 import { ActivityLine } from '@app/features/block-agent/ui';
+import { t } from '@app/lib/i18n';
 import { useSessionActivity } from '@core/agent-session/session-activity';
 import {
   type AgentActivityData,
@@ -91,7 +92,9 @@ function Run(props: {
 
 const THINKING: ActivityRowView = {
   id: 'thinking',
-  label: 'Thinking',
+  get label() {
+    return t('agentActivity.thinking');
+  },
   status: 'running',
 };
 

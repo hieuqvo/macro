@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   EntityIcon,
   type EntityIconSelector,
@@ -66,7 +67,7 @@ export function CollectionCard(
                   class="size-1.5 rounded-full bg-current"
                   aria-hidden="true"
                 />
-                Live
+                {t('agentCards.live')}
               </Badge>
             </Item.Actions>
           </Show>
@@ -77,7 +78,9 @@ export function CollectionCard(
           <Show
             when={props.count > 0}
             fallback={
-              <p class="px-2 py-2 text-xs text-ink-muted">Nothing matches.</p>
+              <p class="px-2 py-2 text-xs text-ink-muted">
+                {t('agentCards.nothingMatches')}
+              </p>
             }
           >
             {props.children}

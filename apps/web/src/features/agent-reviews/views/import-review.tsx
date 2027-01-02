@@ -1,4 +1,5 @@
 import { dismissImportRun } from '@app/features/import-jobs/dismissed-runs';
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { toast } from '@core/component/Toast/Toast';
 import { fileTypeToBlockName } from '@core/constant/allBlocks';
@@ -83,9 +84,12 @@ export function ImportReview(props: {
           .with('closed', () => null)
           .exhaustive();
     if (result === 'connected')
-      toast.success(`${sourceLabel(source())} is reconnected`, {
-        subtext: 'Ask the agent to plan the import again.',
-      });
+      toast.success(
+        t('importPlan.reconnected', { source: sourceLabel(source()) }),
+        {
+          subtext: t('importPlan.planAgain'),
+        }
+      );
     setReconnected(result);
     setReconnecting(false);
   }
@@ -104,20 +108,15 @@ export function ImportReview(props: {
   const alert = () =>
     match(reconnected())
       .with('connected', () => undefined)
-      .with(
-        'failed',
-        () => `${sourceLabel(source())} could not be reconnected. Try again.`
+      .with('failed', () =>
+        t('importPlan.reconnectFailed', { source: sourceLabel(source()) })
       )
       .with(null, () => undefined)
       .exhaustive() ??
     review.error() ??
     review.validation() ??
-    (review.stopFailed()
-      ? 'The import could not be stopped. Try again.'
-      : undefined) ??
-    (review.stale()
-      ? 'This review changed elsewhere. Reload it to see the saved plan.'
-      : undefined);
+    (review.stopFailed() ? t('importPlan.stopFailed') : undefined) ??
+    (review.stale() ? t('importPlan.changedElsewhere') : undefined);
   return (
     <section aria-label={review.title()} class="min-w-0">
       <ImportPlanCard

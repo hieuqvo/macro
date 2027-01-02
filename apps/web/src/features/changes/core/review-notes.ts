@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 /**
  * Line-level review notes: what the reviewer wants the agent to change, tied
  * to a line of the current changeset, queued until sent as one prompt.
@@ -62,6 +63,7 @@ export function orderNotes(notes: readonly ReviewNote[]): ReviewNote[] {
 
 const version = (side: DiffSide) => (side === 'additions' ? 'new' : 'old');
 
+/** The note's lines as the agent's prompt names them. */
 export function describeNoteLines(
   note: Pick<ReviewNote, 'side' | 'startSide' | 'lineNumber' | 'endLineNumber'>
 ): string {
@@ -72,6 +74,34 @@ export function describeNoteLines(
     return `lines ${note.lineNumber}–${note.endLineNumber} (${version(note.side)})`;
   }
   return `line ${note.lineNumber} (${version(note.side)})`;
+}
+
+/** The note's lines in the interface's language. */
+export function noteLinesLabel(
+  note: Pick<ReviewNote, 'side' | 'startSide' | 'lineNumber' | 'endLineNumber'>
+): string {
+  const name = (side: DiffSide) =>
+    side === 'additions'
+      ? t('sessionChanges.newVersion')
+      : t('sessionChanges.oldVersion');
+  const start = String(note.lineNumber);
+  const end = String(note.endLineNumber);
+  if (note.startSide && note.startSide !== note.side) {
+    return t('sessionChanges.linesAcross', {
+      start,
+      from: name(note.startSide),
+      end,
+      to: name(note.side),
+    });
+  }
+  if (note.endLineNumber > note.lineNumber) {
+    return t('sessionChanges.linesRange', {
+      start,
+      end,
+      version: name(note.side),
+    });
+  }
+  return t('sessionChanges.lineOne', { start, version: name(note.side) });
 }
 
 /**

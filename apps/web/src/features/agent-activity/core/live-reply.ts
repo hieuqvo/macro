@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   ActivityRow,
   FoldedMessage,
@@ -40,10 +41,18 @@ export function segmentRows(
 }
 
 const PHASE_LINES: Record<TurnPhase, string> = {
-  thinking: 'Thinking',
-  writing: 'Writing',
-  working: 'Working',
-  waiting: 'Waiting for an answer',
+  get thinking() {
+    return t('agentActivity.thinking');
+  },
+  get writing() {
+    return t('agentActivity.writing');
+  },
+  get working() {
+    return t('agentActivity.working');
+  },
+  get waiting() {
+    return t('agentActivity.waiting');
+  },
 };
 
 /**

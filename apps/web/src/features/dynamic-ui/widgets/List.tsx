@@ -11,6 +11,7 @@ import type { FieldFilters } from '@app/features/next-soup/filters/filter-store/
 import { entityMatchesQuery } from '@app/features/next-soup/filters/query-filters';
 import { openEntityInSplitFromUnifiedList } from '@app/features/next-soup/utils';
 import { withEntityNotifications } from '@app/features/soup/entity-notifications';
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import type { EntityIconSelector } from '@core/component/EntityIcon';
 import { ListEntityMetadataQueryProvider } from '@entity';
@@ -174,9 +175,15 @@ function LoadedReferenceRow(props: { type: LoadableType; id: string }) {
 
 /** CRM kinds by the names the CRM gives them. */
 const KIND_LABEL_BY_TYPE: Partial<Record<EntityRef['type'], string>> = {
-  crm_company: 'Company',
-  crm_contact: 'Person',
-  crm_pipeline: 'Pipeline',
+  get crm_company() {
+    return t('agentCards.company');
+  },
+  get crm_contact() {
+    return t('agentCards.person');
+  },
+  get crm_pipeline() {
+    return t('agentCards.pipeline');
+  },
 };
 
 /** A kind of item, as a reader would name it: `static_file` → `Static file`. */
@@ -199,7 +206,7 @@ function ReferenceRow(props: { entity: EntityRef }) {
         <PlainRow
           icon="default"
           title={kindLabel(props.entity.type)}
-          meta="Can't be shown here"
+          meta={t('agentCards.cannotShow')}
           muted
         />
       }
@@ -309,7 +316,7 @@ function Rows(props: ListProps) {
     return missing.slice(0, rowsLeft);
   });
   const count = () => entities().length + unresolved().length;
-  const counted = () => `${count()} ${count() === 1 ? 'item' : 'items'}`;
+  const counted = () => t('agentCards.itemCount', { count: count() });
 
   return (
     <CollectionCard
@@ -365,7 +372,7 @@ export function List(props: ListProps) {
           <Suspense
             fallback={
               <CollectionCard
-                title={props.title ?? 'Items'}
+                title={props.title ?? t('agentCards.items')}
                 count={0}
                 live={props.source.kind === 'query'}
                 state="loading"

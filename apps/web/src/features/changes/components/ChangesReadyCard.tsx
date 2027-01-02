@@ -1,4 +1,5 @@
 import { DiffCounts } from '@app/components/diff-view';
+import { t } from '@app/lib/i18n';
 import GitBranchIcon from '@icon/system/regular/git-branch.svg';
 import GitPullRequestIcon from '@icon/system/regular/git-pull-request.svg';
 import RowsIcon from '@icon/system/regular/rows.svg';
@@ -23,18 +24,18 @@ export function ChangesReadyCard(props: {
   return (
     <section
       class="flex flex-col gap-2.5 rounded-xl bg-surface-1 p-3 shadow-[inset_0_0_0_1px_var(--color-edge-muted)]"
-      aria-label="Changes ready to review"
+      aria-label={t('sessionChanges.ready')}
     >
       <div class="flex items-center gap-2">
         <GitBranchIcon class="size-4 shrink-0 text-accent" />
         <span class="text-[12.5px] font-semibold text-ink">
-          Changes ready to review
+          {t('sessionChanges.ready')}
         </span>
         <span class="flex-1" />
         <Button
           variant="ghost"
           size="icon-xs"
-          tooltip="Dismiss"
+          tooltip={t('sessionChanges.dismiss')}
           onClick={() => props.onDismiss()}
         >
           <XIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
@@ -52,7 +53,7 @@ export function ChangesReadyCard(props: {
           onClick={() => props.onReview()}
         >
           <RowsIcon class="size-3.5" />
-          <span>Review changes</span>
+          <span>{t('sessionChanges.review')}</span>
         </Button>
         <Show when={props.linkedUrl}>
           <Button
@@ -64,8 +65,10 @@ export function ChangesReadyCard(props: {
             <GitPullRequestIcon class="size-3.5" />
             <span>
               {linkedNumber()
-                ? `Pull request #${linkedNumber()}`
-                : 'Pull request'}
+                ? t('sessionChanges.pullRequestNumber', {
+                    number: String(linkedNumber()),
+                  })
+                : t('sessionChanges.pullRequest')}
             </span>
           </Button>
         </Show>

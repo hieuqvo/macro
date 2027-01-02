@@ -1,6 +1,7 @@
 import accessRequestLevels from './en/access-request-levels';
 import accountManager from './en/account-manager';
 import activityFeed from './en/activity-feed';
+import agentActivity from './en/agent-activity';
 import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
 import agentCards from './en/agent-cards';
@@ -79,6 +80,8 @@ import githubConnect from './en/github-connect';
 import home from './en/home';
 import imap from './en/imap';
 import importJobs from './en/import-jobs';
+import importPlan from './en/import-plan';
+import importUnits from './en/import-units';
 import inviteOffer from './en/invite-offer';
 import listEmpty from './en/list-empty';
 import listHotkeys from './en/list-hotkeys';
@@ -119,6 +122,7 @@ import savedViews from './en/saved-views';
 import searchOperators from './en/search-operators';
 import searchResults from './en/search-results';
 import searchView from './en/search-view';
+import sessionChanges from './en/session-changes';
 import settingsAccount from './en/settings-account';
 import settingsAgents from './en/settings-agents';
 import settingsAppearance from './en/settings-appearance';
@@ -252,6 +256,10 @@ export default {
   agentSession,
   agentSessionParts,
   promptOrigin,
+  importPlan,
+  importUnits,
+  agentActivity,
+  sessionChanges,
   setup,
   setupPlan,
   agentCreator,

@@ -10,6 +10,7 @@ import {
   DiffView,
   StatusLetter,
 } from '@app/components/diff-view';
+import { t } from '@app/lib/i18n';
 import { Resize } from '@core/component/Resize';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -79,13 +80,18 @@ function CaptureBanners() {
         )}
       </Show>
       <Show when={showsChangeset() && model.state().kind === 'capturing'}>
-        <CaptureBanner tone="progress" text="Capturing the changes again…" />
+        <CaptureBanner
+          tone="progress"
+          text={t('sessionChanges.capturingAgain')}
+        />
       </Show>
       <Show when={showsChangeset() && stateOf(model.state(), 'failed')}>
         {(current) => (
           <CaptureBanner
             tone="failure"
-            text={`The last capture failed: ${current().message}`}
+            text={t('sessionChanges.captureFailedWith', {
+              message: current().message,
+            })}
             onRefresh={() => fireAndForget(model.refresh(), 'changes')}
             refreshing={model.refreshing()}
           />
@@ -103,7 +109,8 @@ function ChangesTreeToggle(props: {
 }) {
   const { layout } = useChanges();
   const open = () => (props.narrow ? props.open : layout.treeOpen());
-  const label = () => (open() ? 'Hide file tree' : 'Show file tree');
+  const label = () =>
+    open() ? t('sessionChanges.hideTree') : t('sessionChanges.showTree');
   return props.narrow && !props.onToggle ? (
     <Dialog.Trigger
       class="inline-flex size-7 shrink-0 items-center justify-center rounded-md text-ink hover:bg-hover"
@@ -138,7 +145,7 @@ export function ChangesControls(props: {
     <div
       class="flex min-w-0 shrink-0 items-center gap-1 px-3 pt-2"
       role="group"
-      aria-label="Diff controls"
+      aria-label={t('sessionChanges.diffControls')}
     >
       <Show
         when={props.narrow}
@@ -165,8 +172,8 @@ export function ChangesControls(props: {
       <span class="flex-1" />
       <DiffView.CollapseAll iconOnly />
       <Button
-        aria-label="Refresh pull request changes"
-        tooltip="Refresh pull request changes"
+        aria-label={t('sessionChanges.refreshPullRequest')}
+        tooltip={t('sessionChanges.refreshPullRequest')}
         variant="ghost"
         size="icon-sm"
         loading={refreshing()}
@@ -188,7 +195,7 @@ export function ChangesTreeHeader(props: {
     <div
       class="flex min-w-0 shrink-0 items-center justify-between gap-1 px-3 pt-2 pb-1"
       role="group"
-      aria-label="File tree controls"
+      aria-label={t('sessionChanges.treeControls')}
     >
       <span class="truncate text-xs text-ink-subtle">
         {describeFileCount(model.files().length)}
@@ -270,7 +277,7 @@ function ChangesBodyContent(props: {
       <ChangesTreeHeader narrow={props.narrow()} onClose={props.closeDrawer} />
       <div class="min-h-0 flex-1 overflow-y-auto p-2 pt-1">
         <FileTree.Root
-          aria-label="Changed files"
+          aria-label={t('sessionChanges.changedFiles')}
           items={model.files()}
           path={(file) => file.path}
           selected={review.active()}
@@ -321,10 +328,7 @@ function ChangesBodyContent(props: {
       >
         <CaptureBanners />
         <Show when={model.changeset()?.truncated}>
-          <CaptureBanner
-            tone="failure"
-            text="Some diffs were left out to fit the size budget; the file list is complete."
-          />
+          <CaptureBanner tone="failure" text={t('sessionChanges.truncated')} />
         </Show>
         <div
           class="min-h-0 flex-1"
@@ -388,14 +392,14 @@ function ChangesBodyContent(props: {
                     <div class="flex flex-1 flex-col items-center justify-center gap-2 text-center">
                       <WarningCircleIcon class="size-6 text-ink-placeholder" />
                       <p class="text-sm font-medium text-ink">
-                        The diff could not be loaded
+                        {t('sessionChanges.diffLoadFailed')}
                       </p>
                       <Button
                         variant="secondary"
                         size="sm"
                         onClick={model.retryPatch}
                       >
-                        Try again
+                        {t('sessionChanges.tryAgain')}
                       </Button>
                     </div>
                   </Match>
@@ -459,8 +463,8 @@ function ChangesNotices() {
         <Match when={state().kind === 'load_error'}>
           <ChangesNotice
             icon={<WarningCircleIcon />}
-            title="The changes could not be loaded"
-            detail="The changes service did not answer. Try again in a moment."
+            title={t('sessionChanges.loadFailed')}
+            detail={t('sessionChanges.serviceDown')}
             onRefresh={() => fireAndForget(model.refresh(), 'changes')}
             refreshing={model.refreshing()}
           />
@@ -468,7 +472,7 @@ function ChangesNotices() {
         <Match when={stateOf(state(), 'not_ready')}>
           {(current) => (
             <ChangesNotice
-              title="Pull request changes unavailable"
+              title={t('sessionChanges.unavailable')}
               detail={current().message}
               onRefresh={() => fireAndForget(model.refresh(), 'changes')}
               refreshing={model.refreshing()}
@@ -477,8 +481,8 @@ function ChangesNotices() {
         </Match>
         <Match when={state().kind === 'none'}>
           <ChangesNotice
-            title="No pull request changes loaded"
-            detail="Link a GitHub pull request, then refresh to review its changes."
+            title={t('sessionChanges.noneLoaded')}
+            detail={t('sessionChanges.linkThenRefresh')}
             onRefresh={() => fireAndForget(model.refresh(), 'changes')}
             refreshing={model.refreshing()}
           />
@@ -487,7 +491,7 @@ function ChangesNotices() {
           {(current) => (
             <ChangesNotice
               icon={<WarningCircleIcon />}
-              title="The changes could not be captured"
+              title={t('sessionChanges.captureFailed')}
               detail={current().message}
               onRefresh={() => fireAndForget(model.refresh(), 'changes')}
               refreshing={model.refreshing()}
@@ -497,17 +501,17 @@ function ChangesNotices() {
         <Match when={state().kind === 'capturing' && !showsChangeset()}>
           <ChangesNotice
             icon={<Spinner size="lg" decorative />}
-            title="Capturing the changes"
-            detail="Reading the linked pull request from GitHub."
+            title={t('sessionChanges.capturing')}
+            detail={t('sessionChanges.readingPullRequest')}
           />
         </Match>
         <Match when={showsChangeset()}>
           <ChangesNotice
-            title="No changes"
+            title={t('sessionChanges.noChanges')}
             detail={
               range()
-                ? `Nothing differs between ${range()}.`
-                : 'The pull request has no changed files.'
+                ? t('sessionChanges.nothingDiffers', { range: range() ?? '' })
+                : t('sessionChanges.noChangedFiles')
             }
             onRefresh={() => fireAndForget(model.refresh(), 'changes')}
             refreshing={model.refreshing()}
@@ -546,13 +550,13 @@ export function ChangesPane(props: { fullWidth?: boolean }) {
         hideBorder
         class="rounded-none @container/changes-pane"
         role="region"
-        aria-label="Changes"
+        aria-label={t('sessionChanges.changes')}
       >
         <Panel.Header class="gap-1 py-1">
           <div
             class="flex min-w-0 flex-1 items-center gap-1"
             role="group"
-            aria-label="Changes controls"
+            aria-label={t('sessionChanges.controls')}
           >
             <ChangesHeader
               mobile={isTouchDevice()}

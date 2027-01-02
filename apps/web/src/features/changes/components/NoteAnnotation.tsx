@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import NoteIcon from '@icon/system/regular/note.svg';
 import XIcon from '@icon/system/regular/x.svg';
 import { Button, cn } from '@ui';
@@ -22,8 +23,8 @@ function NoteEditor(props: {
       <textarea
         ref={textarea}
         class="min-h-13 w-full resize-y rounded-md border border-edge bg-input px-2 py-1.5 font-sans text-xs text-ink outline-none placeholder:text-ink-placeholder focus:border-input-focus"
-        placeholder="What should the agent change here?"
-        aria-label="Review note"
+        placeholder={t('sessionChanges.notePlaceholder')}
+        aria-label={t('sessionChanges.reviewNote')}
         value={props.draft.text}
         onInput={(event) => props.onDraft(event.currentTarget.value)}
         onKeyDown={(event) => {
@@ -47,7 +48,7 @@ function NoteEditor(props: {
           disabled={props.draft.text.trim() === ''}
           onClick={add}
         >
-          Add note
+          {t('sessionChanges.addNote')}
         </Button>
         <Button
           variant="ghost"
@@ -55,11 +56,11 @@ function NoteEditor(props: {
           class="h-6.5 px-2.5"
           onClick={() => props.onCancel()}
         >
-          Cancel
+          {t('sessionChanges.cancel')}
         </Button>
         <span class="flex-1" />
         <span class="text-[11px] text-ink-placeholder">
-          Notes go to the agent, not to GitHub.
+          {t('sessionChanges.notesDestination')}
         </span>
       </div>
     </div>
@@ -94,14 +95,17 @@ export function NoteAnnotation(props: {
                   note.sentAt ? 'text-ink-placeholder' : 'text-accent'
                 )}
               >
-                · {note.sentAt ? 'sent to agent' : 'queued for the agent'}
+                ·{' '}
+                {note.sentAt
+                  ? t('sessionChanges.sentToAgent')
+                  : t('sessionChanges.queuedForAgent')}
               </span>
             </span>
             <Show when={!note.sentAt}>
               <Button
                 variant="ghost"
                 size="icon-xs"
-                tooltip="Remove note"
+                tooltip={t('sessionChanges.removeNote')}
                 onClick={() => props.onRemove(note.id)}
               >
                 <XIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />

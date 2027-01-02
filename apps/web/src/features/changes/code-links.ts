@@ -5,6 +5,7 @@
  */
 
 import type { LineRange } from '@app/components/diff-view/model/lines';
+import { t } from '@app/lib/i18n';
 import type {
   AppLinkDescriber,
   AppLinkOpener,
@@ -67,7 +68,7 @@ export function createCodeLinkOpener(
       return true;
     }
     changes.context.host.notify(
-      `${reference.path} is not one of the changed files`,
+      t('sessionChanges.notChangedFile', { path: reference.path }),
       'failure'
     );
     return true;
@@ -101,13 +102,17 @@ function describeReference(reference: CodeReference): AppLinkPreview {
   const slash = reference.path.lastIndexOf('/');
   const name = reference.path.slice(slash + 1);
   const lines = reference.lines;
-  const where = !lines
-    ? ''
+  const title = !lines
+    ? name
     : lines.start === lines.end
-      ? `, line ${lines.start}`
-      : `, lines ${lines.start}-${lines.end}`;
+      ? t('sessionChanges.atLine', { name, start: String(lines.start) })
+      : t('sessionChanges.atLines', {
+          name,
+          start: String(lines.start),
+          end: String(lines.end),
+        });
   return {
-    title: `${name}${where}`,
+    title,
     subtitle: slash === -1 ? '' : reference.path.slice(0, slash),
   };
 }
