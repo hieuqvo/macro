@@ -50,7 +50,7 @@ export type QueryChartData = {
 };
 
 export function chartModeLabel(mode: DatabaseQueryChartMode): string {
-  return `${mode[0].toUpperCase()}${mode.slice(1)} chart`;
+  return t(`databaseQuestions.${mode}Chart`);
 }
 
 const columnLabel = (name: string) => name.replaceAll('_', ' ');

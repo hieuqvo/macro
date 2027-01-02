@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import PlusIcon from '@icon/system/regular/plus.svg';
 import { TruncatedText } from '@ui';
 import { Dropdown } from '@ui/components/Dropdown';
@@ -32,7 +33,10 @@ export function CalculationCell(props: CalculationCellProps) {
             none() &&
               '@max-[110px]/dbv2-calc:opacity-0 group-hover/dbv2-calc:opacity-100 focus-visible:opacity-100 data-expanded:opacity-100'
           )}
-          aria-label={`${props.columnName} calculation: ${props.shown.label}`}
+          aria-label={t('databaseTable.calculationFor', {
+            column: props.columnName,
+            calculation: props.shown.label,
+          })}
         >
           <Show
             when={!none()}
@@ -40,7 +44,7 @@ export function CalculationCell(props: CalculationCellProps) {
               <>
                 <PlusIcon class="size-3.5 shrink-0 text-ink-muted" />
                 <span class="truncate text-ink-muted @max-[110px]/dbv2-calc:hidden">
-                  Add calculation
+                  {t('databaseTable.addCalculation')}
                 </span>
               </>
             }

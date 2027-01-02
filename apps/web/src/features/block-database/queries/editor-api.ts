@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { databaseSqlSchema } from '@core/database-sql/catalog';
 import { readDatabaseSql } from '@queries/database-sql/create-database-sql-query';
 import {
@@ -39,7 +40,7 @@ export function createMacroDatabaseApi(
       client.fetchQuery(databaseDetailQueryOptions(databaseId)),
       (): DatabaseReadFailure => ({
         kind: 'fetch',
-        message: 'Could not load the database schema.',
+        message: t('databasePage.schemaFailed'),
       })
     );
   return {
@@ -73,8 +74,7 @@ export function createMacroDatabaseApi(
             outcome.truncated
               ? err({
                   kind: 'fetch' as const,
-                  message:
-                    'This query exceeds the row limit. Narrow the filter.',
+                  message: t('databasePage.rowLimit'),
                 })
               : ok({
                   rows: gridRows(outcome, catalog, table.columns),

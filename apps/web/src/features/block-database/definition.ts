@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, LoadErrors, loadResult } from '@core/block';
 import { lazy } from '@core/util/lazy';
 import { DatabaseBlockSkeleton } from './component/database-block-skeleton';
@@ -5,7 +6,9 @@ import { DatabaseBlockSkeleton } from './component/database-block-skeleton';
 export const definition = defineBlock({
   loading: DatabaseBlockSkeleton,
   name: 'database',
-  description: 'View a table',
+  get description() {
+    return t('databasePage.viewTable');
+  },
   component: lazy(() => import('./component/Block')),
   // The gateway fan-out that keeps grids fresh is keyed on the tracked
   // `database` entity, so the block has to announce itself as open.
@@ -24,5 +27,7 @@ export const definition = defineBlock({
     return await loadResult(loadDatabase(source.id));
   },
   accepted: {},
-  defaultFilename: 'Untitled database',
+  get defaultFilename() {
+    return t('databasePage.untitledDatabase');
+  },
 });

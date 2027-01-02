@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { toViewColumn } from '../../database/queries/column-detail';
 
 export { toViewColumn } from '../../database/queries/column-detail';
@@ -82,7 +83,7 @@ function schemaReadFailure(thrown: unknown): DatabaseReadFailure {
   return thrownResultErrorHasCode(thrown, 'NOT_FOUND') ||
     thrownResultErrorHasCode(thrown, 'GONE')
     ? TABLE_UNAVAILABLE
-    : { kind: 'fetch', message: 'The table’s schema could not be read.' };
+    : { kind: 'fetch', message: t('databasePage.schemaUnread') };
 }
 
 function sameIds(left: readonly string[], right: readonly string[]) {

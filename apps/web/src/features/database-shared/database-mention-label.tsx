@@ -1,23 +1,24 @@
+import { t } from '@app/lib/i18n';
 import type { JSX } from 'solid-js';
 import { match } from 'ts-pattern';
 import type { DatabaseEntityType } from '../database/core/column-inference';
 
 function mentionTypeLabel(type: DatabaseEntityType): string {
   return match(type)
-    .with('USER', () => 'Person')
-    .with('DOCUMENT', () => 'Document')
-    .with('TASK', () => 'Task')
-    .with('CHANNEL', () => 'Channel')
-    .with('PROJECT', () => 'Project')
-    .with('INITIATIVE', () => 'Project')
-    .with('CHAT', () => 'Chat')
-    .with('THREAD', () => 'Email')
-    .with('COMPANY', () => 'Company')
-    .with('CONTACT', () => 'Contact')
-    .with('CALL_RECORD', () => 'Call')
-    .with('CALENDAR_EVENT', () => 'Event')
-    .with('DATABASE_ROW', () => 'Row')
-    .exhaustive(() => 'Item');
+    .with('USER', () => t('databaseTable.person'))
+    .with('DOCUMENT', () => t('databaseTable.document'))
+    .with('TASK', () => t('databaseTable.task'))
+    .with('CHANNEL', () => t('databaseTable.channel'))
+    .with('PROJECT', () => t('databaseTable.project'))
+    .with('INITIATIVE', () => t('databaseTable.project'))
+    .with('CHAT', () => t('databaseTable.chat'))
+    .with('THREAD', () => t('databaseTable.email'))
+    .with('COMPANY', () => t('databaseTable.company'))
+    .with('CONTACT', () => t('databaseTable.contact'))
+    .with('CALL_RECORD', () => t('databaseTable.call'))
+    .with('CALENDAR_EVENT', () => t('databaseTable.event'))
+    .with('DATABASE_ROW', () => t('databaseTable.row'))
+    .exhaustive(() => t('databaseTable.item'));
 }
 
 export function DatabaseMentionLabel(props: {

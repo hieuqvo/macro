@@ -1,8 +1,9 @@
+import { t } from '@app/lib/i18n';
 import { debounce } from '@core/util/debounce';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { onMount } from 'solid-js';
 
-const UNTITLED = 'Untitled database';
+const untitled = () => t('databasePage.untitledDatabase');
 /** How long typing pauses before the name is saved. */
 const RENAME_DELAY_MS = 400;
 
@@ -24,9 +25,9 @@ export function DatabaseDraftTitle(props: {
   canTakeFocus: () => boolean;
 }) {
   let input!: HTMLInputElement;
-  let asked = UNTITLED;
+  let asked = untitled();
   /** The name known to have landed; a new database starts untitled. */
-  let saved: string | undefined = UNTITLED;
+  let saved: string | undefined = untitled();
   let saving = 0;
   /** Set on exit while a save runs: if that save fails, send it once more. */
   let retryIfFailed = false;
@@ -45,7 +46,7 @@ export function DatabaseDraftTitle(props: {
   /** `final` sends the name again when an earlier save of it failed. */
   const save = (final = false) => {
     rename.clear();
-    const next = input.value.trim() || UNTITLED;
+    const next = input.value.trim() || untitled();
     if (final && next === asked && saved !== next && saving > 0)
       retryIfFailed = true;
     const retry = final && saved !== next && saving === 0;
@@ -72,11 +73,11 @@ export function DatabaseDraftTitle(props: {
     <input
       ref={input}
       type="text"
-      aria-label="Database name"
+      aria-label={t('databasePage.databaseName')}
       autocomplete="off"
       data-1p-ignore
       class="field-sizing-content w-full min-w-0 truncate bg-transparent text-[15px] leading-5 font-semibold outline-none placeholder:text-ink-placeholder"
-      placeholder={UNTITLED}
+      placeholder={untitled()}
       onInput={() => rename()}
       onBlur={() => exit('blur')}
       onKeyDown={(event) => {

@@ -64,6 +64,9 @@ import databaseAnswers from './en/database-answers';
 import databaseBoard from './en/database-board';
 import databaseGrid from './en/database-grid';
 import databaseMessages from './en/database-messages';
+import databasePage from './en/database-page';
+import databaseQuestions from './en/database-questions';
+import databaseTable from './en/database-table';
 import dateLabels from './en/date-labels';
 import dictation from './en/dictation';
 import diffView from './en/diff-view';
@@ -270,6 +273,9 @@ export default {
   databaseBoard,
   databaseGrid,
   databaseMessages,
+  databasePage,
+  databaseQuestions,
+  databaseTable,
   setup,
   setupPlan,
   agentCreator,

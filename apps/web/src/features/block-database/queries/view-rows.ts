@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type DatabaseSqlFailure,
   engineFailure,
@@ -236,7 +237,7 @@ export function createDatabaseViewQuery(
       }
       return err({
         kind: 'fetch',
-        message: 'The table is changing. Refresh to read its latest rows.',
+        message: t('databasePage.tableChanging'),
       });
     };
     return ResultAsync.fromPromise(read(), engineFailure)

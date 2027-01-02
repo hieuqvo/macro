@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useHasPaidAccess } from '@core/auth';
 import { databaseModelForPlan } from '@core/component/AI/constant';
 import { isFeatureEnabled, showDatabaseSql } from '@core/constant/featureFlags';
@@ -62,8 +63,8 @@ export function ChooseQuestionSource(props: {
             ? (availableDatabases().find(
                 (entry) => entry.database.id === databaseId()
               )?.database.name ??
-              (databases.isPending ? '' : 'Database unavailable'))
-            : 'Automatic',
+              (databases.isPending ? '' : t('databaseQuestions.unavailable')))
+            : t('databaseQuestions.automatic'),
           tables: [],
         };
   };
@@ -94,11 +95,15 @@ export function ChooseQuestionSource(props: {
         onSave={props.onSave}
         saveOnGenerate={props.saveOnGenerate}
         saving={props.saving}
-        saveLabel={props.initial.sql ? 'Save changes' : 'Insert'}
+        saveLabel={
+          props.initial.sql
+            ? t('databaseQuestions.saveChanges')
+            : t('databaseQuestions.insert')
+        }
       />
       <Show when={databaseId() && detail.isError}>
         <p role="alert" class="px-4 pb-3 text-sm text-failure-ink">
-          This database could not be opened. Choose Automatic or another source.
+          {t('databaseQuestions.openFailed')}
         </p>
       </Show>
     </AppAnswerDisplay>
@@ -110,7 +115,7 @@ function SavedQuestionSql(props: { queryId: string }) {
   return (
     <Switch
       fallback={
-        <Skeleton.Root label="Loading SQL">
+        <Skeleton.Root label={t('databaseQuestions.loadingSql')}>
           <Skeleton.Text lines={3} size="xs" widths={['3/4', '1/2', '2/3']} />
         </Skeleton.Root>
       }
@@ -118,7 +123,9 @@ function SavedQuestionSql(props: { queryId: string }) {
       <Match when={definition.isSuccess && definition.data}>
         {(saved) => saved().definition.query}
       </Match>
-      <Match when={definition.isError}>SQL unavailable</Match>
+      <Match when={definition.isError}>
+        {t('databaseQuestions.sqlUnavailable')}
+      </Match>
     </Switch>
   );
 }
@@ -156,7 +163,7 @@ function AskQuestion(props: {
       />
       <Show when={saving()}>
         <p role="status" class="px-4 pb-3 text-sm text-ink-muted">
-          Saving question…
+          {t('databaseQuestions.saving')}
         </p>
       </Show>
       <Show when={error()}>
@@ -177,7 +184,10 @@ function EditSavedQuestion(props: {
   return (
     <Switch
       fallback={
-        <Skeleton.Root label="Loading question" class="flex flex-col gap-3 p-4">
+        <Skeleton.Root
+          label={t('databaseQuestions.loading')}
+          class="flex flex-col gap-3 p-4"
+        >
           <Skeleton.Box radius="lg" class="h-20 w-full" />
           <span class="flex justify-between">
             <Skeleton.Box radius="md" class="h-7 w-28" />
@@ -198,14 +208,14 @@ function EditSavedQuestion(props: {
       </Match>
       <Match when={definition.isError}>
         <div class="p-4 text-sm">
-          <p role="alert">This question could not be loaded.</p>
+          <p role="alert">{t('databaseQuestions.loadFailed')}</p>
           <button
             class="mt-2 rounded px-2 py-1 hover:bg-hover"
             onClick={() =>
               fireAndForget(definition.refetch(), 'database-query')
             }
           >
-            Retry
+            {t('databasePage.retry')}
           </button>
         </div>
       </Match>

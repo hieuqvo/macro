@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { queryClient } from '@queries/client';
 import {
   applyDatabaseOps,
@@ -40,8 +41,7 @@ export function createTableWithName(params: {
       return {
         tableId,
         ready: false,
-        message:
-          'Your table is ready, but could not be loaded. Try again to open it.',
+        message: t('databasePage.tableReady'),
       };
     }
   }

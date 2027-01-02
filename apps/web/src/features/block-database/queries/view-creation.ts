@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { queryClient } from '@queries/client';
 import { databaseDetailQueryOptions } from '@queries/storage/databases';
 import type { DatabaseView } from '@service-storage/generated/schemas/databaseView';
@@ -96,7 +97,7 @@ export function prepareViewCreation(
           kind: 'ops',
           error: {
             code: 'NETWORK_ERROR',
-            message: 'Could not check whether the view was saved. Try again.',
+            message: t('databasePage.viewUnknown'),
             refusal: null,
           },
         })
