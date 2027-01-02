@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { reloadApp } from '@app/observability/reload';
 import { useBlockId, useIsNestedBlock } from '@core/block';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -58,7 +59,7 @@ function FormCardLoading() {
     <Show
       when={stalled()}
       fallback={
-        <Skeleton.Root label="Loading form" class="p-3">
+        <Skeleton.Root label={t('formSettings.loadingForm')} class="p-3">
           <Skeleton.Box radius="xl" class="h-24 w-full" />
         </Skeleton.Root>
       }
@@ -67,13 +68,13 @@ function FormCardLoading() {
         role="alert"
         class="flex min-h-24 flex-col items-center justify-center gap-2 p-3 text-sm text-ink-muted"
       >
-        <p>Couldn’t load this form.</p>
+        <p>{t('formSettings.loadFailed')}</p>
         <Button
           variant="secondary"
           size="sm"
           onClick={() => reloadApp('user_recovery')}
         >
-          Reload
+          {t('formSettings.reload')}
         </Button>
       </div>
     </Show>

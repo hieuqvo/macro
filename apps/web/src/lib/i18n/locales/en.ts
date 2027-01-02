@@ -84,6 +84,10 @@ import emailViews from './en/email-views';
 import entityActions from './en/entity-actions';
 import entityIcons from './en/entity-icons';
 import externalChat from './en/external-chat';
+import formBuilder from './en/form-builder';
+import formMessages from './en/form-messages';
+import formRespond from './en/form-respond';
+import formSettings from './en/form-settings';
 import githubConnect from './en/github-connect';
 import home from './en/home';
 import imap from './en/imap';
@@ -276,6 +280,10 @@ export default {
   databasePage,
   databaseQuestions,
   databaseTable,
+  formBuilder,
+  formRespond,
+  formSettings,
+  formMessages,
   setup,
   setupPlan,
   agentCreator,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CheckSquare from '@icon/system/regular/check-square.svg';
 import { For, type JSX, Match, Show, Switch } from 'solid-js';
 import type { FormColumn, FormOption } from '../../core/form-model';
@@ -22,7 +23,9 @@ function OptionsPreview(props: {
   return (
     <Show
       when={props.options.length > 0}
-      fallback={<p class="text-xs text-ink-muted">No options yet.</p>}
+      fallback={
+        <p class="text-xs text-ink-muted">{t('formBuilder.noOptions')}</p>
+      }
     >
       <ul class="flex flex-col gap-1.5">
         <For each={props.options}>
@@ -56,49 +59,49 @@ export function QuestionPreview(props: {
   return (
     <Switch>
       <Match when={props.type === 'short'}>
-        <FauxField>Short answer text</FauxField>
+        <FauxField>{t('formBuilder.shortText')}</FauxField>
       </Match>
       <Match when={props.type === 'paragraph'}>
-        <FauxField tall>Long answer text</FauxField>
+        <FauxField tall>{t('formBuilder.longText')}</FauxField>
       </Match>
       <Match when={props.type === 'number'}>
-        <FauxField>Number</FauxField>
+        <FauxField>{t('formBuilder.number')}</FauxField>
       </Match>
       <Match when={props.type === 'datetime'}>
-        <FauxField>Month, day, year, time</FauxField>
+        <FauxField>{t('formBuilder.dateTimeParts')}</FauxField>
       </Match>
       <Match when={props.type === 'date'}>
-        <FauxField>Month, day, year</FauxField>
+        <FauxField>{t('formBuilder.dateParts')}</FauxField>
       </Match>
       <Match when={props.type === 'date-range'}>
-        <FauxField>Start date – end date</FauxField>
+        <FauxField>{t('formBuilder.rangeParts')}</FauxField>
       </Match>
       <Match when={props.type === 'url'}>
         <FauxField>https://</FauxField>
       </Match>
       <Match when={props.type === 'file'}>
-        <p class="text-xs text-ink-muted">
-          Respondents upload one file. Needs respondents to sign in.
-        </p>
+        <p class="text-xs text-ink-muted">{t('formBuilder.oneFile')}</p>
       </Match>
       <Match when={props.type === 'checkbox'}>
         <div class="flex items-center gap-2 text-sm text-ink-muted">
           <CheckSquare class="size-4 text-ink-extra-muted" aria-hidden="true" />
-          Checked, or left empty
+          {t('formBuilder.checkedOrEmpty')}
         </div>
       </Match>
       <Match when={props.type === 'person'}>
-        <FauxField>Pick a person</FauxField>
+        <FauxField>{t('formBuilder.pickPerson')}</FauxField>
       </Match>
       <Match when={props.type === 'document'}>
-        <FauxField>Pick a document</FauxField>
+        <FauxField>{t('formBuilder.pickDocument')}</FauxField>
       </Match>
       <Match when={props.type === 'entity'}>
-        <FauxField>Pick from Macro</FauxField>
+        <FauxField>{t('formBuilder.pickMacro')}</FauxField>
       </Match>
       <Match when={props.type === 'relation'}>
         <FauxField>
-          Pick a row of {props.relationTableName ?? 'the related table'}
+          {props.relationTableName
+            ? t('formBuilder.pickRow', { table: props.relationTableName })
+            : t('formBuilder.pickRelatedRow')}
         </FauxField>
       </Match>
       <Match

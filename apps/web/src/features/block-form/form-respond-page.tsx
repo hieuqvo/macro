@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 /**
  * The respond route (RFC 02 §4): `/app/form/:id/respond`. One page, two
  * shells: signed-in visitors see it inside the app shell (sidebar, command
@@ -6,6 +7,7 @@
  * redirect (`withFormRespondShell` in `routes/shells.tsx`). The form itself is the shared
  * `RespondView`.
  */
+import { t } from '@app/lib/i18n';
 import { TraceFlow, usePending } from '@app/observability/flow';
 import { useUserId } from '@core/context/user';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -31,13 +33,13 @@ import { RespondView } from './views/respond-view';
 function RespondFooter() {
   return (
     <footer class="mx-auto flex w-full max-w-[680px] flex-col gap-1 px-4 pb-8 text-center text-[11px] text-ink-muted">
-      <p>Never submit passwords through Macro Forms.</p>
+      <p>{t('formRespond.neverPasswords')}</p>
       <p>
         <a
           href="mailto:abuse@macro.com?subject=Report%20a%20form"
           class="hover:underline"
         >
-          Report this form
+          {t('formRespond.report')}
         </a>
       </p>
     </footer>
@@ -129,7 +131,7 @@ function FormRespondContent(props: { formId: string }) {
                     />
                     <Show when={failure().kind === 'sign-in'}>
                       <SignInToRespond class="mx-auto text-sm text-link hover:underline">
-                        Sign in
+                        {t('formRespond.signIn')}
                       </SignInToRespond>
                     </Show>
                   </div>
@@ -177,7 +179,7 @@ function FormRespondContent(props: { formId: string }) {
                       <header class="flex flex-wrap items-center justify-between gap-2 text-sm text-ink-muted">
                         <span class="flex items-center gap-2">
                           <Eye class="size-4" />
-                          Preview · responses won’t be saved
+                          {t('formRespond.previewNotSaved')}
                         </span>
                         <Button
                           variant="secondary"
@@ -187,7 +189,7 @@ function FormRespondContent(props: { formId: string }) {
                             )
                           }
                         >
-                          Back to builder
+                          {t('formRespond.backToBuilder')}
                         </Button>
                       </header>
                     }
@@ -202,9 +204,14 @@ function FormRespondContent(props: { formId: string }) {
                 >
                   <Show when={!userId() && !embedded}>
                     <p class="mx-auto mb-6 max-w-3xl px-6 text-center text-xs text-ink-muted">
-                      You’re responding anonymously.{' '}
-                      <SignInToRespond>Sign in</SignInToRespond> to edit your
-                      answer later.
+                      <RichMessage
+                        message={t('formRespond.anonymousSignIn')}
+                        tags={{
+                          link: (text) => (
+                            <SignInToRespond>{text}</SignInToRespond>
+                          ),
+                        }}
+                      />
                     </p>
                   </Show>
                   <RespondFooter />

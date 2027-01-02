@@ -1,10 +1,13 @@
+import { t } from '@app/lib/i18n';
 import { defineBlock, LoadErrors, loadResult } from '@core/block';
 import { lazy } from '@core/util/lazy';
 import { FormBlockLoading } from './form-block-loading';
 
 export const definition = defineBlock({
   name: 'form',
-  description: 'Build a form and collect responses',
+  get description() {
+    return t('formSettings.buildHelp');
+  },
   loading: FormBlockLoading,
   // Loaded lazily, only when a form opens. Cards in messages and the
   // respond view work for everyone the service lets in; the block itself
@@ -18,5 +21,7 @@ export const definition = defineBlock({
     return await loadResult(loadForm(source.id));
   },
   accepted: {},
-  defaultFilename: 'Untitled form',
+  get defaultFilename() {
+    return t('formSettings.untitledForm');
+  },
 });

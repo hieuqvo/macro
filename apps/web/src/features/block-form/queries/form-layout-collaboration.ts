@@ -3,6 +3,7 @@
  * publishes it (`POST /forms/{id}/collaboration`), the sync service carries
  * it on the collab surface the form owns, under the form's own id.
  */
+import { t } from '@app/lib/i18n';
 import { getCollabSurfaceToken } from '@core/collab-surface/token';
 import { collaborateOnForm } from '@queries/storage/forms';
 import type { FormCollaboration } from '@service-storage/generated/schemas/formCollaboration';
@@ -41,32 +42,30 @@ export function flushFailureOf(error: unknown): FormWriteFailure {
   if (!(error instanceof FormFlushError))
     return {
       message:
-        error instanceof Error ? error.message : 'The form couldn’t be saved.',
+        error instanceof Error ? error.message : t('formMessages.saveFailed'),
     };
   return match(error.failure)
     .returnType<FormWriteFailure>()
     .with({ kind: 'not-ready' }, () => ({
-      message: 'The form isn’t open for editing yet.',
+      message: t('formMessages.notReady'),
     }))
     .with({ kind: 'offline' }, () => ({
-      message: 'You’re offline. Your changes are kept on this device.',
+      message: t('formMessages.offline'),
     }))
     .with({ kind: 'unsaved' }, () => ({
-      message:
-        'Some changes haven’t reached the server yet. They’re kept on this device.',
+      message: t('formMessages.unsaved'),
     }))
     .with({ kind: 'storage' }, () => ({
-      message:
-        'Your changes couldn’t be stored on this device. Keep this tab open until they’re saved.',
+      message: t('formBuilder.unstored'),
     }))
     .with({ kind: 'publication' }, ({ message }) => ({
-      message: `Respondents still see the last valid version of this form. ${message}`,
+      message: t('formBuilder.lastValid', { problem: message }),
       refusal: 'invalid-layout',
     }))
     .with({ kind: 'publish-failed' }, () => ({
-      message: 'The form couldn’t be published. Try again.',
+      message: t('formMessages.publishFailed'),
     }))
-    .exhaustive(() => ({ message: 'The form couldn’t be saved.' }));
+    .exhaustive(() => ({ message: t('formMessages.saveFailed') }));
 }
 
 /** The form's shared layout for an editor; call under the editor's owner. */

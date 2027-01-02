@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import type { LayoutRefusal } from './form-layout';
 import type { FormLayout, FormSection } from './form-model';
@@ -25,13 +26,17 @@ export function sectionPosition(layout: FormLayout, sectionId: string): number {
 /** A section's name as the outline shows it: its title, or its place. */
 export function sectionName(layout: FormLayout, sectionId: string): string {
   const section = layout.sections.find((item) => item.id === sectionId);
-  if (!section) return 'This section';
+  if (!section) return t('formBuilder.thisSection');
   if (section.title.trim()) return section.title.trim();
   const position = sectionPosition(layout, sectionId);
   return match(section.kind)
-    .with('questions', () => `Section ${position}`)
-    .with('gate', () => `Gate ${position}`)
-    .with('booking', () => 'Booking')
+    .with('questions', () =>
+      t('formMessages.sectionNumber', { number: String(position) })
+    )
+    .with('gate', () =>
+      t('formBuilder.gateNumber', { number: String(position) })
+    )
+    .with('booking', () => t('formBuilder.booking'))
     .exhaustive();
 }
 
@@ -43,23 +48,29 @@ export function routingLine(layout: FormLayout, sectionId: string): string {
   const gates = (nextAt < 0 ? later : later.slice(0, nextAt)).filter(
     (item) => item.kind === 'gate'
   ).length;
-  const check = gates === 1 ? 'Check gate' : `Check ${gates} gates`;
+
   if (nextAt < 0) {
     const booking = later.some((item) => item.kind === 'booking');
     if (gates > 0)
-      return booking
-        ? `${check}, then submit and book a time`
-        : `${check}, then submit`;
-    return booking ? 'Submit, then book a time' : 'Submit form';
+      return t(
+        booking ? 'formMessages.checkSubmitBook' : 'formMessages.checkSubmit',
+        { count: gates }
+      );
+    return booking
+      ? t('formMessages.submitBook')
+      : t('formMessages.submitForm');
   }
   const next = later[nextAt];
-  const target = `section ${sectionPosition(layout, next.id)}`;
+  const number = String(sectionPosition(layout, next.id));
   const line =
     gates > 0
-      ? `${check}, then continue to ${target}`
-      : `Continue to ${target}`;
+      ? t('formMessages.checkContinue', { count: gates, number })
+      : t('formMessages.continueTo', { number });
   return next.showWhen
-    ? `${line}, or ${skipLine(layout, later.slice(nextAt + 1))}`
+    ? t('formMessages.orSkip', {
+        line,
+        skip: skipLine(layout, later.slice(nextAt + 1)),
+      })
     : line;
 }
 
@@ -67,15 +78,18 @@ export function routingLine(layout: FormLayout, sectionId: string): string {
 function skipLine(layout: FormLayout, later: readonly FormSection[]): string {
   const nextAt = later.findIndex((item) => item.kind === 'questions');
   const between = nextAt < 0 ? later : later.slice(0, nextAt);
-  if (between.some((item) => item.kind === 'gate')) return 'skip ahead';
+  if (between.some((item) => item.kind === 'gate'))
+    return t('formMessages.skipAhead');
   if (nextAt < 0)
     return between.some((item) => item.kind === 'booking')
-      ? 'submit and book a time'
-      : 'submit';
+      ? t('formMessages.skipSubmitBook')
+      : t('formMessages.skipSubmit');
   const next = later[nextAt];
   return next.showWhen
-    ? 'skip ahead'
-    : `skip to section ${sectionPosition(layout, next.id)}`;
+    ? t('formMessages.skipAhead')
+    : t('formMessages.skipTo', {
+        number: String(sectionPosition(layout, next.id)),
+      });
 }
 
 /** Why a layout edit was refused, in the builder's words. */
@@ -84,42 +98,28 @@ export function layoutRefusalMessage(
   names: LayoutNames
 ): string {
   return match(refusal)
-    .with(
-      { kind: 'gate-before-question' },
-      ({ gateSectionId, columnId }) =>
-        `“${names.section(gateSectionId)}” checks “${names.column(columnId)}”, so that question has to come before it.`
+    .with({ kind: 'gate-before-question' }, ({ gateSectionId, columnId }) =>
+      t('formMessages.gateBefore', {
+        section: names.section(gateSectionId),
+        question: names.column(columnId),
+      })
     )
-    .with(
-      { kind: 'condition-before-question' },
-      ({ sectionId, columnId }) =>
-        `“${names.section(sectionId)}” is shown depending on “${names.column(columnId)}”, so that question has to come before it.`
+    .with({ kind: 'condition-before-question' }, ({ sectionId, columnId }) =>
+      t('formMessages.conditionBefore', {
+        section: names.section(sectionId),
+        question: names.column(columnId),
+      })
     )
-    .with(
-      { kind: 'gate-section' },
-      () => 'A gate holds rules, not questions. Drop it in a section.'
+    .with({ kind: 'gate-section' }, () => t('formMessages.gateSection'))
+    .with({ kind: 'booking-section' }, () => t('formMessages.bookingSection'))
+    .with({ kind: 'booking-must-be-last' }, ({ sectionId }) =>
+      t('formMessages.bookingLast', { section: names.section(sectionId) })
     )
-    .with(
-      { kind: 'booking-section' },
-      () =>
-        'The booking step shows a calendar, not questions. Drop it in a section.'
+    .with({ kind: 'column-on-form' }, ({ columnId }) =>
+      t('formMessages.onForm', { question: names.column(columnId) })
     )
-    .with(
-      { kind: 'booking-must-be-last' },
-      ({ sectionId }) =>
-        `The booking step comes last, after every question and gate. Move “${names.section(sectionId)}” to the end.`
-    )
-    .with(
-      { kind: 'column-on-form' },
-      ({ columnId }) => `“${names.column(columnId)}” is already on this form.`
-    )
-    .with(
-      { kind: 'unknown-question' },
-      () => 'That question is no longer on this form.'
-    )
-    .with(
-      { kind: 'unknown-section' },
-      () => 'That section is no longer on this form.'
-    )
+    .with({ kind: 'unknown-question' }, () => t('formMessages.unknownQuestion'))
+    .with({ kind: 'unknown-section' }, () => t('formMessages.unknownSection'))
     .exhaustive();
 }
 
@@ -137,5 +137,12 @@ export function placementDescription(
     (question) => question.id !== questionId
   ).length;
   const title = section.title.trim();
-  return `Section ${sectionPosition(layout, section.id)}${title ? ` (${title})` : ''}, position ${placement.index + 1} of ${others + 1}`;
+  const place = {
+    number: String(sectionPosition(layout, section.id)),
+    index: String(placement.index + 1),
+    total: String(others + 1),
+  };
+  return title
+    ? t('formMessages.placementTitled', { ...place, title })
+    : t('formMessages.placement', place);
 }
