@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   createAutomaticReloadHold,
   holdAutomaticReload,
@@ -67,7 +68,9 @@ const TABLE_WRITES = 'table';
 
 const GROUP_UNMOUNTED: DatabaseOpsError = {
   code: 'UNKNOWN_ERROR',
-  message: 'The table was closed before the group was added.',
+  get message() {
+    return t('databaseMessages.closedBeforeGroup');
+  },
   refusal: null,
 };
 

@@ -1,4 +1,4 @@
-import { inEnglish } from '@app/lib/i18n';
+import { inEnglish, t } from '@app/lib/i18n';
 import { markdownToPlainText } from '@macro-inc/lexical-core/utils/parsers';
 import {
   formatBoolean,
@@ -89,11 +89,14 @@ export function cellTitle(
   row: DatabaseRow,
   column: DatabaseViewColumn | undefined
 ) {
-  if (!column) return 'Unnamed';
+  if (!column) return t('databaseMessages.unnamed');
   const value = rowValue(row, column.id);
-  if (value === null || value === '') return 'Unnamed';
-  if (column.dataType === 'ENTITY' && !column.relation) return 'Linked record';
-  return formatCellValue(column, value, row.cells) || 'Unnamed';
+  if (value === null || value === '') return t('databaseMessages.unnamed');
+  if (column.dataType === 'ENTITY' && !column.relation)
+    return t('databaseMessages.linkedRecord');
+  return (
+    formatCellValue(column, value, row.cells) || t('databaseMessages.unnamed')
+  );
 }
 
 /** The one entity `column` names the row by, which only its host can name. */
@@ -161,7 +164,11 @@ export function formatCellValue(
   if (value === null || value === '') return '';
   if (column.relation)
     return relatedRowIds(value)
-      .map((id) => column.relation?.labels?.[id] ?? 'Unavailable record')
+      .map(
+        (id) =>
+          column.relation?.labels?.[id] ??
+          t('databaseMessages.unavailableRecord')
+      )
       .join(', ');
   if (column.dataType === 'BOOLEAN')
     return inEnglish(() => formatBoolean(Boolean(value)));

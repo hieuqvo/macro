@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DatabaseSchemaErrorCode } from '@service-storage/databases';
 import { err, ok, type Result } from 'neverthrow';
 import Papa from 'papaparse';
@@ -64,7 +65,8 @@ export function parseDatabaseCsv(
   if (ragged >= 0) return err({ kind: 'long-row', row: ragged + 2 });
   const names = new Set<string>();
   const columns = header.map((value, index) => {
-    const base = value.trim() || `Column ${index + 1}`;
+    const base =
+      value.trim() || t('databaseMessages.columnNumber', { number: index + 1 });
     let name = base;
     let suffix = 2;
     while (names.has(name.toLocaleLowerCase())) {
@@ -83,32 +85,24 @@ export function parseDatabaseCsv(
 
 export function databaseCsvMessage(failure: DatabaseCsvFailure): string {
   return match(failure)
-    .with(
-      { kind: 'too-large' },
-      () => `Choose a CSV smaller than ${MAX_CSV_BYTES / MEBIBYTE} MB.`
+    .with({ kind: 'too-large' }, () =>
+      t('databaseMessages.csvTooLarge', { size: MAX_CSV_BYTES / MEBIBYTE })
     )
-    .with(
-      { kind: 'malformed' },
-      ({ row, message }) => `CSV row ${row}: ${message}`
+    .with({ kind: 'malformed' }, ({ row, message }) =>
+      t('databaseMessages.csvRow', { row, message })
     )
-    .with({ kind: 'no-header' }, () => 'The CSV needs a header row.')
-    .with(
-      { kind: 'too-many-columns' },
-      () => `A CSV can contain up to ${MAX_CSV_COLUMNS} columns.`
+    .with({ kind: 'no-header' }, () => t('databaseMessages.csvHeader'))
+    .with({ kind: 'too-many-columns' }, () =>
+      t('databaseMessages.csvColumns', { max: MAX_CSV_COLUMNS })
     )
-    .with(
-      { kind: 'too-many-rows' },
-      () =>
-        `A CSV can contain up to ${MAX_CSV_ROWS.toLocaleString('en-US')} rows.`
+    .with({ kind: 'too-many-rows' }, () =>
+      t('databaseMessages.csvRows', { max: MAX_CSV_ROWS })
     )
-    .with(
-      { kind: 'long-column-name' },
-      ({ column }) =>
-        `Column ${column} has a name longer than ${MAX_COLUMN_NAME} characters.`
+    .with({ kind: 'long-column-name' }, ({ column }) =>
+      t('databaseMessages.csvLongName', { column, max: MAX_COLUMN_NAME })
     )
-    .with(
-      { kind: 'long-row' },
-      ({ row }) => `Row ${row} has more values than the header.`
+    .with({ kind: 'long-row' }, ({ row }) =>
+      t('databaseMessages.csvLongRow', { row })
     )
     .exhaustive();
 }
@@ -119,11 +113,8 @@ export function csvImportMessage(
 ): string {
   return match(errors[0])
     .with({ code: 'INVALID_SCHEMA' }, ({ message }) => message)
-    .with(
-      { code: 'NETWORK_ERROR' },
-      () => 'The CSV could not be sent. Check your connection and try again.'
-    )
-    .otherwise(() => 'Could not import the CSV. Please try again.');
+    .with({ code: 'NETWORK_ERROR' }, () => t('databaseMessages.csvNotSent'))
+    .otherwise(() => t('databaseMessages.csvFailed'));
 }
 
 /** Papa Parse handles quoting, line endings, and formula-safe text exports. */

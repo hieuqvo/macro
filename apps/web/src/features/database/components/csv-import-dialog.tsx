@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DatabaseSchemaErrorCode } from '@service-storage/databases';
 import type { ImportTable } from '@service-storage/generated/schemas/importTable';
 import { Button } from '@ui/components/Button';
@@ -65,15 +66,18 @@ export function CsvImportDialog(props: {
           <form class="flex min-w-0 flex-col gap-4 p-5" onSubmit={submit}>
             <div>
               <Dialog.Title class="text-base font-semibold">
-                Import CSV
+                {t('databaseGrid.importCsv')}
               </Dialog.Title>
               <Dialog.Description class="mt-1 text-sm text-ink-muted">
-                {props.data.rows.length.toLocaleString()} rows ·{' '}
-                {props.data.columns.length} columns
+                {t('databaseGrid.rowCount', { count: props.data.rows.length })}{' '}
+                ·{' '}
+                {t('databaseGrid.columnCount', {
+                  count: props.data.columns.length,
+                })}
               </Dialog.Description>
             </div>
             <label class="flex flex-col gap-1.5 text-sm">
-              Table name
+              {t('databaseGrid.tableName')}
               <Input
                 value={name()}
                 onFocus={(event) => event.currentTarget.select()}
@@ -127,7 +131,7 @@ export function CsvImportDialog(props: {
                 disabled={pending()}
                 onClick={props.onClose}
               >
-                Cancel
+                {t('databaseGrid.cancel')}
               </Button>
               <Button
                 type="submit"
@@ -135,10 +139,10 @@ export function CsvImportDialog(props: {
                 disabled={pending() || !name().trim()}
               >
                 {pending()
-                  ? 'Importing…'
+                  ? t('databaseGrid.importing')
                   : request()
-                    ? 'Retry import'
-                    : 'Import'}
+                    ? t('databaseGrid.retryImport')
+                    : t('databaseGrid.import')}
               </Button>
             </div>
           </form>

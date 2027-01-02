@@ -61,6 +61,9 @@ import crm from './en/crm';
 import crmRecord from './en/crm-record';
 import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
+import databaseBoard from './en/database-board';
+import databaseGrid from './en/database-grid';
+import databaseMessages from './en/database-messages';
 import dateLabels from './en/date-labels';
 import dictation from './en/dictation';
 import diffView from './en/diff-view';
@@ -264,6 +267,9 @@ export default {
   sessionChanges,
   agentChip,
   diffView,
+  databaseBoard,
+  databaseGrid,
+  databaseMessages,
   setup,
   setupPlan,
   agentCreator,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   DatabaseOpsError,
   DatabaseSchemaErrorCode,
@@ -61,33 +62,26 @@ export function databaseOpMessage(
     .with({ kind: 'ops' }, ({ error }) =>
       match(error.code)
         .with('INVALID_OP', () => error.refusal?.message ?? error.message)
-        .with('FORBIDDEN', () => `You can’t change ${subject}.`)
-        .with(
-          'CONTENDED',
-          () => `${capitalized(subject)} is busy. Try again in a moment.`
+        .with('FORBIDDEN', () =>
+          t('databaseMessages.cannotChange', { subject })
         )
-        .with(
-          'NOT_FOUND',
-          'GONE',
-          () => `${capitalized(subject)} is no longer available.`
+        .with('CONTENDED', () =>
+          t('databaseMessages.subjectBusy', { subject: capitalized(subject) })
         )
-        .with(
-          'NETWORK_ERROR',
-          () => 'Your change could not be sent. Check your connection.'
+        .with('NOT_FOUND', 'GONE', () =>
+          t('databaseMessages.subjectGone', { subject: capitalized(subject) })
         )
-        .otherwise(() => `Could not change ${subject}. Try again.`)
+        .with('NETWORK_ERROR', () => t('databaseMessages.changeNotSent'))
+        .otherwise(() => t('databaseMessages.changeFailed', { subject }))
     )
-    .with(
-      { kind: 'unexpected-result' },
-      () => 'The database answered the change with something else.'
+    .with({ kind: 'unexpected-result' }, () =>
+      t('databaseMessages.unexpectedChange')
     )
-    .with(
-      { kind: 'not-a-number' },
-      () => `${capitalized(subject)} needs a number for its label.`
+    .with({ kind: 'not-a-number' }, () =>
+      t('databaseMessages.needsNumber', { subject: capitalized(subject) })
     )
-    .with(
-      { kind: 'unknown-color' },
-      () => `${capitalized(subject)} cannot take that colour.`
+    .with({ kind: 'unknown-color' }, () =>
+      t('databaseMessages.badColor', { subject: capitalized(subject) })
     )
     .exhaustive();
 }
@@ -121,79 +115,43 @@ export type DatabaseReadFailure =
 export function databaseWriteMessage(failure: DatabaseWriteFailure): string {
   return match(failure)
     .returnType<string>()
-    .with({ kind: 'read-only-column' }, () => 'This property is read-only.')
-    .with(
-      { kind: 'not-a-number' },
-      () =>
-        'This column expects a number. Your entry is kept so you can correct it.'
+    .with({ kind: 'read-only-column' }, () => t('databaseMessages.readOnly'))
+    .with({ kind: 'not-a-number' }, () => t('databaseMessages.expectsNumber'))
+    .with({ kind: 'not-a-date-range' }, () =>
+      t('databaseMessages.expectsRange')
     )
-    .with(
-      { kind: 'not-a-date-range' },
-      () =>
-        'This column expects a time range that ends on or after its start. Your entry is kept so you can correct it.'
+    .with({ kind: 'relation-as-entity' }, () =>
+      t('databaseMessages.isRelation')
     )
-    .with(
-      { kind: 'relation-as-entity' },
-      () => 'This column holds related records; edit it as a relation.'
+    .with({ kind: 'malformed-list' }, () => t('databaseMessages.unreadable'))
+    .with({ kind: 'untyped-entity' }, () => t('databaseMessages.unknownLink'))
+    .with({ kind: 'unavailable-option' }, () =>
+      t('databaseMessages.optionGone')
     )
-    .with(
-      { kind: 'malformed-list' },
-      () => 'This value could not be read. Refresh and try again.'
-    )
-    .with(
-      { kind: 'untyped-entity' },
-      () =>
-        'This column does not say what it links to. Choose a mention instead.'
-    )
-    .with(
-      { kind: 'unavailable-option' },
-      () =>
-        'This cell has an option that is no longer available. Refresh and try again.'
-    )
-    .with(
-      { kind: 'needs-refresh' },
-      () => 'Refresh this table before entering its first value.'
-    )
-    .with(
-      { kind: 'type-mismatch' },
-      () =>
-        'This column has a different type. Choose a matching mention or add a new column.'
-    )
+    .with({ kind: 'needs-refresh' }, () => t('databaseMessages.refreshFirst'))
+    .with({ kind: 'type-mismatch' }, () => t('databaseMessages.typeMismatch'))
     .with({ kind: 'type-refused' }, ({ errors }) =>
       match(errors[0])
         .with({ code: 'INVALID_SCHEMA' }, ({ message }) => message)
-        .otherwise(() => 'Could not set the column type. Your entry is kept.')
+        .otherwise(() => t('databaseMessages.typeRefused'))
     )
     .with({ kind: 'ops' }, ({ error }) =>
       match(error.code)
         .with('INVALID_OP', () => error.message)
-        .with('FORBIDDEN', () => 'You can’t edit this table.')
-        .with('CONTENDED', () => 'This table is busy. Try again in a moment.')
-        .with('CONFLICT', () => 'This table changed. Refresh and try again.')
-        .with('NOT_FOUND', 'GONE', () => 'This table is no longer available.')
-        .with(
-          'NETWORK_ERROR',
-          () => 'Your change could not be sent. Check your connection.'
-        )
-        .otherwise(() => 'The database could not apply that change.')
+        .with('FORBIDDEN', () => t('databaseMessages.cannotEditTable'))
+        .with('CONTENDED', () => t('databaseMessages.tableBusy'))
+        .with('CONFLICT', () => t('databaseMessages.tableChanged'))
+        .with('NOT_FOUND', 'GONE', () => t('databaseMessages.tableGone'))
+        .with('NETWORK_ERROR', () => t('databaseMessages.changeNotSent'))
+        .otherwise(() => t('databaseMessages.couldNotApply'))
     )
-    .with(
-      { kind: 'outcome-unknown' },
-      () =>
-        'This row may already be saved. Check the latest rows before creating it again. Your draft is kept here.'
+    .with({ kind: 'outcome-unknown' }, () => t('databaseMessages.maybeSaved'))
+    .with({ kind: 'table-unavailable' }, () => t('databaseMessages.tableGone'))
+    .with({ kind: 'schema-unreachable' }, () =>
+      t('databaseMessages.schemaFailed')
     )
-    .with(
-      { kind: 'table-unavailable' },
-      () => 'This table is no longer available.'
-    )
-    .with(
-      { kind: 'schema-unreachable' },
-      () =>
-        'This table could not be read again. Check your connection; your entry is kept.'
-    )
-    .with(
-      { kind: 'unexpected-result' },
-      () => 'The database answered the edit with something else.'
+    .with({ kind: 'unexpected-result' }, () =>
+      t('databaseMessages.unexpectedEdit')
     )
     .exhaustive();
 }
@@ -203,24 +161,13 @@ export function databaseReadMessage(failure: DatabaseReadFailure): string {
   return match(failure)
     .returnType<string>()
     .with({ kind: 'engine' }, { kind: 'crash' }, ({ message }) => message)
-    .with(
-      { kind: 'fetch' },
-      () => 'The rows could not be loaded. Check your connection.'
-    )
+    .with({ kind: 'fetch' }, () => t('databaseMessages.rowsFailed'))
     .with({ kind: 'rejected' }, ({ message }) => message)
-    .with(
-      { kind: 'scope-changed' },
-      () => 'The account or access changed. Reopen the table to continue.'
+    .with({ kind: 'scope-changed' }, () => t('databaseMessages.accessChanged'))
+    .with({ kind: 'read-only' }, { kind: 'cancelled' }, () =>
+      t('databaseMessages.tryRefreshing')
     )
-    .with(
-      { kind: 'read-only' },
-      { kind: 'cancelled' },
-      () => 'Try refreshing the table.'
-    )
-    .with(
-      { kind: 'table-unavailable' },
-      () => 'This table is no longer available.'
-    )
+    .with({ kind: 'table-unavailable' }, () => t('databaseMessages.tableGone'))
     .exhaustive();
 }
 
@@ -241,20 +188,20 @@ export function databaseEntityMessage(
 ): string {
   return match(failure)
     .returnType<string>()
-    .with({ kind: 'empty-name' }, () => 'Give your database a name.')
-    .with(
-      { kind: 'refused', errorCode: 'FORBIDDEN' },
-      () => `You can’t ${action} this database.`
+    .with({ kind: 'empty-name' }, () => t('databaseMessages.nameDatabase'))
+    .with({ kind: 'refused', errorCode: 'FORBIDDEN' }, () =>
+      action === 'rename'
+        ? t('databaseMessages.cannotRenameDatabase')
+        : t('databaseMessages.cannotDeleteDatabase')
     )
-    .with(
-      { kind: 'refused', errorCode: 'NOT_FOUND' },
-      () => 'This database is no longer available.'
+    .with({ kind: 'refused', errorCode: 'NOT_FOUND' }, () =>
+      t('databaseMessages.databaseGone')
     )
     .with({ kind: 'refused' }, ({ message }) => message)
     .with({ kind: 'unreachable' }, () =>
       match(action)
-        .with('rename', () => 'Could not rename this database.')
-        .with('delete', () => 'Could not delete this database. Try again.')
+        .with('rename', () => t('databaseMessages.renameDatabaseFailed'))
+        .with('delete', () => t('databaseMessages.deleteDatabaseFailed'))
         .exhaustive()
     )
     .exhaustive();

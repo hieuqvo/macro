@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowBendDownRightIcon from '@icon/system/regular/arrow-bend-down-right.svg';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
@@ -21,23 +22,77 @@ import {
 import type { DatabaseViewColumn } from '../core/database-view';
 
 const types: { label: string; to: DatabaseColumnKind }[] = [
-  { label: 'Text', to: { type: 'text' } },
-  { label: 'Number', to: { type: 'number' } },
-  { label: 'Percentage', to: { type: 'percentage' } },
-  { label: 'Select', to: { type: 'select', multi: false } },
-  { label: 'Multi-select', to: { type: 'select', multi: true } },
-  { label: 'Date', to: { type: 'date' } },
-  { label: 'Time range', to: { type: 'date_range' } },
-  { label: 'Checkbox', to: { type: 'boolean' } },
-  { label: 'URL', to: { type: 'link' } },
-  { label: 'People', to: { type: 'entity', target: 'USER', multi: false } },
   {
-    label: 'Documents',
+    get label() {
+      return t('databaseGrid.text');
+    },
+    to: { type: 'text' },
+  },
+  {
+    get label() {
+      return t('databaseGrid.number');
+    },
+    to: { type: 'number' },
+  },
+  {
+    get label() {
+      return t('databaseGrid.percentage');
+    },
+    to: { type: 'percentage' },
+  },
+  {
+    get label() {
+      return t('databaseGrid.select');
+    },
+    to: { type: 'select', multi: false },
+  },
+  {
+    get label() {
+      return t('databaseGrid.multiSelect');
+    },
+    to: { type: 'select', multi: true },
+  },
+  {
+    get label() {
+      return t('databaseGrid.date');
+    },
+    to: { type: 'date' },
+  },
+  {
+    get label() {
+      return t('databaseGrid.timeRange');
+    },
+    to: { type: 'date_range' },
+  },
+  {
+    get label() {
+      return t('databaseGrid.checkbox');
+    },
+    to: { type: 'boolean' },
+  },
+  { label: 'URL', to: { type: 'link' } },
+  {
+    get label() {
+      return t('databaseGrid.people');
+    },
+    to: { type: 'entity', target: 'USER', multi: false },
+  },
+  {
+    get label() {
+      return t('databaseGrid.documents');
+    },
     to: { type: 'entity', target: 'DOCUMENT', multi: false },
   },
-  { label: 'Tasks', to: { type: 'entity', target: 'TASK', multi: false } },
   {
-    label: 'Projects',
+    get label() {
+      return t('databaseGrid.tasks');
+    },
+    to: { type: 'entity', target: 'TASK', multi: false },
+  },
+  {
+    get label() {
+      return t('databaseGrid.projects');
+    },
     to: { type: 'entity', target: 'INITIATIVE', multi: false },
   },
 ];
@@ -111,8 +166,11 @@ export function createColumnTypeChoices(
   const menuTypes = () => {
     if (props.column.formula)
       return [
-        { label: 'Number', to: { type: 'number' as const } },
-        { label: 'Percentage', to: { type: 'percentage' as const } },
+        { label: t('databaseGrid.number'), to: { type: 'number' as const } },
+        {
+          label: t('databaseGrid.percentage'),
+          to: { type: 'percentage' as const },
+        },
       ];
     return types.map((item) =>
       item.to.type === 'entity' &&
@@ -191,7 +249,7 @@ export function castDescription(
 ): string | undefined {
   if (!misfits(cast)) return undefined;
 
-  return [cast.summary, 'Converts into a new column']
+  return [cast.summary, t('databaseGrid.converts')]
     .filter((part) => !!part)
     .join(' · ');
 }
@@ -216,7 +274,7 @@ export function ColumnTypeMenu(props: ColumnTypeMenuProps) {
     <Dropdown.Sub open={open()} onOpenChange={setOpen}>
       <Dropdown.SubTrigger
         disabled={protectedType()}
-        title={protectedType() ? 'This column’s type is protected.' : undefined}
+        title={protectedType() ? t('databaseGrid.typeProtected') : undefined}
       >
         <PropertyIcon
           type={props.column.dataType}
@@ -224,12 +282,16 @@ export function ColumnTypeMenu(props: ColumnTypeMenuProps) {
           relation={!!props.column.relation}
           percentage={!!props.column.percentage}
         />
-        <span class="flex-1">Change type</span>
+        <span class="flex-1">{t('databaseGrid.changeType')}</span>
         <CaretRightIcon class="size-3" />
       </Dropdown.SubTrigger>
       <Dropdown.SubContent class="w-60 max-h-[min(28rem,80vh)] overflow-y-auto">
         <Show when={checking()}>
-          <Skeleton.List label="Checking values" count={4} class="p-1" />
+          <Skeleton.List
+            label={t('databaseGrid.checkingValues')}
+            count={4}
+            class="p-1"
+          />
         </Show>
         <Show when={!checking()}>
           <Dropdown.Group>
@@ -261,7 +323,7 @@ export function ColumnTypeMenu(props: ColumnTypeMenuProps) {
                   >
                     <FunctionIcon class="size-3.5 shrink-0 text-ink-muted" />
                     <Dropdown.ItemLabel class="flex-1">
-                      Formula
+                      {t('databaseGrid.formula')}
                     </Dropdown.ItemLabel>
                   </Dropdown.Item>
                 )}
@@ -275,12 +337,11 @@ export function ColumnTypeMenu(props: ColumnTypeMenuProps) {
                     <ArrowBendDownRightIcon class="size-3.5 shrink-0 text-ink-muted" />
                     <span class="flex min-w-0 flex-1 flex-col">
                       <Dropdown.ItemLabel class="truncate">
-                        Entity property
+                        {t('databaseGrid.entityProperty')}
                       </Dropdown.ItemLabel>
                       <Show when={!props.hasEntityPropertySource}>
                         <Dropdown.ItemDescription class="text-xs text-ink-muted">
-                          Add a Documents, Tasks, Projects, Companies, or
-                          Contacts column first
+                          {t('databaseGrid.addSourceTitle')}
                         </Dropdown.ItemDescription>
                       </Show>
                     </span>
@@ -291,13 +352,17 @@ export function ColumnTypeMenu(props: ColumnTypeMenuProps) {
           </Show>
           <Show when={choices.tablesHere().length}>
             <Dropdown.Group>
-              <Dropdown.GroupLabel>Related table</Dropdown.GroupLabel>
+              <Dropdown.GroupLabel>
+                {t('databaseGrid.relatedTable')}
+              </Dropdown.GroupLabel>
               <For each={choices.tablesHere()}>{relationItem}</For>
             </Dropdown.Group>
           </Show>
           <Show when={choices.databases().length}>
             <Dropdown.Group>
-              <Dropdown.GroupLabel>Other databases</Dropdown.GroupLabel>
+              <Dropdown.GroupLabel>
+                {t('databaseGrid.otherDatabases')}
+              </Dropdown.GroupLabel>
               <For each={choices.databases()}>
                 {(database) => (
                   <Dropdown.Sub>

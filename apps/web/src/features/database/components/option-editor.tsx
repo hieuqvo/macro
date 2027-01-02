@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import DotsIcon from '@icon/system/regular/dots-three.svg';
 import TrashIcon from '@icon/system/regular/trash.svg';
@@ -32,7 +33,8 @@ export function OptionEditor(props: {
   const settle = (change: ResultAsync<void, DatabaseOpFailure>) =>
     change.match(
       () => setError(''),
-      (failure) => setError(databaseOpMessage(failure, 'this option'))
+      (failure) =>
+        setError(databaseOpMessage(failure, t('databaseGrid.thisOption')))
     );
   const rename = () => {
     const label = name().trim();
@@ -47,14 +49,14 @@ export function OptionEditor(props: {
           option.label.toLocaleLowerCase() === label.toLocaleLowerCase()
       )
     ) {
-      setError('Another option already has this name.');
+      setError(t('databaseGrid.optionExists'));
       return;
     }
     if (
       props.column.dataType === 'SELECT_NUMBER' &&
       inferDatabaseNumber(label) === undefined
     ) {
-      setError('Enter a number.');
+      setError(t('databaseGrid.enterNumber'));
       return;
     }
     fireAndForget(
@@ -75,8 +77,11 @@ export function OptionEditor(props: {
       gutter={6}
     >
       <Popover.Trigger
-        aria-label={`Edit ${props.option.label}`}
-        tooltip={{ content: `Edit ${props.option.label}`, disabled: true }}
+        aria-label={t('databaseGrid.editNamed', { name: props.option.label })}
+        tooltip={{
+          content: t('databaseGrid.editNamed', { name: props.option.label }),
+          disabled: true,
+        }}
         as={Button}
         variant="ghost"
         size="icon-xs"
@@ -99,7 +104,7 @@ export function OptionEditor(props: {
           }}
         >
           <input
-            aria-label="Option name"
+            aria-label={t('databaseGrid.optionName')}
             maxlength={200}
             value={name()}
             class="h-7 w-full rounded-md border border-edge-muted bg-input px-2 text-xs outline-none focus:border-ink/50"
@@ -129,9 +134,7 @@ export function OptionEditor(props: {
             }
           />
           <Show when={props.column.sharedOutsideDatabase}>
-            <p class="text-ink-muted">
-              Changes everywhere this property is used.
-            </p>
+            <p class="text-ink-muted">{t('databaseGrid.changesEverywhere')}</p>
           </Show>
           <Show
             when={confirming()}
@@ -143,16 +146,22 @@ export function OptionEditor(props: {
                 onClick={() => setConfirming(true)}
               >
                 <TrashIcon class="size-3.5" />
-                Delete option
+                {t('databaseGrid.deleteOption')}
               </Button>
             }
           >
             <div
               role="alertdialog"
-              aria-label={`Delete ${props.option.label}?`}
+              aria-label={t('databaseGrid.deleteNamed', {
+                name: props.option.label,
+              })}
               class="flex flex-col gap-2 rounded-md border border-edge-muted p-2"
             >
-              <p>Cells using “{props.option.label}” will be cleared.</p>
+              <p>
+                {t('databaseGrid.optionCellsCleared', {
+                  name: props.option.label,
+                })}
+              </p>
               <div class="flex gap-1.5">
                 <Button
                   variant="danger"
@@ -163,18 +172,23 @@ export function OptionEditor(props: {
                     void props.editing
                       .remove(props.column.id, props.option.id)
                       .mapErr((failure) =>
-                        toast.failure(databaseOpMessage(failure, 'this option'))
+                        toast.failure(
+                          databaseOpMessage(
+                            failure,
+                            t('databaseGrid.thisOption')
+                          )
+                        )
                       );
                   }}
                 >
-                  Delete
+                  {t('databaseGrid.delete')}
                 </Button>
                 <Button
                   variant="ghost"
                   size="xs"
                   onClick={() => setConfirming(false)}
                 >
-                  Cancel
+                  {t('databaseGrid.cancel')}
                 </Button>
               </div>
             </div>

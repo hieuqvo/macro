@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Telemetry } from '@macro-inc/observability';
 import {
   type Accessor,
@@ -20,7 +21,7 @@ import {
 
 function draftSaveMessage(failure: DatabaseSaveFailure): string {
   return failure.kind === 'unmounted'
-    ? 'The table was closed before this row was saved.'
+    ? t('databaseMessages.closedBeforeRow')
     : databaseWriteMessage(failure);
 }
 
@@ -164,7 +165,7 @@ export function createDraftRows(
               : {}),
           },
           {
-            label: 'new record',
+            label: t('databaseMessages.newRecord'),
             option: Object.values(options)[0],
             createIntentId: id,
           }

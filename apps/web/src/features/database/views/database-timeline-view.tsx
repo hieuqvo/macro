@@ -6,6 +6,7 @@ import {
 } from '@app/components/gantt/gantt-date';
 import type { GanttGroupMove } from '@app/components/gantt/gantt-group-drag';
 import { ganttPlacedRange } from '@app/components/gantt/gantt-time';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import { UNTRANSLATED_LOCALE } from '@property/utils/formatting';
@@ -135,7 +136,7 @@ export function DatabaseTimelineView(props: DatabaseTimelineViewProps) {
         fallback={
           <div class="flex flex-1 flex-col items-start px-5 py-8">
             <p class="text-sm text-ink-muted">
-              Choose a time range column to lay records out on the timeline.
+              {t('databaseBoard.chooseRangeColumn')}
             </p>
             <Show when={props.onViewChange}>
               {(changeView) => (
@@ -146,7 +147,7 @@ export function DatabaseTimelineView(props: DatabaseTimelineViewProps) {
                     changeView()({ layout: { kind: 'table', columns: [] } })
                   }
                 >
-                  Open table
+                  {t('databaseBoard.openTable')}
                 </Button>
               )}
             </Show>
@@ -385,13 +386,15 @@ function TimelineChart(
             )}
           </Show>
           <div class="grid flex-1 place-items-center text-sm text-ink-muted">
-            {props.filtered ? 'No records match this view.' : 'No records'}
+            {props.filtered
+              ? t('databaseBoard.noMatching')
+              : t('databaseBoard.noRecords')}
           </div>
         </Match>
         <Match when={true}>
           <Show when={!props.rows.length}>
             <p role="status" class="px-5 py-2 text-xs text-ink-muted">
-              Drag across the timeline to add a record.
+              {t('databaseBoard.dragToAdd')}
             </p>
           </Show>
           <Gantt.Root
@@ -434,7 +437,7 @@ function TimelineChart(
                 }
                 onCreateAt={createAt}
               >
-                <Gantt.Chart label="Timeline">
+                <Gantt.Chart label={t('databaseBoard.timeline')}>
                   <Gantt.Header />
                   <Gantt.Rows
                     items={items()}
@@ -464,7 +467,9 @@ function TimelineChart(
                             <Gantt.Row>
                               <Gantt.GroupHeader>
                                 <span class="flex h-full w-full min-w-0 items-center gap-2.5 px-2 py-1.5 text-xs font-semibold tracking-tight">
-                                  <span class="truncate">Undated</span>
+                                  <span class="truncate">
+                                    {t('databaseBoard.undated')}
+                                  </span>
                                   <span class="shrink-0 rounded-full bg-ink/10 px-1.5 py-px text-xs font-medium tabular-nums text-ink-extra-muted">
                                     {undated().count}
                                   </span>
@@ -600,7 +605,7 @@ function TimelineRecordRow(props: {
                   when={props.record.range}
                   fallback={
                     <span class="block truncate text-xxs leading-3 text-ink-muted">
-                      No dates
+                      {t('databaseBoard.noDates')}
                     </span>
                   }
                 >
@@ -624,11 +629,19 @@ function TimelineRecordRow(props: {
           fallback={
             <Gantt.UndatedChip
               data-timeline-record={rowId()}
-              aria-label={mentioned() ? undefined : `${title()}: No dates`}
+              aria-label={
+                mentioned()
+                  ? undefined
+                  : t('databaseBoard.noDatesNamed', { title: title() })
+              }
               aria-labelledby={
                 mentioned() ? `${ids}-chip-name ${ids}-chip-dates` : undefined
               }
-              title={mentioned() ? undefined : `${title()}: No dates`}
+              title={
+                mentioned()
+                  ? undefined
+                  : t('databaseBoard.noDatesNamed', { title: title() })
+              }
               regroup
               onClick={() => props.onOpen(rowId())}
               onSchedule={props.schedulable ? props.onSchedule : undefined}
@@ -639,7 +652,7 @@ function TimelineRecordRow(props: {
                 {name()}
               </span>
               <span id={`${ids}-chip-dates`} class="shrink-0 text-xxs">
-                No dates
+                {t('databaseBoard.noDates')}
               </span>
             </Gantt.UndatedChip>
           }

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowBendDownRightIcon from '@icon/system/regular/arrow-bend-down-right.svg';
 import ArrowDownIcon from '@icon/system/regular/arrow-down.svg';
@@ -185,7 +186,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
       return props.onRename(target.id, name, target.name);
     },
     failureMessage: columnSchemaMessage,
-    emptyName: { message: 'Enter a column name.', onBlur: 'cancel' },
+    emptyName: { message: t('databaseGrid.enterColumnName'), onBlur: 'cancel' },
     input: () => input,
     restoreFocus: focusHeader,
   });
@@ -264,7 +265,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     if (!canRename()) return [];
     const list: ColumnMenuAction[] = [
       {
-        label: 'Rename column',
+        label: t('databaseGrid.renameColumn'),
         icon: PencilIcon,
         group: 'edit',
         focuses: 'input[aria-label="Column name"]',
@@ -274,13 +275,13 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     if (props.onInsert) {
       list.push(
         {
-          label: 'Insert left',
+          label: t('databaseGrid.insertLeft'),
           icon: ColumnsPlusLeftIcon,
           group: 'edit',
           run: () => props.onInsert?.(props.column.id, 'left'),
         },
         {
-          label: 'Insert right',
+          label: t('databaseGrid.insertRight'),
           icon: ColumnsPlusRightIcon,
           group: 'edit',
           run: () => props.onInsert?.(props.column.id, 'right'),
@@ -289,7 +290,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     }
     if (formulas && props.column.formula) {
       list.push({
-        label: 'Edit formula',
+        label: t('databaseGrid.editFormula'),
         icon: FunctionIcon,
         group: 'edit',
         run: () => {
@@ -299,7 +300,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     }
     if (entityProperties() && props.column.entityProperty) {
       list.push({
-        label: 'Edit property link',
+        label: t('databaseGrid.editPropertyLink'),
         icon: ArrowBendDownRightIcon,
         group: 'edit',
         disabled: props.column.protections?.includes('change_type') ?? false,
@@ -316,7 +317,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
       !props.column.entityProperty
     ) {
       list.push({
-        label: 'Edit options',
+        label: t('databaseGrid.editOptions'),
         icon: ListBulletsIcon,
         group: 'edit',
         run: () => {
@@ -329,13 +330,13 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
   const viewActions = (): ColumnMenuAction[] => {
     const list: ColumnMenuAction[] = [
       {
-        label: 'Sort ascending',
+        label: t('databaseGrid.sortAscending'),
         icon: ArrowUpIcon,
         group: 'view',
         run: () => props.onSort(props.column.id, 'asc'),
       },
       {
-        label: 'Sort descending',
+        label: t('databaseGrid.sortDescending'),
         icon: ArrowDownIcon,
         group: 'view',
         run: () => props.onSort(props.column.id, 'desc'),
@@ -343,7 +344,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     ];
     if (props.sortDirection) {
       list.push({
-        label: 'Remove sort',
+        label: t('databaseGrid.removeSort'),
         icon: XIcon,
         group: 'view',
         run: () => props.onSort(props.column.id, null),
@@ -351,7 +352,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     }
     if (columnFilter?.enabled() && filterOperators(props.column).length) {
       list.push({
-        label: 'Filter',
+        label: t('databaseGrid.filter'),
         icon: FunnelIcon,
         group: 'view',
         run: () => {
@@ -361,7 +362,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     }
     if (props.onWrap && isWrappableColumn(props.column)) {
       list.push({
-        label: props.wrap ? "Don't wrap text" : 'Wrap text',
+        label: props.wrap ? t('databaseGrid.noWrap') : t('databaseGrid.wrap'),
         icon: TextAlignLeftIcon,
         group: 'view',
         run: () => props.onWrap?.(props.column.id, !props.wrap),
@@ -370,14 +371,14 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     if (props.onMove) {
       list.push(
         {
-          label: 'Move left',
+          label: t('databaseGrid.moveLeft'),
           icon: ArrowLeftIcon,
           group: 'view',
           disabled: !props.canMoveLeft,
           run: () => props.onMove?.(props.column.id, 'left'),
         },
         {
-          label: 'Move right',
+          label: t('databaseGrid.moveRight'),
           icon: ArrowRightIcon,
           group: 'view',
           disabled: !props.canMoveRight,
@@ -393,7 +394,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
     ...(canRename() && props.onDelete
       ? [
           {
-            label: 'Delete column',
+            label: t('databaseGrid.deleteColumn'),
             icon: TrashIcon,
             group: 'delete',
             disabled: props.column.protections?.includes('delete') ?? false,
@@ -484,7 +485,11 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
             'opacity-40': props.dragging,
           }}
           role="columnheader"
-          aria-label={filtered() ? `${columnName()}, filtered` : columnName()}
+          aria-label={
+            filtered()
+              ? t('databaseGrid.filteredColumn', { column: columnName() })
+              : columnName()
+          }
           aria-sort={match(props.sortDirection)
             .with('asc', () => 'ascending' as const)
             .with('desc', () => 'descending' as const)
@@ -546,7 +551,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                   'min-h-10': !props.compact,
                   'h-full': props.compact,
                 }}
-                title={canRename() ? 'Double-click to rename' : undefined}
+                title={canRename() ? t('databaseGrid.renameHint') : undefined}
                 {...props.dragHandle}
               >
                 <PropertyIcon
@@ -604,7 +609,11 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                   </Show>
                 </Show>
                 <Show when={filtered()}>
-                  <span role="img" aria-label="Filtered" class="flex shrink-0">
+                  <span
+                    role="img"
+                    aria-label={t('databaseGrid.filtered')}
+                    class="flex shrink-0"
+                  >
                     <FunnelIcon class="size-3 text-accent" />
                   </span>
                 </Show>
@@ -615,7 +624,9 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                       <Dropdown.Trigger
                         variant="ghost"
                         size="icon-sm"
-                        aria-label={`${columnName()} column menu`}
+                        aria-label={t('databaseGrid.columnMenu', {
+                          column: columnName(),
+                        })}
                       >
                         <CaretDownIcon class="size-3" />
                       </Dropdown.Trigger>
@@ -666,7 +677,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                                   }
                                 >
                                   <Dropdown.Item disabled>
-                                    This column cannot be deleted
+                                    {t('databaseGrid.cannotDelete')}
                                   </Dropdown.Item>
                                 </Show>
                                 <For
@@ -711,7 +722,9 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                       <Button
                         variant="ghost"
                         size="icon-sm"
-                        aria-label={`${columnName()} column menu`}
+                        aria-label={t('databaseGrid.columnMenu', {
+                          column: columnName(),
+                        })}
                         aria-haspopup="dialog"
                         aria-expanded={menuOpen()}
                         onClick={() => setMenuOpen(true)}
@@ -773,7 +786,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
               />
               <input
                 ref={input}
-                aria-label="Column name"
+                aria-label={t('databaseGrid.columnName')}
                 aria-invalid={!!error()}
                 aria-describedby={error() ? errorId : undefined}
                 maxlength={200}
@@ -852,7 +865,9 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
           >
             <Popover.Portal>
               <Popover.Content
-                aria-label={`Filter ${columnName()}`}
+                aria-label={t('databaseGrid.filterColumn', {
+                  column: columnName(),
+                })}
                 // Opened as the column menu closes, so focus is still settling.
                 onFocusOutside={(event) => event.preventDefault()}
                 onCloseAutoFocus={(event) => {
@@ -883,7 +898,9 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
           >
             <Popover.Portal>
               <Popover.Content
-                aria-label={`${props.column.name} options`}
+                aria-label={t('databaseGrid.optionsOf', {
+                  column: props.column.name,
+                })}
                 // Opened as the column menu closes, so focus is still settling.
                 onFocusOutside={(event) => event.preventDefault()}
                 onCloseAutoFocus={(event) => {
@@ -893,7 +910,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                 class="menu-surface z-action-menu flex w-60 flex-col gap-1 p-2 text-xs outline-none"
               >
                 <Popover.Title class="px-1 pb-1 font-medium">
-                  Options
+                  {t('databaseGrid.options')}
                 </Popover.Title>
                 <Key each={props.column.options} by="id">
                   {(option) => (
@@ -914,11 +931,13 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
                   )}
                 </Key>
                 <Show when={!props.column.options.length}>
-                  <p class="px-1 text-ink-placeholder">No options yet</p>
+                  <p class="px-1 text-ink-placeholder">
+                    {t('databaseGrid.noOptionsYet')}
+                  </p>
                 </Show>
                 <Show when={props.column.sharedOutsideDatabase}>
                   <p class="px-1 pt-1 text-ink-muted">
-                    Changes everywhere this property is used.
+                    {t('databaseGrid.changesEverywhere')}
                   </p>
                 </Show>
               </Popover.Content>
@@ -941,8 +960,8 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
               <Popover.Content
                 aria-label={
                   props.column.formula
-                    ? `${props.column.name} formula`
-                    : 'New formula column'
+                    ? t('databaseGrid.formulaOf', { column: props.column.name })
+                    : t('databaseGrid.newFormulaColumn')
                 }
                 onFocusOutside={(event) => event.preventDefault()}
                 onCloseAutoFocus={(event) => {
@@ -1018,8 +1037,8 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
           if (!open) setConverting(undefined);
         }}
         pending={pending()}
-        title={`Convert “${props.column.name}” into a new column?`}
-        confirmLabel="Convert into a new column"
+        title={t('databaseGrid.convertTitle', { column: props.column.name })}
+        confirmLabel={t('databaseGrid.convert')}
         onConfirm={() => {
           const choice = converting();
           if (choice) fireAndForget(convert(choice), 'database');
@@ -1027,10 +1046,13 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
         body={
           <>
             <p>
-              {misfits(converting()?.cast.failures ?? 0)} {converting()?.label}.
-              A new {converting()?.label} column will be added next to this one
-              with the values that convert; “{props.column.name}” stays as it
-              is.
+              {t('databaseGrid.convertBody', {
+                misfits: t('databaseGrid.misfits', {
+                  count: converting()?.cast.failures ?? 0,
+                }),
+                type: converting()?.label ?? '',
+                column: props.column.name,
+              })}
             </p>
             <ul class="mt-2 list-disc pl-5">
               <For each={converting()?.cast.examples}>
@@ -1043,8 +1065,8 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
       <DeleteDialog
         open={deleteOpen()}
         onOpenChange={setDeleteOpen}
-        title="Delete column?"
-        deleteLabel="Delete column"
+        title={t('databaseGrid.deleteColumnTitle')}
+        deleteLabel={t('databaseGrid.deleteColumn')}
         pending={pending()}
         onDelete={() => fireAndForget(remove(), 'database')}
         onCloseAutoFocus={(event) => {
@@ -1054,8 +1076,7 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
         body={
           <>
             <p>
-              “{props.column.name}” and its values in this table will be
-              deleted.
+              {t('databaseGrid.columnDeleted', { column: props.column.name })}
             </p>
             <Show
               when={
@@ -1075,10 +1096,4 @@ export function DatabaseColumnHeader(props: DatabaseColumnHeaderProps) {
       />
     </>
   );
-}
-
-function misfits(failures: number): string {
-  return failures === 1
-    ? "1 value doesn't fit"
-    : `${failures} values don't fit`;
 }

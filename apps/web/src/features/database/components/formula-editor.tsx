@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import type { Formula } from '@core/database-sql/generated/types';
 import { fireAndForget } from '@core/util/fireAndForget';
 import FunctionIcon from '@icon/system/regular/function.svg';
@@ -191,16 +193,18 @@ export function FormulaEditor(props: {
     <div class="flex w-[22rem] max-w-[calc(100vw-2rem)] flex-col gap-3 p-3 text-xs text-ink">
       <div class="flex items-center gap-2 font-medium">
         <FunctionIcon class="size-4 text-ink-muted" />
-        {props.own ? 'Edit formula' : 'New formula column'}
+        {props.own
+          ? t('databaseGrid.editFormula')
+          : t('databaseGrid.newFormulaColumn')}
       </div>
       <Show when={naming()}>
         <label class="flex flex-col gap-1">
-          <span class="text-ink-muted">Name</span>
+          <span class="text-ink-muted">{t('databaseGrid.name')}</span>
           <input
             class={inputClasses({ size: 'sm' })}
             value={name()}
             maxlength={200}
-            aria-label="Column name"
+            aria-label={t('databaseGrid.columnName')}
             ref={(element) => queueMicrotask(() => element.select())}
             onInput={(event) => setName(event.currentTarget.value)}
             onKeyDown={onKeyDown}
@@ -208,7 +212,7 @@ export function FormulaEditor(props: {
         </label>
       </Show>
       <label class="flex flex-col gap-1">
-        <span class="text-ink-muted">Formula</span>
+        <span class="text-ink-muted">{t('databaseGrid.formula')}</span>
         <div class="relative">
           <input
             ref={input}
@@ -217,7 +221,7 @@ export function FormulaEditor(props: {
             spellcheck={false}
             autocomplete="off"
             role="combobox"
-            aria-label="Formula"
+            aria-label={t('databaseGrid.formula')}
             aria-autocomplete="list"
             aria-expanded={!!completion()}
             aria-controls={listId}
@@ -248,7 +252,7 @@ export function FormulaEditor(props: {
               <ul
                 id={listId}
                 role="listbox"
-                aria-label="Columns"
+                aria-label={t('databaseGrid.columns')}
                 class="menu-surface absolute top-full right-0 left-0 z-1 mt-1 max-h-48 overflow-y-auto p-1"
               >
                 <For each={open().matches}>
@@ -281,14 +285,20 @@ export function FormulaEditor(props: {
           <Switch>
             <Match when={loadError()}>
               <span class="text-failure-ink">
-                Formulas could not load. Try again.
+                {t('databaseGrid.formulasFailed')}
               </span>
             </Match>
             <Match when={valid()}>
               {(read) => (
                 <span class="text-ink-muted">
-                  Gives a{' '}
-                  <span class="font-medium text-ink">{read().result}</span>
+                  <RichMessage
+                    message={t('databaseGrid.givesA', { type: read().result })}
+                    tags={{
+                      type: (text) => (
+                        <span class="font-medium text-ink">{text}</span>
+                      ),
+                    }}
+                  />
                 </span>
               )}
             </Match>
@@ -299,13 +309,13 @@ export function FormulaEditor(props: {
         </p>
       </label>
       <div class="flex flex-col gap-1.5">
-        <span class="text-ink-muted">Columns</span>
+        <span class="text-ink-muted">{t('databaseGrid.columns')}</span>
         <div class="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
           <For
             each={formulaInputs(props.columns, props.own)}
             fallback={
               <span class="text-ink-placeholder">
-                Add a number or date column to use it here.
+                {t('databaseGrid.addInputHint')}
               </span>
             }
           >
@@ -334,9 +344,13 @@ export function FormulaEditor(props: {
           </For>
         </div>
         <p class="text-ink-placeholder">
-          Add days to a date with <code class="font-mono">Due + 7</code>; count
-          the days between dates with <code class="font-mono">Due - Start</code>
-          .
+          <RichMessage
+            message={t('databaseGrid.formulaHelp')}
+            tags={{
+              add: (text) => <code class="font-mono">{text}</code>,
+              count: (text) => <code class="font-mono">{text}</code>,
+            }}
+          />
         </p>
       </div>
       <Show when={saveError()}>
@@ -346,7 +360,7 @@ export function FormulaEditor(props: {
       </Show>
       <div class="flex justify-end gap-2">
         <Button variant="ghost" size="sm" onClick={() => props.onCancel()}>
-          Cancel
+          {t('databaseGrid.cancel')}
         </Button>
         <Button
           variant="primary"
@@ -354,7 +368,7 @@ export function FormulaEditor(props: {
           disabled={!canSave()}
           onClick={() => fireAndForget(save(), 'database')}
         >
-          {pending() ? 'Saving…' : 'Save'}
+          {pending() ? t('databaseGrid.saving') : t('databaseGrid.save')}
         </Button>
       </div>
     </div>

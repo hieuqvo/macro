@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { queryReadyGate } from '@queries/gate';
 import {
   keepPreviousData,
@@ -54,7 +55,7 @@ export async function readDatabasePages(
   }
   return err<never, DatabaseReadFailure>({
     kind: 'fetch',
-    message: 'The table changed while loading. Refresh and try again.',
+    message: t('databaseMessages.changedWhileLoading'),
   });
 }
 
@@ -144,7 +145,7 @@ export function createDatabaseApiSource(args: {
       client.invalidateQueries({ queryKey: key }, { throwOnError: true }),
       (): DatabaseReadFailure => ({
         kind: 'fetch',
-        message: 'Could not refresh this table.',
+        message: t('databaseMessages.refreshTableFailed'),
       })
     );
   return {
@@ -172,7 +173,7 @@ export function createDatabaseApiSource(args: {
         table.isError ||
         rows.isError ||
         (retained()().length > 0 && held.isError)
-          ? { kind: 'fetch', message: 'Could not read this table.' }
+          ? { kind: 'fetch', message: t('databaseMessages.readTableFailed') }
           : undefined,
       refresh,
       retain: (ids) => setRetained(() => ids),

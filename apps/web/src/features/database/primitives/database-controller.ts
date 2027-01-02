@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DatabaseOp } from '@core/database-sql/generated/types';
 import { Telemetry } from '@macro-inc/observability';
 import { errAsync, ok, okAsync, ResultAsync } from 'neverthrow';
@@ -106,7 +107,7 @@ export function createDatabaseController(args: {
     errAsync({
       code: 'FORBIDDEN' as const,
       refusal: null,
-      message: 'You cannot edit columns.',
+      message: t('databaseMessages.cannotEditColumns'),
     });
   const schemaApply: typeof apply = (ops, version) =>
     args.capabilities().editColumns
@@ -144,7 +145,7 @@ export function createDatabaseController(args: {
         return errAsync({
           code: 'FORBIDDEN',
           refusal: null,
-          message: 'You cannot edit columns.',
+          message: t('databaseMessages.cannotEditColumns'),
         });
       const column = uuidv7();
       const name = defaultDatabaseColumnName(
@@ -228,7 +229,7 @@ export function createDatabaseController(args: {
         return errAsync({
           code: 'NOT_FOUND' as const,
           refusal: null,
-          message: 'This table is unavailable.',
+          message: t('databaseMessages.tableUnavailable'),
         });
       return change(
         column,
