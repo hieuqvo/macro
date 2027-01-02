@@ -43,10 +43,10 @@ export function CrmListSearchEmpty(props: {
       topSpacerClass="grow-[0.5] basis-0 mobile:basis-0"
       graphic={EmptyStateNoSearchMatchGraphic}
       title={props.title}
-      description={props.description ?? 'Try a different search.'}
+      description={props.description ?? t('crmViews.tryOtherSearch')}
       primaryAction={
         props.onClearSearch
-          ? { label: 'Clear search', onClick: props.onClearSearch }
+          ? { label: t('crmViews.clearSearch'), onClick: props.onClearSearch }
           : undefined
       }
     />
@@ -82,7 +82,7 @@ export function CrmListSkeleton(props: {
 }) {
   return (
     <Skeleton.Root
-      label={props.label ?? 'Loading CRM list'}
+      label={props.label ?? t('crmViews.loadingCrmList')}
       class="@container/crm-skeleton w-full shrink-0 overflow-hidden py-1"
     >
       <For each={Array.from({ length: props.count ?? 6 })}>
@@ -154,7 +154,7 @@ export function CrmListRetry(props: {
         size={props.inline ? 'xs' : 'sm'}
         onClick={() => fireAndForget(props.onRetry(), 'crm')}
       >
-        Retry
+        {t('crm.retryContact')}
       </Button>
     </div>
   );

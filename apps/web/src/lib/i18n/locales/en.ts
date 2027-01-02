@@ -61,6 +61,10 @@ import connectorRemoval from './en/connector-removal';
 import create from './en/create';
 import crm from './en/crm';
 import crmRecord from './en/crm-record';
+import crmTools from './en/crm-tools';
+import crmTour from './en/crm-tour';
+import crmTransfer from './en/crm-transfer';
+import crmViews from './en/crm-views';
 import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
 import databaseBoard from './en/database-board';
@@ -290,6 +294,10 @@ export default {
   bookingLinks,
   scheduleHours,
   bookingsList,
+  crmViews,
+  crmTransfer,
+  crmTools,
+  crmTour,
   setup,
   setupPlan,
   agentCreator,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useOptionalSplitRouter } from '@app/lib/split-router/solid/context';
 import { globalSplitManager } from '@app/signal/splitLayout';
 import { useSplitLayout } from '@components/app/split-layout/layout';
@@ -56,7 +57,7 @@ export async function copyCrmLink(url: string) {
     await navigator.clipboard.writeText(url);
     return true;
   } catch {
-    toast.failure('Failed to copy link');
+    toast.failure(t('crmViews.copyLinkFailed'));
     return false;
   }
 }
@@ -68,7 +69,7 @@ export async function copyCrmRecordLink(target: {
     await navigator.clipboard.writeText(buildSimpleEntityUrl(target));
     return true;
   } catch {
-    toast.failure('Could not copy link. Please try again.');
+    toast.failure(t('crmViews.copyLinkFailedRetry'));
     return false;
   }
 }

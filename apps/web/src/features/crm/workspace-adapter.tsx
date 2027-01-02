@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { usePreference } from '@app/preferences/use-preference';
 import type { SplitHandle } from '@components/app/split-layout/layoutManager';
 import { useSplitPanelOrThrow } from '@components/app/split-layout/layoutUtils';
@@ -236,7 +237,7 @@ export function createCrmWorkspaceWithDeps<
   );
 
   createEffect(() => {
-    panel.handle.setDisplayName('Customers');
+    panel.handle.setDisplayName(t('crmViews.customers'));
   });
 
   // Bridge live soup sort state back to preferences. `defer: true` skips the

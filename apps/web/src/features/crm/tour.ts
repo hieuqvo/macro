@@ -1,5 +1,6 @@
 import { VIEW_SHELL_TOUR } from '@app/components/view-shell/tour';
 import { defineViewTour } from '@app/features/tours/core/view-tour';
+import { t } from '@app/lib/i18n';
 import { defineTourTargets } from '@ui/components/Tour';
 
 export const COMPANIES_TOUR = defineTourTargets('companies', [
@@ -9,39 +10,58 @@ export const COMPANIES_TOUR = defineTourTargets('companies', [
 
 export const companiesTour = defineViewTour({
   id: 'companies',
-  title: 'Customers',
+  get title() {
+    return t('crmViews.customers');
+  },
   connector: {
     kind: 'mcp',
-    label: 'HubSpot or Attio',
+    get label() {
+      return t('crmTour.apps');
+    },
     apps: ['hubspot', 'attio'],
   },
   video: {
     youtubeId: '5d2K_NYs50k',
-    title: 'Teams and CRM in Macro',
+    get title() {
+      return t('crmTour.video');
+    },
     duration: '2:33',
   },
   steps: [
     {
       target: COMPANIES_TOUR.records,
       entry: VIEW_SHELL_TOUR.sidebarToggle,
-      entryLabel: 'Show the Customers sidebar to continue',
-      title: 'Companies and people',
-      description:
-        'Companies lists every customer your team works with. People lists their contacts across your teams.',
+      get entryLabel() {
+        return t('crmTour.openSidebar');
+      },
+      get title() {
+        return t('crmTour.recordsTitle');
+      },
+      get description() {
+        return t('crmTour.recordsHelp');
+      },
     },
     {
       target: VIEW_SHELL_TOUR.main,
-      title: 'See the whole relationship',
-      description:
-        'Open a company to view its contacts and details. Update properties as the relationship develops.',
+      get title() {
+        return t('crmTour.relationTitle');
+      },
+      get description() {
+        return t('crmTour.relationHelp');
+      },
     },
     {
       target: COMPANIES_TOUR.create,
       entry: VIEW_SHELL_TOUR.sidebarToggle,
-      entryLabel: 'Show the Customers sidebar to continue',
-      title: 'Add your own records',
-      description:
-        'Use New to add a company, a contact, or a pipeline. Filters and saved views in the toolbar focus the list on the companies that matter.',
+      get entryLabel() {
+        return t('crmTour.openSidebar');
+      },
+      get title() {
+        return t('crmTour.addTitle');
+      },
+      get description() {
+        return t('crmTour.addHelp');
+      },
     },
   ],
 });

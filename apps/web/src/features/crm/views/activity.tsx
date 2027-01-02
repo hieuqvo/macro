@@ -12,6 +12,17 @@ import type { CrmActivityTab } from '../core/navigation';
 import { ActivitySection } from './activity-section';
 import { RecordItemList } from './record-item-list';
 
+const NO_MATCHES = {
+  email: 'crmViews.noEmailMatch',
+  notes: 'crmViews.noNotesMatch',
+  calls: 'crmViews.noCallsMatch',
+} as const;
+const NOTHING_LINKED = {
+  email: 'crmViews.noEmailLinked',
+  notes: 'crmViews.noNotesLinked',
+  calls: 'crmViews.noCallsLinked',
+} as const;
+
 const CONTENT = {
   email: {
     get title() {
@@ -21,15 +32,18 @@ const CONTENT = {
       return t('crm.searchSalesEmail');
     },
     graphic: EmptyStateEmailGraphic,
-    action: 'New email',
+    get action() {
+      return t('crmRecord.newEmail');
+    },
     get mobileAction() {
       return t('create.emailLabel');
     },
     get mobileAriaLabel() {
       return t('mobile.newEmail');
     },
-    description:
-      'Email your CRM companies and people to see those conversations here.',
+    get description() {
+      return t('crmViews.emailHelp');
+    },
   },
   notes: {
     get title() {
@@ -39,15 +53,18 @@ const CONTENT = {
       return t('crm.searchSalesNotes');
     },
     graphic: EmptyStateDocGraphic,
-    action: 'New note',
+    get action() {
+      return t('crmViews.newNote');
+    },
     get mobileAction() {
       return t('create.noteLabel');
     },
     get mobileAriaLabel() {
       return t('mobile.newNote');
     },
-    description:
-      'Create a note and link a company or person through its Companies or Contacts property.',
+    get description() {
+      return t('crmViews.noteHelp');
+    },
   },
   calls: {
     get title() {
@@ -57,15 +74,18 @@ const CONTENT = {
       return t('crm.searchSalesCalls');
     },
     graphic: EmptyStateCallsGraphic,
-    action: 'New call',
+    get action() {
+      return t('crmViews.newCall');
+    },
     get mobileAction() {
       return t('mobile.call');
     },
     get mobileAriaLabel() {
       return t('mobile.newCall');
     },
-    description:
-      'Start a call with your CRM contacts, or link a company or person to an existing call.',
+    get description() {
+      return t('crmViews.callHelp');
+    },
   },
 };
 
@@ -144,15 +164,18 @@ function ActivityList(props: {
             when={filters.activeCount() === 0}
             fallback={
               <CrmListEmpty
-                title={`No ${props.tab} match these filters`}
-                description="Clear your filters to see all CRM-linked items."
-                action={{ label: 'Clear filters', onClick: filters.clear }}
+                title={t(NO_MATCHES[props.tab])}
+                description={t('crmViews.clearFiltersHelp')}
+                action={{
+                  label: t('crmViews.clearFilters'),
+                  onClick: filters.clear,
+                }}
               />
             }
           >
             <CrmListEmpty
               graphic={content().graphic}
-              title={`No ${props.tab} linked yet`}
+              title={t(NOTHING_LINKED[props.tab])}
               description={content().description}
               action={{ label: content().action, onClick: create }}
             />

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import EmptyStateCallsGraphic from '@design/empty-state-calls.svg';
 import EmptyStateDocGraphic from '@design/empty-state-doc.svg';
 import { createSignal } from 'solid-js';
@@ -6,6 +7,22 @@ import { RecordSection } from '../components/record-section';
 import { useCrmContext } from '../context/crm-context';
 import type { CrmRecordScope } from '../core/record';
 import { RecordItemList } from './record-item-list';
+
+const NOTE_HELP = {
+  company: 'crmViews.noteCompanyHelp',
+  contact: 'crmViews.noteContactHelp',
+  record: 'crmViews.noteRecordHelp',
+} as const;
+const CALL_HELP = {
+  company: 'crmViews.callCompanyHelp',
+  contact: 'crmViews.callContactHelp',
+  record: 'crmViews.callRecordHelp',
+} as const;
+const NO_REFERENCES = {
+  company: 'crmViews.noReferencesCompany',
+  contact: 'crmViews.noReferencesContact',
+  record: 'crmViews.noReferencesRecord',
+} as const;
 
 /**
  * Documents associated with the record through its properties or references,
@@ -20,17 +37,17 @@ export function RecordFilesSection(props: {
   const files = crm.createRecordFiles(() => props.scope);
   return (
     <RecordSection
-      title="Files"
+      title={t('crmViews.files')}
       search={search()}
       onSearchChange={setSearch}
       createAction={{
-        label: 'New note',
+        label: t('crmViews.newNote'),
         onClick: () => crm.openCreateItem('notes'),
       }}
     >
       <RecordItemList
         source={files}
-        label="Files"
+        label={t('crmViews.files')}
         onFailure={props.onFailure}
         search={search()}
         pending={!props.scope}
@@ -38,10 +55,10 @@ export function RecordFilesSection(props: {
         emptyContent={
           <CrmListEmpty
             graphic={EmptyStateDocGraphic}
-            title="No files linked yet"
-            description={`Create a note and link it to this ${props.scope?.type ?? 'record'} through its Companies or Contacts property.`}
+            title={t('crmViews.noFiles')}
+            description={t(NOTE_HELP[props.scope?.type ?? 'record'])}
             action={{
-              label: 'New note',
+              label: t('crmViews.newNote'),
               onClick: () => crm.openCreateItem('notes'),
             }}
           />
@@ -64,17 +81,17 @@ export function RecordCallsSection(props: {
   const calls = crm.createRecordCalls(() => props.scope);
   return (
     <RecordSection
-      title="Calls"
+      title={t('crmViews.calls')}
       search={search()}
       onSearchChange={setSearch}
       createAction={{
-        label: 'New call',
+        label: t('crmViews.newCall'),
         onClick: () => crm.openCreateItem('calls'),
       }}
     >
       <RecordItemList
         source={calls}
-        label="Calls"
+        label={t('crmViews.calls')}
         onFailure={props.onFailure}
         search={search()}
         pending={!props.scope}
@@ -82,10 +99,10 @@ export function RecordCallsSection(props: {
         emptyContent={
           <CrmListEmpty
             graphic={EmptyStateCallsGraphic}
-            title="No calls linked yet"
-            description={`Calls with a Companies or Contacts link to this ${props.scope?.type ?? 'record'} will appear here.`}
+            title={t('crmViews.noCalls')}
+            description={t(CALL_HELP[props.scope?.type ?? 'record'])}
             action={{
-              label: 'New call',
+              label: t('crmViews.newCall'),
               onClick: () => crm.openCreateItem('calls'),
             }}
           />
@@ -110,7 +127,7 @@ export function RecordReferencesSection(props: {
       source={references}
       onFailure={props.onFailure}
       pending={!props.scope}
-      empty={`Nothing references this ${props.scope?.type ?? 'record'} yet.`}
+      empty={t(NO_REFERENCES[props.scope?.type ?? 'record'])}
       panel
     />
   );

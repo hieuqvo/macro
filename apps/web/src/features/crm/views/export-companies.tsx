@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import type { CrmCompanyEntity } from '@entity';
 import { Button, Dialog, Panel, TruncatedText } from '@ui';
@@ -7,6 +8,7 @@ import { useCrmContext } from '../context/crm-context';
 import {
   COMPANY_EXPORT_COLUMNS,
   createCrmCsv,
+  exportColumnName,
   PEOPLE_EXPORT_COLUMNS,
 } from '../core/export';
 import type { CrmPerson } from '../core/people';
@@ -71,17 +73,16 @@ export function CrmExport(props: {
           <div class="flex max-h-[85vh] flex-col">
             <div class="px-5 pt-5 pb-4">
               <Dialog.Title class="text-base font-semibold">
-                Export {props.kind}
+                {t('crmTransfer.export')} {props.kind}
               </Dialog.Title>
               <Dialog.Description class="mt-1 text-sm text-ink-muted">
-                Choose the records and columns for your CSV. Review the export
-                before downloading.
+                {t('crmTransfer.exportHelp')}
               </Dialog.Description>
             </div>
             <div class="min-h-0 overflow-auto px-5 pb-4 flex flex-col gap-5">
               <fieldset disabled={pending()} class="flex flex-col gap-2">
                 <legend class="mb-2 text-xs font-medium text-ink-muted">
-                  Records
+                  {t('crm.records')}
                 </legend>
                 <For each={['current', 'all'] as const}>
                   {(value) => (
@@ -101,23 +102,34 @@ export function CrmExport(props: {
                       <span>
                         <span class="block font-medium">
                           {value === 'current'
-                            ? `Current view · ${props.currentView}`
-                            : `All ${props.kind} across views`}
+                            ? t('crmTransfer.currentView', {
+                                name: props.currentView,
+                              })
+                            : t(
+                                props.kind === 'people'
+                                  ? 'crmTransfer.allPeople'
+                                  : 'crmTransfer.allCompanies'
+                              )}
                         </span>
                         <span class="mt-1 block text-xs text-ink-muted">
                           {value === 'current'
-                            ? 'Includes all matching records, with the current filters and search.'
-                            : 'All visible records, once each. Ignores the current filters and search.'}
+                            ? t('crmTransfer.currentHelp')
+                            : t('crmTransfer.allHelp')}
                         </span>
                       </span>
                     </label>
                   )}
                 </For>
               </fieldset>
-              <fieldset disabled={pending()} aria-label="Export columns">
+              <fieldset
+                disabled={pending()}
+                aria-label={t('crmTransfer.exportColumns')}
+              >
                 <div class="mb-2 flex items-center justify-between gap-3">
                   <span class="text-xs font-medium text-ink-muted">
-                    Columns · {selectedColumns().length} selected
+                    {t('crmTransfer.columnsSelected', {
+                      count: selectedColumns().length,
+                    })}
                   </span>
                   <div class="flex gap-2 text-xs">
                     <button
@@ -127,7 +139,7 @@ export function CrmExport(props: {
                         setSelected(columns().map((column) => column.id))
                       }
                     >
-                      Select all
+                      {t('crmTransfer.selectAll')}
                     </button>
                     <span class="text-ink-extra-muted">/</span>
                     <button
@@ -135,7 +147,7 @@ export function CrmExport(props: {
                       class="text-ink-muted hover:text-ink"
                       onClick={() => setSelected([])}
                     >
-                      Clear
+                      {t('crmTransfer.clear')}
                     </button>
                   </div>
                 </div>
@@ -155,7 +167,7 @@ export function CrmExport(props: {
                             )
                           }
                         />
-                        <TruncatedText text={column.label} />
+                        <TruncatedText text={exportColumnName(column)} />
                       </label>
                     )}
                   </For>
@@ -163,8 +175,9 @@ export function CrmExport(props: {
                 <Show when={columns().length > baseColumns.length}>
                   <details class="mt-3 rounded-lg bg-hover/40 px-3 py-2">
                     <summary class="text-xs font-medium text-ink-muted">
-                      Additional properties ·{' '}
-                      {columns().length - baseColumns.length}
+                      {t('crmTransfer.moreProperties', {
+                        count: columns().length - baseColumns.length,
+                      })}
                     </summary>
                     <div class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
                       <For each={columns().slice(baseColumns.length)}>
@@ -182,7 +195,7 @@ export function CrmExport(props: {
                                 )
                               }
                             />
-                            <TruncatedText text={column.label} />
+                            <TruncatedText text={exportColumnName(column)} />
                           </label>
                         )}
                       </For>
@@ -191,7 +204,7 @@ export function CrmExport(props: {
                 </Show>
                 <Show when={metadataLoading()}>
                   <Skeleton.Root
-                    label="Loading property columns"
+                    label={t('crmTransfer.loadingColumns')}
                     class="mt-2 flex flex-col"
                   >
                     <For each={[120, 96, 140]}>
@@ -206,8 +219,7 @@ export function CrmExport(props: {
                 </Show>
                 <Show when={metadataError()}>
                   <p role="alert" class="mt-2 text-sm text-failure">
-                    Could not load CRM properties. Close and reopen Export to
-                    retry.
+                    {t('crmTransfer.columnsFailed')}
                   </p>
                 </Show>
               </fieldset>
@@ -215,29 +227,35 @@ export function CrmExport(props: {
                 {(data) => (
                   <div class="flex flex-col gap-2">
                     <p role="status" class="text-sm font-medium">
-                      {data().length.toLocaleString()} {props.kind} ·{' '}
-                      {selectedColumns().length} columns
+                      {t(
+                        props.kind === 'people'
+                          ? 'crmTransfer.peopleSummary'
+                          : 'crmTransfer.companiesSummary',
+                        {
+                          rows: data().length,
+                          columns: selectedColumns().length,
+                        }
+                      )}
                     </p>
                     <Show
                       when={data().length}
                       fallback={
                         <p class="text-xs text-ink-muted">
-                          No records match. The CSV will contain column headers
-                          only.
+                          {t('crmTransfer.noRecords')}
                         </p>
                       }
                     >
                       <div class="overflow-x-auto rounded-lg bg-hover/40 p-2">
                         <table
                           class="w-full text-left text-xs"
-                          aria-label="Export preview"
+                          aria-label={t('crmTransfer.preview')}
                         >
                           <thead>
                             <tr>
                               <For each={selectedColumns()}>
                                 {(column) => (
                                   <th class="whitespace-nowrap px-2 py-2 font-medium text-ink-muted">
-                                    {column.label}
+                                    {exportColumnName(column)}
                                   </th>
                                 )}
                               </For>
@@ -264,8 +282,9 @@ export function CrmExport(props: {
                         </table>
                       </div>
                       <p class="text-xs text-ink-muted">
-                        Preview of the first {Math.min(3, data().length)}{' '}
-                        records. Dates retain their original timestamps.
+                        {t('crmTransfer.previewNote', {
+                          count: Math.min(3, data().length),
+                        })}
                       </p>
                     </Show>
                   </div>
@@ -273,8 +292,10 @@ export function CrmExport(props: {
               </Show>
               <Show when={pending()}>
                 <p role="status" class="text-sm text-ink-muted">
-                  Preparing all records…{' '}
-                  {progress() ? `${progress().toLocaleString()} loaded` : ''}
+                  {t('crmTransfer.preparing')}{' '}
+                  {progress()
+                    ? t('crmTransfer.loaded', { count: progress() })
+                    : ''}
                 </p>
               </Show>
               <Show when={error()}>
@@ -289,7 +310,7 @@ export function CrmExport(props: {
                 text={filename()}
               />
               <Button variant="ghost" onClick={props.onClose}>
-                Cancel
+                {t('crm.cancel')}
               </Button>
               <Button
                 variant="secondary"
@@ -304,10 +325,10 @@ export function CrmExport(props: {
                 }
               >
                 {pending()
-                  ? 'Preparing…'
+                  ? t('crmTransfer.preparingShort')
                   : rows()
-                    ? 'Download CSV'
-                    : 'Prepare export'}
+                    ? t('crmTransfer.download')
+                    : t('crmTransfer.prepare')}
               </Button>
             </div>
           </div>

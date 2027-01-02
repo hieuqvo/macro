@@ -1,4 +1,5 @@
 import { ViewSidebar } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import { useSplitPanel } from '@components/app/split-layout/layoutUtils';
 import { InlineTitleEditor } from '@core/component/InlineTitleEditor';
@@ -90,7 +91,7 @@ export function PipelineView(props: {
   const exportCsv = async () => {
     setError('');
     if ((await exporter?.run()) === 'failed')
-      setError('Could not export this pipeline. Please try again.');
+      setError(t('crmViews.exportPipelineFailed'));
   };
   async function save(action: () => Promise<void>) {
     if (pending()) return false;
@@ -100,7 +101,7 @@ export function PipelineView(props: {
       await action();
       return true;
     } catch {
-      setError('Could not save this change. Please try again.');
+      setError(t('crmViews.saveChangeFailed'));
       return false;
     } finally {
       setPending(false);
@@ -148,8 +149,8 @@ export function PipelineView(props: {
             <span ref={title} class="flex min-w-0 px-1">
               <InlineTitleEditor
                 value={props.pipeline.name}
-                placeholder="Untitled pipeline"
-                ariaLabel="Pipeline name"
+                placeholder={t('crmViews.untitledPipeline')}
+                ariaLabel={t('crmViews.pipelineName')}
                 class="text-sm"
                 onRename={(name) =>
                   fireAndForget(
@@ -166,7 +167,7 @@ export function PipelineView(props: {
                 ref={actionsButton}
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Pipeline actions"
+                aria-label={t('crmViews.pipelineActions')}
                 class="shrink-0"
                 disabled={pending()}
               >
@@ -177,7 +178,7 @@ export function PipelineView(props: {
                   <Show when={canEdit()}>
                     <Dropdown.Item onSelect={() => queueMicrotask(editTitle)}>
                       <PencilIcon class="size-4" />
-                      Rename
+                      {t('crmViews.rename')}
                     </Dropdown.Item>
                   </Show>
                   <Show when={transfer}>
@@ -186,19 +187,19 @@ export function PipelineView(props: {
                       onSelect={() => fireAndForget(exportCsv(), 'crm')}
                     >
                       <DownloadIcon class="size-4" />
-                      Export CSV
+                      {t('crmViews.exportCsv')}
                     </Dropdown.Item>
                     <Show when={canImport()}>
                       <Dropdown.Item onSelect={() => setImporting(true)}>
                         <UploadIcon class="size-4" />
-                        Import CSV
+                        {t('crmViews.importCsv')}
                       </Dropdown.Item>
                     </Show>
                   </Show>
                   <Show when={isOwner()}>
                     <Dropdown.Item onSelect={() => setDeleting(true)}>
                       <TrashIcon class="size-4" />
-                      Trash pipeline
+                      {t('crm.pipelineTrashAction')}
                     </Dropdown.Item>
                   </Show>
                 </Dropdown.Group>
@@ -206,7 +207,7 @@ export function PipelineView(props: {
             </Dropdown>
           </Show>
           <div class="ml-auto flex shrink-0 items-center gap-2">
-            <HeaderActionGroup label="Sharing">
+            <HeaderActionGroup label={t('crmRecord.sharing')}>
               <props.Sharing
                 pipeline={props.pipeline}
                 onCopyLink={props.onCopyLink}
@@ -227,8 +228,8 @@ export function PipelineView(props: {
           <Show when={isTouchDevice()}>
             <Button
               ref={actionsButton}
-              aria-label="Pipeline actions"
-              tooltip="Pipeline actions"
+              aria-label={t('crmViews.pipelineActions')}
+              tooltip={t('crmViews.pipelineActions')}
               variant="ghost"
               size="icon-md"
               onClick={openActions}
@@ -247,7 +248,7 @@ export function PipelineView(props: {
           <ActionDialogShell.Body>
             <ActionDialogShell.Header>
               <ActionDialogShell.Title>
-                Pipeline actions
+                {t('crmViews.pipelineActions')}
               </ActionDialogShell.Title>
             </ActionDialogShell.Header>
             <Show when={canEdit()}>
@@ -260,7 +261,7 @@ export function PipelineView(props: {
                     onClick={startRenaming}
                   >
                     <PencilIcon class="size-4" />
-                    Rename pipeline
+                    {t('crm.pipelineRenameTitle')}
                   </Button>
                 }
               >
@@ -269,7 +270,7 @@ export function PipelineView(props: {
                   onSubmit={(event) => fireAndForget(rename(event), 'crm')}
                 >
                   <label class="flex flex-col gap-1.5 text-sm">
-                    Pipeline name
+                    {t('crmViews.pipelineName')}
                     <Input
                       ref={mobileNameInput}
                       value={name()}
@@ -288,7 +289,7 @@ export function PipelineView(props: {
                       name().trim() === props.pipeline.name
                     }
                   >
-                    Save name
+                    {t('crm.pipelineRenameSave')}
                   </Button>
                 </form>
               </Show>
@@ -301,7 +302,7 @@ export function PipelineView(props: {
                 onClick={() => fireAndForget(exportCsv(), 'crm')}
               >
                 <DownloadIcon class="size-4" />
-                Export CSV
+                {t('crmViews.exportCsv')}
               </Button>
               <Show when={canImport()}>
                 <Button
@@ -313,12 +314,12 @@ export function PipelineView(props: {
                   }}
                 >
                   <UploadIcon class="size-4" />
-                  Import CSV
+                  {t('crmViews.importCsv')}
                 </Button>
               </Show>
             </Show>
             <div class="flex items-center justify-between gap-3">
-              <span class="text-sm">Sharing</span>
+              <span class="text-sm">{t('crmRecord.sharing')}</span>
               <props.Sharing
                 pipeline={props.pipeline}
                 onCopyLink={props.onCopyLink}
@@ -334,7 +335,7 @@ export function PipelineView(props: {
                 }}
               >
                 <TrashIcon class="size-4" />
-                Trash pipeline
+                {t('crm.pipelineTrashAction')}
               </Button>
             </Show>
             <Show when={error()}>
@@ -349,7 +350,7 @@ export function PipelineView(props: {
               disabled={pending()}
               onClick={() => setActionsOpen(false)}
             >
-              Done
+              {t('crmViews.done')}
             </Button>
           </ActionDialogShell.Footer>
         </ActionDialogShell>

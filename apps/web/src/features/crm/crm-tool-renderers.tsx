@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { BaseTool } from '@core/component/AI/component/tool/BaseTool';
 import { createToolRenderer } from '@core/component/AI/component/tool/ToolRenderer';
@@ -13,7 +14,6 @@ import { Show, Suspense } from 'solid-js';
 import {
   GetCompanyToolResponse,
   ListCompaniesToolResponse,
-  pluralize,
 } from './components/tool-companies';
 import {
   invalidateCrmCreateQueries,
@@ -28,8 +28,8 @@ const listCompaniesHandler = createToolRenderer({
     const companies = () => ctx.response?.data.companies ?? [];
     const statusText = () => {
       if (!ctx.response) return undefined;
-      if (companies().length === 0) return 'No results';
-      return pluralize(companies().length, 'company', 'companies');
+      if (companies().length === 0) return t('crmTools.noResults');
+      return t('crmTools.companyCount', { count: companies().length });
     };
 
     return (
@@ -45,10 +45,11 @@ const listCompaniesHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <span class="min-w-0 truncate">
-            List CRM companies
-            <Show when={ctx.tool.data.search}>
-              {(search) => <> matching "{search()}"</>}
-            </Show>
+            {ctx.tool.data.search
+              ? t('crmTools.listCompaniesMatching', {
+                  search: ctx.tool.data.search,
+                })
+              : t('crmTools.listCompanies')}
           </span>
           <Show when={statusText()}>
             {(text) => (
@@ -81,10 +82,9 @@ const getCompanyHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <span class="min-w-0 truncate">
-            Read CRM company
-            <Show when={ctx.response?.data.name}>
-              {(name) => <> {name()}</>}
-            </Show>
+            {ctx.response?.data.name
+              ? t('crmTools.readCompanyNamed', { name: ctx.response.data.name })
+              : t('crmTools.readCompany')}
           </span>
           <Show when={statusText()}>
             {(text) => (
@@ -101,7 +101,7 @@ const getCompanyHandler = createToolRenderer({
 
 function CompanyPreview(props: { companyId: string }) {
   return (
-    <Suspense fallback={<Skeleton.Chip label="Loading company" />}>
+    <Suspense fallback={<Skeleton.Chip label={t('crmViews.loadingCompany')} />}>
       <ItemPreview
         class="inline-flex align-middle ring-0"
         id={props.companyId}
@@ -119,18 +119,26 @@ const createCompanyHandler = createToolRenderer({
         <Show
           when={ctx.response?.data.companyId}
           fallback={
-            <>
-              Add CRM company <span class="text-ink">{ctx.tool.data.name}</span>
-              <Show when={ctx.tool.data.domain}>
-                {(domain) => <> ({domain()})</>}
-              </Show>
-            </>
+            <RichMessage
+              message={
+                ctx.tool.data.domain
+                  ? t('crmTools.addCompanyDomain', {
+                      name: ctx.tool.data.name,
+                      domain: ctx.tool.data.domain,
+                    })
+                  : t('crmTools.addCompany', { name: ctx.tool.data.name })
+              }
+              tags={{ name: (text) => <span class="text-ink">{text}</span> }}
+            />
           }
         >
           {(companyId) => (
-            <>
-              Added CRM company <CompanyPreview companyId={companyId()} />
-            </>
+            <RichMessage
+              message={t('crmTools.addedCompany')}
+              tags={{
+                company: () => <CompanyPreview companyId={companyId()} />,
+              }}
+            />
           )}
         </Show>
       </div>
@@ -164,9 +172,18 @@ const addCompanyDomainHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={Globe} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Added' : 'Add'} domain{' '}
-        <span class="text-ink">{ctx.tool.data.domain}</span> to{' '}
-        <CompanyPreview companyId={ctx.tool.data.companyId} />
+        <RichMessage
+          message={t(
+            ctx.response ? 'crmTools.addedDomain' : 'crmTools.addDomain',
+            { domain: ctx.tool.data.domain }
+          )}
+          tags={{
+            domain: (text) => <span class="text-ink">{text}</span>,
+            company: () => (
+              <CompanyPreview companyId={ctx.tool.data.companyId} />
+            ),
+          }}
+        />
       </div>
     </BaseTool>
   ),
@@ -177,9 +194,18 @@ const removeCompanyDomainHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={Globe} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Removed' : 'Remove'} domain{' '}
-        <span class="text-ink">{ctx.tool.data.domain}</span> from{' '}
-        <CompanyPreview companyId={ctx.tool.data.companyId} />
+        <RichMessage
+          message={t(
+            ctx.response ? 'crmTools.removedDomain' : 'crmTools.removeDomain',
+            { domain: ctx.tool.data.domain }
+          )}
+          tags={{
+            domain: (text) => <span class="text-ink">{text}</span>,
+            company: () => (
+              <CompanyPreview companyId={ctx.tool.data.companyId} />
+            ),
+          }}
+        />
       </div>
     </BaseTool>
   ),
@@ -190,9 +216,17 @@ const previewMergeHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={GitMergeIcon} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Reviewed' : 'Review'} merging{' '}
-        {pluralize(ctx.tool.data.sourceIds.length, 'company', 'companies')} into{' '}
-        <CompanyPreview companyId={ctx.tool.data.survivorId} />
+        <RichMessage
+          message={t(
+            ctx.response ? 'crmTools.reviewedMerge' : 'crmTools.reviewMerge',
+            { count: ctx.tool.data.sourceIds.length }
+          )}
+          tags={{
+            company: () => (
+              <CompanyPreview companyId={ctx.tool.data.survivorId} />
+            ),
+          }}
+        />
       </div>
     </BaseTool>
   ),
@@ -211,9 +245,16 @@ const mergeRecordsHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={GitMergeIcon} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Merged' : 'Merge'}{' '}
-        {pluralize(ctx.tool.data.sourceIds.length, 'company', 'companies')} into{' '}
-        <CompanyPreview companyId={ctx.tool.data.survivorId} />
+        <RichMessage
+          message={t(ctx.response ? 'crmTools.merged' : 'crmTools.merge', {
+            count: ctx.tool.data.sourceIds.length,
+          })}
+          tags={{
+            company: () => (
+              <CompanyPreview companyId={ctx.tool.data.survivorId} />
+            ),
+          }}
+        />
       </div>
     </BaseTool>
   ),
@@ -224,14 +265,24 @@ const createContactHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={UserPlus} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Added' : 'Add'} contact{' '}
-        <span class="text-ink">{ctx.tool.data.name}</span>
+        <RichMessage
+          message={t(
+            ctx.response ? 'crmTools.addedContact' : 'crmTools.addContact',
+            { name: ctx.tool.data.name }
+          )}
+          tags={{ name: (text) => <span class="text-ink">{text}</span> }}
+        />
         <Show when={ctx.tool.data.email}>{(email) => <> ({email()})</>}</Show>
         <Show when={ctx.tool.data.companyId}>
           {(companyId) => (
             <>
               {' '}
-              to <CompanyPreview companyId={companyId()} />
+              <RichMessage
+                message={t('crmTools.toCompany')}
+                tags={{
+                  company: () => <CompanyPreview companyId={companyId()} />,
+                }}
+              />
             </>
           )}
         </Show>

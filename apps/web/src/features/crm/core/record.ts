@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /** Identity of a company or contact, independent of its loaded details. */
 export type CrmRecordTarget = { type: 'company' | 'contact'; id: string };
 /** Record identity and already-loaded associations for a new task. */
@@ -62,7 +64,8 @@ export function recordTrailName(
   record: CrmRecordRef,
   read: { name: string | null | undefined; isError: boolean }
 ): string {
-  const generic = record.type === 'company' ? 'Company' : 'Contact';
+  const generic =
+    record.type === 'company' ? t('crm.company') : t('crmViews.contact');
   return read.name ?? (read.isError ? generic : record.name || generic);
 }
 
