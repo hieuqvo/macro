@@ -185,7 +185,7 @@ export function useEmailItems(
       </Show>
       <Show when={linksFor(provider).length > 0}>
         <ConnectAction
-          label="Manage"
+          label={t('settingsConnections.manage')}
           variant="neutral"
           onClick={hosts.onOpenEmailSettings}
         />
@@ -252,8 +252,8 @@ export function useGithubItem(
             primary={
               <Show when={connectable()}>
                 <ConnectAction
-                  label="Connect"
-                  ariaLabel="Connect GitHub"
+                  label={t('settingsConnections.connect')}
+                  ariaLabel={t('settingsConnections.connectGithub')}
                   onClick={startConnect}
                   loading={busy()}
                 />
@@ -261,7 +261,7 @@ export function useGithubItem(
             }
             items={[
               {
-                label: 'Settings',
+                label: t('settingsConnections.settings'),
                 icon: 'settings',
                 onSelect: () => view.openProvider('github'),
               },
@@ -278,9 +278,9 @@ export function useGithubItem(
           <ConnectionRowActions
             primary={
               <ConnectAction
-                label="Manage"
+                label={t('settingsConnections.manage')}
                 variant="neutral"
-                ariaLabel="Manage GitHub"
+                ariaLabel={t('settingsConnections.manageGithub')}
                 onClick={() => view.openProvider('github')}
               />
             }
@@ -288,14 +288,14 @@ export function useGithubItem(
               ...(link.linked()
                 ? [
                     {
-                      label: 'Configure GitHub App',
+                      label: t('settingsConnections.configureGithub'),
                       icon: 'external' as const,
                       onSelect: () => openExternalUrl(GITHUB_APP_INSTALL_URL),
                     },
                   ]
                 : []),
               {
-                label: 'Disconnect',
+                label: t('settingsConnections.disconnect'),
                 icon: 'disconnect',
                 danger: true,
                 disabled: remove.isPending,
@@ -310,20 +310,20 @@ export function useGithubItem(
           <ConnectionRowActions
             primary={
               <ConnectAction
-                label="Reconnect"
-                ariaLabel="Reconnect GitHub"
+                label={t('settingsConnections.reconnect')}
+                ariaLabel={t('settingsConnections.reconnectGithub')}
                 onClick={startConnect}
                 loading={busy()}
               />
             }
             items={[
               {
-                label: 'Settings',
+                label: t('settingsConnections.settings'),
                 icon: 'settings',
                 onSelect: () => view.openProvider('github'),
               },
               {
-                label: 'Disconnect',
+                label: t('settingsConnections.disconnect'),
                 icon: 'disconnect',
                 danger: true,
                 disabled: remove.isPending,
@@ -410,9 +410,9 @@ function TeamSlackImport(props: { team: TeamSummary; offered: boolean }) {
         isAdmin
         trigger={(onOpen) => (
           <ConnectAction
-            label="Import"
+            label={t('settingsConnections.import')}
             variant="neutral"
-            ariaLabel="Import from Slack"
+            ariaLabel={t('settingsConnections.importSlack')}
             onClick={() => {
               const active = document.activeElement;
               if (active instanceof HTMLButtonElement) onOpen(active);
@@ -479,9 +479,13 @@ export function useAgentProviderItem(
           <SlackImportAction offered={importOffered()} />
         </Show>
         <ConnectAction
-          label={status() === 'available' ? 'Connect' : 'Manage'}
+          label={
+            status() === 'available'
+              ? t('settingsConnections.connect')
+              : t('settingsConnections.manage')
+          }
           variant={status() === 'available' ? 'connect' : 'neutral'}
-          ariaLabel={`${status() === 'available' ? 'Connect' : 'Manage'} ${name()}`}
+          ariaLabel={`${status() === 'available' ? t('settingsConnections.connect') : t('settingsConnections.manage')} ${name()}`}
           onClick={() => view.openProvider(provider)}
         />
       </Show>
@@ -543,7 +547,7 @@ export function useGranolaItem(): IntegrationItem {
       <Switch>
         <Match when={granola.status() === 'connected'}>
           <ConnectAction
-            label="Disconnect"
+            label={t('settingsConnections.disconnect')}
             variant="danger"
             onClick={() =>
               fireAndForget(granola.disconnect(), 'granola-settings')
@@ -553,7 +557,7 @@ export function useGranolaItem(): IntegrationItem {
         </Match>
         <Match when={granola.status() === 'disabled'}>
           <ConnectAction
-            label="Resume"
+            label={t('settingsConnections.resume')}
             onClick={() => fireAndForget(granola.connect(), 'granola-settings')}
             loading={granola.connecting()}
           />
@@ -565,8 +569,8 @@ export function useGranolaItem(): IntegrationItem {
           }
         >
           <ConnectAction
-            label="Connect"
-            ariaLabel="Connect Granola"
+            label={t('settingsConnections.connect')}
+            ariaLabel={t('settingsConnections.connectGranola')}
             onClick={() =>
               fireAndForget(
                 granola.status() === 'available'

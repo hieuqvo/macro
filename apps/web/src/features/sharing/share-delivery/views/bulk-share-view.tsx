@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { SendAsGroupToggle } from '@core/component/SendAsGroupToggle';
 import {
   MobileShareComposeLayout,
@@ -67,7 +68,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
     if (report()?.anyDelivered || props.accessChanged?.()) props.onFinish();
     else props.onCancel();
   };
-  const title = () => `Share ${props.count} items`;
+  const title = () => t('bulkShare.title', { count: props.count });
 
   const targetName = (target: ShareTarget) => {
     const name = (id: string) => {
@@ -91,9 +92,11 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
     const [only, ...others] = outcome.recipients;
     toast.success(
       only && others.length === 0
-        ? `Shared with ${targetName(only.target)}`
-        : `Shared with ${outcome.recipients.length} recipients`,
-      open && { actions: [{ label: 'View in channel', onClick: open }] }
+        ? t('bulkShare.sharedWith', { name: targetName(only.target) })
+        : t('bulkShare.sharedWithMany', { count: outcome.recipients.length }),
+      open && {
+        actions: [{ label: t('bulkShare.viewInChannel'), onClick: open }],
+      }
     );
     props.onFinish();
   }
@@ -111,7 +114,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
   registerHotkey({
     hotkey: 'cmd+enter',
     scopeId,
-    description: 'Share',
+    description: () => t('bulkShare.share'),
     runWithInputFocused: true,
     keyDownHandler: (event) => {
       if (event?.repeat) return true;
@@ -155,7 +158,11 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                 disabled={!settled() && !canShare()}
                 onClick={send}
               >
-                {settled() ? 'Done' : report() ? 'Retry' : 'Share'}
+                {settled()
+                  ? t('bulkShare.done')
+                  : report()
+                    ? t('common.retry')
+                    : t('bulkShare.share')}
               </ShareDrawerAction>
             }
           >
@@ -175,7 +182,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                       allowedAccessLevels={level().options}
                       permissions={level().value}
                       setPermissions={setLevel}
-                      label="Permission"
+                      label={t('shareDialog.permission')}
                       hideNoAccess
                       disabled={props.form.locked()}
                     />
@@ -214,7 +221,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                       allowedAccessLevels={level().options}
                       permissions={level().value}
                       setPermissions={setLevel}
-                      label="Permission"
+                      label={t('shareDialog.permission')}
                       hideNoAccess
                       noBorder
                       disabled={props.form.locked()}
@@ -232,7 +239,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                 when={!settled()}
                 fallback={
                   <Button variant="primary" onClick={props.onFinish}>
-                    Done
+                    {t('bulkShare.done')}
                     <Hotkey shortcut="cmd+enter" theme="current" />
                   </Button>
                 }
@@ -244,7 +251,9 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                   disabled={applying()}
                   onClick={dismiss}
                 >
-                  {report() || props.accessChanged?.() ? 'Close' : 'Cancel'}
+                  {report() || props.accessChanged?.()
+                    ? t('common.close')
+                    : t('common.cancel')}
                 </Button>
                 <Button
                   variant="primary"
@@ -252,7 +261,7 @@ export function BulkShareView<Recipient extends PickedRecipient>(props: {
                   onClick={() => fireAndForget(share(), 'bulk-share')}
                 >
                   <PaperPlaneTilt class="size-4" />
-                  {report() ? 'Retry' : 'Share'}
+                  {report() ? t('common.retry') : t('bulkShare.share')}
                   <Hotkey shortcut="cmd+enter" theme="current" />
                 </Button>
               </Show>

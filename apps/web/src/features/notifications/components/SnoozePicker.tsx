@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   Button,
   CommandMenuEmptyState,
@@ -35,14 +36,14 @@ export function SnoozePicker(
       <CommandMenuShell>
         <CommandMenuShell.Header>
           <CommandMenuSearchInput
-            aria-label="Snooze until"
+            aria-label={t('snooze.until')}
             role="combobox"
             aria-expanded="true"
             aria-controls={`${id}-options`}
             aria-activedescendant={
               props.options.length ? `${id}-${list.selectedIndex()}` : undefined
             }
-            placeholder="Choose a time, or type tomorrow 10am…"
+            placeholder={t('snooze.placeholder')}
             value={props.query}
             disabled={props.pending}
             onInput={(event) => {
@@ -67,12 +68,12 @@ export function SnoozePicker(
         </CommandMenuShell.Header>
         <CommandMenuShell.Toolbar class="flex-col items-start gap-1 px-4 py-3">
           <Dialog.Title class="text-sm font-medium text-ink">
-            Snooze notifications
-            {props.count > 1 ? ` for ${props.count} items` : ''}
+            {props.count > 1
+              ? t('snooze.titleItems', { count: props.count })
+              : t('snooze.title')}
           </Dialog.Title>
           <Dialog.Description class="text-xs text-ink-muted">
-            Notifications resume automatically. Times are in your local time
-            zone.
+            {t('snooze.description')}
           </Dialog.Description>
         </CommandMenuShell.Toolbar>
         <CommandMenuShell.Body class="flex flex-col">
@@ -99,9 +100,7 @@ export function SnoozePicker(
             )}
           </CommandMenuList>
           <Show when={!props.options.length}>
-            <CommandMenuEmptyState>
-              Enter a future time, like 2h or tomorrow 10am.
-            </CommandMenuEmptyState>
+            <CommandMenuEmptyState>{t('snooze.empty')}</CommandMenuEmptyState>
           </Show>
           <Show when={props.error}>
             <p role="alert" class="px-4 pb-3 text-sm text-failure-ink">
@@ -111,11 +110,9 @@ export function SnoozePicker(
         </CommandMenuShell.Body>
         <CommandMenuShell.Footer>
           <span role="status">
-            <Show when={!props.pending} fallback="Snoozing…">
-              <span class="mobile:hidden">
-                ↑ ↓ to choose · Enter to snooze · Esc to cancel
-              </span>
-              <span class="hidden mobile:inline">Tap a time to snooze</span>
+            <Show when={!props.pending} fallback={t('snooze.snoozing')}>
+              <span class="mobile:hidden">{t('snooze.keys')}</span>
+              <span class="hidden mobile:inline">{t('snooze.tap')}</span>
             </Show>
           </span>
           <Button
@@ -124,7 +121,7 @@ export function SnoozePicker(
             class="ml-auto shrink-0 text-ink-muted hover:text-ink mobile:min-h-11 mobile:px-2"
             onClick={() => props.onOpenChange(false)}
           >
-            Cancel
+            {t('common.cancel')}
           </Button>
         </CommandMenuShell.Footer>
       </CommandMenuShell>

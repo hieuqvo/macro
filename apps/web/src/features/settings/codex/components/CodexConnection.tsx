@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import OpenAiIcon from '@core/component/AI/assets/openai.svg';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
@@ -45,9 +46,9 @@ export function CodexConnection(props: {
   const disconnect = async () => {
     if (props.pending) return;
     const confirmed = await confirmDialog({
-      title: 'Disconnect ChatGPT?',
-      body: 'Remove your ChatGPT connection from Macro? Existing Codex cloud sessions keep running. You can reconnect at any time.',
-      confirmLabel: 'Disconnect',
+      title: t('codexConnect.disconnectTitle'),
+      body: t('codexConnect.disconnectBody'),
+      confirmLabel: t('codexConnect.disconnect'),
       tone: 'danger',
     });
     if (!confirmed || props.pending) return;
@@ -55,7 +56,7 @@ export function CodexConnection(props: {
     props.onDisconnect();
   };
   return (
-    <MachineSection aria-label="Codex connection">
+    <MachineSection aria-label={t('codexConnect.connection')}>
       <HarnessIcon>
         <OpenAiIcon />
       </HarnessIcon>
@@ -64,12 +65,12 @@ export function CodexConnection(props: {
           <h2 class="min-w-0 text-sm/5 font-medium text-ink">Codex</h2>
           <Show when={connected()}>
             <span class="inline-flex h-5 shrink-0 items-center whitespace-nowrap rounded-md bg-success-bg px-2 text-[11px]/none font-medium text-success">
-              Connected
+              {t('codexConnect.connected')}
             </span>
           </Show>
         </div>
         <p class="mt-1 text-sm text-ink-muted">
-          Use your ChatGPT account to run Codex cloud sessions in Macro.
+          {t('codexConnect.description')}
         </p>
         <Show when={props.error}>
           <p role="alert" class="mt-3 text-sm text-negative">
@@ -78,7 +79,9 @@ export function CodexConnection(props: {
         </Show>
         <Show
           when={!props.loading}
-          fallback={<SettingsActionSkeleton label="Loading Codex connection" />}
+          fallback={
+            <SettingsActionSkeleton label={t('codexConnect.loading')} />
+          }
         >
           <Show
             when={connected()}
@@ -90,13 +93,12 @@ export function CodexConnection(props: {
                     <>
                       <Show when={props.login?.status === 'expired'}>
                         <p role="status" class="text-sm text-ink-muted">
-                          This sign-in code expired. Start again to get a new
-                          code.
+                          {t('codexConnect.codeExpired')}
                         </p>
                       </Show>
                       <Show when={props.login?.status === 'failed'}>
                         <p role="alert" class="text-sm text-negative">
-                          ChatGPT sign-in failed. Please try again.
+                          {t('codexConnect.signInFailed')}
                         </p>
                       </Show>
                       <Button
@@ -108,17 +110,15 @@ export function CodexConnection(props: {
                         onClick={props.onConnect}
                       >
                         <OpenAiIcon class="size-4" aria-hidden="true" />
-                        Connect with ChatGPT
+                        {t('codexConnect.connect')}
                       </Button>
                       <p class="text-xs text-ink-extra-muted">
-                        You'll finish sign-in on ChatGPT.
+                        {t('codexConnect.finishOn')}
                       </p>
                     </>
                   }
                 >
-                  <p class="text-sm text-ink">
-                    Open ChatGPT and enter this code to connect your account.
-                  </p>
+                  <p class="text-sm text-ink">{t('codexConnect.enterCode')}</p>
                   <code class="ph-no-capture select-all rounded-md border border-edge-muted bg-input px-4 py-2.5 text-lg font-medium tracking-widest text-ink">
                     {props.login?.userCode}
                   </code>
@@ -128,15 +128,17 @@ export function CodexConnection(props: {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Continue to ChatGPT
+                    {t('codexConnect.continue')}
                     <ArrowUpRightIcon class="size-3.5" aria-hidden="true" />
                   </a>
                   <p role="status" class="text-xs text-ink-muted">
-                    Waiting for sign-in… Code expires{' '}
-                    {props.login
-                      ? new Date(props.login.expiresAt).toLocaleTimeString()
-                      : ''}
-                    .
+                    {t('codexConnect.waiting', {
+                      time: props.login
+                        ? new Date(props.login.expiresAt).toLocaleTimeString(
+                            formatLocale()
+                          )
+                        : '',
+                    })}
                   </p>
                   <Button
                     type="button"
@@ -145,7 +147,7 @@ export function CodexConnection(props: {
                     disabled={props.pending}
                     onClick={props.onCancel}
                   >
-                    Cancel sign-in
+                    {t('codexConnect.cancel')}
                   </Button>
                 </Show>
               </div>
@@ -159,11 +161,11 @@ export function CodexConnection(props: {
             <div class="mt-4 flex flex-col gap-3">
               <div class="flex w-full max-w-60 flex-col gap-1.5">
                 <span class="text-xs font-medium text-ink">
-                  Cloud environment
+                  {t('codexConnect.environment')}
                 </span>
                 <SettingsSelect
-                  label="Cloud environment"
-                  placeholder="Choose an environment"
+                  label={t('codexConnect.environment')}
+                  placeholder={t('codexConnect.chooseEnvironment')}
                   options={props.environments.map((item) => ({
                     id: item.id,
                     name: `${item.label ?? item.id}${
@@ -178,16 +180,17 @@ export function CodexConnection(props: {
                 />
               </div>
               <p class="text-xs text-ink-extra-muted">
-                Choose and save an environment before using @codex. New sessions
-                always start from the main branch.
+                {t('codexConnect.environmentHint')}
               </p>
               <Show when={props.environmentsLoading}>
-                <SettingsSelectSkeleton label="Loading environments" />
+                <SettingsSelectSkeleton
+                  label={t('codexConnect.loadingEnvironments')}
+                />
               </Show>
               <Show when={props.environmentsError}>
                 <div class="flex items-center gap-2">
                   <p role="alert" class="text-sm text-negative">
-                    Could not load environments.
+                    {t('codexConnect.environmentsFailed')}
                   </p>
                   <a
                     href="https://chatgpt.com/codex"
@@ -195,14 +198,14 @@ export function CodexConnection(props: {
                     rel="noopener noreferrer"
                     class="text-sm text-accent underline"
                   >
-                    Open Codex
+                    {t('codexConnect.openCodex')}
                   </a>
                   <Button
                     size="sm"
                     variant="secondary"
                     onClick={props.onRetryEnvironments}
                   >
-                    Retry environments
+                    {t('codexConnect.retryEnvironments')}
                   </Button>
                 </div>
               </Show>
@@ -214,14 +217,14 @@ export function CodexConnection(props: {
                 }
               >
                 <p class="text-xs text-ink-extra-muted">
-                  Create a cloud environment in Codex, then retry.
+                  {t('codexConnect.createEnvironment')}
                   <a
                     href="https://chatgpt.com/codex"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="ml-1 text-accent underline"
                   >
-                    Open Codex
+                    {t('codexConnect.openCodex')}
                   </a>
                 </p>
                 <Button
@@ -229,12 +232,12 @@ export function CodexConnection(props: {
                   variant="secondary"
                   onClick={props.onRetryEnvironments}
                 >
-                  Retry environments
+                  {t('codexConnect.retryEnvironments')}
                 </Button>
               </Show>
               <Show when={hasChanges()}>
                 <p role="status" class="text-xs text-ink-muted">
-                  Unsaved changes. Save before starting a new @codex session.
+                  {t('codexConnect.unsaved')}
                 </p>
               </Show>
               <div class="flex gap-2">
@@ -251,24 +254,24 @@ export function CodexConnection(props: {
                     })
                   }
                 >
-                  Save Codex settings
+                  {t('codexConnect.save')}
                 </Button>
               </div>
             </div>
             <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
               <p class="flex-1 basis-56 text-xs text-ink-extra-muted">
-                Existing cloud sessions keep running after disconnecting.
+                {t('codexConnect.existingSessions')}
               </p>
               <Button
                 type="button"
                 variant="danger"
                 size="sm"
                 class="shrink-0"
-                aria-label="Disconnect ChatGPT"
+                aria-label={t('codexConnect.disconnectChatgpt')}
                 disabled={props.pending}
                 onClick={() => fireAndForget(disconnect(), 'codex-settings')}
               >
-                Disconnect
+                {t('codexConnect.disconnect')}
               </Button>
             </div>
           </Show>

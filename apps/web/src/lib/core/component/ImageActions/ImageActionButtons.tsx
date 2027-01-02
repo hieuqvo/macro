@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ClipboardIcon from '@icon/system/regular/clipboard.svg';
 import DownloadIcon from '@icon/system/regular/download-simple.svg';
 import { Button, CopyButton } from '@ui';
@@ -16,8 +17,8 @@ export function ImageActionButtons(props: ImageActionButtonsProps) {
   return (
     <>
       <CopyButton
-        aria-label="Copy image"
-        tooltip="Copy image"
+        aria-label={t('markdownImage.copyImage')}
+        tooltip={t('markdownImage.copyImage')}
         variant="ghost"
         size="icon-md"
         onClick={() => props.actions.copyToClipboard()}
@@ -34,8 +35,8 @@ export function ImageActionButtons(props: ImageActionButtonsProps) {
         }
       />
       <Button
-        aria-label="Download image"
-        tooltip="Download image"
+        aria-label={t('channel.downloadImage')}
+        tooltip={t('channel.downloadImage')}
         variant="ghost"
         size="icon-md"
         onClick={() => props.actions.downloadImage()}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ItemType } from '@service-storage/client';
 import type { AccessLevel } from '@service-storage/generated/schemas/accessLevel';
 import type { LinkShare } from '@service-storage/generated/schemas/linkShare';
@@ -35,23 +36,23 @@ export function isTeamShareSupportedForItem(itemType: ShareItemType): boolean {
  */
 export function getShareItemNoun(itemType: ShareItemType): string {
   return match(itemType)
-    .with('email', () => 'email thread')
-    .with('agent_session', () => 'agent session')
-    .with('project', () => 'folder')
-    .with('initiative', () => 'project')
-    .with('crm_pipeline', () => 'pipeline')
-    .with('crm_company', () => 'company')
-    .with('crm_contact', () => 'contact')
-    .with('calendar_event', () => 'event')
-    .with('channel_message', () => 'message')
-    .with('channel_thread', () => 'thread')
-    .with('foreign', () => 'item')
-    .with('harness', () => 'machine')
+    .with('email', () => t('shareDialog.noun_email'))
+    .with('agent_session', () => t('shareDialog.noun_agent_session'))
+    .with('project', () => t('shareDialog.noun_project'))
+    .with('initiative', () => t('shareDialog.noun_initiative'))
+    .with('crm_pipeline', () => t('shareDialog.noun_crm_pipeline'))
+    .with('crm_company', () => t('shareDialog.noun_crm_company'))
+    .with('crm_contact', () => t('shareDialog.noun_crm_contact'))
+    .with('calendar_event', () => t('shareDialog.noun_calendar_event'))
+    .with('channel_message', () => t('shareDialog.noun_channel_message'))
+    .with('channel_thread', () => t('shareDialog.noun_channel_thread'))
+    .with('foreign', () => t('shareDialog.noun_foreign'))
+    .with('harness', () => t('shareDialog.noun_harness'))
     .with('team', () => {
       throw new Error('teams do not support entity link sharing');
     })
-    .with('external_chat', () => 'chat')
-    .with('database_row', () => 'record')
+    .with('external_chat', () => t('shareDialog.noun_chat'))
+    .with('database_row', () => t('shareDialog.noun_database_row'))
     .with(
       'document',
       'chat',
@@ -60,7 +61,7 @@ export function getShareItemNoun(itemType: ShareItemType): string {
       'database',
       'form',
       'routine',
-      (noun) => noun
+      (noun) => t(`shareDialog.noun_${noun}`)
     )
     .exhaustive();
 }
@@ -90,55 +91,86 @@ type LinkShareScopeCopy = {
 };
 
 export type ShareStatus = {
-  label: 'Public' | 'Team' | 'Shared' | 'Just me';
+  label: string;
   tooltip: string;
 };
 
 const LINK_SHARE_SCOPE_COPY: Record<LinkShareScope, LinkShareScopeCopy> = {
   NONE: {
-    label: 'Only people with access',
-    title: 'Only people with access',
-    description: 'The link only works for people who already have access.',
+    get label() {
+      return t('shareDialog.scopeNone');
+    },
+    get title() {
+      return t('shareDialog.scopeNone');
+    },
+    get description() {
+      return t('shareDialog.scopeNoneDescription');
+    },
   },
   PUBLIC: {
-    label: 'Anyone with the link',
-    title: 'Anyone with the link',
-    description: 'Anyone with the link can access this item.',
+    get label() {
+      return t('shareDialog.scopePublic');
+    },
+    get title() {
+      return t('shareDialog.scopePublic');
+    },
+    get description() {
+      return t('shareDialog.scopePublicDescription');
+    },
   },
   TEAM: {
-    label: 'Team members with the link',
-    title: 'Team members with the link',
-    description:
-      "Members of the owner's team can open this link. Others need to be added separately.",
+    get label() {
+      return t('shareDialog.scopeTeam');
+    },
+    get title() {
+      return t('shareDialog.scopeTeam');
+    },
+    get description() {
+      return t('shareDialog.scopeTeamDescription');
+    },
   },
 };
 
 const TEAM_SHARE_COPY: Record<TeamShareScope, string> = {
-  NONE: 'No team access',
-  view: 'Can view',
-  comment: 'Can comment',
-  edit: 'Can edit',
+  get NONE() {
+    return t('shareDialog.noTeamAccess');
+  },
+  get view() {
+    return t('shareDialog.canView');
+  },
+  get comment() {
+    return t('shareDialog.canComment');
+  },
+  get edit() {
+    return t('shareDialog.canEdit');
+  },
 };
 
 export const LINK_SHARE_SCOPE_OPTIONS = (
   ['NONE', 'PUBLIC', 'TEAM'] as const
 ).map((scope) => ({
   value: scope,
-  label: LINK_SHARE_SCOPE_COPY[scope].label,
+  get label() {
+    return LINK_SHARE_SCOPE_COPY[scope].label;
+  },
 }));
 
 export const TEAM_SHARE_SCOPE_OPTIONS = (
   ['NONE', 'view', 'comment', 'edit'] as const
 ).map((scope) => ({
   value: scope,
-  label: TEAM_SHARE_COPY[scope],
+  get label() {
+    return TEAM_SHARE_COPY[scope];
+  },
 }));
 
 export const CALL_TEAM_SHARE_SCOPE_OPTIONS = (
   ['NONE', 'view'] as const satisfies readonly CallTeamShareScope[]
 ).map((scope) => ({
   value: scope,
-  label: TEAM_SHARE_COPY[scope],
+  get label() {
+    return TEAM_SHARE_COPY[scope];
+  },
 }));
 
 export function teamShareScopeOptionsForItem(itemType: ShareItemType) {
@@ -244,31 +276,34 @@ export function getShareStatus(
 ): ShareStatus {
   if (linkShare === 'PUBLIC') {
     return {
-      label: 'Public',
+      label: t('shareDialog.public'),
       tooltip: LINK_SHARE_SCOPE_COPY.PUBLIC.description,
     };
   }
 
   if (linkShare === 'TEAM') {
     return {
-      label: 'Team',
+      label: t('common.team'),
       tooltip: LINK_SHARE_SCOPE_COPY.TEAM.description,
     };
   }
 
   if (getTeamShareScope(teamShareAccessLevel) !== 'NONE') {
-    return { label: 'Team', tooltip: "Shared directly with the owner's team." };
+    return {
+      label: t('common.team'),
+      tooltip: t('shareDialog.sharedWithTeam'),
+    };
   }
 
   if (hasExplicitShares) {
     return {
-      label: 'Shared',
-      tooltip: 'Shared with specific people or channels.',
+      label: t('viewMenus.shared'),
+      tooltip: t('shareDialog.sharedWithPeople'),
     };
   }
 
   return {
-    label: 'Just me',
-    tooltip: 'Only you can access this item.',
+    label: t('crmRecord.privateVisibility'),
+    tooltip: t('shareDialog.onlyYou'),
   };
 }

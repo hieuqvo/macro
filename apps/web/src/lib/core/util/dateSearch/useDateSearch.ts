@@ -1,14 +1,15 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import {
   addDays,
   addYears,
   differenceInCalendarDays,
-  format,
   getYear,
   isValid,
   parse,
   setYear,
 } from 'date-fns';
 import { type Accessor, createMemo } from 'solid-js';
+import { match } from 'ts-pattern';
 import {
   formatDuration,
   parseDateFromDuration,
@@ -220,26 +221,35 @@ function formatDateWithContext(
 ): string {
   const now = new Date(baseDate);
   const diffDays = differenceInCalendarDays(date, now);
-
-  if (diffDays === 0) {
-    return showTime ? `Today, ${format(date, 'h:mm a')}` : 'Today';
-  } else if (diffDays === 1) {
-    return showTime ? `Tomorrow, ${format(date, 'h:mm a')}` : 'Tomorrow';
-  } else if (diffDays === -1) {
-    return showTime ? `Yesterday, ${format(date, 'h:mm a')}` : 'Yesterday';
-  } else if (diffDays > 0 && diffDays <= 7) {
+  const day = match(diffDays)
+    .with(0, () => t('common.today'))
+    .with(1, () => t('dateLabels.tomorrow'))
+    .with(-1, () => t('dateLabels.yesterday'))
+    .otherwise(() => undefined);
+  if (day) {
     return showTime
-      ? format(date, "EEEE, MMM d 'at' h:mm a")
-      : format(date, 'EEEE, MMM d');
-  } else {
-    const sameYear = date.getFullYear() === now.getFullYear();
-    if (showTime) {
-      return sameYear
-        ? format(date, "MMM d 'at' h:mm a")
-        : format(date, "MMM d, yyyy 'at' h:mm a");
-    }
-    return sameYear ? format(date, 'MMM d') : format(date, 'MMM d, yyyy');
+      ? t('dateLabels.dayAndTime', { day, time: formatTime(date) })
+      : day;
   }
+  const label = new Intl.DateTimeFormat(formatLocale(), {
+    month: 'short',
+    day: 'numeric',
+    ...(diffDays > 0 && diffDays <= 7
+      ? { weekday: 'long' }
+      : date.getFullYear() !== now.getFullYear() && { year: 'numeric' }),
+  }).format(date);
+  return showTime
+    ? t('dateLabels.dateAtTime', { date: label, time: formatTime(date) })
+    : label;
+}
+
+function formatTime(date: Date): string {
+  return new Intl.DateTimeFormat(formatLocale(), {
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+    .format(date)
+    .replace('\u202f', ' ');
 }
 
 export function useDateSearch(params: {

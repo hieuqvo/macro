@@ -92,7 +92,7 @@ export function ExpandedSearchResults(props: { search: ChannelRailSearch }) {
       >
         <RailListSkeleton
           variant="channel"
-          label="Loading conversations"
+          label={t('channelsView.loadingConversations')}
           count={6}
         />
       </Show>

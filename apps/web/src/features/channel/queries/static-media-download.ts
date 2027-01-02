@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { DownloadSource } from '@core/util/createFileDownload';
 import { staticFileClient } from '@service-static-files/client';
 import type { MediaItem } from '../Media/media-items';
@@ -5,7 +6,7 @@ import type { MediaItem } from '../Media/media-items';
 export function mediaDownloadSource(item: MediaItem): DownloadSource {
   return {
     id: item.id,
-    name: 'Video',
+    name: t('drive.kindVideo'),
     load: async (options) => {
       const [metadata, result] = await Promise.all([
         staticFileClient.getMetadata({ file_id: item.id }),

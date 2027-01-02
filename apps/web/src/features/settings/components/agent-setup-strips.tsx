@@ -1,4 +1,5 @@
 import { AGENTS_TOUR } from '@app/features/agents-view/tour';
+import { t } from '@app/lib/i18n';
 import TerminalIcon from '@icon/system/regular/terminal-window.svg';
 import CursorIcon from '@icon/wide-cursor-ide.svg';
 import { useCursorApiKeyStatusQuery } from '@queries/auth/cursor-api-key';
@@ -40,7 +41,10 @@ function SetupStrip(props: {
           variant="ghost"
           size="sm"
           class="text-ink"
-          aria-label={`${props.action} ${props.subject}`}
+          aria-label={t('agentStrips.actionFor', {
+            action: props.action,
+            subject: props.subject,
+          })}
           onClick={props.onAction}
         >
           {props.action}
@@ -64,7 +68,11 @@ export function AgentSetupStrips(props: {
   const setup = tourTarget(AGENTS_TOUR.agentSetup);
 
   return (
-    <section ref={setup} aria-label="Agent setup" class="flex flex-col gap-3">
+    <section
+      ref={setup}
+      aria-label={t('agentStrips.setup')}
+      class="flex flex-col gap-3"
+    >
       <Show
         when={!cursorStatus.isPending && !harnesses.isPending}
         fallback={<SetupStripsSkeleton />}
@@ -74,10 +82,10 @@ export function AgentSetupStrips(props: {
           fallback={
             <SetupStrip
               icon={<CursorIcon />}
-              title="Connect Cursor"
+              title={t('agentStrips.connectCursor')}
               subject="Cursor"
-              description="Use your Cursor subscription to run agents in Macro."
-              action="Connect"
+              description={t('agentStrips.useCursor')}
+              action={t('agentStrips.connect')}
               onAction={props.onCursor}
             />
           }
@@ -86,9 +94,9 @@ export function AgentSetupStrips(props: {
             icon={<CursorIcon />}
             title="Cursor"
             subject="Cursor"
-            description="Runs on your Cursor plan."
-            status="Connected"
-            action="Manage"
+            description={t('agentStrips.runsOnCursor')}
+            status={t('agentStrips.connected')}
+            action={t('agentStrips.manage')}
             onAction={props.onCursor}
           />
         </Show>
@@ -97,23 +105,23 @@ export function AgentSetupStrips(props: {
           fallback={
             <SetupStrip
               icon={<TerminalIcon />}
-              title="Bring your own agent"
-              subject="your own agent"
-              description="Pair Claude Code, Codex, or another local agent with macrod."
-              action="Set up"
+              title={t('agentStrips.bringOwn')}
+              subject={t('agentStrips.yourOwn')}
+              description={t('agentStrips.pairDescription')}
+              action={t('agentStrips.setUp')}
               onAction={props.onSetUpRuntime}
             />
           }
         >
           <SetupStrip
             icon={<TerminalIcon />}
-            title="Bring your own agent"
-            subject="paired machines"
+            title={t('agentStrips.bringOwn')}
+            subject={t('agentStrips.pairedMachines')}
             description={paired()
               .map((harness) => harness.name)
               .join(', ')}
-            status="Paired"
-            action="Manage"
+            status={t('agentStrips.paired')}
+            action={t('agentStrips.manage')}
             onAction={props.onManageRuntimes}
           />
         </Show>
@@ -125,7 +133,7 @@ export function AgentSetupStrips(props: {
 /** The two setup strips while their connection state loads. */
 function SetupStripsSkeleton() {
   return (
-    <Skeleton.Root label="Loading agent setup" class="flex flex-col gap-3">
+    <Skeleton.Root label={t('agentStrips.loading')} class="flex flex-col gap-3">
       <For each={[0, 1]}>
         {() => (
           <SettingsSurface class="flex items-center gap-3.5 py-3 pr-4 pl-3.5">

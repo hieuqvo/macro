@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /** An imported provider file on a chat message, as DSS reports it. */
 export type InboundAttachment = {
   ordinal: number;
@@ -37,8 +39,12 @@ export function attachmentProblem(
   label: string
 ): string | undefined {
   if (!limits.attachmentTypes.includes(file.type))
-    return `${label} doesn't accept ${file.name}'s file type.`;
+    return t('externalChat.typeNotAccepted', { app: label, file: file.name });
   if (file.size > limits.attachmentBytes)
-    return `${file.name} is larger than ${label}'s ${Math.floor(limits.attachmentBytes / (1024 * 1024))} MB limit.`;
+    return t('externalChat.tooLarge', {
+      file: file.name,
+      app: label,
+      size: String(Math.floor(limits.attachmentBytes / (1024 * 1024))),
+    });
   return undefined;
 }

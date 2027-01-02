@@ -276,7 +276,6 @@ export default {
   noAccountBanner: 'No email account connected.',
   connectGmail: 'Connect Gmail',
   tomorrow: 'Tomorrow',
-  inTwoDays: 'In 2 days',
   endOfWeek: 'End of week',
   inOneWeek: 'In 1 week',
   inTwoWeeks: 'In 2 weeks',

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
   Button,
@@ -47,7 +48,7 @@ function LabelNameDialog(
       setError(
         error instanceof Error
           ? error.message
-          : 'Could not save label. Please try again.'
+          : t('channelsView.labelSaveFailed')
       );
     } finally {
       setPending(false);
@@ -81,10 +82,10 @@ function LabelNameDialog(
               </Dialog.Description>
             </div>
             <Input
-              aria-label="Label name"
+              aria-label={t('channelsView.labelName')}
               readOnly={pending()}
               onFocus={(event) => event.currentTarget.select()}
-              placeholder={props.placeholder ?? 'Label name'}
+              placeholder={props.placeholder ?? t('channelsView.labelName')}
               value={value()}
               maxLength={MAX_LABEL_NAME_LENGTH}
               onInput={(event) => setValue(event.currentTarget.value)}
@@ -102,14 +103,14 @@ function LabelNameDialog(
               disabled={pending()}
               onClick={() => props.onOpenChange(false)}
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               type="submit"
               variant="primary"
               disabled={!canSubmit() || pending()}
             >
-              {pending() ? 'Saving…' : props.confirmLabel}
+              {pending() ? t('channelSections.saving') : props.confirmLabel}
             </Button>
           </div>
         </form>

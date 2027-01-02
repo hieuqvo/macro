@@ -1,3 +1,5 @@
+import { formatLocale, t } from '@app/lib/i18n';
+
 export type SnoozeOption = {
   id: string;
   label: string;
@@ -21,35 +23,35 @@ export function snoozePresets(now: Date): SnoozeOption[] {
   return [
     {
       id: '30-minutes',
-      label: 'For 30 minutes',
+      label: t('snooze.thirtyMinutes'),
       until: new Date(now.getTime() + 30 * 60_000),
     },
     {
       id: '1-hour',
-      label: 'For 1 hour',
+      label: t('snooze.oneHour'),
       until: new Date(now.getTime() + 60 * 60_000),
     },
     {
       id: '3-hours',
-      label: 'For 3 hours',
+      label: t('snooze.threeHours'),
       until: new Date(now.getTime() + 180 * 60_000),
     },
-    { id: 'morning', label: 'Until the morning', until: morning },
+    { id: 'morning', label: t('snooze.morning'), until: morning },
     {
       id: 'weekend',
       label:
         now.getDay() === 0 || now.getDay() >= 5
-          ? 'For the weekend'
-          : 'Until Monday',
+          ? t('snooze.weekend')
+          : t('snooze.monday'),
       until: monday,
     },
-    { id: 'week', label: 'For a week', until: week },
+    { id: 'week', label: t('snooze.week'), until: week },
   ];
 }
 
 export function formatSnoozeDeadline(
   until: Date | string,
-  locale?: string
+  locale: string = formatLocale()
 ): string {
   const date = new Date(until);
   return new Intl.DateTimeFormat(locale, {

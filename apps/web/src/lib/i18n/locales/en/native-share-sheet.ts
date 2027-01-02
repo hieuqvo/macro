@@ -1,0 +1,22 @@
+export default {
+  send: 'Send',
+  loadFailed: "Couldn't load the composer.",
+  loadFailedHint: 'Close the sheet and try sharing again.',
+  sendFailed: 'Failed to send message',
+  selectRecipient: 'Select a recipient',
+  selectValidRecipient: 'Select a valid recipient',
+  addMessage: 'Add a message',
+  uploadFailed: {
+    one: "{{count}} attachment couldn't upload.",
+    other: "{{count}} attachments couldn't upload.",
+  },
+  retrying: 'Retrying…',
+  recipients: 'Recipients',
+  recipientsPlaceholder: 'To: People, channels, or email addresses',
+  shareToMacro: 'Share to Macro',
+  discardTitle: 'Discard this share?',
+  discardBody: 'Your message and shared attachments will be removed.',
+  keepEditing: 'Keep editing',
+  discard: 'Discard',
+  iosUnsupported: "Can't share {{name}} from iOS yet",
+};

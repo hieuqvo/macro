@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { EntityIcon } from '@core/component/EntityIcon';
 import Close from '@icon/system/regular/x.svg';
 import { Button, Spinner } from '@ui';
@@ -16,7 +17,9 @@ export function AttachmentChip(props: AttachmentChipProps) {
     <>
       <Show
         when={!props.attachment.pending}
-        fallback={<Spinner size="sm" label="Uploading" class="size-3.5" />}
+        fallback={
+          <Spinner size="sm" label={t('channel.uploading')} class="size-3.5" />
+        }
       >
         <EntityIcon
           targetType={props.attachment.iconType ?? 'unknown'}
@@ -49,7 +52,7 @@ export function AttachmentChip(props: AttachmentChipProps) {
         variant="ghost"
         size="icon-xs"
         class="-my-0.5"
-        aria-label={`Remove ${props.attachment.name}`}
+        aria-label={t('channel.removeNamed', { name: props.attachment.name })}
         onClick={(event) => {
           event.stopPropagation();
           props.onRemove(props.attachment);

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { IS_MAC } from '@core/constant/isMac';
 import { registerHotkey } from '@core/hotkey/hotkeys';
 import { isMobile } from '@core/mobile/isMobile';
@@ -74,7 +75,7 @@ export function createCallHotkeys(
         registerHotkey({
           ...common,
           hotkey: 'cmd+d',
-          description: 'Mute or unmute',
+          description: () => t('calls.muteShortcut'),
           runWithInputFocused: true,
           keyDownHandler: (event) => {
             if (event?.repeat || restoring) return true;
@@ -86,7 +87,7 @@ export function createCallHotkeys(
         registerHotkey({
           ...common,
           hotkey: 'shift+cmd+e',
-          description: 'Turn camera on or off',
+          description: () => t('calls.cameraShortcut'),
           runWithInputFocused: true,
           keyDownHandler: (event) => {
             if (!event?.repeat)
@@ -97,7 +98,7 @@ export function createCallHotkeys(
         registerHotkey({
           ...common,
           hotkey: IS_MAC ? 'ctrl+cmd+f' : 'f11',
-          description: 'Enter or leave full screen',
+          description: () => t('calls.fullscreenHotkey'),
           runWithInputFocused: true,
           keyDownHandler: (event) => {
             if (!fullscreen.available()) return false;
@@ -110,7 +111,7 @@ export function createCallHotkeys(
           ...common,
           scopeId,
           hotkey: 'space',
-          description: 'Hold to talk while muted',
+          description: () => t('calls.holdToTalkShortcut'),
           keyDownHandler: (event) => {
             if (event?.repeat) return !!hold;
             if (!canHoldToTalk(event)) return false;

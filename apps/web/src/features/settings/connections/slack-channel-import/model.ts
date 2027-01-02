@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type ImportEntityStatus,
   type ImportRun,
@@ -76,25 +77,29 @@ export function selectableIds(rows: readonly SlackChannelRow[]): string[] {
 export function matchLabel(row: SlackChannelRow): string {
   if (!row.membersResolved) {
     return row.runStatus === 'running'
-      ? 'Checking members…'
-      : 'Members not checked yet';
+      ? t('slackImport.checkingMembers')
+      : t('slackImport.membersUnchecked');
   }
   if (row.memberCount === null) {
-    return `${row.matched} ${row.matched === 1 ? 'member' : 'members'} on your team`;
+    return t('slackImport.matched', { count: row.matched });
   }
-  const members = row.memberCount === 1 ? 'member' : 'members';
-  const verb = row.matched === 1 ? 'is' : 'are';
-  return `${row.matched} of ${row.memberCount} ${members} ${verb} on your team`;
+  if (row.memberCount === 1) {
+    return t('slackImport.matchedOfOne', { count: row.matched });
+  }
+  return t('slackImport.matchedOf', {
+    count: row.matched,
+    total: row.memberCount,
+  });
 }
 
 export function runLabel(run: ImportRun | undefined): string {
-  if (!run) return 'Find public Slack channels to import.';
+  if (!run) return t('slackImport.findToImport');
   return match(run.status)
-    .with('running', () => 'Finding channels and checking members…')
-    .with('ready', () => 'Channels ready to import')
-    .with('failed', () => 'Could not find channels')
-    .with('importing', () => 'Importing channels…')
-    .with('completed', () => 'Import complete')
-    .with('dismissed', () => 'Find public Slack channels to import.')
-    .exhaustive(() => 'Find public Slack channels to import.');
+    .with('running', () => t('slackImport.runFinding'))
+    .with('ready', () => t('slackImport.runReady'))
+    .with('failed', () => t('slackImport.runFailed'))
+    .with('importing', () => t('slackImport.runImporting'))
+    .with('completed', () => t('slackImport.runDone'))
+    .with('dismissed', () => t('slackImport.findToImport'))
+    .exhaustive(() => t('slackImport.findToImport'));
 }

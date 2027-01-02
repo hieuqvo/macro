@@ -6,13 +6,16 @@ import { CrmListSkeleton } from './components/list-state';
 export function CrmViewSkeleton() {
   return (
     <ViewSkeleton.Root asidePreferenceKey="crm" main={{ min: 320 }}>
-      <ViewSkeleton.Sidebar title={t('nav.customers')} createLabel="New" />
+      <ViewSkeleton.Sidebar
+        title={t('nav.customers')}
+        createLabel={t('create.new')}
+      />
       <ViewSkeleton.Main
-        title="Companies"
-        controls={[2, 'People', '+ New ⌄', 1]}
-        searchPlaceholder="Search companies"
+        title={t('crm.companies')}
+        controls={[2, t('viewMenus.people'), '+ New ⌄', 1]}
+        searchPlaceholder={t('viewShell.searchCompanies')}
       >
-        <CrmListSkeleton label="Loading companies" count={10} />
+        <CrmListSkeleton label={t('viewShell.loadingCompanies')} count={10} />
       </ViewSkeleton.Main>
     </ViewSkeleton.Root>
   );

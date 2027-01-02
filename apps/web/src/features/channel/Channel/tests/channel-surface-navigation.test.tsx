@@ -54,7 +54,7 @@ vi.mock('../Channel', () => ({
 }));
 
 vi.mock('../channel-find-field', () => ({
-  CHANNEL_FIND_FIELD_SELECTOR: '[data-find]',
+  channelFindFieldSelector: () => '[data-find]',
 }));
 
 beforeEach(() => {

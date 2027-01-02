@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ChannelEntity } from '@entity';
 import type { SoupChannel } from '@service-storage/generated/schemas/soupChannel';
 
@@ -25,7 +26,7 @@ export function mapChannelToEntity(
     unreadNotifications: data.unreadNotifications,
     unreadMentions: data.unreadMentions,
     id: data.channel.id,
-    name: data.channel.name || 'Unknown Channel',
+    name: data.channel.name || t('channelsView.unknownChannel'),
     channelType: data.channel.channel_type,
     teamId: data.channel.team_id ?? undefined,
     ownerId: data.channel.owner_id,

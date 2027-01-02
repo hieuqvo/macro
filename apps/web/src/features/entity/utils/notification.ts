@@ -1,7 +1,9 @@
 import { providerIdentity } from '@app/features/external-chat/providers/identity';
+import { t } from '@app/lib/i18n';
 import { ENABLE_DOCUMENT_MENTION_NOTIFICATIONS } from '@core/constant/featureFlags';
 import type { Entity, NotificationType } from '@core/types';
 import {
+  accessLevelName,
   accountManagerNoticeAction,
   channelMessagePreview,
   stoppedAgentsText,
@@ -425,7 +427,11 @@ export function extractMessageContent(notification: Notification): string {
     .with({ tag: 'initiative_discussion' }, (m) => m.content.text || '')
     .with(
       { tag: P.union('entity_access_requested', 'entity_access_granted') },
-      (m) => `${m.content.accessLevel} access to ${m.content.entityName}`
+      (m) =>
+        t('notificationText.levelAccessTo', {
+          level: accessLevelName(m.content.accessLevel),
+          name: m.content.entityName,
+        })
     )
     .with({ tag: 'runtime_access_removed' }, (m) =>
       stoppedAgentsText(m.content.agents, m.content.runtimeName)
@@ -465,9 +471,10 @@ export function extractMessageContent(notification: Notification): string {
         m.content.displayName ||
         ''
     )
-    .with(
-      { tag: 'external_chat_message' },
-      (m) => `New ${providerIdentity(m.content.provider).label} message`
+    .with({ tag: 'external_chat_message' }, (m) =>
+      t('notificationText.newProviderMessage', {
+        provider: providerIdentity(m.content.provider).label,
+      })
     )
     .with({ tag: 'channel_invite' }, () => '')
     .with({ tag: 'channel_access_requested' }, () => '')
@@ -478,7 +485,9 @@ export function extractMessageContent(notification: Notification): string {
     .with({ tag: 'calendar_event_join_request' }, (m) => m.content.title || '')
     .with({ tag: 'password_access_requested' }, (m) => m.content.itemName)
     .with({ tag: 'inbox_reauth_required' }, (m) => m.content.emailAddress || '')
-    .with({ tag: 'crm_email_sharing_changed' }, () => 'Your CRM email sharing')
+    .with({ tag: 'crm_email_sharing_changed' }, () =>
+      t('notificationText.emailSharing')
+    )
     .with({ tag: 'team_member_joined' }, (m) => m.content.teamName)
     .with(
       { tag: 'agent_session_settled' },

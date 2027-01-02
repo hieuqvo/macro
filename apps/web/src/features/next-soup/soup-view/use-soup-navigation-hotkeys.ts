@@ -2,6 +2,7 @@ import { listOwnedSlotName } from '@app/components/list';
 import { isListViewID } from '@app/constants/list-views';
 import { openEntityInSplitFromUnifiedList } from '@app/features/next-soup/utils';
 import { registerListNavigationSource } from '@app/features/soup/collection/list-navigation-source';
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import type { SplitHandle } from '@components/app/split-layout/layoutManager';
 import { withSplitPanelOwner } from '@components/app/split-layout/layoutUtils';
@@ -486,7 +487,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['h'],
     scopeId,
-    description: 'Collapse group',
+    description: () => t('listHotkeys.collapseGroup'),
     hotkeyToken: TOKENS.unifiedList.navigation.collapseGroup,
     // Consume H on headers even when already collapsed; selected entities
     // elsewhere must not turn this into a reminder action.
@@ -499,7 +500,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['arrowleft', 'h'],
     scopeId,
-    description: 'Collapse item',
+    description: () => t('listHotkeys.collapseItem'),
     hotkeyToken: TOKENS.unifiedList.navigation.parent,
     keyDownHandler: (event) => {
       const fold = chatsFoldWithKeyboard();
@@ -549,7 +550,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['l', 'arrowright'],
     scopeId,
-    description: 'Expand item',
+    description: () => t('listHotkeys.expandItem'),
     hotkeyToken: TOKENS.unifiedList.navigation.child,
     keyDownHandler: () => {
       const fold = chatsFoldWithKeyboard();

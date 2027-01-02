@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import XIcon from '@icon/system/regular/x.svg';
 import { Button, Dialog, InputGroup, Surface, TextField } from '@ui';
 import { Show } from 'solid-js';
@@ -42,22 +43,18 @@ export function AutoReloadDialog(props: {
       <Surface depth={2} class="relative rounded-xl">
         <div class="flex max-h-[85dvh] flex-col gap-6 overflow-y-auto p-6">
           <Dialog.Title class="pr-8 text-xl font-semibold text-ink">
-            Auto-Reload
+            {t('usage.autoReload')}
           </Dialog.Title>
           <Dialog.Description class="sr-only">
-            Set balance thresholds and a monthly spending limit for automatic
-            credit purchases.
+            {t('usage.autoReloadDescription')}
           </Dialog.Description>
           <Show when={props.sharedWithTeam}>
-            <p class="text-sm text-ink-muted">
-              Auto-reload adds credits to your team’s shared balance.
-            </p>
+            <p class="text-sm text-ink-muted">{t('usage.autoReloadShared')}</p>
           </Show>
           <TextField value={props.minimum} onChange={props.onMinimum}>
-            <TextField.Label>Minimum balance</TextField.Label>
+            <TextField.Label>{t('usage.minimum')}</TextField.Label>
             <TextField.Description>
-              Automatically purchase credits when my balance drops below this
-              amount.
+              {t('usage.minimumHint')}
             </TextField.Description>
             <InputGroup size="xl">
               <TextField.Input
@@ -69,9 +66,9 @@ export function AutoReloadDialog(props: {
             </InputGroup>
           </TextField>
           <TextField value={props.target} onChange={props.onTarget}>
-            <TextField.Label>Target balance</TextField.Label>
+            <TextField.Label>{t('usage.target')}</TextField.Label>
             <TextField.Description>
-              Bring my balance back to this amount if I hit my minimum.
+              {t('usage.targetHint')}
             </TextField.Description>
             <InputGroup size="xl">
               <TextField.Input
@@ -83,26 +80,25 @@ export function AutoReloadDialog(props: {
             </InputGroup>
           </TextField>
           <TextField value={props.maximum} onChange={props.onMaximum}>
-            <TextField.Label>Maximum monthly spend (optional)</TextField.Label>
+            <TextField.Label>{t('usage.maximum')}</TextField.Label>
             <TextField.Description>
-              Limit the total amount of credits purchased through auto-reload
-              each month. Leave blank for no limit.
+              {t('usage.maximumHint')}
             </TextField.Description>
             <InputGroup size="xl">
               <TextField.Input
                 as={InputGroup.Input}
                 inputMode="decimal"
                 class="text-sm"
-                placeholder="No limit."
+                placeholder={t('usage.noLimit')}
               />
               <InputGroup.Addon aria-hidden="true">$</InputGroup.Addon>
             </InputGroup>
           </TextField>
           <div class="flex flex-col gap-2">
-            <h3 class="text-sm font-medium text-ink">Payment method</h3>
-            <p class="text-xs text-ink-muted">
-              Choose or add a payment method in your billing portal.
-            </p>
+            <h3 class="text-sm font-medium text-ink">
+              {t('usage.paymentMethod')}
+            </h3>
+            <p class="text-xs text-ink-muted">{t('usage.paymentMethodHint')}</p>
             <Button
               class="self-start"
               variant="secondary"
@@ -113,18 +109,16 @@ export function AutoReloadDialog(props: {
               onClick={props.onPaymentMethods}
             >
               {props.paymentMethodsPending
-                ? 'Opening billing portal…'
-                : 'Manage payment methods'}
+                ? t('usage.openingPortal')
+                : t('usage.managePayment')}
             </Button>
           </div>
           <div class="rounded-xl border border-edge-muted p-4">
             <h3 class="text-sm font-semibold text-ink">
-              Your card will be automatically charged
+              {t('usage.cardCharged')}
             </h3>
             <p class="mt-2 text-sm text-ink-muted">
-              Enabling auto-reload will charge your card every time you drop
-              below your minimum balance. You can disable it in settings at any
-              time.
+              {t('usage.cardChargedHint')}
             </p>
           </div>
           <Show when={props.notice}>
@@ -142,7 +136,7 @@ export function AutoReloadDialog(props: {
               when={props.enabled}
               fallback={
                 <Button variant="ghost" onClick={props.onClose}>
-                  Cancel
+                  {t('usage.cancel')}
                 </Button>
               }
             >
@@ -151,7 +145,7 @@ export function AutoReloadDialog(props: {
                 disabled={props.disabled || props.pending}
                 onClick={props.onTurnOff}
               >
-                Turn off
+                {t('usage.turnOff')}
               </Button>
             </Show>
             <Button
@@ -160,15 +154,15 @@ export function AutoReloadDialog(props: {
               onClick={props.onSave}
             >
               {props.pending
-                ? 'Saving…'
+                ? t('usage.saving')
                 : props.enabled
-                  ? 'Save'
-                  : 'Turn on auto-reload'}
+                  ? t('usage.save')
+                  : t('usage.turnOn')}
             </Button>
           </div>
         </div>
         <Button
-          aria-label="Close Auto-Reload"
+          aria-label={t('usage.closeAutoReload')}
           class="absolute right-4 top-4"
           size="icon-sm"
           variant="ghost"

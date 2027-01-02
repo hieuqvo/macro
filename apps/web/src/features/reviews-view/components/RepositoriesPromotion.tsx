@@ -4,6 +4,7 @@ import {
   allOf,
   SidebarPromotion,
 } from '@app/features/sidebar-promotion/sidebar-promotion';
+import { t } from '@app/lib/i18n';
 import { authorizeGithub } from '@core/auth/authorize-github';
 import { toast } from '@core/component/Toast/Toast';
 import { SERVER_HOSTS } from '@core/constant/servers';
@@ -49,13 +50,15 @@ export function RepositoriesPromotion(props: { class?: string }) {
           reconnect
             ? reauthenticateGithub.mutateAsync(callbackUrl)
             : initGithubLink.mutateAsync(callbackUrl),
-        reconnect ? 'Failed to reconnect GitHub' : 'Failed to connect GitHub'
+        reconnect
+          ? t('reviewsView.reconnectFailed')
+          : t('setup.connectGithubFailed')
       );
     } catch {
       toast.failure(
         reconnect
-          ? 'Failed to start GitHub reconnect flow'
-          : 'Failed to start GitHub connect flow'
+          ? t('reviewsView.reconnectStartFailed')
+          : t('reviewsView.connectStartFailed')
       );
     }
   };
@@ -86,7 +89,7 @@ export function RepositoriesPromotion(props: { class?: string }) {
       headline={COPY.headline}
       pitch={COPY.pitch}
       class={props.class}
-      dismissLabel={`Dismiss ${COPY.headline.toLowerCase()}`}
+      dismissLabel={t('reviewsView.promotionDismiss')}
       action={action()}
     />
   );

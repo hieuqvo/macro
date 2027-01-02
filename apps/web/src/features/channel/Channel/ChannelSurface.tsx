@@ -28,7 +28,7 @@ import {
 } from './Channel';
 import { ChannelLoading } from './ChannelLoading';
 import { useChannelTabOptional } from './ChannelTabContext';
-import { CHANNEL_FIND_FIELD_SELECTOR } from './channel-find-field';
+import { channelFindFieldSelector } from './channel-find-field';
 
 /**
  * A navigation intent for a channel. Hosts own this as state and pass it
@@ -94,7 +94,7 @@ export function useChannelFind(): (() => void) | undefined {
   if (!surface) return undefined;
   return () => {
     // iOS raises the keyboard only for a focus made in the tap.
-    triggerFocusNewElement(CHANNEL_FIND_FIELD_SELECTOR, { touchOnly: true });
+    triggerFocusNewElement(channelFindFieldSelector(), { touchOnly: true });
     tab?.setActiveTab('messages');
     surface.openFind();
   };

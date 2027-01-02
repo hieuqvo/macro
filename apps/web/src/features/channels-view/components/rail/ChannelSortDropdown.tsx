@@ -1,4 +1,5 @@
 import { ViewSidebar } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import CheckIcon from '@icon/system/regular/check.svg';
 import SortIcon from '@icon/system/regular/sort-ascending.svg';
 import { Dropdown } from '@ui';
@@ -10,9 +11,24 @@ const CHANNEL_SORT_OPTIONS: {
   value: ChannelListSort;
   label: string;
 }[] = [
-  { value: 'viewed_at', label: 'Last viewed' },
-  { value: 'updated_at', label: 'Last updated' },
-  { value: 'created_at', label: 'Date created' },
+  {
+    value: 'viewed_at',
+    get label() {
+      return t('channelSections.lastViewed');
+    },
+  },
+  {
+    value: 'updated_at',
+    get label() {
+      return t('channelSections.lastUpdated');
+    },
+  },
+  {
+    value: 'created_at',
+    get label() {
+      return t('channelSections.dateCreated');
+    },
+  },
 ];
 
 export function ChannelSortDropdown(props: {
@@ -28,8 +44,12 @@ export function ChannelSortDropdown(props: {
   return (
     <Dropdown placement="bottom-end">
       <Dropdown.Trigger
-        aria-label={`Sort ${props.label.toLowerCase()}`}
-        tooltip={`Sort ${props.label.toLowerCase()}`}
+        aria-label={t('channelsView.sortNamed', {
+          name: props.label.toLowerCase(),
+        })}
+        tooltip={t('channelsView.sortNamed', {
+          name: props.label.toLowerCase(),
+        })}
         as={ViewSidebar.Control}
         variant="ghost"
         size="icon-sm"

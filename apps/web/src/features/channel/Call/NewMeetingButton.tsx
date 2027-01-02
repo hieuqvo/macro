@@ -1,5 +1,6 @@
 import { ViewCreateButton } from '@app/components/view-shell/ViewCreateButton';
 import { ManageMeetingsDialog } from '@app/features/meetings/manage-meetings-dialog';
+import { t } from '@app/lib/i18n';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import PhoneIcon from '@icon/system/regular/phone.svg';
 import UsersIcon from '@icon/system/regular/users.svg';
@@ -39,13 +40,13 @@ function NewMeetingMenu(props: NewMeetingActions) {
           when={props.presentation}
           fallback={
             <Dropdown.Trigger
-              aria-label="New call"
+              aria-label={t('callsView.newCall')}
               variant="primary"
               size="sm"
               class="gap-1.5 px-2"
             >
               <VideoCameraIcon class="size-3.5" />
-              <span>New call</span>
+              <span>{t('callsView.newCall')}</span>
               <CaretDownIcon class="size-3" />
             </Dropdown.Trigger>
           }
@@ -53,7 +54,7 @@ function NewMeetingMenu(props: NewMeetingActions) {
           <Dropdown.Trigger
             as={ViewCreateButton}
             presentation={props.presentation}
-            aria-label="New call"
+            aria-label={t('callsView.newCall')}
             menu
           />
         </Show>
@@ -61,15 +62,15 @@ function NewMeetingMenu(props: NewMeetingActions) {
           <Dropdown.Group>
             <Dropdown.Item closeOnSelect onSelect={props.onInstantCall}>
               <PhoneIcon class="size-4 shrink-0" />
-              <span>Start an instant call</span>
+              <span>{t('callsView.startInstant')}</span>
             </Dropdown.Item>
             <Dropdown.Item closeOnSelect onSelect={props.onChannelCall}>
               <UsersIcon class="size-4 shrink-0" />
-              <span>Call a channel or contact</span>
+              <span>{t('callsView.callContact')}</span>
             </Dropdown.Item>
             <Dropdown.Item closeOnSelect onSelect={() => setManaging(true)}>
               <VideoCameraIcon class="size-4 shrink-0" />
-              <span>Manage call links</span>
+              <span>{t('callsView.manageLinks')}</span>
             </Dropdown.Item>
           </Dropdown.Group>
         </Dropdown.Content>

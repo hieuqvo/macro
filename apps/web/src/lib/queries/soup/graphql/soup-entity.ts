@@ -1,4 +1,5 @@
 import { readEntityAppearance } from '@app/features/entity-appearance/core/appearance';
+import { t } from '@app/lib/i18n';
 import {
   blockNameToDefaultFile,
   itemToSafeName,
@@ -443,7 +444,7 @@ export function graphqlSoupEntity(
               }))
             : undefined,
         id: record.id,
-        name: record.channelName || 'Unknown Channel',
+        name: record.channelName || t('channelsView.unknownChannel'),
         channelType: normalizeChannelType(record.channelType),
         teamId: record.channelTeamId ?? undefined,
         ownerId: record.ownerId,

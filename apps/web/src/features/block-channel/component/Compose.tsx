@@ -1,4 +1,6 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { useAgentDmRecipients } from '@app/features/agent-dms/agent-dm-recipients';
+import { formatLocale, t } from '@app/lib/i18n';
 import { channelListName } from '@channel/group-chat-name';
 import { buildPostMessageRequest, type InputSnapshot } from '@channel/Input';
 import { DraftComposer } from '@channel/Input/DraftComposer';
@@ -69,10 +71,12 @@ export function ChannelCompose() {
       });
     }
     if (recipients.length === 0) {
-      return 'Draft message';
+      return t('channel.draftMessage');
     } else if (recipients.length === 1) {
       const dmName = dmUserName();
-      return dmName ? `DM with ${dmName}` : 'Draft message';
+      return dmName
+        ? t('channel.dmWith', { name: dmName })
+        : t('channel.draftMessage');
     } else {
       const names = recipients
         .slice(0, 2)
@@ -81,14 +85,18 @@ export function ChannelCompose() {
           if (r.kind === 'user') {
             return getDisplayName(tryMacroId(r.data.id));
           }
-          return r.data.email || 'Unknown';
+          return r.data.email || t('activityFeed.unknownActor');
         })
-        .filter(Boolean);
+        .filter((name): name is string => Boolean(name));
 
       if (recipients.length > 2) {
-        return `Group chat with ${names.join(', ')}, and others`;
+        return t('channel.groupChatWithOthers', { names: names.join(', ') });
       } else {
-        return `Group chat with ${names.join(' and ')}`;
+        return t('channel.groupChatWith', {
+          names: new Intl.ListFormat(formatLocale(), {
+            type: 'conjunction',
+          }).format(names),
+        });
       }
     }
   });
@@ -184,7 +192,9 @@ export function ChannelCompose() {
 
   const placeholder = createMemo(() => {
     const name = channelName() || (selectedChannel() && previewName());
-    return name ? `Send message to ${name}` : 'Send message';
+    return name
+      ? t('channel.sendMessageTo', { name })
+      : t('channel.sendMessage');
   });
 
   return (
@@ -195,7 +205,10 @@ export function ChannelCompose() {
           label={channelName() || previewName()}
           iconType="channel"
           badges={[
-            <SplitHeaderBadge text="draft" tooltip="This is a Draft Message" />,
+            <SplitHeaderBadge
+              text={t('channel.draftBadge')}
+              tooltip={t('channel.draftTooltip')}
+            />,
           ]}
         />
       </SplitHeaderLeft>
@@ -226,8 +239,8 @@ export function ChannelCompose() {
               full={messageRecipients.isFull()}
               placeholder={
                 ENABLE_AGENT_DMS
-                  ? 'To: People, agents, channels, or email addresses'
-                  : 'To: Macro users, channels, or email addresses'
+                  ? t('channel.toWithAgents')
+                  : t('channel.toWithoutAgents')
               }
               triedToSubmit={triedToSubmit}
               focusOnMount
@@ -236,10 +249,10 @@ export function ChannelCompose() {
             <div class="mt-6 p-3 flex flex-row items-center border border-edge-muted text-ink-placeholder rounded-md">
               <InfoIcon class="shrink-0 size-8 mr-4 fill-edge" />
               <p class="text-xs">
-                Send a Macro message to anyone. Share your files, tasks, emails;
-                you can <code>@mention</code> anything. If your message
-                recipient is not already a Macro user, they will receive an
-                email letting them know they received a message on Macro.
+                <RichMessage
+                  message={t('channel.composeHint')}
+                  tags={{ code: (text) => <code>{text}</code> }}
+                />
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Button } from '@ui';
 import { Show } from 'solid-js';
@@ -36,7 +37,9 @@ export function RequestAccessView(props: {
       >
         <div class="flex flex-col gap-1">
           <span class="font-medium">
-            {composer.pending() ? 'Access requested' : 'Request access'}
+            {composer.pending()
+              ? t('accessRequestLevels.requested')
+              : t('accessRequestLevels.request')}
           </span>
           <Show when={composer.coolingDown()}>
             <span class="text-xs text-ink-muted">
@@ -77,7 +80,7 @@ export function RequestAccessView(props: {
               ? composer.unchanged()
                 ? 'Request sent'
                 : 'Change request'
-              : 'Request access'}
+              : t('accessRequestLevels.request')}
           </Button>
           <Show when={composer.pending()}>
             <Button

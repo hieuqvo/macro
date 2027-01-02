@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import { detectPrOrigin, type PrOrigin } from './pr-origin';
 
@@ -77,11 +78,21 @@ export const PR_PRIORITY_IDS: readonly PrPriorityId[] = [
 ];
 
 export const PR_PRIORITY_LABELS: Record<PrPriorityId, string> = {
-  urgent: 'Urgent',
-  high: 'High',
-  medium: 'Medium',
-  low: 'Low',
-  none: 'No priority',
+  get urgent() {
+    return t('reviewsView.priorityUrgent');
+  },
+  get high() {
+    return t('reviewsView.priorityHigh');
+  },
+  get medium() {
+    return t('reviewsView.priorityMedium');
+  },
+  get low() {
+    return t('reviewsView.priorityLow');
+  },
+  get none() {
+    return t('tasksView.noPriority');
+  },
 };
 
 const PRIORITY_RANK: Record<PrPriorityId, number> = {

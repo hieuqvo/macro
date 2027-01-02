@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel';
 import { EntityMetadata } from '@components/app/side-panel/EntityMetadata';
 import MagnifyingGlassIcon from '@phosphor/magnifying-glass.svg';
@@ -38,7 +40,7 @@ function MemberRow(props: { member: Member; own: boolean }) {
         <span class="ph-no-capture truncate text-sm text-ink">
           {props.member.name}
           <Show when={props.own}>
-            <span class="text-ink-extra-muted"> (you)</span>
+            <span class="text-ink-extra-muted"> {t('externalChat.you')}</span>
           </Show>
         </span>
         <Show when={phone() !== props.member.name && phone()}>
@@ -51,7 +53,7 @@ function MemberRow(props: { member: Member; own: boolean }) {
       </div>
       <Show when={props.member.admin}>
         <Badge variant="outline" size="xs">
-          Admin
+          {t('teamMembers.admin')}
         </Badge>
       </Show>
     </li>
@@ -87,8 +89,7 @@ function Members(props: { chat: ChatDetail }) {
   return (
     <div class="flex flex-col gap-2">
       <p class="px-1 text-xs text-ink-muted">
-        Members of the {label()} group can send from Macro with their own{' '}
-        {label()}.
+        {t('externalChat.membersCanSend', { app: label() })}
       </p>
       <Show when={props.chat.members.length > FILTER_FROM}>
         <InputGroup size="md" variant="outline" class="rounded-full">
@@ -99,17 +100,20 @@ function Members(props: { chat: ChatDetail }) {
             type="search"
             value={filter()}
             onInput={(event) => setFilter(event.currentTarget.value)}
-            placeholder="Search members"
-            aria-label="Search members"
+            placeholder={t('externalChat.searchMembers')}
+            aria-label={t('externalChat.searchMembers')}
           />
         </InputGroup>
       </Show>
-      <ul aria-label={`${label()} members`} class="flex flex-col">
+      <ul
+        aria-label={t('externalChat.membersOf', { app: label() })}
+        class="flex flex-col"
+      >
         <For
           each={shown()}
           fallback={
             <li class="px-1 py-2 text-xs text-ink-muted">
-              No matching members
+              {t('externalChat.noMatchingMembers')}
             </li>
           }
         >
@@ -147,7 +151,7 @@ export function ChatDetails(props: {
           id="chat-members"
           title={
             <SidePanel.CountTitle
-              label="Members"
+              label={t('externalChat.members')}
               count={props.chat.members.length}
             />
           }
@@ -159,26 +163,26 @@ export function ChatDetails(props: {
       </Show>
       <SidePanel.Section
         id="chat-sharing"
-        title="Sharing"
+        title={t('crmRecord.sharing')}
         defaultOpen
         order={20}
       >
         <div class="flex flex-col items-start gap-2 px-1">
           <p class="text-xs text-ink-muted">
-            People you share this chat with read it in Macro.{' '}
+            {t('externalChat.sharedRead')}{' '}
             {props.chat.kind === 'direct'
-              ? 'Only its owner can reply.'
-              : `Only ${label()} members can send.`}
+              ? t('externalChat.onlyOwner')
+              : t('externalChat.onlyMembers', { app: label() })}
           </p>
           <Button variant="secondary" size="sm" onClick={() => props.onShare()}>
-            Share…
+            {t('externalChat.shareEllipsis')}
           </Button>
         </div>
       </SidePanel.Section>
       <Show when={props.chat.accessLevel === 'owner'}>
         <SidePanel.Section
           id="chat-sync"
-          title="Syncing"
+          title={t('externalChat.syncing')}
           defaultOpen
           order={30}
         >
@@ -186,17 +190,24 @@ export function ChatDetails(props: {
             <p class="text-xs text-ink-muted" role="status">
               <Show
                 when={!props.stopped}
-                fallback="Syncing stopped. Its history stays in Macro."
+                fallback={t('externalChat.syncStopped')}
               >
                 <Show
                   when={props.chat.phone}
-                  fallback={`New messages sync from your ${label()}.`}
+                  fallback={t('externalChat.syncsFrom', { app: label() })}
                 >
                   {(phone) => (
-                    <>
-                      New messages sync from your {label()},{' '}
-                      <span class="ph-no-capture">{phone()}</span>.
-                    </>
+                    <RichMessage
+                      message={t('externalChat.syncsFromPhone', {
+                        app: label(),
+                        phone: phone(),
+                      })}
+                      tags={{
+                        phone: (text) => (
+                          <span class="ph-no-capture">{text}</span>
+                        ),
+                      }}
+                    />
                   )}
                 </Show>
               </Show>
@@ -207,16 +218,16 @@ export function ChatDetails(props: {
                 size="sm"
                 onClick={() => setConfirming(true)}
               >
-                Stop syncing
+                {t('externalChat.stopSync')}
               </Button>
             </Show>
             {/* Inside the panel, so on touch it stacks on the details sheet. */}
             <ConfirmDialog
               open={confirming()}
               onOpenChange={setConfirming}
-              title="Stop syncing this chat?"
-              body="Its history stays in Macro. New messages will stop syncing."
-              confirmLabel="Stop syncing"
+              title={t('externalChat.stopSyncTitle')}
+              body={t('externalChat.stopSyncBody')}
+              confirmLabel={t('externalChat.stopSync')}
               tone="danger"
               pending={stopping()}
               onConfirm={stop}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { HotkeyToken } from '@core/hotkey/tokens';
 import {
   type ButtonRootProps,
@@ -338,7 +339,9 @@ export function Button<T extends ValidComponent = 'button'>(
                 {(token, index) => (
                   <>
                     <Show when={index() > 0}>
-                      <span class="text-ink-muted">then</span>
+                      <span class="text-ink-muted">
+                        {t('shortcutSheet.next')}
+                      </span>
                     </Show>
                     <Hotkey token={token} theme="subtle" />
                   </>
@@ -348,7 +351,9 @@ export function Button<T extends ValidComponent = 'button'>(
                 {(shortcut, index) => (
                   <>
                     <Show when={index() > 0}>
-                      <span class="text-ink-muted">then</span>
+                      <span class="text-ink-muted">
+                        {t('shortcutSheet.next')}
+                      </span>
                     </Show>
                     <Hotkey shortcut={shortcut} theme="subtle" />
                   </>

@@ -41,6 +41,10 @@ type ChannelRowProps = {
 };
 
 function ChannelRow(props: ChannelRowProps): JSX.Element {
+  const imported = () =>
+    props.row.importedByTeammate
+      ? t('slackImport.importedByTeammate')
+      : t('slackImport.imported');
   const href = () => {
     const { entityId, entityType } = props.row;
     if (!entityId || !entityType) return undefined;
@@ -53,7 +57,7 @@ function ChannelRow(props: ChannelRowProps): JSX.Element {
         <input
           type="checkbox"
           class="mt-1 shrink-0"
-          aria-label={`Select ${props.row.name}`}
+          aria-label={t('slackImport.select', { name: props.row.name })}
           checked={props.selected}
           disabled={props.disabled}
           onChange={(event) => props.onSelect(event.currentTarget.checked)}
@@ -64,7 +68,7 @@ function ChannelRow(props: ChannelRowProps): JSX.Element {
           <span class="font-medium">{props.row.name}</span>
           <Show when={props.row.archived}>
             <span class="rounded bg-ink/5 px-1.5 py-0.5 text-xs text-ink-muted">
-              Archived
+              {t('slackImport.archived')}
             </span>
           </Show>
         </div>
@@ -78,23 +82,25 @@ function ChannelRow(props: ChannelRowProps): JSX.Element {
             role="status"
           >
             <Spinner size="sm" decorative class="size-3" />
-            Importing…
+            {t('slackImport.importing')}
           </span>
         </Show>
         <Show when={props.row.status === 'imported'}>
           <p class="mt-1 text-ink-muted">
-            <Show when={href()} fallback="Imported">
+            <Show when={href()} fallback={imported()}>
               {(url) => (
                 <a
                   href={url()}
                   class="text-accent underline"
-                  aria-label={`Open imported channel ${props.row.name}`}
+                  aria-label={t('slackImport.openImported', {
+                    name: props.row.name,
+                  })}
                 >
-                  Imported
+                  {' '}
+                  {imported()}{' '}
                 </a>
               )}
             </Show>
-            {props.row.importedByTeammate ? ' by a teammate' : ''}
           </p>
         </Show>
       </div>
@@ -190,8 +196,9 @@ export function SlackChannelImportCard(
 
   return (
     <SettingsSection
-      title="Import channels"
-      description="Recreate Slack channels in Macro with their name and the members who are on your team. Messages are not imported."
+      title={t('slackImport.title')}
+      target="Import channels"
+      description={t('slackImport.description')}
     >
       <SettingsCard>
         <div class="flex flex-col gap-4 p-5 touch:p-4">
@@ -210,36 +217,38 @@ export function SlackChannelImportCard(
               <Show when={discovering()}>
                 <Spinner size="sm" decorative />
               </Show>
-              {run() || rows().length > 0 ? 'Refresh' : 'Find channels'}
+              {run() || rows().length > 0
+                ? t('slackImport.refresh')
+                : t('slackImport.find')}
             </Button>
           </div>
           <Show when={query.isError}>
             <div role="alert" class="text-sm text-failure">
-              Could not load Slack import progress.
+              {t('slackImport.progressFailed')}
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => fireAndForget(query.refetch(), 'slack-import')}
               >
-                Retry
+                {t('slackImport.retry')}
               </Button>
             </div>
           </Show>
           <Show when={run()?.status === 'failed'}>
             <div role="alert" class="text-sm text-failure break-words">
-              {run()?.error || 'Slack channel discovery failed.'}
+              {run()?.error || t('slackImport.discoveryFailed')}
               <Button
                 variant="ghost"
                 size="sm"
                 disabled={discovering()}
                 onClick={findChannels}
               >
-                Retry
+                {t('slackImport.retry')}
               </Button>
             </div>
           </Show>
           <label class="flex flex-col gap-1 text-sm">
-            Search channels
+            {t('slackImport.search')}
             <Input
               type="search"
               value={search()}
@@ -255,7 +264,7 @@ export function SlackChannelImportCard(
                   setShowArchived(event.currentTarget.checked)
                 }
               />
-              Show archived
+              {t('slackImport.showArchived')}
             </label>
             <label class="flex items-center gap-2">
               <input
@@ -267,22 +276,22 @@ export function SlackChannelImportCard(
                   select(visibleIds(), event.currentTarget.checked)
                 }
               />
-              Select all visible
+              {t('slackImport.selectAll')}
             </label>
           </div>
           <p class="text-sm text-ink-muted">
-            {importIds().length} selected. Filtering does not clear selections.
+            {t('slackImport.selected', { count: importIds().length })}
           </p>
           <Show when={rows().length > 0}>
             <ul
-              aria-label="Slack channels"
+              aria-label={t('slackImport.channels')}
               class="max-h-72 overflow-y-auto rounded border border-edge-muted px-3 divide-y divide-edge-muted"
             >
               <For
                 each={visible()}
                 fallback={
                   <li class="py-3 text-sm text-ink-muted">
-                    No matching channels.
+                    {t('slackImport.noMatch')}
                   </li>
                 }
               >
@@ -298,7 +307,7 @@ export function SlackChannelImportCard(
             </ul>
           </Show>
           <Show when={run()?.status === 'ready' && rows().length === 0}>
-            <p class="text-sm text-ink-muted">No public channels found</p>
+            <p class="text-sm text-ink-muted">{t('slackImport.noPublic')}</p>
           </Show>
           <div class="flex flex-col items-start gap-3">
             <Button
@@ -310,12 +319,10 @@ export function SlackChannelImportCard(
               <Show when={importChannels.isPending}>
                 <Spinner size="sm" decorative />
               </Show>
-              Import {importIds().length}{' '}
+              {t('slackImport.import')} {importIds().length}{' '}
               {importIds().length === 1 ? 'channel' : 'channels'}
             </Button>
-            <p class="text-xs text-ink-muted">
-              Private channels and direct messages are not imported yet.
-            </p>
+            <p class="text-xs text-ink-muted">{t('slackImport.privateNote')}</p>
           </div>
         </div>
       </SettingsCard>

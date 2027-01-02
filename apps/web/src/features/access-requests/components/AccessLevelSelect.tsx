@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import { Dropdown } from '@ui';
 import { For } from 'solid-js';
@@ -18,10 +19,10 @@ export function AccessLevelSelect(props: {
         aria-label={props.label}
       >
         {props.value === 'edit'
-          ? 'Edit'
+          ? t('accessRequestLevels.edit')
           : props.value === 'comment'
-            ? 'Comment'
-            : 'View'}
+            ? t('accessRequestLevels.comment')
+            : t('accessRequestLevels.view')}
         <CaretDownIcon class="size-3.5" aria-hidden="true" />
       </Dropdown.Trigger>
       <Dropdown.Content portalScope="local">
@@ -30,10 +31,10 @@ export function AccessLevelSelect(props: {
             {(level) => (
               <Dropdown.Item onSelect={() => props.onChange(level)}>
                 {level === 'edit'
-                  ? 'Edit'
+                  ? t('accessRequestLevels.edit')
                   : level === 'comment'
-                    ? 'Comment'
-                    : 'View'}
+                    ? t('accessRequestLevels.comment')
+                    : t('accessRequestLevels.view')}
               </Dropdown.Item>
             )}
           </For>

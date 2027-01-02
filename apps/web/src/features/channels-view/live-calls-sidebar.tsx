@@ -22,6 +22,12 @@ import {
 } from '../meetings/components/live-calls-sidebar';
 import { useActiveQuickCallsSource } from '../meetings/queries/active-quick-calls';
 
+function callLabel(name: string | null | undefined): string {
+  return name
+    ? t('channelsView.callWith', { name })
+    : t('channelsView.callWithSomeone');
+}
+
 type ChatLiveCall = LiveCallRow &
   ({ kind: 'channel'; channelId: string } | { kind: 'quick'; url: string });
 
@@ -68,7 +74,7 @@ function ChatLiveCalls() {
             kind: 'channel',
             id: call.callId,
             channelId: call.channelId,
-            label: channel.name ?? 'Channel call',
+            label: channel.name ?? t('channelsView.channelCall'),
             joined: joinedCallId() === call.callId,
             ringing: ringingCallIds.has(call.callId),
           },
@@ -80,9 +86,7 @@ function ChatLiveCalls() {
         kind: 'quick',
         id: call.id,
         url: call.url,
-        label: `Call with ${
-          (call.createdBy && idToDisplayName(call.createdBy)) || 'someone'
-        }`,
+        label: callLabel(call.createdBy && idToDisplayName(call.createdBy)),
         joined: !!call.callId && joinedCallId() === call.callId,
       })
     );

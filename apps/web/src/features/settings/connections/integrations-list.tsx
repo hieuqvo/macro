@@ -130,7 +130,7 @@ export function IntegrationsTable(props: {
   return (
     <div
       role="table"
-      aria-label="Integrations"
+      aria-label={t('settingsConnections.title')}
       class="@container/integrations -mx-3 flex min-w-0 flex-col"
     >
       <IntegrationsListHeader />
@@ -151,15 +151,15 @@ function IntegrationsListHeader() {
       role="row"
       class="h-8 border-b border-ink/5 px-3 text-xs font-medium text-ink-extra-muted"
     >
-      <span role="columnheader">Name</span>
+      <span role="columnheader">{t('settingsConnections.name')}</span>
       <span role="columnheader" class="hidden @[640px]/integrations:block">
-        Provider
+        {t('settingsConnections.provider')}
       </span>
       <span role="columnheader" class="hidden @[640px]/integrations:block">
-        Status
+        {t('settingsConnections.status')}
       </span>
       <span role="columnheader" class="sr-only">
-        Actions
+        {t('settingsConnections.actions')}
       </span>
     </Columns>
   );

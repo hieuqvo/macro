@@ -1,4 +1,5 @@
 export default {
+  needTeamForSettings: 'Join or create a team to set up the CRM.',
   accessDenied: "You don't have access to CRM",
   accessDeniedHelp: 'Ask a team admin or owner to restore your access.',
   accessCheckFailed: "Couldn't check your CRM access.",

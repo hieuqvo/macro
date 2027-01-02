@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
@@ -14,7 +15,12 @@ import {
 
 const AUTH_OPTIONS: readonly TabOption<ServerAuthMode>[] = [
   { value: 'oauth', label: 'OAuth' },
-  { value: 'apiKey', label: 'API Key' },
+  {
+    value: 'apiKey',
+    get label() {
+      return t('settingsConnections.apiKey');
+    },
+  },
 ];
 
 export function AddCustomMcpDialog(props: {
@@ -81,16 +87,20 @@ export function AddCustomMcpDialog(props: {
     >
       <Panel depth={2} class="rounded-xl">
         <Panel.Header class="p-6">
-          <span class="text-ink text-sm font-semibold">Add MCP Server</span>
+          <span class="text-ink text-sm font-semibold">
+            {t('settingsConnections.addMcp')}
+          </span>
         </Panel.Header>
         <Panel.Body class="p-6 flex flex-col gap-5">
           <div class="flex flex-col gap-4">
             <label class="flex flex-col gap-1.5">
-              <span class="text-xs text-ink-muted">Name</span>
+              <span class="text-xs text-ink-muted">
+                {t('settingsConnections.name')}
+              </span>
               <input
                 type="text"
                 class="settings-input w-full"
-                placeholder="My MCP Server"
+                placeholder={t('settingsConnections.mcpPlaceholder')}
                 value={name()}
                 onInput={(e) => setName(e.currentTarget.value)}
                 onKeyDown={(e) => {
@@ -100,7 +110,9 @@ export function AddCustomMcpDialog(props: {
               />
             </label>
             <label class="flex flex-col gap-1.5">
-              <span class="text-xs text-ink-muted">URL</span>
+              <span class="text-xs text-ink-muted">
+                {t('settingsConnections.url')}
+              </span>
               <input
                 type="url"
                 class="settings-input w-full"
@@ -115,9 +127,11 @@ export function AddCustomMcpDialog(props: {
             </label>
 
             <div class="flex flex-col gap-1.5">
-              <span class="text-xs text-ink-muted">Authentication</span>
+              <span class="text-xs text-ink-muted">
+                {t('settingsConnections.authentication')}
+              </span>
               <Tabs
-                aria-label="Authentication"
+                aria-label={t('settingsConnections.authentication')}
                 fullWidth
                 touch="segmented"
                 size="sm"
@@ -138,13 +152,15 @@ export function AddCustomMcpDialog(props: {
               when={authMode() === 'apiKey'}
               fallback={
                 <p class="text-xs text-ink-muted">
-                  Sign in with OAuth after adding the server.
+                  {t('settingsConnections.oauthHint')}
                 </p>
               }
             >
               <div class="flex flex-col gap-3">
                 <label class="flex flex-col gap-1.5">
-                  <span class="text-xs text-ink-muted">API Key</span>
+                  <span class="text-xs text-ink-muted">
+                    {t('settingsConnections.apiKey')}
+                  </span>
                   <SecretInput
                     autocomplete="new-password"
                     icon={<KeyIcon class="size-3.5" />}
@@ -157,8 +173,14 @@ export function AddCustomMcpDialog(props: {
                     }}
                   />
                   <span class="text-xs text-ink-muted">
-                    Sent as <code class="font-mono">Authorization: Bearer</code>{' '}
-                    by default. Encrypted at rest.
+                    <RichMessage
+                      message={t('settingsConnections.sentAs', {
+                        header: 'Authorization: Bearer',
+                      })}
+                      tags={{
+                        code: (text) => <code class="font-mono">{text}</code>,
+                      }}
+                    />
                   </span>
                 </label>
 
@@ -174,12 +196,14 @@ export function AddCustomMcpDialog(props: {
                   >
                     <CaretDownIcon class="size-3 shrink-0" />
                   </Show>
-                  Custom header (optional)
+                  {t('settingsConnections.customHeader')}
                 </button>
 
                 <Show when={showCustomHeader()}>
                   <label class="flex flex-col gap-1.5">
-                    <span class="text-xs text-ink-muted">Header name</span>
+                    <span class="text-xs text-ink-muted">
+                      {t('settingsConnections.headerName')}
+                    </span>
                     <input
                       type="text"
                       class="settings-input w-full font-mono text-xs"
@@ -195,8 +219,14 @@ export function AddCustomMcpDialog(props: {
                       }}
                     />
                     <span class="text-xs text-ink-muted">
-                      Leave blank to send{' '}
-                      <code class="font-mono">Authorization: Bearer</code>.
+                      <RichMessage
+                        message={t('settingsConnections.leaveBlank', {
+                          header: 'Authorization: Bearer',
+                        })}
+                        tags={{
+                          code: (text) => <code class="font-mono">{text}</code>,
+                        }}
+                      />
                     </span>
                   </label>
                 </Show>
@@ -206,7 +236,7 @@ export function AddCustomMcpDialog(props: {
 
           <div class="flex justify-end gap-2 pt-1">
             <Button variant="ghost" size="sm" onClick={close}>
-              Cancel
+              {t('settingsConnections.cancel')}
             </Button>
             <Button
               variant="primary"
@@ -214,7 +244,9 @@ export function AddCustomMcpDialog(props: {
               disabled={!canSubmit()}
               onClick={handleSubmit}
             >
-              {addMutation.isPending ? 'Adding...' : 'Add'}
+              {addMutation.isPending
+                ? t('settingsConnections.adding')
+                : t('settingsConnections.add')}
             </Button>
           </div>
         </Panel.Body>

@@ -122,9 +122,9 @@ export function CallsView() {
           <ViewBreadcrumbs.ReturnButton
             isActive={item.isActive()}
             onClick={item.onSelect}
-            tooltip="Calls"
+            tooltip={t('nav.calls')}
           >
-            Calls
+            {t('nav.calls')}
           </ViewBreadcrumbs.ReturnButton>
         )}
       </ViewBreadcrumbs.Item>
@@ -140,7 +140,7 @@ export function CallsView() {
               <Suspense
                 fallback={
                   <Skeleton.List
-                    label="Loading calls"
+                    label={t('viewShell.loadingCalls')}
                     count={8}
                     class="gap-(--sidebar-row-gap) px-(--sidebar-gutter) pt-12"
                   />

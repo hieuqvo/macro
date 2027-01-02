@@ -1,6 +1,6 @@
 import { decodeDocxSearchNode } from '@app/features/block-write/word-route';
 import { searchedWords } from '@app/features/next-soup/core/search-operators';
-import { UNKNOWN_CHANNEL_NAME } from '@channel/group-chat-name';
+import { unknownChannelName } from '@channel/group-chat-name';
 import { blockNameToDefaultFile } from '@core/constant/allBlocks';
 import { useChannelDirectory } from '@core/context/channels';
 import { emailToId } from '@core/user';
@@ -271,7 +271,7 @@ export function mapChannelSearchResultItem(
   channels: ReadonlyArray<{ id: string; name?: string | null }>
 ): WithSearch<ChannelMessageEntity>[] {
   const channelWithLatest = channels.find((c) => c.id === result.channel_id);
-  const channelName = channelWithLatest?.name ?? UNKNOWN_CHANNEL_NAME;
+  const channelName = channelWithLatest?.name ?? unknownChannelName();
   const channelType = result.channel_type as ChannelType;
   const ownerId = result.owner_id ?? '';
 
@@ -523,7 +523,7 @@ export const createSearchResponseItemMapper = (
           channel?.name ??
           (search.nameHighlight
             ? extractSearchSnippet(search.nameHighlight)
-            : UNKNOWN_CHANNEL_NAME);
+            : unknownChannelName());
         return [
           {
             type: 'channel',
@@ -544,7 +544,7 @@ export const createSearchResponseItemMapper = (
         const channelName =
           channels.find((c) => c.id === result.channel_id)?.name ??
           result.channel_name ??
-          UNKNOWN_CHANNEL_NAME;
+          unknownChannelName();
         const search = getSearchData({ type: 'channel', results: [result] });
         const content = search.contentHitData?.[0]?.content ?? '';
         return [

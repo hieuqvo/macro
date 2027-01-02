@@ -1,0 +1,16 @@
+export default {
+  collapseGroup: 'Collapse group',
+  collapseItem: 'Collapse item',
+  expandItem: 'Expand item',
+  moveDown: 'Move down',
+  moveUp: 'Move up',
+  firstItem: 'Go to first item',
+  lastItem: 'Go to last item',
+  extendDown: 'Extend selection down',
+  extendUp: 'Extend selection up',
+  openItem: 'Open item',
+  openAlternate: 'Open item alternatively',
+  toggleItem: 'Toggle item selection',
+  toggleAll: 'Toggle all visible items',
+  clearSelection: 'Clear selection',
+};

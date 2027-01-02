@@ -240,7 +240,7 @@ export function ChannelsRail(props: ChannelsRailProps) {
 
   const reportActivationError = (error: unknown) => {
     console.error('Failed to open conversation', error);
-    toast.failure('Unable to open conversation. Please try again.');
+    toast.failure(t('channelsView.openFailed'));
   };
 
   const selectChannel = async (
@@ -1354,7 +1354,7 @@ export function ChannelsRail(props: ChannelsRailProps) {
     scopeId: panel.splitHotkeyScope,
     enabled: panel.isPanelActive,
     search: {
-      description: 'Search channels and direct messages',
+      description: () => t('channelsView.searchAll'),
       run: () => {
         openSearch();
         return true;
@@ -1467,7 +1467,7 @@ export function ChannelsRail(props: ChannelsRailProps) {
       },
       activation: {
         createMetadata: (intent) => ({ newSplit: intent === 'alternate' }),
-        alternateDescription: 'Open in new split',
+        alternateDescription: t('nav.openInNewSplit'),
       },
       // Labels and Direct messages groups disclose like sections: `h`/`l` on
       // their heading or one of their channels collapse or expand them;
@@ -1579,14 +1579,14 @@ export function ChannelsRail(props: ChannelsRailProps) {
   registerHotkey({
     hotkey: ']',
     scopeId: panel.splitHotkeyScope,
-    description: 'Next channel section',
+    description: () => t('channelsView.nextSection'),
     condition: sectionHotkeysEnabled,
     keyDownHandler: () => jumpToSection(1),
   }).withGroup(sectionHotkeys);
   registerHotkey({
     hotkey: '[',
     scopeId: panel.splitHotkeyScope,
-    description: 'Previous channel section',
+    description: () => t('channelsView.previousSection'),
     condition: sectionHotkeysEnabled,
     keyDownHandler: () => jumpToSection(-1),
   }).withGroup(sectionHotkeys);
@@ -2021,7 +2021,7 @@ export function ChannelsRail(props: ChannelsRailProps) {
   return (
     <ChannelsRailProvider value={rail}>
       <aside
-        aria-label="Chat navigation"
+        aria-label={t('channelsView.navigation')}
         class="flex size-full min-h-0 flex-col gap-3 bg-panel"
       >
         <Show

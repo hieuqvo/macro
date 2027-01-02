@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { NotificationType } from '@core/types';
 import { getDisplayNameParts, tryMacroId } from '@core/user';
 import type { NotificationStack } from '@notifications';
@@ -16,7 +17,6 @@ import {
   getActionVerb,
   getGithubSenderLogin,
   getTypeNoun,
-  getTypePreposition,
   getUniqueGithubLogins,
   getUniqueSenderIds,
   isGithubNotificationType,
@@ -147,6 +147,15 @@ export function NotificationDescription(props: NotificationDescriptionProps) {
   const additionalSenderCount = () => Math.max(0, senderLabels().length - 1);
   const hasMultipleSenders = () => additionalSenderCount() > 0;
 
+  /** "13 messages from Peter and 5 others"; shared documents say "by". */
+  const countFrom = (type: NotificationType, names: string) =>
+    t(
+      type === 'document_mention'
+        ? 'notificationText.countBy'
+        : 'notificationText.countFrom',
+      { count: String(count()), noun: getTypeNoun(type, count()), names }
+    );
+
   const description = () => {
     const type = notificationType();
     const sender = primarySenderLabel();
@@ -167,10 +176,22 @@ export function NotificationDescription(props: NotificationDescriptionProps) {
     if (hasMultipleSenders()) {
       const senderCount = senderLabels().length;
       if (senderCount === 2) {
-        return `${count()} ${getTypeNoun(type, count())} ${getTypePreposition(type)} ${sender} and ${secondarySenderLabel()}`;
+        return countFrom(
+          type,
+          t('notificationText.twoNames', {
+            first: sender ?? '',
+            second: secondarySenderLabel() ?? '',
+          })
+        );
       }
       // Three or more senders: "13 messages from Peter and 5 others"
-      return `${count()} ${getTypeNoun(type, count())} ${getTypePreposition(type)} ${sender} and ${additionalSenderCount()} ${additionalSenderCount() === 1 ? 'other' : 'others'}`;
+      return countFrom(
+        type,
+        t('notificationText.nameAndOthers', {
+          name: sender ?? '',
+          count: additionalSenderCount(),
+        })
+      );
     }
 
     // Stack with single sender: "Peter: 13 messages"

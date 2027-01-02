@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
 import { Button, cn } from '@ui';
@@ -45,10 +46,10 @@ export function AgentSessionLink(props: AgentSessionLinkProps) {
                 'transition-colors hover:bg-hover hover:text-ink',
                 props.class
               )}
-              title="Open the agent session this message came from"
+              title={t('channel.openSourceSession')}
               onClick={(event) => open(link().sessionId, event)}
             >
-              Open Session
+              {t('channel.openSession')}
               <ArrowUpRightIcon class="size-3" aria-hidden="true" />
             </button>
           }
@@ -57,8 +58,8 @@ export function AgentSessionLink(props: AgentSessionLinkProps) {
             variant="secondary"
             size="icon-sm"
             class={cn('bg-transparent font-normal', props.class)}
-            aria-label="Open session"
-            title="Open the agent session this message came from"
+            aria-label={t('channel.openSessionLabel')}
+            title={t('channel.openSourceSession')}
             onClick={(event: MouseEvent) => open(link().sessionId, event)}
           >
             <ArrowUpRightIcon class="size-3" aria-hidden="true" />

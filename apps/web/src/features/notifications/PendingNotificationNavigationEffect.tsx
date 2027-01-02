@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { globalSplitManager } from '@app/signal/splitLayout';
 import { closeSheetsForNavigation } from '@components/app/mobile/close-on-navigation';
 import type {
@@ -156,7 +157,7 @@ export function usePendingNotificationNavigationEffect(
             });
           }
           finishNotificationNavigation(intent, 'failed');
-          toast.failure('Failed to open notification.');
+          toast.failure(t('notificationText.openFailed'));
         }
       );
     fireAndForget(

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { catchToResult } from '@core/util/result';
 import { createSignal } from 'solid-js';
 
@@ -21,7 +22,7 @@ export function createSnoozeController<Item>(options: {
       !Number.isFinite(until.getTime()) ||
       until.getTime() <= (options.now?.() ?? Date.now())
     ) {
-      setError('Choose a time in the future.');
+      setError(t('snooze.futureTime'));
       return;
     }
     setPending(true);
@@ -39,8 +40,12 @@ export function createSnoozeController<Item>(options: {
       const saved = options.items.length - remainingCount();
       setError(
         saved
-          ? `${saved} of ${options.items.length} items snoozed. Choose a time to retry the ${remainingCount()} remaining. Closing keeps saved snoozes.`
-          : 'Could not snooze the selected items. Please try again.'
+          ? t('snooze.partlySaved', {
+              saved: String(saved),
+              total: String(options.items.length),
+              remaining: String(remainingCount()),
+            })
+          : t('snooze.failed')
       );
       return;
     }

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { PaywallMessageMetadata } from '@core/constant/PaywallState';
 import ArrowSquareOutIcon from '@icon/system/regular/arrow-square-out.svg';
 import { Button } from '@ui';
@@ -23,13 +24,15 @@ export function PaywallView(props: {
       <header class="flex flex-col gap-2">
         <h2 class="text-2xl font-semibold text-ink">
           {props.state.tier === 'max'
-            ? 'Manage your plan'
+            ? t('paywall.managePlanTitle')
             : props.state.tier === 'free'
-              ? 'Upgrade your plan'
-              : `Upgrade from ${PLAN_BY_TIER[props.state.tier].name}`}
+              ? t('paywall.upgradeTitle')
+              : t('paywall.upgradeFrom', {
+                  plan: PLAN_BY_TIER[props.state.tier].name,
+                })}
         </h2>
         <p class="text-sm text-ink-extra-muted">
-          {props.metadata?.description ?? 'Get more AI power and room to grow.'}
+          {props.metadata?.description ?? t('paywall.morePower')}
         </p>
         <Show when={props.metadata?.learnMoreUrl}>
           {(url) => (
@@ -39,7 +42,9 @@ export function PaywallView(props: {
               target="_blank"
               rel="noopener"
             >
-              Learn more about {props.metadata?.learnMoreSubject ?? 'plans'}
+              {t('paywall.learnMore', {
+                subject: props.metadata?.learnMoreSubject ?? t('paywall.plans'),
+              })}
               <ArrowSquareOutIcon class="size-4 shrink-0" />
             </a>
           )}
@@ -48,7 +53,7 @@ export function PaywallView(props: {
       <Switch>
         <Match when={props.availability === 'loading'}>
           <Skeleton.Root
-            label="Loading your plans"
+            label={t('paywall.loadingPlans')}
             class="grid gap-3 sm:grid-cols-2"
           >
             <Skeleton.Box radius="xl" class="h-64 w-full" />
@@ -58,24 +63,22 @@ export function PaywallView(props: {
         <Match when={props.availability === 'error'}>
           <div class="flex flex-col items-start gap-3">
             <p role="alert" class="text-sm text-ink-muted">
-              Couldn't load your available plans. Please try again.
+              {t('paywall.plansFailed')}
             </p>
             <Button size="sm" variant="secondary" onClick={props.onRetry}>
-              Try again
+              {t('paywall.tryAgain')}
             </Button>
           </div>
         </Match>
         <Match when={!props.state.canChangePlan}>
           <p class="text-sm text-ink-muted">
             {props.state.teamRole === 'member'
-              ? 'Your plan is managed by your team. Contact your team owner to make changes.'
-              : 'This account can’t make billing changes.'}
+              ? t('paywall.managedByTeam')
+              : t('paywall.cannotChange')}
           </p>
         </Match>
         <Match when={props.state.tier === 'max'}>
-          <p class="text-sm text-ink-muted">
-            You're already on Max, our highest plan.
-          </p>
+          <p class="text-sm text-ink-muted">{t('paywall.onMax')}</p>
         </Match>
         <Match when={props.availability === 'ready'}>
           <div class="@container/plan-options">
@@ -110,10 +113,10 @@ export function PaywallView(props: {
           disabled={props.state.pending}
           onClick={props.onDismiss}
         >
-          Dismiss
+          {t('paywall.dismiss')}
         </Button>
         <Button size="sm" variant="primary" onClick={props.onManagePlan}>
-          Manage plan
+          {t('paywall.managePlan')}
         </Button>
       </footer>
     </section>

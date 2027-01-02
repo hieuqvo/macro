@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { differenceInCalendarDays } from 'date-fns';
 import type { DateValue } from './date';
 
@@ -19,26 +20,23 @@ export function formatRelativeDate(
   const date = value instanceof Date ? value : new Date(value);
   const daysAgo = differenceInCalendarDays(today, date);
 
-  if (daysAgo <= 0) return 'Today';
+  if (daysAgo <= 0) return t('common.today');
 
   // Seven days back is the weekday today has, so it is named by its date.
-  if (daysAgo < 7) {
-    return `${date.toLocaleDateString('en-US', { weekday: 'long' })}`;
-  }
+  if (daysAgo < 7)
+    return date.toLocaleDateString(formatLocale(), { weekday: 'long' });
 
-  // Same year
-  if (date.getFullYear() === today.getFullYear()) {
-    return `${date.toLocaleDateString('en-US', { month: 'short' })} ${date.getDate()}`;
-  }
-
-  // Different year
-  return `${date.toLocaleDateString('en-US', { month: 'short' })} ${date.getDate()}, ${date.getFullYear().toString()}`;
+  return date.toLocaleDateString(formatLocale(), {
+    month: 'short',
+    day: 'numeric',
+    year: date.getFullYear() === today.getFullYear() ? undefined : 'numeric',
+  });
 }
 
 /** Names the day of a conversation, on labels that follow the current day. */
 export function formatConversationDay(value: DateValue, today: Date): string {
   return differenceInCalendarDays(today, new Date(value)) === 1
-    ? 'Yesterday'
+    ? t('dateLabels.yesterday')
     : formatRelativeDate(value, today);
 }
 

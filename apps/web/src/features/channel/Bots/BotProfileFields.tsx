@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import UploadIcon from '@icon/system/regular/upload-simple.svg';
 import { Button } from '@ui';
 import { Show } from 'solid-js';
@@ -18,13 +19,13 @@ export function BotProfileFields(props: {
       <div class="flex items-center gap-3 border-b border-edge-muted pb-4">
         <button
           type="button"
-          aria-label="Upload avatar"
+          aria-label={t('channelBots.uploadAvatar')}
           class="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
           onClick={props.onUploadAvatar}
         >
           <BotAvatar
             bot={{
-              name: props.value.name || 'Bot',
+              name: props.value.name || t('common.bot'),
               avatar_url: props.value.avatarUrl || undefined,
             }}
             size="lg"
@@ -32,10 +33,12 @@ export function BotProfileFields(props: {
         </button>
         <div class="min-w-0 flex-1">
           <div class="text-sm font-medium">
-            {props.value.avatarUrl ? 'Change avatar' : 'Bot avatar'}
+            {props.value.avatarUrl
+              ? t('channelBots.changeAvatar')
+              : t('channelBots.avatar')}
           </div>
           <div class="mt-0.5 text-xs text-ink-muted">
-            Optional · square images work best
+            {t('channelBots.avatarHint')}
           </div>
         </div>
         <Button
@@ -46,17 +49,19 @@ export function BotProfileFields(props: {
           onClick={props.onUploadAvatar}
         >
           <UploadIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
-          {props.uploadingAvatar ? 'Uploading…' : 'Upload'}
+          {props.uploadingAvatar
+            ? t('channelBots.uploading')
+            : t('calls.uploadBackgroundAction')}
         </Button>
       </div>
 
       <div class="mt-4 grid grid-cols-2 gap-3 mobile:grid-cols-1">
         <label class="flex flex-col gap-1.5">
-          <span class="text-xs font-medium">Name</span>
+          <span class="text-xs font-medium">{t('agentCreator.name')}</span>
           <input
             autofocus
             value={props.value.name}
-            placeholder="Release bot"
+            placeholder={t('channelBots.nameExample')}
             class="settings-input w-full"
             aria-invalid={!!props.errors.name}
             onInput={(event) => props.onNameChange(event.currentTarget.value)}
@@ -66,7 +71,7 @@ export function BotProfileFields(props: {
           </Show>
         </label>
         <label class="flex flex-col gap-1.5">
-          <span class="text-xs font-medium">Mention handle</span>
+          <span class="text-xs font-medium">{t('channelBots.handle')}</span>
           <div class="flex items-center rounded-md border border-edge-muted bg-transparent px-2 focus-within:border-accent">
             <span class="text-sm text-ink-extra-muted">@</span>
             <input
@@ -86,10 +91,10 @@ export function BotProfileFields(props: {
       </div>
 
       <label class="mt-4 flex flex-col gap-1.5">
-        <span class="text-xs font-medium">Description</span>
+        <span class="text-xs font-medium">{t('channelBots.description')}</span>
         <textarea
           value={props.value.description}
-          placeholder="Posts release updates and deployment status"
+          placeholder={t('channelBots.descriptionExample')}
           rows={3}
           class="settings-input h-auto min-h-20 w-full resize-none px-3 py-2.5 leading-5"
           onInput={(event) =>

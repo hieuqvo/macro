@@ -1,0 +1,48 @@
+export default {
+  updateFailed: 'Could not update notifications. Try again.',
+  preferenceFailed: 'Could not update notification preference',
+  unmuteFailed: 'Could not unmute item',
+  mobile: 'Mobile notifications',
+  desktop: 'Desktop notifications',
+  mobileDescription: 'Receive push notifications on this device',
+  desktopDescription: 'Receive notifications on this browser or desktop app',
+  title: 'Notifications',
+  description:
+    "Choose when you'll be notified. Inbox items always arrive unless you mute a type or an item.",
+  delivery: 'Delivery',
+  inbox: 'Inbox',
+  inboxDescription: 'Always on for types you have not muted',
+  alwaysOn: 'Always on',
+  notSupported: 'Not supported on this device',
+  emailDigest: 'Email digest',
+  emailDigestDescription:
+    'A periodic email of unread notifications. Inbox items are unchanged.',
+  snoozedItems: 'Snoozed items',
+  snoozedDescription:
+    'Notifications pause until the time you choose. Items stay visible in your inbox.',
+  snoozedFailed: 'Could not load snoozed items',
+  retry: 'Retry',
+  loadingSnoozed: 'Loading snoozed items',
+  nothingSnoozed: 'Nothing snoozed',
+  nothingSnoozedHint:
+    'Right-click an item or use the command menu and choose Snooze notifications.',
+  mentionsOnly: 'Mentions only',
+  mentionsOnlyDescription:
+    'These channels notify you only when someone @mentions you.',
+  mutedItems: 'Muted items',
+  mutedDescription: 'These items will not send you notifications.',
+  loadingMuted: 'Loading muted items',
+  nothingMuted: 'Nothing muted',
+  nothingMutedHint: 'Items you mute stop sending notifications.',
+  loadingSetting: 'Loading setting',
+  external: 'External',
+  whatsapp: 'WhatsApp on mobile',
+  whatsappDescription:
+    'Push WhatsApp messages to the Macro mobile app. Turn off if the WhatsApp app already alerts you. Desktop notifications and Inbox are unchanged.',
+  notifyForAll: 'Notify for all',
+  resume: 'Resume',
+  unmute: 'Unmute',
+  until: 'Until {{time}}',
+  changeTime: 'Change time',
+  snoozeInstead: 'Snooze instead',
+};

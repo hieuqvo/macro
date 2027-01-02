@@ -1,4 +1,5 @@
 import { analytics } from '@app/lib/analytics';
+import { t } from '@app/lib/i18n';
 import { useChannelTab } from '@channel/Channel/ChannelTabContext';
 import {
   channelMemberIds,
@@ -52,14 +53,14 @@ export function useStartChannelCall(channelId: () => string) {
 
   const confirmTitle = () => {
     const name = channelName();
-    if (!name) return 'Start a call?';
-    return isDm() ? `Start a call with ${name}` : `Start a call in ${name}`;
+    if (!name) return t('calls.confirmStart');
+    return isDm()
+      ? t('calls.confirmStartWith', { name })
+      : t('calls.confirmStartIn', { name });
   };
 
   const confirmBody = () =>
-    isDm()
-      ? 'They’ll receive a notification to join.'
-      : 'Everyone in the channel will be notified.';
+    isDm() ? t('calls.confirmStartDirect') : t('calls.confirmStartChannel');
 
   const joinCall = async () => {
     if (call.isJoining()) return;
@@ -105,7 +106,7 @@ export function useStartChannelCall(channelId: () => string) {
           confirmLabel: (
             <>
               <PhoneIcon class="size-5" />
-              Start call
+              {t('calls.startCall')}
             </>
           ),
         }),

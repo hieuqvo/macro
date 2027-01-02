@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ChannelEntity } from '@entity';
 import { resolveNotifiedAt } from '@queries/soup/normalized-cache/notified-floor';
 import { resolveOwnTouch } from '@queries/soup/normalized-cache/own-touch';
@@ -187,7 +188,7 @@ export function finishChannelListRow(row: ChannelListRow): ChannelEntity {
     unreadNotifications: row.unreadNotifications,
     unreadMentions: row.unreadMentions,
     id: row.id,
-    name: row.name || 'Unknown Channel',
+    name: row.name || t('channelsView.unknownChannel'),
     channelType: row.channelType,
     teamId: row.teamId,
     ownerId: row.ownerId,

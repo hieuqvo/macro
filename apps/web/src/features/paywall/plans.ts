@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
 
 /** API tier identifiers remain stable; `premium` is displayed as Pro. */
@@ -140,10 +141,18 @@ interface PlanFeature {
 
 /** Product copy for included usage, relative to Pro rather than dollar allowances. */
 export const PLAN_USAGE_LABELS: Record<PlanTier, string> = {
-  free: 'Limited usage',
-  premium: 'Standard usage',
-  business: '3× usage',
-  max: '10× usage',
+  get free() {
+    return t('plans.usageFree');
+  },
+  get premium() {
+    return t('plans.usagePro');
+  },
+  get business() {
+    return t('plans.usageBusiness');
+  },
+  get max() {
+    return t('plans.usageMax');
+  },
 };
 
 /** Routines each plan keeps active at once; mirrors `RoutineLimit::for_plan` in `crates/ai/routines/scheduled_action`. */
@@ -154,37 +163,42 @@ export const PLAN_ACTIVE_ROUTINES: Record<PlanTier, string> = {
   max: '10,000',
 };
 
+const activeRoutines = (tier: PlanTier) =>
+  t('plans.activeRoutinesCount', {
+    count: Number(PLAN_ACTIVE_ROUTINES[tier].replaceAll(',', '')),
+  });
+
 const PLAN_BENEFITS: Record<PlanTier, (usage: string | undefined) => string[]> =
   {
     free: (usage) => [
-      'Access to Haiku',
+      t('plans.haikuAccess'),
       ...(usage ? [usage] : []),
-      'MCP access',
-      `${PLAN_ACTIVE_ROUTINES.free} active routines`,
-      '2 connected email accounts',
-      '5 GB storage',
+      t('plans.mcpAccess'),
+      activeRoutines('free'),
+      t('plans.twoEmailAccounts'),
+      t('plans.storage5'),
     ],
     premium: (usage) => [
-      'All agents',
-      'All models',
+      t('plans.allAgents'),
+      t('plans.allModels'),
       ...(usage ? [usage] : []),
-      `${PLAN_ACTIVE_ROUTINES.premium} active routines`,
-      'Unlimited connected email accounts',
-      '100 GB storage',
+      activeRoutines('premium'),
+      t('plans.unlimitedEmail'),
+      t('plans.storage100'),
     ],
     business: () => [
-      'Everything in Pro',
-      '3x more AI usage than Pro',
-      `${PLAN_ACTIVE_ROUTINES.business} active routines`,
-      'SSO/SAML, signed DPA, security and IT reviews',
-      'Annual contracts and invoicing',
-      'White-glove onboarding and priority support',
+      t('plans.everythingPro'),
+      t('plans.threeTimes'),
+      activeRoutines('business'),
+      t('plans.security'),
+      t('plans.annual'),
+      t('plans.onboardingSupport'),
     ],
     max: () => [
-      'Everything in Business',
-      '10x more AI usage than Pro',
-      `${PLAN_ACTIVE_ROUTINES.max} active routines`,
-      '1 TB storage',
+      t('plans.everythingBusiness'),
+      t('plans.tenTimes'),
+      activeRoutines('max'),
+      t('plans.storageTb'),
     ],
   };
 
@@ -200,36 +214,71 @@ export function planBenefits(
 
 const PLAN_FEATURE_ROWS: PlanFeature[] = [
   {
-    label: 'AI Agent',
+    get label() {
+      return t('plans.aiAgent');
+    },
     values: {
       free: 'Haiku',
-      premium: 'All models',
-      business: 'All models',
-      max: 'All models',
+      get premium() {
+        return t('plans.allModels');
+      },
+      get business() {
+        return t('plans.allModels');
+      },
+      get max() {
+        return t('plans.allModels');
+      },
     },
   },
   {
-    label: 'Beyond included',
+    get label() {
+      return t('plans.beyondIncluded');
+    },
     aiUsageBilling: true,
     values: {
-      free: 'Upgrade to continue',
-      premium: 'Credits or usage billing',
-      business: 'Credits or usage billing',
-      max: 'Credits or usage billing',
+      get free() {
+        return t('plans.upgradeToContinue');
+      },
+      get premium() {
+        return t('plans.creditsOrUsage');
+      },
+      get business() {
+        return t('plans.creditsOrUsage');
+      },
+      get max() {
+        return t('plans.creditsOrUsage');
+      },
     },
   },
-  { label: 'Active routines', values: PLAN_ACTIVE_ROUTINES },
   {
-    label: 'Onboarding',
+    get label() {
+      return t('plans.activeRoutines');
+    },
+    values: PLAN_ACTIVE_ROUTINES,
+  },
+  {
+    get label() {
+      return t('plans.onboarding');
+    },
     values: {
-      free: 'Self-serve',
-      premium: 'Self-serve',
-      business: 'White-glove',
-      max: 'White-glove',
+      get free() {
+        return t('plans.selfServe');
+      },
+      get premium() {
+        return t('plans.selfServe');
+      },
+      get business() {
+        return t('plans.whiteGlove');
+      },
+      get max() {
+        return t('plans.whiteGlove');
+      },
     },
   },
   {
-    label: 'Storage',
+    get label() {
+      return t('plans.storage');
+    },
     values: {
       free: '5 GB',
       premium: '100 GB',
@@ -242,7 +291,11 @@ const PLAN_FEATURE_ROWS: PlanFeature[] = [
 /** AI usage rows appear only while usage billing is enabled. */
 export function planFeatures(aiUsageBilling: boolean): PlanFeature[] {
   return [
-    { label: 'AI usage', values: PLAN_USAGE_LABELS, aiUsageBilling: true },
+    {
+      label: t('plans.aiUsage'),
+      values: PLAN_USAGE_LABELS,
+      aiUsageBilling: true,
+    },
     ...PLAN_FEATURE_ROWS,
   ].filter((row) => !row.aiUsageBilling || aiUsageBilling);
 }

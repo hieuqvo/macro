@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { ThemeV3 } from '@theme/types/themeTypes';
 import { themeCssVars } from '@theme/utils/themeCssVars';
 import { createUniqueId, For, Show } from 'solid-js';
@@ -47,12 +48,27 @@ export function AppearanceModePicker(props: {
 }) {
   const name = createUniqueId();
   const modes = [
-    { value: 'system', label: 'System' },
-    { value: 'light', label: 'Light' },
-    { value: 'dark', label: 'Dark' },
+    {
+      value: 'system',
+      get label() {
+        return t('settingsAppearance.system');
+      },
+    },
+    {
+      value: 'light',
+      get label() {
+        return t('settingsAppearance.light');
+      },
+    },
+    {
+      value: 'dark',
+      get label() {
+        return t('settingsAppearance.dark');
+      },
+    },
   ] as const;
   return (
-    <fieldset class="min-w-0" aria-label="Appearance mode">
+    <fieldset class="min-w-0" aria-label={t('settingsAppearance.mode')}>
       <div class="grid grid-cols-3 gap-3">
         <For each={modes}>
           {(mode) => (

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ThrownResultError } from '@core/util/result';
 import LogoIcon from '@icon/macro-logo.svg';
 import UsersThreeIcon from '@icon/system/regular/users-three.svg';
@@ -84,17 +85,15 @@ function InvalidInviteLink() {
 
   return (
     <div class="w-full flex flex-col items-center gap-4 text-center">
-      <h2 class="text-lg font-medium text-ink">Invalid Invite Link</h2>
-      <p class="text-sm text-ink-muted">
-        This channel invitation is invalid or no longer available.
-      </p>
+      <h2 class="text-lg font-medium text-ink">{t('channel.inviteInvalid')}</h2>
+      <p class="text-sm text-ink-muted">{t('channel.inviteInvalidBody')}</p>
       <Button
         variant="secondary"
         size="md"
         class="w-full"
         onClick={() => navigate('/')}
       >
-        Go to Home
+        {t('channel.goHome')}
       </Button>
     </div>
   );
@@ -103,17 +102,15 @@ function InvalidInviteLink() {
 function UnauthenticatedView(props: { onLogin: () => void }) {
   return (
     <div class="w-full flex flex-col items-center gap-4 text-center">
-      <h2 class="text-lg font-medium text-ink">You've Been Invited</h2>
-      <p class="text-sm text-ink-muted">
-        Sign in or create an account to accept this channel invitation.
-      </p>
+      <h2 class="text-lg font-medium text-ink">{t('channel.invited')}</h2>
+      <p class="text-sm text-ink-muted">{t('channel.invitedBody')}</p>
       <Button
         variant="secondary"
         size="md"
         class="w-full"
         onClick={props.onLogin}
       >
-        Sign In to Continue
+        {t('channel.signInToContinue')}
       </Button>
     </div>
   );
@@ -125,11 +122,9 @@ function JoinConfirmation(props: { onJoin: () => void }) {
       <div class="flex flex-col gap-2">
         <h2 class="flex items-center justify-center gap-2 text-lg font-medium text-ink">
           <UsersThreeIcon class="size-5" />
-          Join Channel
+          {t('channel.joinChannel')}
         </h2>
-        <p class="text-sm text-ink-muted">
-          Confirm that you want to join this channel.
-        </p>
+        <p class="text-sm text-ink-muted">{t('channel.joinChannelBody')}</p>
       </div>
       <Button
         variant="secondary"
@@ -137,7 +132,7 @@ function JoinConfirmation(props: { onJoin: () => void }) {
         class="w-full"
         onClick={props.onJoin}
       >
-        Join Channel
+        {t('channel.joinChannel')}
       </Button>
     </div>
   );
@@ -146,17 +141,15 @@ function JoinConfirmation(props: { onJoin: () => void }) {
 function ServerError(props: { onRetry: () => void }) {
   return (
     <div class="w-full flex flex-col items-center gap-4 text-center">
-      <h2 class="text-lg font-medium text-ink">Unable to Join Channel</h2>
-      <p class="text-sm text-ink-muted">
-        Something went wrong while joining the channel. Please try again.
-      </p>
+      <h2 class="text-lg font-medium text-ink">{t('channel.joinFailed')}</h2>
+      <p class="text-sm text-ink-muted">{t('channel.joinFailedBody')}</p>
       <Button
         variant="secondary"
         size="md"
         class="w-full"
         onClick={props.onRetry}
       >
-        Try Again
+        {t('channel.tryAgain')}
       </Button>
     </div>
   );

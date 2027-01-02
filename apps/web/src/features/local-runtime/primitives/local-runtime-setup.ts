@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { thrownResultErrorHasCode } from '@core/util/result';
 import type { MacrodDetectedAgent, MacrodStatus } from '@macro/tauri/macrod';
 import { type Span, Telemetry } from '@macro-inc/observability';
@@ -23,14 +24,20 @@ const MODEL_LOAD_ATTEMPTS = 10;
 const MODEL_LOAD_INTERVAL_MS = 1500;
 
 const FALLBACK_ERRORS: Record<SetupStep, string> = {
-  detect: 'Could not look for agents on this computer.',
-  connect: 'Could not connect this computer to your account.',
-  agent: 'Could not create your agent.',
+  get detect() {
+    return t('localRuntimeErrors.detect');
+  },
+  get connect() {
+    return t('localRuntimeErrors.connect');
+  },
+  get agent() {
+    return t('localRuntimeErrors.agent');
+  },
 };
 
 /** What step 3 says when the new runtime's agent never answers its probe. */
 export function agentDidNotAnswer(agentName: string): string {
-  return `${agentName} didn't answer. Check that it's installed and signed in on this computer, then try again.`;
+  return t('localRuntimeErrors.noAnswer', { name: agentName });
 }
 
 /**

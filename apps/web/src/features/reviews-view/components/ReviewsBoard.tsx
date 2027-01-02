@@ -4,6 +4,7 @@ import type {
   TaskBoardMove,
   TaskBoardTask,
 } from '@app/features/tasks-view/core/task-board';
+import { t } from '@app/lib/i18n';
 import { confirmMergePullRequest } from '@block-pr/component/MergePullRequestButton';
 import {
   PrLinkChips,
@@ -47,9 +48,15 @@ import { ReviewContextMenuContent } from './ReviewContextMenu';
 import type { ReviewsListLinks } from './ReviewsList';
 
 const ACTION_FAILURE: Record<ReviewsBoardAction, string> = {
-  merge: 'Failed to merge pull request',
-  'convert-to-draft': 'Failed to convert pull request to a draft',
-  'mark-ready': 'Failed to mark pull request ready for review',
+  get merge() {
+    return t('reviewsView.mergeFailed');
+  },
+  get 'convert-to-draft'() {
+    return t('reviewsView.draftFailed');
+  },
+  get 'mark-ready'() {
+    return t('reviewsView.readyFailed');
+  },
 };
 
 /**
@@ -180,7 +187,10 @@ export function ReviewsBoard(props: {
     if (!isCurrentQueryAccount(account)) return false;
     // A draft change shows as the card's new column; a merge, which can't
     // be taken back, is confirmed.
-    if (action === 'merge') toast.success(`Merged ${prDisplayName(target)}`);
+    if (action === 'merge')
+      toast.success(
+        t('reviewsView.mergedNamed', { name: prDisplayName(target) })
+      );
     return true;
   };
 
@@ -197,7 +207,7 @@ export function ReviewsBoard(props: {
         canMove={(request) => actionFor(request) !== undefined}
         onMove={move}
       >
-        <TaskBoard.Columns aria-label="Pull request board">
+        <TaskBoard.Columns aria-label={t('reviewsView.board')}>
           {(column) => (
             <TaskBoard.Column>
               <TaskBoard.Header>
@@ -215,10 +225,10 @@ export function ReviewsBoard(props: {
                 {stageDescription(column().id)}
               </TaskBoard.DropOverlay>
               <TaskBoard.Cards
-                itemsLabel="pull requests"
+                itemsLabel={t('reviewsView.boardItems')}
                 empty={
                   <p class="px-2 py-6 text-center text-xs text-ink-extra-muted">
-                    No pull requests
+                    {t('reviewsView.boardEmpty')}
                   </p>
                 }
               >
@@ -265,7 +275,7 @@ export function ReviewsBoard(props: {
             loading={props.isLoadingMore}
             onClick={props.onLoadMore}
           >
-            Load more pull requests
+            {t('reviewsView.loadMorePullRequests')}
           </Button>
         </div>
       </Show>

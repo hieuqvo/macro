@@ -1,4 +1,4 @@
-import { UNKNOWN_CHANNEL_NAME } from '@channel/group-chat-name';
+import { unknownChannelName } from '@channel/group-chat-name';
 import { DefaultFilename } from '@core/constant/filename';
 import type { UnifiedSearchResponseItem } from '@service-search/generated/models';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,7 +50,7 @@ describe('channel message search results', () => {
   it('never names a message whose channel name is unknown like a document', () => {
     const [entity] = createSearchResponseItemMapper([])(message, 'launch');
 
-    expect(entity).toMatchObject({ channelName: UNKNOWN_CHANNEL_NAME });
+    expect(entity).toMatchObject({ channelName: unknownChannelName() });
     expect(entity).not.toMatchObject({ channelName: DefaultFilename });
   });
 });

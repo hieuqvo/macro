@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { BillingCycleDialog } from '@app/features/paywall/components/billing-cycle-dialog';
 import {
   defaultInterval,
@@ -6,8 +7,8 @@ import {
   type PlanTier,
   soldAt,
 } from '@app/features/paywall/plans';
+import { formatLocale, t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
-import { plural } from '@core/util/string';
 import CalendarIcon from '@icon/system/regular/calendar-blank.svg';
 import EnvelopeIcon from '@icon/system/regular/envelope.svg';
 import type { BillingInterval } from '@service-auth/generated/schemas/billingInterval';
@@ -77,7 +78,7 @@ export function BillingSettingsView(props: {
     if (!value) return;
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return;
-    return date.toLocaleDateString(undefined, {
+    return date.toLocaleDateString(formatLocale(), {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -90,18 +91,22 @@ export function BillingSettingsView(props: {
   };
   return (
     <SettingsPage
-      title="Billing"
+      title={t('billing.title')}
       description={
-        <>
-          For questions about billing,{' '}
-          <a
-            class="text-link hover:text-link-hover visited:text-link-visited inline-flex items-center"
-            href="mailto:support@macro.com"
-          >
-            contact us
-            <EnvelopeIcon class="size-4 inline mx-1" />
-          </a>
-        </>
+        <RichMessage
+          message={t('billing.questions')}
+          tags={{
+            link: (text) => (
+              <a
+                class="text-link hover:text-link-hover visited:text-link-visited inline-flex items-center"
+                href="mailto:support@macro.com"
+              >
+                {text}
+                <EnvelopeIcon class="size-4 inline mx-1" />
+              </a>
+            ),
+          }}
+        />
       }
     >
       {props.controls}
@@ -110,19 +115,23 @@ export function BillingSettingsView(props: {
         tabIndex={-1}
         class="flex scroll-mt-4 flex-col gap-4 outline-none"
       >
-        <h2 class="text-base font-medium text-ink">Subscription</h2>
+        <h2 class="text-base font-medium text-ink">
+          {t('billing.subscription')}
+        </h2>
         <SettingsCard>
           <section class="flex flex-col gap-4 p-5">
             <header class="flex items-center gap-2">
               <div class="flex flex-col gap-1">
                 <div class="flex items-center gap-2">
                   <h3 class="text-lg font-medium text-ink">
-                    {PLAN_BY_TIER[props.state.tier].name} plan
+                    {t('billing.planNamed', {
+                      plan: PLAN_BY_TIER[props.state.tier].name,
+                    })}{' '}
                   </h3>
 
                   <Layer depth={3}>
                     <span class="text-xs text-ink-muted px-1.5 py-0.25 border border-edge-muted rounded-md bg-active">
-                      Current
+                      {t('billing.current')}
                     </span>
                   </Layer>
                 </div>
@@ -134,16 +143,20 @@ export function BillingSettingsView(props: {
                     }
                   >
                     <p class="text-ink-extra-muted text-xs">
-                      Your seat is billed through your team. Team admins choose
-                      each seat's plan in{' '}
-                      <a
-                        class="text-link hover:text-link-hover"
-                        href="/app/settings/team-members"
-                        onClick={props.onTeamSettings}
-                      >
-                        Team settings
-                      </a>
-                      .
+                      <RichMessage
+                        message={t('billing.billedThroughTeam')}
+                        tags={{
+                          link: (text) => (
+                            <a
+                              class="text-link hover:text-link-hover"
+                              href="/app/settings/team-members"
+                              onClick={props.onTeamSettings}
+                            >
+                              {text}
+                            </a>
+                          ),
+                        }}
+                      />
                     </p>
                   </Match>
                   <Match
@@ -153,8 +166,7 @@ export function BillingSettingsView(props: {
                     }
                   >
                     <p class="text-ink-extra-muted text-xs">
-                      Your team is on the free plan. Only the team owner can
-                      upgrade, and the upgrade covers every member.
+                      {t('billing.teamFree')}
                     </p>
                   </Match>
                   <Match
@@ -166,15 +178,22 @@ export function BillingSettingsView(props: {
                   >
                     <p class="text-ink-extra-muted text-xs">
                       {props.teamSeatDescription ||
-                        `${props.state.teamPlans?.length} ${plural('user', props.state.teamPlans?.length ?? 0)} • ${describeSeatPlans(props.state.teamPlans ?? [])}`}{' '}
-                      • set each seat's plan in{' '}
-                      <a
-                        class="text-link hover:text-link-hover"
-                        href="/app/settings/team-members"
-                        onClick={props.onTeamSettings}
-                      >
-                        Team settings
-                      </a>
+                        `${t('billing.users', { count: props.state.teamPlans?.length ?? 0 })} • ${describeSeatPlans(props.state.teamPlans ?? [])}`}{' '}
+                      •{' '}
+                      <RichMessage
+                        message={t('billing.setSeatPlans')}
+                        tags={{
+                          link: (text) => (
+                            <a
+                              class="text-link hover:text-link-hover"
+                              href="/app/settings/team-members"
+                              onClick={props.onTeamSettings}
+                            >
+                              {text}
+                            </a>
+                          ),
+                        }}
+                      />
                     </p>
                   </Match>
                 </Switch>
@@ -184,9 +203,8 @@ export function BillingSettingsView(props: {
                   {(date) => (
                     <p class="text-xs text-ink-extra-muted">
                       {scheduledChange()?.plan === 'free'
-                        ? 'Your subscription ends on '
-                        : 'Your current billing period ends on '}
-                      {date()}.
+                        ? t('billing.subscriptionEnds', { date: date() })
+                        : t('billing.periodEnds', { date: date() })}
                     </p>
                   )}
                 </Show>
@@ -204,7 +222,7 @@ export function BillingSettingsView(props: {
                   variant="secondary"
                   onClick={props.onManage}
                 >
-                  Manage
+                  {t('billing.manage')}
                 </Button>
               </Show>
             </header>
@@ -216,8 +234,7 @@ export function BillingSettingsView(props: {
               }
             >
               <p role="status" class="text-sm text-ink-muted">
-                You have an existing subscription. Use Manage to review your
-                subscription and payment details.
+                {t('billing.existing')}
               </p>
             </Show>
             <ul class="border-t border-t-edge-muted pt-4 flex flex-wrap gap-4 text-sm text-ink-muted">
@@ -233,9 +250,9 @@ export function BillingSettingsView(props: {
             class="flex flex-wrap items-center gap-3 px-4 text-xs text-ink-muted"
             role="status"
           >
-            <p>Couldn't load your renewal details.</p>
+            <p>{t('billing.renewalFailed')}</p>
             <Button variant="ghost" size="sm" onClick={props.onRefreshStatus}>
-              Try again
+              {t('billing.tryAgain')}
             </Button>
           </div>
         </Show>
@@ -246,9 +263,13 @@ export function BillingSettingsView(props: {
                 <CalendarIcon class="size-4 shrink-0 text-ink-muted" />
                 <p class="min-w-0 flex-1 text-sm text-ink">
                   {change().plan === 'free'
-                    ? 'Your subscription cancellation'
-                    : `Your downgrade to ${PLAN_BY_TIER[change().plan].name}`}{' '}
-                  is scheduled for {change().date}.
+                    ? t('billing.cancellationScheduled', {
+                        date: change().date,
+                      })
+                    : t('billing.downgradeScheduled', {
+                        plan: PLAN_BY_TIER[change().plan].name,
+                        date: change().date,
+                      })}
                 </p>
                 <Show
                   when={
@@ -264,7 +285,9 @@ export function BillingSettingsView(props: {
                       if (tier !== 'free') props.onKeepPlan?.(tier);
                     }}
                   >
-                    Keep {PLAN_BY_TIER[props.state.tier].name} plan
+                    {t('billing.keepPlan', {
+                      plan: PLAN_BY_TIER[props.state.tier].name,
+                    })}
                   </Button>
                 </Show>
               </div>
@@ -290,21 +313,21 @@ export function BillingSettingsView(props: {
         >
           <h2 class="text-base font-medium text-ink">
             {props.state.hasPaid && props.state.aiUsageEnabled
-              ? 'Need more AI?'
-              : 'Upgrade'}
+              ? t('billing.needMoreAi')
+              : t('billing.upgrade')}
           </h2>
           <Show when={props.trialEligibilityFailed}>
             <div
               role="alert"
               class="flex flex-wrap items-center gap-3 text-sm text-ink-muted"
             >
-              <p>Couldn't confirm your Pro offer. Please try again.</p>
+              <p>{t('billing.offerFailed')}</p>
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={props.onRefreshTrialEligibility}
               >
-                Try again
+                {t('billing.tryAgain')}
               </Button>
             </div>
           </Show>

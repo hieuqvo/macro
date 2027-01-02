@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { openExternalUrl } from '@core/util/url';
 import AddressBookIcon from '@phosphor/address-book.svg';
 import CalendarIcon from '@phosphor/calendar-blank.svg';
@@ -73,8 +74,8 @@ function PollCard(props: { poll: Poll }) {
       icon={<ChartBarIcon class="size-3.5" />}
       label={
         props.poll.selectableCount === 1
-          ? 'Poll · Select one'
-          : 'Poll · Select one or more'
+          ? t('externalChat.pollOne')
+          : t('externalChat.pollMany')
       }
     >
       <p class="font-medium text-ink wrap-break-word">{props.poll.question}</p>
@@ -90,7 +91,10 @@ function PollCard(props: { poll: Poll }) {
               <div class="flex items-baseline gap-2">
                 <span class="flex size-3.5 shrink-0 self-center text-accent">
                   <Show when={option.mine}>
-                    <CheckIcon class="size-3.5" aria-label="Your vote" />
+                    <CheckIcon
+                      class="size-3.5"
+                      aria-label={t('externalChat.yourVote')}
+                    />
                   </Show>
                 </span>
                 <span class="min-w-0 flex-1 wrap-break-word text-ink">
@@ -114,10 +118,10 @@ function PollCard(props: { poll: Poll }) {
         </For>
       </ul>
       <p class="text-xs text-ink-muted">
-        {total() === 1 ? '1 vote' : `${total()} votes`}
+        {t('externalChat.votes', { count: total() })}
         {props.poll.voters > 0 &&
-          ` from ${props.poll.voters === 1 ? '1 person' : `${props.poll.voters} people`}`}{' '}
-        · Vote in WhatsApp
+          ` ${t('externalChat.votesFrom', { count: props.poll.voters })}`}{' '}
+        · {t('externalChat.voteInApp')}
       </p>
     </RichCardFrame>
   );
@@ -128,7 +132,11 @@ function LocationCard(props: { location: Location }) {
     <RichCardFrame
       kind="location"
       icon={<MapPinIcon class="size-3.5" />}
-      label={props.location.live ? 'Live location' : 'Location'}
+      label={
+        props.location.live
+          ? t('externalChat.liveLocation')
+          : t('externalChat.location')
+      }
     >
       <div class="flex flex-col gap-0.5">
         <Show when={props.location.name}>
@@ -145,9 +153,15 @@ function LocationCard(props: { location: Location }) {
         </Show>
       </div>
       <div class="flex flex-wrap gap-x-3 text-xs">
-        <ExternalLink href={mapsUrl(props.location)}>Open in Maps</ExternalLink>
+        <ExternalLink href={mapsUrl(props.location)}>
+          {t('externalChat.openInMaps')}
+        </ExternalLink>
         <Show when={props.location.url}>
-          {(url) => <ExternalLink href={url()}>Open link</ExternalLink>}
+          {(url) => (
+            <ExternalLink href={url()}>
+              {t('externalChat.openLink')}
+            </ExternalLink>
+          )}
         </Show>
       </div>
     </RichCardFrame>
@@ -159,7 +173,11 @@ function ContactsCard(props: { contacts: Contacts }) {
     <RichCardFrame
       kind="contacts"
       icon={<AddressBookIcon class="size-3.5" />}
-      label={props.contacts.contacts.length === 1 ? 'Contact' : 'Contacts'}
+      label={
+        props.contacts.contacts.length === 1
+          ? t('externalChat.contact')
+          : t('externalChat.contacts')
+      }
     >
       <ul class="flex flex-col gap-2">
         <For each={props.contacts.contacts}>
@@ -189,7 +207,11 @@ function EventCard(props: { event: ChatEvent }) {
     <RichCardFrame
       kind="event"
       icon={<CalendarIcon class="size-3.5" />}
-      label={props.event.canceled ? 'Event · Canceled' : 'Event'}
+      label={
+        props.event.canceled
+          ? t('externalChat.eventCanceled')
+          : t('externalChat.event')
+      }
     >
       <div class="flex flex-col gap-0.5">
         <p
@@ -215,7 +237,7 @@ function EventCard(props: { event: ChatEvent }) {
       <Show when={!props.event.canceled && props.event.joinLink}>
         {(link) => (
           <div class="text-xs">
-            <ExternalLink href={link()}>Join</ExternalLink>
+            <ExternalLink href={link()}>{t('calls.join')}</ExternalLink>
           </div>
         )}
       </Show>

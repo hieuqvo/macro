@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import { deepEqual, setEquals } from '@core/util/compareUtils';
 import { compareDateDesc, type DateValue } from '@core/util/date';
@@ -286,11 +287,11 @@ export function useChannelRailActivity(
   const targetLabel = (group: ChannelsGroup) => {
     const source = target(group)?.source;
     if (!source) return;
-    if (source.type !== 'call') return 'New activity';
+    if (source.type !== 'call') return t('channelsView.newActivity');
 
     return callStatusesByCallId().get(source.callId) === 'incoming'
-      ? 'Incoming call'
-      : 'Active call';
+      ? t('channelsView.incomingCall')
+      : t('channelsView.activeCall');
   };
 
   return {

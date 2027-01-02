@@ -1,3 +1,4 @@
+import { inEnglish, t } from '@app/lib/i18n';
 import type { SettingsTab } from '@core/constant/SettingsState';
 import type {
   SettingsTabGroup,
@@ -14,6 +15,12 @@ type Setting = {
   title: string;
   target?: string;
   keywords: string;
+  /** Listed only where Settings › Email offers the row style. */
+  emailRowStyle?: true;
+  /** Listed only while Outlook can be connected. */
+  outlook?: true;
+  /** Listed only where Settings › Downloads has installers. */
+  desktopDownload?: true;
   /** Listed only with `enable-macro-computers` on. */
   macroComputers?: true;
   /** The notification event this setting toggles. */
@@ -41,37 +48,49 @@ export type SettingsSearchResult = Setting & {
 const SETTINGS: Setting[] = [
   {
     tab: 'CRM',
-    title: 'Default stages for new pipelines',
+    get title() {
+      return t('settingsSearch.crmStages');
+    },
     target: 'Default stages for new pipelines',
     keywords: 'company deal pipeline reorder rename status sales',
   },
   {
     tab: 'CRM',
-    title: 'Default currency',
+    get title() {
+      return t('settingsSearch.crmCurrency');
+    },
     target: 'Default currency',
     keywords: 'deal deals money revenue amount value pipeline usd cad eur gbp',
   },
   {
     tab: 'CRM',
-    title: 'Blocked domains',
+    get title() {
+      return t('settingsSearch.crmBlocked');
+    },
     target: 'Blocked domains',
     keywords: 'email sharing privacy exclude customers contacts companies team',
   },
   {
     tab: 'Shortcuts',
-    title: 'Search and command menu shortcuts',
+    get title() {
+      return t('settingsSearch.shortcutsCommand');
+    },
     target: 'Core',
     keywords: 'keyboard hotkeys find create settings chat',
   },
   {
     tab: 'Shortcuts',
-    title: 'Split navigation shortcuts',
+    get title() {
+      return t('settingsSearch.shortcutsSplits');
+    },
     target: 'Splits',
     keywords: 'keyboard hotkeys back forward panel close',
   },
   {
     tab: 'Shortcuts',
-    title: 'List and email shortcuts',
+    get title() {
+      return t('settingsSearch.shortcutsList');
+    },
     target: 'Unified List',
     keywords: 'keyboard hotkeys select read unread delete preview',
   },
@@ -79,88 +98,117 @@ const SETTINGS: Setting[] = [
   ...NOTIFICATION_EVENT_GROUPS.flatMap((group) =>
     group.events.map((event) => ({
       tab: 'Notifications' as const,
-      title: `${event.label} · ${group.label}`,
-      target: group.label,
-      keywords: `${group.label} ${event.description}`,
+      get title() {
+        return `${event.label} · ${group.label}`;
+      },
+      target: group.id,
+      get keywords() {
+        return `${group.label} ${event.description}`;
+      },
       macroComputers: event.macroComputers,
       eventType: event.type,
     }))
   ),
   {
     tab: 'Email',
-    title: 'Email accounts',
+    get title() {
+      return t('settingsSearch.emailAccounts');
+    },
     target: 'Accounts',
     keywords: 'gmail connect add inbox sync reconnect remove',
   },
   {
     tab: 'Email',
-    title: 'Email row style',
+    get title() {
+      return t('settingsSearch.emailRowStyle');
+    },
+    emailRowStyle: true,
     target: 'Display options',
     keywords:
       'display options minimalist classic list rows unread bold divider checkbox density',
   },
   {
     tab: 'Email',
-    title: 'Email thread order',
+    get title() {
+      return t('settingsSearch.emailThreadOrder');
+    },
     target: 'Display options',
     keywords:
       'display options sort order messages oldest newest recent latest first reverse conversation',
   },
   {
     tab: 'Email',
-    title: 'Mark email as read when opened',
+    get title() {
+      return t('settingsSearch.emailMarkRead');
+    },
     target: 'Behavior',
     keywords: 'read unread open click automatically manually mark seen',
   },
   {
     tab: 'Email',
-    title: 'Email signatures',
+    get title() {
+      return t('settingsSearch.emailSignatures');
+    },
     target: 'Signatures',
     keywords: 'signature footer signoff formatting image replies forwards',
   },
   {
     tab: 'Calendar',
-    title: 'Calendar accounts',
+    get title() {
+      return t('settingsSearch.calendarAccounts');
+    },
     target: 'Calendar accounts',
     keywords:
       'connect add another account google gmail personal turn off disconnect remove enable',
   },
   {
     tab: 'Calendar',
-    title: 'Connected calendars',
+    get title() {
+      return t('settingsSearch.connectedCalendars');
+    },
     target: 'Connected calendars',
     keywords:
       'google gmail connect accounts visibility show hide color colour subcalendar subscription',
   },
   {
     tab: 'Calendar',
-    title: 'Busy calendars',
+    get title() {
+      return t('settingsSearch.busyCalendars');
+    },
     target: 'Connected calendars',
     keywords: 'busy free availability booking block time',
   },
   {
     tab: 'Calendar',
-    title: 'Your time zone',
+    get title() {
+      return t('settingsSearch.timeZone');
+    },
     target: 'Your time zone',
     keywords: 'timezone default agents routines new events clock',
     calendarTimeZone: true,
   },
   {
     tab: 'Calendar',
-    title: 'Ask when this device is in another time zone',
+    get title() {
+      return t('settingsSearch.askTimeZone');
+    },
     target: 'Ask when this device is in another time zone',
     keywords: 'timezone travel prompt switch update',
     calendarTimeZone: true,
   },
   {
     tab: 'Calendar',
-    title: 'Next meeting countdown',
+    get title() {
+      return t('settingsSearch.countdown');
+    },
     target: 'Next meeting countdown',
     keywords: 'sidebar badge upcoming meeting minutes now timer hide',
   },
   {
     tab: 'Calendar',
-    title: 'Team sharing',
+    get title() {
+      return t('settingsSearch.teamSharing');
+    },
     target: 'Team sharing',
     keywords:
       'share with teammates colleagues busy blocks event details nothing time off out of office agents',
@@ -168,7 +216,9 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Agents',
-    title: 'Defaults',
+    get title() {
+      return t('settingsSearch.defaults');
+    },
     target: 'Defaults',
     keywords:
       'default model agent new chat conversation coding session start with',
@@ -176,61 +226,81 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Agents',
-    title: 'Team agents',
+    get title() {
+      return t('settingsSearch.teamAgents');
+    },
     target: 'Team agents',
     keywords: 'shared ai assistant configure',
   },
   {
     tab: 'Agents',
-    title: 'Private agents',
+    get title() {
+      return t('settingsSearch.privateAgents');
+    },
     target: 'Private agents',
     keywords: 'personal ai assistant configure',
   },
   {
     tab: 'Harness',
-    title: 'Agent machines and credentials',
+    get title() {
+      return t('settingsSearch.agentMachines');
+    },
     keywords:
       'cursor harness runtime machine computer api key provider pairing daemon',
   },
   {
     tab: 'Harness',
-    title: 'Run agents on this computer',
+    get title() {
+      return t('settingsSearch.runOnComputer');
+    },
     keywords:
       'local runtime macrod this computer machine claude code codex desktop daemon',
   },
   {
     tab: 'Account',
-    title: 'Profile picture',
+    get title() {
+      return t('settingsSearch.profilePicture');
+    },
     target: 'Profile',
     keywords: 'avatar photo image',
   },
   {
     tab: 'Account',
-    title: 'Name and email address',
+    get title() {
+      return t('settingsSearch.nameAndEmail');
+    },
     target: 'Profile',
     keywords: 'first last profile account',
   },
   {
     tab: 'Account',
-    title: 'Delete account',
+    get title() {
+      return t('settingsSearch.deleteAccount');
+    },
     target: 'Delete account',
     keywords: 'remove close deletion',
   },
   {
     tab: 'Appearance',
-    title: 'Color theme',
+    get title() {
+      return t('settingsSearch.colorTheme');
+    },
     target: 'Color Theme',
     keywords: 'dark light system mode custom colour',
   },
   {
     tab: 'Appearance',
-    title: 'Monochrome icons',
+    get title() {
+      return t('settingsSearch.monochromeIcons');
+    },
     target: 'Monochrome icons',
     keywords: 'color colourful sidebar',
   },
   {
     tab: 'Appearance',
-    title: 'Interface language',
+    get title() {
+      return t('settingsSearch.language');
+    },
     target: 'Language',
     // The word for "language" in each interface language, so people can find
     // it in their own.
@@ -239,50 +309,66 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Appearance',
-    title: 'Show tooltips',
+    get title() {
+      return t('settingsSearch.showTooltips');
+    },
     target: 'Show tooltips',
     keywords: 'hover hints help',
   },
   {
     tab: 'Notifications',
-    title: 'Notification delivery',
+    get title() {
+      return t('settingsSearch.notificationDelivery');
+    },
     target: 'Delivery',
     keywords: 'push desktop browser mobile alerts permissions',
   },
   {
     tab: 'Notifications',
-    title: 'Email digest',
+    get title() {
+      return t('settingsSearch.emailDigest');
+    },
     target: 'Email digest',
     keywords: 'summary notification daily mail',
   },
   {
     tab: 'Notifications',
-    title: 'WhatsApp on mobile',
+    get title() {
+      return t('settingsSearch.whatsapp');
+    },
     target: 'WhatsApp on mobile',
     keywords: 'external whatsapp push phone mobile app alerts',
     whatsappLinked: true,
   },
   {
     tab: 'Notifications',
-    title: 'Quiet hours',
+    get title() {
+      return t('settingsSearch.quietHours');
+    },
     target: 'Quiet hours',
     keywords: 'schedule do not disturb dnd silence mute night timezone',
   },
   {
     tab: 'Notifications',
-    title: 'Snoozed items',
+    get title() {
+      return t('settingsSearch.snoozedItems');
+    },
     target: 'Snoozed items',
     keywords: 'pause resume notifications',
   },
   {
     tab: 'Notifications',
-    title: 'Muted items',
+    get title() {
+      return t('settingsSearch.mutedItems');
+    },
     target: 'Muted items',
     keywords: 'unmute silence notifications',
   },
   {
     tab: 'Billing',
-    title: 'Plan and payment',
+    get title() {
+      return t('settingsSearch.planAndPayment');
+    },
     target: 'Subscription',
     keywords: 'subscription invoice billing credit card cancel manage upgrade',
   },
@@ -294,72 +380,96 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Team',
-    title: 'Team name and URL',
+    get title() {
+      return t('settingsSearch.teamName');
+    },
     target: 'General',
     keywords: 'workspace slug rename',
   },
   {
     tab: 'Team Members',
-    title: 'Invite people',
+    get title() {
+      return t('settingsSearch.invitePeople');
+    },
     keywords: 'invite add teammates coworkers colleagues email join team',
   },
   {
     tab: 'Team Members',
-    title: 'Member roles',
+    get title() {
+      return t('settingsSearch.memberRoles');
+    },
     keywords: 'admin owner permissions remove users team',
   },
   {
     tab: 'Team Members',
-    title: 'Pending invites',
+    get title() {
+      return t('settingsSearch.pendingInvites');
+    },
     target: 'Pending invites',
     keywords: 'invitations cancel resend copy link team',
   },
   {
     tab: 'Team Members',
-    title: 'Auto-join on domain',
+    get title() {
+      return t('settingsSearch.autoJoin');
+    },
     target: 'Auto-join on domain',
     keywords: 'email workspace membership automatic',
   },
   {
     tab: 'Team Members',
-    title: 'Members can invite',
+    get title() {
+      return t('settingsSearch.membersCanInvite');
+    },
     target: 'Members can invite',
     keywords: 'permissions invitation',
   },
   {
     tab: 'Team',
-    title: 'Allow account managers',
+    get title() {
+      return t('settingsSearch.allowManagers');
+    },
     target: 'Account managers',
     keywords: 'agent manager access revoke team admin',
   },
   {
     tab: 'Team',
-    title: 'Default link sharing',
+    get title() {
+      return t('settingsSearch.linkSharing');
+    },
     target: 'Default link sharing',
     keywords: 'access public private permission',
   },
   {
     tab: 'Tasks',
-    title: 'Task statuses',
+    get title() {
+      return t('settingsSearch.taskStatuses');
+    },
     target: 'Task statuses',
     keywords: 'task workflow category status backlog completed canceled',
     customTaskStatuses: true,
   },
   {
     tab: 'Tasks',
-    title: 'Prevent completing blocked tasks',
+    get title() {
+      return t('settingsSearch.blockedTasks');
+    },
     target: 'Prevent completing blocked tasks',
     keywords: 'task depends blocking status completed',
   },
   {
     tab: 'Tags',
-    title: 'Personal tags',
+    get title() {
+      return t('settingsSearch.personalTags');
+    },
     target: 'Personal',
     keywords: 'label organize category',
   },
   {
     tab: 'Tags',
-    title: 'Team tags',
+    get title() {
+      return t('settingsSearch.teamTags');
+    },
     target: 'Team',
     keywords: 'shared label workspace category',
   },
@@ -373,6 +483,7 @@ const SETTINGS: Setting[] = [
   {
     tab: 'Connected',
     title: 'Outlook',
+    outlook: true,
     target: 'Outlook',
     keywords: 'email microsoft 365 inbox calendar connect account',
   },
@@ -385,7 +496,9 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Connected',
-    title: 'When clicking a GitHub pull request',
+    get title() {
+      return t('settingsSearch.githubClick');
+    },
     target: 'GitHub',
     keywords:
       'github pull request pr entity open macro native external browser link click',
@@ -398,7 +511,9 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Connected',
-    title: 'Import from Slack',
+    get title() {
+      return t('settingsSearch.slackImport');
+    },
     target: 'Slack',
     keywords: 'slack export channels messages history team',
   },
@@ -422,69 +537,94 @@ const SETTINGS: Setting[] = [
   },
   {
     tab: 'Connected',
-    title: 'Claude Code, Codex, and ChatGPT',
+    get title() {
+      return t('settingsSearch.aiApps');
+    },
     target: 'Claude Code, Codex, and ChatGPT',
     keywords: 'ai apps mcp ide setup',
   },
   {
     tab: 'Connected',
-    title: 'Coding agents on your computer',
+    get title() {
+      return t('settingsSearch.localAgents');
+    },
     target: 'Coding agents on your computer',
     keywords: 'local harness hermes openclaw desktop stream sessions',
   },
   {
     tab: 'Connected',
-    title: 'Custom MCP server',
+    get title() {
+      return t('settingsSearch.customMcp');
+    },
     keywords: 'add mcp server url integration',
   },
   {
     tab: 'Connected',
-    title: 'Agent apps and tools',
+    get title() {
+      return t('settingsSearch.agentApps');
+    },
     keywords:
       'mcp integration connect external services catalog airtable trello jira asana google drive dropbox',
   },
   {
     tab: 'Agent',
-    title: 'Connect to the Macro MCP server',
+    get title() {
+      return t('settingsSearch.connectMcp');
+    },
     keywords: 'claude chatgpt external client url setup',
   },
   {
     tab: 'API Keys',
-    title: 'Create and revoke API keys',
+    get title() {
+      return t('settingsSearch.apiKeys');
+    },
     keywords: 'token secret developer authentication',
   },
   {
     tab: 'Account Managers',
-    title: 'See and revoke the agents managing your account',
+    get title() {
+      return t('settingsSearch.managers');
+    },
     keywords: 'agent manager access revoke',
   },
   {
     tab: 'Account Managers',
-    title: 'Past access and activity',
+    get title() {
+      return t('settingsSearch.pastAccess');
+    },
     target: 'Past access',
     keywords: 'agent manager history log audit requests',
   },
   {
     tab: 'Downloads',
-    title: 'Download the desktop app',
+    get title() {
+      return t('settingsSearch.desktopApp');
+    },
+    desktopDownload: true,
     target: 'Desktop app',
     keywords: 'download install mac macos linux computer latest release',
   },
   {
     tab: 'Downloads',
-    title: 'Get the mobile app',
+    get title() {
+      return t('settingsSearch.mobileApp');
+    },
     target: 'Mobile app',
     keywords: 'download phone ios android iphone qr code app store play',
   },
   {
     tab: 'Native App',
-    title: 'Version and build',
+    get title() {
+      return t('settingsSearch.version');
+    },
     target: 'About',
     keywords: 'installed version build date bundle about',
   },
   {
     tab: 'Native App',
-    title: 'App updates',
+    get title() {
+      return t('settingsSearch.updates');
+    },
     target: 'Updates',
     keywords: 'update upgrade check download install restart',
   },
@@ -536,6 +676,9 @@ function tokenScore(query: string, candidate: string): number {
 
 /** Settings listed only when the option of the same name is not false. */
 const GATED_SETTINGS = [
+  'emailRowStyle',
+  'outlook',
+  'desktopDownload',
   'macroComputers',
   'whatsappLinked',
   'calendarTimeZone',
@@ -585,11 +728,6 @@ export function searchSettings(
     ...SETTINGS.filter(
       (setting) =>
         setting.tab === page.tab &&
-        (options.emailRowStyle !== false ||
-          setting.title !== 'Email row style') &&
-        (options.outlook !== false || setting.title !== 'Outlook') &&
-        (options.desktopDownload !== false ||
-          setting.title !== 'Download the desktop app') &&
         (options.agentNotifications !== false ||
           setting.eventType !== AGENT_PINGS_EVENT_TYPE) &&
         GATED_SETTINGS.every(
@@ -597,6 +735,9 @@ export function searchSettings(
         )
     ).map((setting) => ({
       ...setting,
+      title: setting.title,
+      // The English title and keywords keep English searches working.
+      keywords: `${setting.keywords} ${inEnglish(() => `${setting.title} ${setting.keywords}`)}`,
       target: settingsTarget(setting.target),
       id: `${page.tab}:${setting.title}`,
       page,

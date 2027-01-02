@@ -179,7 +179,7 @@ function ConnectionsContent(props: IntegrationsViewProps) {
           keyed
           fallback={
             <SettingsPage
-              title="Integrations"
+              title={t('settingsConnections.title')}
               bodyClass="mt-6 gap-4"
               contentClass="max-w-none px-8"
             >
@@ -192,9 +192,9 @@ function ConnectionsContent(props: IntegrationsViewProps) {
                   role="status"
                   class="flex items-center gap-3 text-sm text-ink-muted"
                 >
-                  Couldn't load agent tools.
+                  {t('settingsConnections.toolsFailed')}
                   <Button variant="secondary" size="sm" onClick={retry}>
-                    Retry
+                    {t('settingsConnections.retry')}
                   </Button>
                 </div>
               </Show>
@@ -220,12 +220,18 @@ function ConnectionsContent(props: IntegrationsViewProps) {
       <Show
         when={ready()}
         fallback={
-          <SettingsRowsSkeleton label="Loading Slack connection" count={4} />
+          <SettingsRowsSkeleton
+            label={t('settingsConnections.loadingSlack')}
+            count={4}
+          />
         }
       >
         <Suspense
           fallback={
-            <SettingsRowsSkeleton label="Loading Slack channels" count={4} />
+            <SettingsRowsSkeleton
+              label={t('settingsConnections.loadingSlackChannels')}
+              count={4}
+            />
           }
         >
           <SlackChannelImportFlow
@@ -377,8 +383,8 @@ function IntegrationsOverview(
       <div class="flex items-center gap-2">
         <SearchBar
           size="sm"
-          label="Search integrations"
-          placeholder="Search integrations"
+          label={t('settingsConnections.search')}
+          placeholder={t('settingsConnections.search')}
           value={query()}
           onValueChange={search}
           onEscape={() => search('')}
@@ -390,7 +396,7 @@ function IntegrationsOverview(
             size="md"
             onClick={() => setAddingCustom(true)}
           >
-            <PlusIcon class="size-4" /> Add custom
+            <PlusIcon class="size-4" /> {t('settingsConnections.addCustom')}
           </Button>
         </Show>
       </div>
@@ -398,7 +404,7 @@ function IntegrationsOverview(
         after={
           <Show when={nothingMatches()}>
             <p class="px-3 py-6 text-sm text-ink-muted">
-              No integrations match “{query().trim()}”.
+              {t('settingsConnections.noMatch', { query: query().trim() })}
             </p>
           </Show>
         }
@@ -440,7 +446,7 @@ function IntegrationsOverview(
 function IntegrationsSkeleton() {
   return (
     <Skeleton.Root
-      label="Loading integrations"
+      label={t('settingsConnections.loading')}
       class="grid grid-cols-1 gap-3 @lg:grid-cols-2"
     >
       <For each={[0, 1, 2, 3, 4, 5]}>

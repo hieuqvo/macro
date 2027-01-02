@@ -76,7 +76,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'arrowup',
     hotkeyToken: TOKENS.channel.focusPreviousMessage,
-    description: 'Previous message',
+    description: () => t('channel.hotkeyPreviousMessage'),
     keyDownHandler: () => {
       const id = options.selection.selectPrevious();
       if (id) {
@@ -90,7 +90,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'arrowdown',
     hotkeyToken: TOKENS.channel.focusNextMessage,
-    description: 'Next message',
+    description: () => t('channel.hotkeyNextMessage'),
     keyDownHandler: () => {
       const id = options.selection.selectNext();
       if (id) {
@@ -105,7 +105,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
   registerHotkey({
     scopeId: messageListScope,
     hotkey: 'shift+g',
-    description: 'Go to latest message',
+    description: () => t('channel.hotkeyLatest'),
     keyDownHandler: () => {
       options.selection.clear();
       options.onGoToBottom();
@@ -117,7 +117,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'enter',
     hotkeyToken: TOKENS.channel.replyToMessage,
-    description: 'Reply to message',
+    description: () => t('channel.hotkeyReply'),
     condition: canRunSelectionActionHotkeys,
     keyDownHandler: (event) => {
       // Saving an inline edit returns focus to the selected message before
@@ -141,7 +141,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'e',
     hotkeyToken: TOKENS.channel.editMessage,
-    description: 'Edit message',
+    description: () => t('channel.editMessage'),
     condition: () => {
       if (!canRunSelectionActionHotkeys()) return false;
       const msg = getSelectedMessage();
@@ -165,7 +165,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
   registerHotkey({
     scopeId: messageListScope,
     hotkey: 'e',
-    description: 'Keep edit shortcut on selected message',
+    description: () => t('channel.hotkeyKeepEdit'),
     registrationType: 'add',
     hide: true,
     condition: canRunSelectionActionHotkeys,
@@ -178,7 +178,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'backspace',
     hotkeyToken: TOKENS.channel.deleteMessage,
-    description: 'Delete message',
+    description: () => t('channel.deleteMessage'),
     condition: () => {
       if (!canRunSelectionActionHotkeys()) return false;
       const msg = getSelectedMessage();
@@ -204,7 +204,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: messageListScope,
     hotkey: 'escape',
     hotkeyToken: TOKENS.channel.clearSelection,
-    description: 'Clear selection',
+    description: () => t('channel.hotkeyClearSelection'),
     condition: hasSelection,
     keyDownHandler: () => {
       options.selection.clear();
@@ -225,7 +225,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
     scopeId: inputScope,
     hotkey: 'arrowup',
     hotkeyToken: TOKENS.channel.focusPreviousMessage,
-    description: 'Select last message',
+    description: () => t('channel.hotkeySelectLast'),
     runWithInputFocused: true,
     condition: options.isInputEmpty,
     keyDownHandler: () => {
@@ -243,7 +243,7 @@ export function createChannelHotkeys(options: CreateChannelHotkeysOptions) {
       scopeId,
       hotkey: 'cmd+f',
       hotkeyToken: TOKENS.channel.findInChannel,
-      description: 'Find in channel',
+      description: () => t('channel.hotkeyFind'),
       runWithInputFocused: true,
       keyDownHandler: () => {
         options.onOpenFindBar();

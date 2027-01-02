@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import {
   SearchBar,
   useViewTabHotkeys,
@@ -7,6 +8,7 @@ import { runCreateAction } from '@app/features/command/Launcher';
 import { SidebarRoutineSuggestions } from '@app/features/routine-suggestions/routine-suggestions';
 import { SlackImportSidebar } from '@app/features/slack-import/slack-import-sidebar';
 import { DEBUG_SETTING_KEYS, useDebugSetting } from '@app/lib/debugSettings';
+import { t } from '@app/lib/i18n';
 import { openNewChannelModal } from '@channel/CreateChannelModal';
 import { useSplitPanelOrThrow } from '@components/app/split-layout/layoutUtils';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
@@ -76,12 +78,27 @@ import {
 } from './hooks/useChannelRailState';
 
 const CHANNEL_TABS: TabOption<ChannelsTab>[] = [
-  { value: 'browse', label: 'All' },
-  { value: 'recents', label: 'Recent' },
+  {
+    value: 'browse',
+    get label() {
+      return t('viewMenus.all');
+    },
+  },
+  {
+    value: 'recents',
+    get label() {
+      return t('viewMenus.recent');
+    },
+  },
 ];
 const CHANNEL_TABS_WITH_THREADS: TabOption<ChannelsTab>[] = [
   ...CHANNEL_TABS,
-  { value: 'threads', label: 'Threads' },
+  {
+    value: 'threads',
+    get label() {
+      return t('viewShell.threads');
+    },
+  },
 ];
 
 type ChannelRailSearch = {
@@ -111,23 +128,41 @@ type GroupConfig = {
 const GROUPS: GroupConfig[] = [
   {
     group: 'team_channels',
-    label: 'Team channels',
-    emptyLabel: 'No team channels',
-    createLabel: 'Create channel',
+    get label() {
+      return t('channelSections.team_channels');
+    },
+    get emptyLabel() {
+      return t('channelsView.noTeamChannels');
+    },
+    get createLabel() {
+      return t('channelsView.createChannel');
+    },
     onCreate: openNewChannelModal,
   },
   {
     group: 'channels',
-    label: 'Channels',
-    emptyLabel: 'No channels',
-    createLabel: 'Create channel',
+    get label() {
+      return t('channelSections.channels');
+    },
+    get emptyLabel() {
+      return t('channelsView.noChannels');
+    },
+    get createLabel() {
+      return t('channelsView.createChannel');
+    },
     onCreate: openNewChannelModal,
   },
   {
     group: 'direct_messages',
-    label: 'DMs',
-    emptyLabel: 'No direct messages',
-    createLabel: 'Start direct message',
+    get label() {
+      return t('channelSections.directMessagesPill');
+    },
+    get emptyLabel() {
+      return t('channelsView.emptyDirect');
+    },
+    get createLabel() {
+      return t('channelsView.startDirect');
+    },
     onCreate: () => runCreateAction('channel'),
   },
 ];
@@ -156,7 +191,7 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
   return (
     <div class="flex shrink-0 flex-col">
       <ViewSidebar.Header
-        searchLabel="Search conversations"
+        searchLabel={t('channelSections.search')}
         searchOpen={props.search.isOpen()}
         onSearchOpenChange={(open) =>
           open ? props.search.open() : props.search.close()
@@ -164,8 +199,8 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
         search={() => (
           <ViewSidebar.Search
             ref={props.search.registerInput}
-            label="Search channels and direct messages"
-            placeholder="Search conversations"
+            label={t('channelsView.searchAll')}
+            placeholder={t('channelSections.search')}
             value={props.search.query()}
             hotkey="cmd+f"
             onValueChange={props.search.setQuery}
@@ -176,7 +211,7 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
       >
         <div class="flex min-w-0 items-center gap-1">
           <ViewSidebar.CloseButton />
-          <ViewSidebar.Title>Chat</ViewSidebar.Title>
+          <ViewSidebar.Title>{t('nav.chat')}</ViewSidebar.Title>
         </div>
       </ViewSidebar.Header>
       <ViewSidebar.Primary class="flex flex-col gap-3">
@@ -188,7 +223,7 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
         <ViewSidebar.Toolbar class={!isTouchDevice() ? 'px-0' : undefined}>
           <Tabs
             ref={setTabs}
-            aria-label="Chat sidebar views"
+            aria-label={t('channelsView.sidebarViews')}
             fullWidth={!isTouchDevice()}
             options={tabOptions()}
             value={rail.tab()}
@@ -197,7 +232,9 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
           <Show when={isTouchDevice()}>
             <ViewSidebar.Control
               aria-label={
-                props.search.isOpen() ? 'Close search' : 'Search conversations'
+                props.search.isOpen()
+                  ? t('channelsView.closeSearch')
+                  : t('channelSections.search')
               }
               aria-pressed={props.search.isOpen()}
               class={cn(props.search.isOpen() && 'bg-active text-ink')}
@@ -216,8 +253,8 @@ function ExpandedHeader(props: { search: ChannelRailSearch }) {
         <div class="px-(--sidebar-content-inset) pt-(--sidebar-gutter)">
           <SearchBar
             ref={props.search.registerInput}
-            label="Search channels and direct messages"
-            placeholder="Search conversations"
+            label={t('channelsView.searchAll')}
+            placeholder={t('channelSections.search')}
             value={props.search.query()}
             hotkey="cmd+f"
             onValueChange={props.search.setQuery}
@@ -252,7 +289,7 @@ function ExpandedSearchResults(props: { search: ChannelRailSearch }) {
       >
         <RailListSkeleton
           variant={rail.tab() === 'recents' ? 'recent' : 'channel'}
-          label="Loading conversations"
+          label={t('channelsView.loadingConversations')}
           count={6}
         />
       </Match>
@@ -303,21 +340,29 @@ function ExpandedSearchResults(props: { search: ChannelRailSearch }) {
         <EmptyStatePanel
           centered
           graphic={EmptyStateNoSearchMatchGraphic}
-          title={query() ? 'No results' : 'No conversations to show'}
+          title={
+            query() ? t('channelsView.noResults') : t('channelsView.emptyAll')
+          }
           description={
             query() ? (
               <span>
-                No conversations match{' '}
-                <span class="[overflow-wrap:anywhere]">“{query()}”</span>
+                <RichMessage
+                  message={t('channelsView.noMatches', { query: query() })}
+                  tags={{
+                    query: (text) => (
+                      <span class="[overflow-wrap:anywhere]">{text}</span>
+                    ),
+                  }}
+                />
               </span>
             ) : (
-              'Channels and direct messages you join will appear here.'
+              t('channelsView.emptyAllHint')
             )
           }
           primaryAction={
             query()
               ? {
-                  label: 'Clear search',
+                  label: t('reviewsView.clearSearch'),
                   icon: XIcon,
                   onClick: () => props.search.setQuery(''),
                 }
@@ -489,7 +534,9 @@ function ChannelsSectionRows(props: {
           isUnlabelledTarget() && 'bg-selected ring-1 ring-inset ring-accent'
         )}
       >
-        <Show when={isUnlabelledTarget()}>Remove from label</Show>
+        <Show when={isUnlabelledTarget()}>
+          {t('channelsView.removeFromLabel')}
+        </Show>
       </div>
     </div>
   );
@@ -625,7 +672,7 @@ function ExpandedGroupSection(props: {
           >
             <RailListSkeleton
               variant={rail.tab() === 'recents' ? 'recent' : 'channel'}
-              label="Loading conversations"
+              label={t('channelsView.loadingConversations')}
               count={6}
             />
           </Match>
@@ -799,10 +846,12 @@ export function ExpandedChannelsRail(props: { search: ChannelRailSearch }) {
         <SlackImportSidebar />
         <Show when={!props.search.isOpen() && rail.tab() === 'browse'}>
           <footer class="flex h-9 shrink-0 items-center justify-start gap-1 border-t border-edge-muted px-4 text-xxs text-ink-extra-muted">
-            <span>Use</span>
-            <Hotkey shortcut="[" theme="subtle" />
-            <Hotkey shortcut="]" theme="subtle" />
-            <span>to jump sections</span>
+            <RichMessage
+              message={t('channelsView.jumpHint')}
+              tags={{
+                key: (key) => <Hotkey shortcut={key} theme="subtle" />,
+              }}
+            />
           </footer>
         </Show>
       </div>

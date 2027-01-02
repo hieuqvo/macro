@@ -12,8 +12,8 @@ export function EmailViewSkeleton() {
       />
       <ViewSkeleton.Main
         title={t('viewMenus.inbox')}
-        tabs={['Signal', 'Noise']}
-        controls={[2, 1, '+ New', 1]}
+        tabs={[t('viewMenus.signal'), t('viewMenus.noise')]}
+        controls={[2, 1, `+ ${t('create.new')}`, 1]}
         searchPlaceholder={t('emailViews.searchEmail')}
       >
         <SoupListSkeleton label={t('emailList.loading')} />

@@ -132,19 +132,18 @@ function FullScreenCallToastTrigger(props: { onHide: () => void }) {
   onMount(() => {
     const toastId = toast.custom(
       {
-        title: 'Lock-screen calls',
+        title: t('calls.lockScreenCalls'),
         dismissLabel: t('common.notNow'),
         icon: PhoneIncoming,
         color: 'var(--color-accent)',
         content: () => (
           <div class="text-xs text-ink-extra-muted">
-            Allow full-screen notifications so incoming calls open even when
-            your phone is locked.
+            {t('calls.lockScreenCallsBody')}
           </div>
         ),
         actions: [
           {
-            label: 'Allow',
+            label: t('calls.allow'),
             onClick: () =>
               fireAndForget(openFullScreenIntentSettings(), 'channel-call'),
           },
