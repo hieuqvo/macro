@@ -1,3 +1,4 @@
+import { systemOptionLabel } from '@app/features/property/utils/system-labels';
 import { t } from '@app/lib/i18n';
 import { TaskStatusIcon } from '@core/component/TaskStatusIcon';
 import { COLOR_PALETTE } from '@core/constant/color-palette';
@@ -11,6 +12,14 @@ import { Portal } from 'solid-js/web';
 import { match } from 'ts-pattern';
 import type { EditableStatus, StatusCategory } from '../core/status-editor';
 import type { StatusDrag } from '../primitives/create-status-drag';
+
+/** A status's name as people read it: built-in names are stored in English. */
+export function statusName(status: EditableStatus): string {
+  return (
+    systemOptionLabel(status.sourceOptionId ?? status.id, status.label) ??
+    status.label
+  );
+}
 
 /** Category labels are translated where they render. */
 export function categoryLabel(category: StatusCategory) {
@@ -101,7 +110,9 @@ export function StatusColorChoices(props: {
     >
       <div
         role="radiogroup"
-        aria-label={t('settingsTasks.color', { name: props.status.label })}
+        aria-label={t('settingsTasks.color', {
+          name: statusName(props.status),
+        })}
         class="grid grid-cols-7 gap-1"
       >
         <For each={choices()}>
@@ -271,13 +282,13 @@ function StatusName(props: {
             disabled={!props.canEdit}
             aria-label={
               props.canEdit
-                ? t('settingsTasks.rename', { name: props.status.label })
+                ? t('settingsTasks.rename', { name: statusName(props.status) })
                 : undefined
             }
             class="flex h-7 min-w-0 items-center rounded-lg px-2 text-left text-base text-ink outline-none disabled:cursor-default keyboard:focus-visible:ring-1 keyboard:focus-visible:ring-edge-focus"
             onClick={start}
           >
-            <span class="truncate">{props.status.label}</span>
+            <span class="truncate">{statusName(props.status)}</span>
           </button>
         }
       >
@@ -332,7 +343,7 @@ export function StatusRow(props: {
     >
       <Show when={props.canEdit}>
         <StatusRowHandle
-          name={props.status.label}
+          name={statusName(props.status)}
           handle={props.handle}
           onMove={props.onMove}
         />
@@ -349,7 +360,9 @@ export function StatusRow(props: {
           <Dropdown.Trigger
             variant="ghost"
             size="icon-sm"
-            aria-label={t('settingsTasks.color', { name: props.status.label })}
+            aria-label={t('settingsTasks.color', {
+              name: statusName(props.status),
+            })}
           >
             <StatusGlyph status={props.status} />
           </Dropdown.Trigger>
@@ -372,7 +385,7 @@ export function StatusRow(props: {
       <span class="flex-1" />
       <Show when={props.canEdit}>
         <StatusDeleteButton
-          name={props.status.label}
+          name={statusName(props.status)}
           deletable={props.deletable}
           class="opacity-0 group-hover/status-row:opacity-100 group-focus-within/status-row:opacity-100 touch:opacity-100"
           onDelete={props.onDelete}
@@ -417,7 +430,7 @@ export function LiftedStatusRow(props: {
           />
         </span>
         <span class="truncate px-2 text-base text-ink">
-          {props.status.label}
+          {statusName(props.status)}
         </span>
       </div>
     </Portal>
