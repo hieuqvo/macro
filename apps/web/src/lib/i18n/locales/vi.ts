@@ -11129,6 +11129,7 @@ export default {
     teamTitle: 'Dành cho nhóm.',
     teamSubtitle:
       'Đưa cả nhóm vào một không gian làm việc. Chọn gói Free hoặc nâng cấp để có thêm AI và dung lượng lưu trữ.',
+    teamSubtitleLicensed: 'Đưa cả nhóm vào một không gian làm việc.',
     friendsTitle: 'Mời bạn bè.',
     friendsSubtitle: 'Nhận $10 tín dụng AI cho mỗi người đăng ký.',
     teamLoading: 'Đang tải nhóm của bạn',

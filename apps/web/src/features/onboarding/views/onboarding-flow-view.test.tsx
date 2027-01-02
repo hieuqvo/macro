@@ -284,6 +284,33 @@ describe('onboarding flow', () => {
     );
   });
 
+  it.each([
+    { licensed: false, offersPlans: true },
+    { licensed: true, offersPlans: false },
+  ])(
+    'offers a plan choice on the team step only without paid access (licensed: $licensed)',
+    async ({ licensed, offersPlans }) => {
+      setup({
+        resume: 'team',
+        world: {
+          viewer: {
+            id: FAKE_VIEWER_ID,
+            email: 'ada@acme.com',
+            tutorialComplete: false,
+            licensed,
+          },
+        },
+      });
+      await heading('Built for teams.');
+      expect(
+        screen.getByText(/^Bring your team into one workspace\./)
+      ).toBeTruthy();
+      expect(screen.queryByText(/Choose Free or upgrade/) !== null).toBe(
+        offersPlans
+      );
+    }
+  );
+
   it('explains each domain switch without toggling it', async () => {
     setup({ resume: 'team' });
     await heading('Built for teams.');
