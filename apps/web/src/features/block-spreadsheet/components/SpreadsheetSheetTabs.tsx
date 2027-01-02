@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ContextMenuContent, MenuItem } from '@core/component/ContextMenu';
 import { isMobileWidth } from '@core/mobile/mobileWidth';
 import ArrowLeft from '@icon/system/regular/arrow-left.svg';
@@ -56,8 +57,12 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
   return (
     <Dropdown placement="top-end">
       <Dropdown.Trigger
-        aria-label={`Sheet actions for ${active()?.name ?? 'current sheet'}`}
-        tooltip={`Sheet actions for ${active()?.name ?? 'current sheet'}`}
+        aria-label={t('sheet.sheetActions', {
+          name: active()?.name ?? t('sheet.currentSheet'),
+        })}
+        tooltip={t('sheet.sheetActions', {
+          name: active()?.name ?? t('sheet.currentSheet'),
+        })}
         variant="ghost"
         size="icon-sm"
         class="h-7 w-7 shrink-0 touch:h-[44px] touch:w-[44px] touch:min-h-[44px] touch:min-w-[44px]"
@@ -84,7 +89,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
             onSelect={() => defer(props.onRename)}
           >
             <Pencil class="size-4" />
-            Rename
+            {t('sheet.rename')}
           </Dropdown.Item>
           <Dropdown.Item
             closeOnSelect
@@ -92,7 +97,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
             onSelect={() => defer(props.onDuplicate)}
           >
             <Copy class="size-4" />
-            Duplicate
+            {t('sheet.duplicate')}
           </Dropdown.Item>
         </Dropdown.Group>
         <Dropdown.Group>
@@ -102,7 +107,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
             onSelect={() => move(-1)}
           >
             <ArrowLeft class="size-4" />
-            Move left
+            {t('sheet.moveLeft')}
           </Dropdown.Item>
           <Dropdown.Item
             closeOnSelect
@@ -114,7 +119,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
             onSelect={() => move(1)}
           >
             <ArrowRight class="size-4" />
-            Move right
+            {t('sheet.moveRight')}
           </Dropdown.Item>
         </Dropdown.Group>
         <Show when={props.onAddRows && isMobileWidth()}>
@@ -127,7 +132,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
               }}
             >
               <Plus class="size-4" />
-              {props.addRowsLabel ?? 'Add rows'}
+              {props.addRowsLabel ?? t('sheet.addRows')}
             </Dropdown.Item>
           </Dropdown.Group>
         </Show>
@@ -139,7 +144,7 @@ function SheetActions(props: SpreadsheetSheetTabsProps) {
             onSelect={() => defer(props.onDelete)}
           >
             <Trash class="size-4" />
-            Delete
+            {t('sheet.delete')}
           </Dropdown.Item>
         </Dropdown.Group>
       </Dropdown.Content>
@@ -275,8 +280,8 @@ export function SpreadsheetSheetTabs(props: SpreadsheetSheetTabsProps) {
     <div class="flex h-9 min-w-0 max-w-[40%] shrink-0 items-center gap-1 bg-panel px-1 max-sm:max-w-none max-sm:flex-1 touch:h-[48px] lg:max-w-[min(50%,42rem)]">
       <Button
         variant="ghost"
-        aria-label="Add sheet"
-        tooltip="Add sheet"
+        aria-label={t('sheet.addSheet')}
+        tooltip={t('sheet.addSheet')}
         size="icon-sm"
         class="h-7 w-7 shrink-0 touch:h-[44px] touch:w-[44px] touch:min-h-[44px] touch:min-w-[44px]"
         disabled={props.readonly || !props.canAdd}
@@ -287,7 +292,7 @@ export function SpreadsheetSheetTabs(props: SpreadsheetSheetTabsProps) {
       <div
         ref={list}
         role="tablist"
-        aria-label="Workbook sheets"
+        aria-label={t('sheet.workbookSheets')}
         aria-orientation="horizontal"
         class="flex h-full min-w-0 flex-1 items-stretch overflow-x-auto overflow-y-hidden overscroll-x-contain touch:touch-pan-x"
       >
@@ -383,14 +388,14 @@ export function SpreadsheetSheetTabs(props: SpreadsheetSheetTabsProps) {
                     }}
                   >
                     <MenuItem
-                      text="Rename"
+                      text={t('sheet.rename')}
                       icon={Pencil}
                       disabled={props.readonly}
                       closeOnSelect
                       onClick={() => defer(props.onRename)}
                     />
                     <MenuItem
-                      text="Duplicate"
+                      text={t('sheet.duplicate')}
                       icon={Copy}
                       disabled={props.readonly || !props.canAdd}
                       closeOnSelect
@@ -398,14 +403,14 @@ export function SpreadsheetSheetTabs(props: SpreadsheetSheetTabsProps) {
                     />
                     <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
                     <MenuItem
-                      text="Move left"
+                      text={t('sheet.moveLeft')}
                       icon={ArrowLeft}
                       disabled={props.readonly || index() <= 0}
                       closeOnSelect
                       onClick={() => defer((id) => move(id, indexOf(id) - 1))}
                     />
                     <MenuItem
-                      text="Move right"
+                      text={t('sheet.moveRight')}
                       icon={ArrowRight}
                       disabled={
                         props.readonly || index() >= props.sheets.length - 1
@@ -415,7 +420,7 @@ export function SpreadsheetSheetTabs(props: SpreadsheetSheetTabsProps) {
                     />
                     <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
                     <MenuItem
-                      text="Delete"
+                      text={t('sheet.delete')}
                       icon={Trash}
                       class="text-failure data-highlighted:text-failure"
                       disabled={props.readonly || props.sheets.length < 2}

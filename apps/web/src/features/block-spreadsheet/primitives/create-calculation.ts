@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   GoalSeekRequest,
   GoalSeekResult,
@@ -40,8 +41,9 @@ import {
 const GOAL_SEEK_TIMEOUT_MS = 45_000;
 const goalSeekWaiting: GoalSeekResult = {
   status: 'invalid',
-  message:
-    'Wait for the sheet to finish calculating, then try Goal Seek again.',
+  get message() {
+    return t('sheet.waitForGoal');
+  },
 };
 
 import type { SpreadsheetChanges } from './create-spreadsheet-store';
@@ -326,7 +328,7 @@ export function createCalculation(
           setWorkbookValues(results);
           sent.clear();
           setError(
-            cause instanceof Error ? cause.message : 'Unable to calculate.'
+            cause instanceof Error ? cause.message : t('sheet.calcFailed')
           );
         })
         .finally(() => {
@@ -414,7 +416,7 @@ export function createCalculation(
               setValues({});
               setWorkbookValues({});
               setError(
-                cause instanceof Error ? cause.message : 'Unable to calculate.'
+                cause instanceof Error ? cause.message : t('sheet.calcFailed')
               );
             }
           } finally {
@@ -458,8 +460,7 @@ export function createCalculation(
     },
     async moveRange(sheets: SpreadsheetWorkbookSheet[], move: RangeMove) {
       const result = await copier.run({ type: 'move-range', sheets, move });
-      if (result.type !== 'move-range')
-        throw new Error('Unable to move cells.');
+      if (result.type !== 'move-range') throw new Error(t('sheet.moveFailed'));
       return result.sheets;
     },
     async copy(copies: CellCopy[]) {

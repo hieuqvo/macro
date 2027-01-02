@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   extractClipboardHtmlImageUrl,
   extractClipboardImageFiles,
@@ -50,6 +51,7 @@ import type { SpreadsheetCommentsCapability } from '../context/spreadsheet-comme
 import type { SpreadsheetMentions } from '../context/spreadsheet-mentions';
 import { SPREADSHEET_CLIPBOARD_TYPE } from '../core/cell-copy';
 import type { ChartData } from '../core/chart-data';
+import { sheetMessageText } from '../core/display-text';
 import type { TableReferences } from '../core/formula-completion';
 import type {
   FormulaReferenceSpan,
@@ -117,6 +119,9 @@ export type TableGridUi = {
 };
 
 /** The height of a table's name above its header row. */
+/** Why a cell's value is wrong, in the interface language. */
+const cellProblem = (problem: string | undefined) =>
+  problem && sheetMessageText(problem);
 const TABLE_CHIP_HEIGHT = 22;
 
 export type GridValue = {
@@ -1467,7 +1472,7 @@ export function SpreadsheetGrid(props: {
           }}
           role="grid"
           data-keyboard-input
-          aria-label="Spreadsheet"
+          aria-label={t('sheet.spreadsheet')}
           aria-rowcount={rowCount() + 1}
           aria-colcount={columnCount() + 1}
           aria-multiselectable="true"
@@ -1598,13 +1603,13 @@ export function SpreadsheetGrid(props: {
             >
               <div
                 role="columnheader"
-                aria-label="Select all cells"
+                aria-label={t('sheet.selectAllCells')}
                 class="sticky left-0 z-30 shrink-0 border-b border-r border-ink/12 bg-panel"
                 style={{ width: `${headerWidth()}px` }}
               >
                 <button
                   type="button"
-                  aria-label="Select all cells"
+                  aria-label={t('sheet.selectAllCells')}
                   class="size-full hover:bg-hover"
                   onClick={() => {
                     props.onSelectRange(
@@ -1650,7 +1655,9 @@ export function SpreadsheetGrid(props: {
                       <button
                         type="button"
                         tabIndex={-1}
-                        aria-label={`Select column ${columnName(column)}`}
+                        aria-label={t('sheet.selectColumn', {
+                          column: columnName(column),
+                        })}
                         class="size-full hover:bg-hover"
                         onPointerDown={(event) =>
                           startHeader(event, 'column', column)
@@ -1684,7 +1691,9 @@ export function SpreadsheetGrid(props: {
                     <Show when={!props.readonly && props.onResizeColumn}>
                       <div
                         role="separator"
-                        aria-label={`Resize column ${columnName(column)}`}
+                        aria-label={t('sheet.resizeColumn', {
+                          column: columnName(column),
+                        })}
                         aria-orientation="vertical"
                         aria-valuenow={
                           props.columnWidths?.[column] ?? DEFAULT_COLUMN_WIDTH
@@ -1692,7 +1701,7 @@ export function SpreadsheetGrid(props: {
                         aria-valuemin={MIN_COLUMN_WIDTH}
                         aria-valuemax={MAX_COLUMN_WIDTH}
                         tabIndex={0}
-                        title="Drag to resize · Double-click to fit"
+                        title={t('sheet.dragToResize')}
                         class="absolute -right-1 top-0 z-[1] h-full w-2 touch-none cursor-col-resize hover:bg-accent/30 focus-visible:bg-accent/30 outline-none"
                         onPointerDown={(event) => {
                           if (event.button !== 0) return;
@@ -1787,7 +1796,9 @@ export function SpreadsheetGrid(props: {
                       <button
                         type="button"
                         tabIndex={-1}
-                        aria-label={`Select row ${row + 1}`}
+                        aria-label={t('sheet.selectRow', {
+                          row: String(row + 1),
+                        })}
                         class="size-full hover:bg-hover"
                         onPointerDown={(event) =>
                           startHeader(event, 'row', row)
@@ -1807,13 +1818,15 @@ export function SpreadsheetGrid(props: {
                     <Show when={!props.readonly && props.onResizeRow}>
                       <div
                         role="separator"
-                        aria-label={`Resize row ${row + 1}`}
+                        aria-label={t('sheet.resizeRow', {
+                          row: String(row + 1),
+                        })}
                         aria-orientation="horizontal"
                         aria-valuenow={rowHeights()[row] / scale()}
                         aria-valuemin={ROW_HEIGHT}
                         aria-valuemax={1000}
                         tabIndex={0}
-                        title="Drag to resize · Double-click to fit"
+                        title={t('sheet.dragToResize')}
                         class="absolute -bottom-1 left-0 z-[1] h-2 w-full touch-none cursor-row-resize hover:bg-accent/30 focus-visible:bg-accent/30 outline-none"
                         onPointerDown={(event) => {
                           if (event.button !== 0) return;
@@ -1992,7 +2005,7 @@ export function SpreadsheetGrid(props: {
                           aria-colindex={column + 2}
                           aria-label={`${address}${
                             checked() !== undefined
-                              ? `: ${checked() ? 'checked' : 'not checked'}`
+                              ? `: ${checked() ? t('sheet.checked') : t('sheet.notChecked')}`
                               : display(address)
                                 ? `: ${display(address)}`
                                 : ''
@@ -2002,12 +2015,18 @@ export function SpreadsheetGrid(props: {
                           aria-description={
                             [
                               props.comments?.hasComment(address)
-                                ? 'Has comments'
+                                ? t('sheet.hasComments')
                                 : '',
                               props.notes?.[address]
-                                ? `Note: ${props.notes[address]}`
+                                ? t('sheet.note', {
+                                    note: props.notes[address],
+                                  })
                                 : '',
-                              mismatch() ? `Type mismatch: ${mismatch()}` : '',
+                              mismatch()
+                                ? t('sheet.typeMismatch', {
+                                    reason: cellProblem(mismatch()) ?? '',
+                                  })
+                                : '',
                             ]
                               .filter(Boolean)
                               .join('. ') || undefined
@@ -2025,9 +2044,9 @@ export function SpreadsheetGrid(props: {
                           }}
                           onMouseLeave={() => props.comments?.leave()}
                           title={
-                            value()?.error ??
-                            value()?.warning ??
-                            mismatch() ??
+                            cellProblem(
+                              value()?.error ?? value()?.warning ?? mismatch()
+                            ) ??
                             (decorated()
                               ? undefined
                               : cellPlainText(
@@ -2304,7 +2323,7 @@ export function SpreadsheetGrid(props: {
                           >
                             <FormulaInput
                               mentions={props.mentions}
-                              label={`Edit ${address}`}
+                              label={t('sheet.editCell', { address })}
                               autoFocus
                               complete={props.complete}
                               tableReferences={props.tableReferences}
@@ -2366,7 +2385,7 @@ export function SpreadsheetGrid(props: {
                                 type="button"
                                 tabIndex={-1}
                                 data-dropdown-marker
-                                aria-label={`Choose a value for ${address}`}
+                                aria-label={t('sheet.chooseValue', { address })}
                                 class="absolute right-0.5 top-1/2 z-[2] flex size-4 -translate-y-1/2 items-center justify-center rounded-sm bg-transparent p-0 text-ink-muted hover:bg-hover hover:text-ink touch:size-6"
                                 onPointerDown={(event) => {
                                   if (event.button !== 0) return;
@@ -2405,7 +2424,9 @@ export function SpreadsheetGrid(props: {
                           <Show when={props.comments?.hasComment(address)}>
                             <button
                               type="button"
-                              aria-label={`Comments on ${address}`}
+                              aria-label={t('sheet.commentsOn', {
+                                label: address,
+                              })}
                               onKeyDown={(event) => event.stopPropagation()}
                               class="absolute right-0 top-0 z-[3] h-3 w-3 bg-transparent p-0 touch:h-5 touch:w-5"
                               onPointerDown={(event) => event.stopPropagation()}
@@ -2760,8 +2781,8 @@ export function SpreadsheetGrid(props: {
               <button
                 type="button"
                 tabIndex={-1}
-                aria-label="Drag to fill selection"
-                title="Drag to fill · ⌘/Ctrl D fills down · ⌘/Ctrl R fills right"
+                aria-label={t('sheet.dragToFill')}
+                title={t('sheet.dragToFillKeys')}
                 class="absolute z-[3] size-2.5 border-2 border-surface bg-accent cursor-crosshair touch-none"
                 style={{
                   left: `${columnOffsets()[bounds().right + 1] - 5}px`,
@@ -2792,7 +2813,15 @@ export function SpreadsheetGrid(props: {
                   <button
                     type="button"
                     tabIndex={-1}
-                    aria-label={`Move ${props.referenceSelection ? 'reference' : 'selection'} ${start ? 'start' : 'end'}`}
+                    aria-label={t(
+                      props.referenceSelection
+                        ? start
+                          ? 'sheet.moveReferenceStart'
+                          : 'sheet.moveReferenceEnd'
+                        : start
+                          ? 'sheet.moveSelectionStart'
+                          : 'sheet.moveSelectionEnd'
+                    )}
                     class="absolute z-[4] flex size-[44px] touch-none select-none items-center justify-center outline-none"
                     style={{
                       left: `${columnOffsets()[start ? selectionBounds(touchRange()).left : selectionBounds(touchRange()).right + 1] - 22}px`,

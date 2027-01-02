@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Telemetry } from '@macro-inc/observability';
 import type { RangeMove } from '@macro-inc/spreadsheet/workbook-structure';
 import { type Accessor, createSignal } from 'solid-js';
@@ -71,7 +72,7 @@ export function createRangeMove(options: {
       } catch (error) {
         span.error(error);
         options.setNotice(
-          error instanceof Error ? error.message : 'Unable to move cells.'
+          error instanceof Error ? error.message : t('sheet.moveFailed')
         );
       } finally {
         options.setBusy(false);

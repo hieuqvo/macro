@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { throwOnErr } from '@core/util/result';
 import { fetchPresignedBlobWithProgress } from '@service-storage/util/fetchPresigned';
 import { getPresignedUrl } from '@service-storage/util/presignedUrl';
@@ -19,7 +20,7 @@ export function uploadedWorkbookQuery(args: {
     retry: false,
     queryFn: async ({ signal }: { signal: AbortSignal }) => {
       if (args.fileType.toLowerCase() !== 'csv') {
-        throw new Error('Only CSV files can be previewed here.');
+        throw new Error(t('sheet.csvOnly'));
       }
       const url = await getPresignedUrl({
         documentId: args.id,
@@ -29,10 +30,10 @@ export function uploadedWorkbookQuery(args: {
       const blob = await throwOnErr(() =>
         fetchPresignedBlobWithProgress(url, () => {}, { signal }, CSV_MAX_BYTES)
       );
-      if (!blob) throw new Error('This file is empty.');
+      if (!blob) throw new Error(t('sheet.emptyFile'));
       if (blob.size > CSV_MAX_BYTES)
         throw new Error(
-          `Import a CSV up to ${CSV_MAX_BYTES / 1024 / 1024} MB.`
+          t('sheet.csvLimit', { size: CSV_MAX_BYTES / 1024 / 1024 })
         );
       if (signal.aborted) throw new Error('Import cancelled.');
       return decodeCsv(await blob.text());

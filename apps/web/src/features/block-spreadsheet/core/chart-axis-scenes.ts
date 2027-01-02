@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { scaleLinear } from 'd3-scale';
 import type { ChartData, ChartPlotData, ChartSeriesData } from './chart-data';
 import {
@@ -265,7 +266,7 @@ export function histogramChart(
       .join('L')}`,
     stroke: paletteColor(data.palette, 1),
     strokeWidth: 2 * zoom,
-    tip: 'Cumulative %',
+    tip: t('sheet.cumulative'),
   });
 }
 
@@ -402,7 +403,12 @@ export function boxWhiskerChart(
         width: slot,
         height: Math.max(y(stats.q1) - y(stats.q3), 0.5),
         fill: series.color,
-        tip: `${name}: Q1 ${format(stats.q1)}, median ${format(stats.median)}, Q3 ${format(stats.q3)}`,
+        tip: t('sheet.quartiles', {
+          name,
+          q1: format(stats.q1),
+          median: format(stats.median),
+          q3: format(stats.q3),
+        }),
       });
       shapes.push({
         type: 'path',
@@ -419,7 +425,7 @@ export function boxWhiskerChart(
           d: `M${x - size},${at - size}L${x + size},${at + size}M${x - size},${at + size}L${x + size},${at - size}`,
           stroke: 'var(--color-surface)',
           strokeWidth: 1.5 * zoom,
-          tip: `${name}: mean ${format(stats.mean)}`,
+          tip: t('sheet.meanOf', { name, mean: format(stats.mean) }),
         });
       }
       const markers = [
@@ -443,7 +449,7 @@ export function boxWhiskerChart(
         d: `M${means.map(([x, at]) => `${x},${at}`).join('L')}`,
         stroke: series.color,
         strokeWidth: 1.5 * zoom,
-        tip: `${series.name} mean`,
+        tip: t('sheet.seriesMean', { name: series.name }),
       });
   });
 }

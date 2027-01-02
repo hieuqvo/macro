@@ -1,9 +1,11 @@
+import { sheetLabel } from '../core/display-text';
 /**
  * The spreadsheet's ribbon: Excel's Home, Insert, Data, Review and View tabs
  * on the shared office ribbon (`@core/component/OfficeRibbon`). Each command
  * matches the prior toolbar; only the layout is the ribbon's.
  */
 
+import { t } from '@app/lib/i18n';
 import {
   PopoverItem,
   PopoverLabel,
@@ -71,11 +73,11 @@ function runDeferred(
 function CommentsGroup(props: SpreadsheetToolbarProps) {
   return (
     <Show when={props.onComment}>
-      <RibbonGroup label="Comments" icon={<CommentIcon />}>
+      <RibbonGroup label={t('sheet.comments')} icon={<CommentIcon />}>
         <RibbonLargeButton
-          label="New Comment"
-          aria-label="Comment"
-          tooltip="Comment on selected cells (⌘/Ctrl Alt M)"
+          label={t('sheet.newComment')}
+          aria-label={t('sheet.comment')}
+          tooltip={t('sheet.commentKeys')}
           icon={<CommentIcon />}
           disabled={!props.canComment}
           onClick={() => props.onComment?.()}
@@ -93,33 +95,37 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
   const canInsert = () => !props.readonly && !!props.onInsertChart;
   return {
     id: 'insert',
-    label: 'Insert',
+    label: t('sheet.insert'),
     content: () => (
       <>
-        <RibbonGroup label="Tables" icon={<Table />}>
+        <RibbonGroup label={t('sheet.tables')} icon={<Table />}>
           <RibbonLargeButton
-            label={props.inTable ? 'Table options' : 'Table'}
-            aria-label={props.inTable ? 'Table options' : 'Convert to table'}
+            label={props.inTable ? t('sheet.tableOptions') : t('sheet.table')}
+            aria-label={
+              props.inTable
+                ? t('sheet.tableOptions')
+                : t('sheet.convertToTable')
+            }
             icon={<Table />}
             disabled={props.readonly}
             onClick={() => runDeferred(props, 'table')}
           />
         </RibbonGroup>
-        <RibbonGroup label="Charts" icon={<ChartBar />}>
+        <RibbonGroup label={t('sheet.charts')} icon={<ChartBar />}>
           <RibbonPopover
-            label="Insert chart"
-            text="Chart"
+            label={t('sheet.insertChart')}
+            text={t('sheet.chart')}
             icon={<ChartBar />}
             large
             disabled={!canInsert()}
           >
             {(close) => (
               <>
-                <PopoverLabel>Chart of the selected cells</PopoverLabel>
+                <PopoverLabel>{t('sheet.chartOfCells')}</PopoverLabel>
                 <For each={charts(false)}>
                   {(type) => (
                     <PopoverItem
-                      label={type.label}
+                      label={sheetLabel(type.label)}
                       onClick={() => {
                         close();
                         props.onInsertChart?.(type.id);
@@ -131,8 +137,8 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
             )}
           </RibbonPopover>
           <RibbonPopover
-            label="More charts"
-            text="More charts"
+            label={t('sheet.moreCharts')}
+            text={t('sheet.moreCharts')}
             icon={<ChartBar />}
             large
             disabled={!canInsert()}
@@ -142,7 +148,7 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
                 <For each={charts(true)}>
                   {(type) => (
                     <PopoverItem
-                      label={type.label}
+                      label={sheetLabel(type.label)}
                       onClick={() => {
                         close();
                         props.onInsertChart?.(type.id);
@@ -154,10 +160,10 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
             )}
           </RibbonPopover>
         </RibbonGroup>
-        <RibbonGroup label="Illustrations" icon={<ImageIcon />}>
+        <RibbonGroup label={t('sheet.illustrations')} icon={<ImageIcon />}>
           <RibbonLargeButton
-            label="Image"
-            aria-label="Image…"
+            label={t('sheet.image')}
+            aria-label={t('sheet.imageMenu')}
             icon={<ImageIcon />}
             disabled={props.readonly || !props.onInsertImage}
             onClick={() => props.onInsertImage?.()}
@@ -165,8 +171,8 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
           <Show when={props.onSelectDrawings}>
             {(select) => (
               <RibbonLargeButton
-                label="Select charts and images"
-                tooltip="Select charts and images (Ctrl Alt 5)"
+                label={t('sheet.selectDrawings')}
+                tooltip={t('sheet.selectDrawingsKeys')}
                 icon={<Selection />}
                 disabled={props.readonly}
                 onClick={() => select()()}
@@ -174,15 +180,15 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
             )}
           </Show>
         </RibbonGroup>
-        <RibbonGroup label="Controls" icon={<CheckSquare />}>
+        <RibbonGroup label={t('sheet.controls')} icon={<CheckSquare />}>
           <RibbonStack>
             <RibbonTextButton
-              aria-label="Checkbox"
+              aria-label={t('sheet.typeCheckbox')}
               disabled={props.readonly}
               onClick={() => runDeferred(props, 'insert-checkbox')}
             >
               <CheckSquare />
-              Checkbox
+              {t('sheet.typeCheckbox')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
@@ -195,53 +201,53 @@ function insertTab(props: SpreadsheetToolbarProps): RibbonTab {
 function dataTab(props: SpreadsheetToolbarProps): RibbonTab {
   return {
     id: 'data',
-    label: 'Data',
+    label: t('sheet.data'),
     content: () => (
       <>
-        <RibbonGroup label="Sort" icon={<SortAscending />}>
+        <RibbonGroup label={t('sheet.sort')} icon={<SortAscending />}>
           <RibbonStack>
             <RibbonTextButton
-              aria-label="Sort selected range A → Z"
+              aria-label={t('sheet.sortRangeAsc')}
               disabled={props.readonly}
               onClick={() => props.onCommand('sort-asc')}
             >
               <SortAscending />
-              Sort A to Z
+              {t('sheet.sortAscLabel')}
             </RibbonTextButton>
             <RibbonTextButton
-              aria-label="Sort selected range Z → A"
+              aria-label={t('sheet.sortRangeDesc')}
               disabled={props.readonly}
               onClick={() => props.onCommand('sort-desc')}
             >
               <SortDescending />
-              Sort Z to A
+              {t('sheet.sortDescLabel')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
-        <RibbonGroup label="Data Tools" icon={<FunctionIcon />}>
+        <RibbonGroup label={t('sheet.dataTools')} icon={<FunctionIcon />}>
           <RibbonStack>
             <RibbonTextButton
-              aria-label="Trim whitespace"
+              aria-label={t('sheet.trim')}
               disabled={props.readonly}
               onClick={() => props.onCommand('trim-whitespace')}
             >
               <TextAlignLeft />
-              Trim Whitespace
+              {t('sheet.trimTitle')}
             </RibbonTextButton>
             <RibbonTextButton
-              aria-label="Dropdown…"
+              aria-label={t('sheet.dropdownMenu')}
               disabled={props.readonly}
               onClick={() => runDeferred(props, 'dropdown')}
             >
               <CaretCircleDown />
-              Dropdown
+              {t('sheet.dropdown')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
-        <RibbonGroup label="Forecast" icon={<Crosshair />}>
+        <RibbonGroup label={t('sheet.forecast')} icon={<Crosshair />}>
           <RibbonLargeButton
-            label="Goal Seek"
-            aria-label="Goal Seek…"
+            label={t('sheet.goalSeek')}
+            aria-label={t('sheet.goalSeekMenu')}
             icon={<Crosshair />}
             disabled={props.readonly}
             onClick={() => props.onCommand('goal-seek')}
@@ -255,7 +261,7 @@ function dataTab(props: SpreadsheetToolbarProps): RibbonTab {
 function reviewTab(props: SpreadsheetToolbarProps): RibbonTab {
   return {
     id: 'review',
-    label: 'Review',
+    label: t('sheet.review'),
     content: () => <CommentsGroup {...props} />,
   };
 }
@@ -263,12 +269,12 @@ function reviewTab(props: SpreadsheetToolbarProps): RibbonTab {
 function viewTab(props: SpreadsheetToolbarProps): RibbonTab {
   return {
     id: 'view',
-    label: 'View',
+    label: t('sheet.view'),
     content: () => (
       <>
-        <RibbonGroup label="Zoom" icon={<MagnifyingGlassPlus />}>
+        <RibbonGroup label={t('sheet.zoom')} icon={<MagnifyingGlassPlus />}>
           <RibbonPopover
-            label="Zoom"
+            label={t('sheet.zoom')}
             text={`${props.zoom}%`}
             icon={<MagnifyingGlassPlus />}
             large
@@ -289,32 +295,32 @@ function viewTab(props: SpreadsheetToolbarProps): RibbonTab {
             )}
           </RibbonPopover>
         </RibbonGroup>
-        <RibbonGroup label="Show" icon={<GridFour />}>
+        <RibbonGroup label={t('sheet.show')} icon={<GridFour />}>
           <RibbonStack>
             <RibbonTextButton
-              aria-label="Gridlines"
+              aria-label={t('sheet.gridlines')}
               aria-pressed={props.showGridlines}
               disabled={props.readonly}
               onClick={() => props.onCommand('toggle-gridlines')}
             >
               <GridFour />
-              Gridlines
+              {t('sheet.gridlines')}
             </RibbonTextButton>
             <RibbonTextButton
-              aria-label="Formula bar"
+              aria-label={t('sheet.formulaBar')}
               aria-pressed={props.showFormulaBar}
               onClick={() => props.onCommand('toggle-formula-bar')}
             >
               <FunctionIcon />
-              Formula Bar
+              {t('sheet.formulaBarTitle')}
             </RibbonTextButton>
             <RibbonTextButton
-              aria-label="Formulas"
+              aria-label={t('sheet.formulas')}
               aria-pressed={props.showFormulas}
               onClick={() => props.onCommand('toggle-formulas')}
             >
               <Sigma />
-              Formulas
+              {t('sheet.formulas')}
             </RibbonTextButton>
           </RibbonStack>
         </RibbonGroup>
@@ -370,16 +376,16 @@ export function SpreadsheetRibbon(props: SpreadsheetToolbarProps) {
       start={
         <>
           <RibbonButton
-            aria-label="Undo"
-            tooltip="Undo (⌘/Ctrl Z)"
+            aria-label={t('sheet.undo')}
+            tooltip={t('sheet.undoKeys')}
             disabled={props.readonly || !props.canUndo}
             onClick={() => ribbonProps.onCommand('undo')}
           >
             <ArrowCounterClockwise />
           </RibbonButton>
           <RibbonButton
-            aria-label="Redo"
-            tooltip="Redo (⌘/Ctrl Shift Z)"
+            aria-label={t('sheet.redo')}
+            tooltip={t('sheet.redoKeys')}
             disabled={props.readonly || !props.canRedo}
             onClick={() => ribbonProps.onCommand('redo')}
           >
@@ -391,7 +397,9 @@ export function SpreadsheetRibbon(props: SpreadsheetToolbarProps) {
       end={
         <div class="flex items-center gap-1">
           <Show when={props.readonly}>
-            <span class="px-2 text-ink-muted text-xs">View only</span>
+            <span class="px-2 text-ink-muted text-xs">
+              {t('sheet.viewOnly')}
+            </span>
           </Show>
         </div>
       }
@@ -467,26 +475,26 @@ export function SpreadsheetPhoneBar(props: SpreadsheetToolbarProps) {
     <>
       <OfficePhoneBar keepFocus testId="sheet-phone-toolbar">
         <OfficePhoneButton
-          label="Undo"
+          label={t('sheet.undo')}
           icon={<ArrowCounterClockwise class="size-6 shrink-0" />}
           disabled={props.readonly || !props.canUndo}
           onClick={() => sheetProps.onCommand('undo')}
         />
         <OfficePhoneButton
-          label="Redo"
+          label={t('sheet.redo')}
           icon={<ArrowClockwise class="size-6 shrink-0" />}
           disabled={props.readonly || !props.canRedo}
           onClick={() => sheetProps.onCommand('redo')}
         />
         <OfficePhoneButton
-          label="Format"
+          label={t('sheet.format')}
           icon={<TextAa class="size-6 shrink-0" />}
           data-testid="sheet-phone-format"
           aria-haspopup="dialog"
           onClick={() => show('home')}
         />
         <OfficePhoneButton
-          label="Insert"
+          label={t('sheet.insert')}
           icon={<Plus class="size-6 shrink-0" />}
           data-testid="sheet-phone-insert"
           aria-haspopup="dialog"
@@ -494,14 +502,14 @@ export function SpreadsheetPhoneBar(props: SpreadsheetToolbarProps) {
         />
         <Show when={props.onComment}>
           <OfficePhoneButton
-            label="Comment"
+            label={t('sheet.comment')}
             icon={<CommentIcon class="size-6 shrink-0" />}
             disabled={!props.canComment}
             onClick={() => props.onComment?.()}
           />
         </Show>
         <OfficePhoneButton
-          label="More commands"
+          label={t('sheet.moreCommands')}
           icon={<DotsThree class="size-6 shrink-0" />}
           data-testid="sheet-phone-more"
           aria-haspopup="dialog"

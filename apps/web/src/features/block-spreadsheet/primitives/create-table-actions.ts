@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { cellPlainText } from '@macro-inc/spreadsheet/cell-mentions';
 import {
   type CellSelection,
@@ -46,6 +47,7 @@ import { groupTableRows } from '@macro-inc/spreadsheet/table-groups';
 import { coloredTable } from '@macro-inc/spreadsheet/table-styles';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
 import type { CellCopy, SpreadsheetCalculation } from '../core/calculation';
+import { sheetLabel } from '../core/display-text';
 import type { TableReferences } from '../core/formula-completion';
 import { sortedRangeCopies } from '../core/sheet-operations';
 import {
@@ -119,7 +121,7 @@ export function createTableActions(options: {
       options.setNotice(
         failure instanceof Error
           ? failure.message
-          : 'Unable to change the table.'
+          : t('sheet.tableChangeFailed')
       );
       return false;
     }
@@ -236,7 +238,7 @@ export function createTableActions(options: {
       setDialog(undefined);
     } catch (failure) {
       setError(
-        failure instanceof Error ? failure.message : 'Unable to save the table.'
+        failure instanceof Error ? failure.message : t('sheet.tableSaveFailed')
       );
     }
   }
@@ -347,7 +349,7 @@ export function createTableActions(options: {
     const table = tableNamed(name);
     if (!table || !options.canEdit()) return;
     if (options.calculating()) {
-      options.setNotice('Wait for the sheet to finish calculating, then sort.');
+      options.setNotice(t('sheet.waitToSort'));
       return;
     }
     const { left, right } = tableBounds(table);
@@ -373,9 +375,7 @@ export function createTableActions(options: {
       sheet.id !== store.activeSheetId() ||
       !options.canEdit()
     ) {
-      options.setNotice(
-        'The sheet changed while sorting. Sort the table again.'
-      );
+      options.setNotice(t('sheet.tableSortChanged'));
       return;
     }
     const metadata = store.activeSheet().metadata;
@@ -478,14 +478,17 @@ export function createTableActions(options: {
     const value = store.cells()[formatCellAddress(row, column)]?.value;
     if (!total || !value?.startsWith('=')) return;
     const aggregate = totalsFunction(value, total.column, total.table.name);
-    return aggregate && TABLE_TOTALS_LABELS[aggregate];
+    return aggregate && sheetLabel(TABLE_TOTALS_LABELS[aggregate]);
   }
 
   /** The aggregates the active total row cell offers. */
   const totalChoices = () => {
     const { anchor } = options.selection();
     return totalAt(anchor.row, anchor.column)
-      ? ['None', ...TABLE_TOTALS.map((key) => TABLE_TOTALS_LABELS[key])]
+      ? [
+          t('sheet.none'),
+          ...TABLE_TOTALS.map((key) => sheetLabel(TABLE_TOTALS_LABELS[key])),
+        ]
       : undefined;
   };
 
@@ -496,9 +499,9 @@ export function createTableActions(options: {
     const total = totalAt(anchor.row, anchor.column);
     if (!total || !options.canEdit()) return false;
     const aggregate: TableTotalsFunction | undefined = TABLE_TOTALS.find(
-      (key) => TABLE_TOTALS_LABELS[key] === label
+      (key) => sheetLabel(TABLE_TOTALS_LABELS[key]) === label
     );
-    if (!aggregate && label !== 'None') return false;
+    if (!aggregate && label !== t('sheet.none')) return false;
     const above =
       store.cells()[
         formatCellAddress(tableDataRows(total.table).first, anchor.column)

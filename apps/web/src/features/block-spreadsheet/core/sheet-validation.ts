@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   type DropdownOptions,
   literalListItems,
@@ -181,9 +182,7 @@ export function validateInput(
     valid: false,
     style: rule.errorStyle ?? 'stop',
     ...(rule.errorTitle && { title: rule.errorTitle }),
-    message:
-      rule.error ??
-      "This value doesn't match the data validation restrictions defined for this cell.",
+    message: rule.error ?? t('sheet.invalidValue'),
   };
 }
 

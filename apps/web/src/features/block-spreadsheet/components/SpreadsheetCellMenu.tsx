@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { ContextMenuContent, MenuItem } from '@core/component/ContextMenu';
 import ArrowDown from '@icon/system/regular/arrow-down.svg?component-solid';
 import ArrowRight from '@icon/system/regular/arrow-right.svg?component-solid';
@@ -103,40 +104,40 @@ export function SpreadsheetCellMenu(props: {
             });
           }}
         >
-          {item('Cut', 'cut', Scissors)}
-          {item('Copy', 'copy', Copy, false)}
-          {item('Paste', 'paste', Clipboard)}
-          {item('Paste values only', 'paste-values', Clipboard)}
+          {item(t('sheet.cut'), 'cut', Scissors)}
+          {item(t('sheet.copy'), 'copy', Copy, false)}
+          {item(t('sheet.paste'), 'paste', Clipboard)}
+          {item(t('sheet.pasteValues'), 'paste-values', Clipboard)}
           <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
-          {item('Clear values', 'clear-values', Trash)}
-          {item('Clear formatting', 'clear-formatting', Eraser)}
+          {item(t('sheet.clearValues'), 'clear-values', Trash)}
+          {item(t('sheet.clearFormatting'), 'clear-formatting', Eraser)}
           <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
           {item(
-            'Fill down',
+            t('sheet.fillDown'),
             'fill-down',
             ArrowDown,
             props.readonly || !props.canFillDown
           )}
           {item(
-            'Fill right',
+            t('sheet.fillRight'),
             'fill-right',
             ArrowRight,
             props.readonly || !props.canFillRight
           )}
           <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
-          {item('Dropdown…', 'dropdown', CaretCircleDown)}
-          {item('Insert checkbox', 'insert-checkbox', CheckSquare)}
+          {item(t('sheet.dropdownMenu'), 'dropdown', CaretCircleDown)}
+          {item(t('sheet.insertCheckbox'), 'insert-checkbox', CheckSquare)}
           <Show when={props.hasCheckboxes()}>
-            {item('Remove checkbox', 'remove-checkbox', XSquare)}
+            {item(t('sheet.removeCheckbox'), 'remove-checkbox', XSquare)}
           </Show>
           {item(
-            props.inTable ? 'Table options' : 'Convert to table',
+            props.inTable ? t('sheet.tableOptions') : t('sheet.convertToTable'),
             'table',
             Table
           )}
           <Show when={props.hasComments}>
             <ContextMenu.Separator class="my-1 border-t border-edge-muted" />
-            {item('Comment', 'comment', Chat, !props.canComment)}
+            {item(t('sheet.comment'), 'comment', Chat, !props.canComment)}
           </Show>
         </ContextMenuContent>
       </ContextMenu.Portal>

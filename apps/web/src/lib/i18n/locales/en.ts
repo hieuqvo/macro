@@ -184,6 +184,7 @@ import settingsTeam from './en/settings-team';
 import setup from './en/setup';
 import setupPlan from './en/setup-plan';
 import shareDialog from './en/share-dialog';
+import sheetMessage from './en/sheet-message';
 import shortcutSheet from './en/shortcut-sheet';
 import signup from './en/signup';
 import signupTrust from './en/signup-trust';
@@ -195,6 +196,7 @@ import smallNotices from './en/small-notices';
 import snooze from './en/snooze';
 import soupList from './en/soup-list';
 import splitMenu from './en/split-menu';
+import sheet from './en/spreadsheet';
 import subRoutines from './en/sub-routines';
 import suggestions from './en/suggestions';
 import tabs from './en/tabs';
@@ -346,6 +348,8 @@ export default {
   mdDoc,
   wordDoc,
   pdfView,
+  sheet,
+  sheetMessage,
   setup,
   setupPlan,
   agentCreator,

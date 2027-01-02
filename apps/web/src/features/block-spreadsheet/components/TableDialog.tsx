@@ -1,5 +1,7 @@
+import { t } from '@app/lib/i18n';
 import { Button } from '@ui/components/Button';
 import { createSignal, Show } from 'solid-js';
+import { sheetMessageText } from '../core/display-text';
 import type { TableDialogInput, TableDialogState } from '../core/table-types';
 import { SpreadsheetDialog } from './SpreadsheetDialog';
 
@@ -52,15 +54,17 @@ function TableForm(props: {
       onKeyDown={(event) => event.stopPropagation()}
     >
       <SpreadsheetDialog.Title class="font-semibold">
-        {dialog.kind === 'rename' ? 'Rename table' : 'Adjust table range'}
+        {dialog.kind === 'rename'
+          ? t('sheet.renameTable')
+          : t('sheet.adjustRange')}
       </SpreadsheetDialog.Title>
       <SpreadsheetDialog.Description class="text-ink-muted">
         {dialog.kind === 'rename'
-          ? 'Formulas that use the table follow its new name. Spaces become underscores.'
-          : 'The first row of the range is the header row. Filters and column types follow their columns.'}
+          ? t('sheet.renameTableHint')
+          : t('sheet.adjustRangeHint')}
       </SpreadsheetDialog.Description>
       <label class="flex flex-col gap-1 text-xs font-medium text-ink-muted">
-        {dialog.kind === 'rename' ? 'Table name' : 'Range'}
+        {dialog.kind === 'rename' ? t('sheet.tableName') : t('sheet.range')}
         <input
           required
           value={text()}
@@ -73,16 +77,16 @@ function TableForm(props: {
       <Show when={props.error}>
         {(error) => (
           <p role="alert" class="text-xs text-failure">
-            {error()}
+            {sheetMessageText(error())}
           </p>
         )}
       </Show>
       <div class="mt-1 flex justify-end gap-2">
         <Button variant="ghost" type="button" onClick={props.onClose}>
-          Cancel
+          {t('sheet.cancel')}
         </Button>
         <Button type="submit" variant="primary">
-          Save
+          {t('sheet.save')}
         </Button>
       </div>
     </form>

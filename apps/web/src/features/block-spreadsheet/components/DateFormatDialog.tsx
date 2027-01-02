@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import { Button } from '@ui/components/Button';
 import { Result } from 'neverthrow';
 import { createMemo, createSignal, For, Show } from 'solid-js';
@@ -14,14 +16,14 @@ const formatSample = Result.fromThrowable(
 );
 
 const CODES = [
-  ['d  dd', 'Day: 7, 07'],
-  ['ddd  dddd', 'Weekday: Thu, Thursday'],
-  ['m  mm  mmm  mmmm', 'Month: 9, 09, Sep, September'],
-  ['yy  yyyy', 'Year: 26, 2026'],
-  ['h  hh', 'Hour'],
-  ['mm  ss', 'Minutes (after h), seconds'],
-  ['AM/PM', '12-hour clock'],
-  ['"text"', 'Text shown as written'],
+  ['d  dd', 'sheet.codeDay'],
+  ['ddd  dddd', 'sheet.codeWeekday'],
+  ['m  mm  mmm  mmmm', 'sheet.codeMonth'],
+  ['yy  yyyy', 'sheet.codeYear'],
+  ['h  hh', 'sheet.codeHour'],
+  ['mm  ss', 'sheet.codeMinute'],
+  ['AM/PM', 'sheet.codeAmPm'],
+  ['"text"', 'sheet.codeText'],
 ] as const;
 
 export type DateFormatDialogState = {
@@ -83,14 +85,13 @@ function DateFormatForm(props: {
       onKeyDown={(event) => event.stopPropagation()}
     >
       <SpreadsheetDialog.Title class="font-semibold">
-        Custom date and time format
+        {t('sheet.customDateTitle')}
       </SpreadsheetDialog.Title>
       <SpreadsheetDialog.Description class="text-ink-muted">
-        Cells {props.dialog.range} show their dates and times with this Excel
-        format code.
+        {t('sheet.customDateHint', { range: props.dialog.range })}
       </SpreadsheetDialog.Description>
       <input
-        aria-label="Format code"
+        aria-label={t('sheet.formatCode')}
         required
         autocomplete="off"
         autocapitalize="off"
@@ -102,15 +103,16 @@ function DateFormatForm(props: {
       <p role="status" class="min-h-5 text-xs">
         <Show
           when={preview()}
-          fallback={
-            <span class="text-failure">
-              Use date or time codes, such as mmm d, yyyy or h:mm AM/PM.
-            </span>
-          }
+          fallback={<span class="text-failure">{t('sheet.useDateCodes')}</span>}
         >
           {(shown) => (
             <span class="text-ink-muted">
-              Preview: <span class="text-ink">{shown()}</span>
+              <RichMessage
+                message={t('sheet.preview', { sample: shown() })}
+                tags={{
+                  sample: (text) => <span class="text-ink">{text}</span>,
+                }}
+              />
             </span>
           )}
         </Show>
@@ -120,17 +122,17 @@ function DateFormatForm(props: {
           {([codes, meaning]) => (
             <>
               <dt class="whitespace-pre font-mono text-ink">{codes}</dt>
-              <dd>{meaning}</dd>
+              <dd>{t(meaning)}</dd>
             </>
           )}
         </For>
       </dl>
       <div class="mt-1 flex justify-end gap-2">
         <Button variant="ghost" type="button" onClick={props.onClose}>
-          Cancel
+          {t('sheet.cancel')}
         </Button>
         <Button type="submit" variant="primary" disabled={!preview()}>
-          Apply
+          {t('sheet.apply')}
         </Button>
       </div>
     </form>
