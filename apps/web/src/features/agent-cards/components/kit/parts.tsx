@@ -1,29 +1,22 @@
-import { formatLocale, interfaceLanguage, t } from '@app/lib/i18n';
+import { t } from '@app/lib/i18n';
 import { Card, cn, Item } from '@ui';
 import { Skeleton as UiSkeleton } from '@ui/components/Skeleton';
 import type { ParentProps } from 'solid-js';
 
 const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
-
-/** `Jan`, in the interface's language. */
-function monthName(date: Date): string {
-  return interfaceLanguage() === 'en'
-    ? MONTHS[date.getMonth()]
-    : date.toLocaleDateString(formatLocale(), { month: 'short' });
-}
+  'agentCards.monthJan',
+  'agentCards.monthFeb',
+  'agentCards.monthMar',
+  'agentCards.monthApr',
+  'agentCards.monthMay',
+  'agentCards.monthJun',
+  'agentCards.monthJul',
+  'agentCards.monthAug',
+  'agentCards.monthSep',
+  'agentCards.monthOct',
+  'agentCards.monthNov',
+  'agentCards.monthDec',
+] as const;
 
 /**
  * A calendar page as an item's media: the month over the day of the month,
@@ -44,7 +37,7 @@ export function DateTile(props: { date: Date; past?: boolean }) {
           props.past ? 'text-ink-disabled' : 'text-ink-subtle'
         )}
       >
-        {monthName(props.date)}
+        {t(MONTHS[props.date.getMonth()])}
       </span>
       <span class="text-[15px] leading-[18px] font-semibold tabular-nums">
         {props.date.getDate()}
