@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { ActionDialogShell, Button } from '@ui';
 import { createSignal, type Ref, Show } from 'solid-js';
@@ -78,12 +79,12 @@ export const BulkDeleteView = (props: {
       <ActionDialogShell.Body>
         <ActionDialogShell.Header>
           <ActionDialogShell.Title>
-            {multi() ? `Delete ${entities().length} items?` : 'Delete item?'}
+            {multi()
+              ? t('entityViews.deleteItemsAsk', { count: entities().length })
+              : t('entityViews.deleteItemAsk')}
           </ActionDialogShell.Title>
           <ActionDialogShell.Description>
-            {multi()
-              ? 'These items will be permanently deleted. This cannot be undone.'
-              : 'This item will be permanently deleted. This cannot be undone.'}
+            {multi() ? t('entityViews.deleteMany') : t('entityViews.deleteOne')}
           </ActionDialogShell.Description>
         </ActionDialogShell.Header>
         <EntityActionSelection entities={entities()} />
@@ -93,14 +94,14 @@ export const BulkDeleteView = (props: {
         <Show when={partialMessage()}>
           {(message) => (
             <p role="status" class="text-sm text-ink-muted">
-              {message()}. Only failed items remain for retry.
+              {t('entityViews.onlyFailed', { message: message() })}
             </p>
           )}
         </Show>
       </ActionDialogShell.Body>
       <ActionDialogShell.Footer>
         <Button variant="ghost" onClick={props.onCancel}>
-          Cancel
+          {t('entityViews.cancel')}
         </Button>
         <Button
           ref={props.deleteButtonRef}
@@ -113,7 +114,9 @@ export const BulkDeleteView = (props: {
           }}
           onClick={() => fireAndForget(handleDelete(), 'bulk-delete')}
         >
-          {multi() ? `Delete ${entities().length} items` : 'Delete item'}
+          {multi()
+            ? t('entityViews.deleteItems', { count: entities().length })
+            : t('entityViews.deleteItem')}
         </Button>
       </ActionDialogShell.Footer>
     </>

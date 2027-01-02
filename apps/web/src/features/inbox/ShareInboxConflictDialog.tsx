@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import {
   dismissShareInboxConfirmation,
   shareInboxConflict,
@@ -27,21 +29,25 @@ function ShareInboxConflictDialog(props: {
       <Panel depth={2} class="rounded-xl">
         <Panel.Header class="px-6">
           <Dialog.Title class="text-ink text-sm font-semibold">
-            Share this inbox?
+            {t('inboxDialogs.shareTitle')}
           </Dialog.Title>
         </Panel.Header>
         <Panel.Body class="p-6 font-sans flex flex-col gap-3">
           <Dialog.Description class="text-ink-muted text-sm/tight font-normal">
-            <span class="text-ink">{props.emailAddress}</span> is already
-            connected by <span class="text-ink">{props.ownerEmail}</span>. Share
-            it so you both manage one inbox instead of syncing a duplicate copy.
+            <RichMessage
+              message={t('inboxDialogs.shareBody', {
+                email: props.emailAddress,
+                owner: props.ownerEmail,
+              })}
+              tags={{ mark: (text) => <span class="text-ink">{text}</span> }}
+            />
           </Dialog.Description>
           <div class="pt-3 justify-end items-center gap-3 inline-flex">
             <Button variant="ghost" onClick={() => props.onCancel()}>
-              Cancel
+              {t('inboxDialogs.cancel')}
             </Button>
             <Button variant="secondary" onClick={() => props.onShare()}>
-              Share inbox
+              {t('inboxDialogs.share')}
             </Button>
           </div>
         </Panel.Body>

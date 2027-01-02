@@ -212,7 +212,7 @@ function createPersistentNavigation(
   registerHotkey({
     hotkey: ['j'],
     scopeId,
-    description: 'Down',
+    description: t('soupList.down'),
     hotkeyToken: TOKENS.entity.step.end,
     condition: canRunListNavigation,
     keyDownHandler: navigateDown,
@@ -227,7 +227,7 @@ function createPersistentNavigation(
     hotkey: ['k'],
     scopeId,
     hotkeyToken: TOKENS.entity.step.start,
-    description: 'Up',
+    description: t('soupList.up'),
     condition: canRunListNavigation,
     keyDownHandler: navigateUp,
     hide: true,
@@ -397,7 +397,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['arrowdown'],
     scopeId,
-    description: 'Down',
+    description: t('soupList.down'),
     keyDownHandler: navigateDown,
     hide: true,
   }).withGroup(group);
@@ -405,7 +405,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['arrowup'],
     scopeId,
-    description: 'Up',
+    description: t('soupList.up'),
     keyDownHandler: navigateUp,
     hide: true,
   }).withGroup(group);
@@ -414,7 +414,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['shift+arrowup'],
     scopeId,
-    description: 'Select up',
+    description: t('soupList.selectUp'),
     hotkeyToken: TOKENS.entity.select.start,
     keyDownHandler: () => {
       return handleNavigationSelection(-1);
@@ -426,7 +426,7 @@ export const useSoupNavigationHotkeys = (
   registerHotkey({
     hotkey: ['shift+arrowdown'],
     scopeId,
-    description: 'Select down',
+    description: t('soupList.selectDown'),
     hotkeyToken: TOKENS.entity.select.end,
     keyDownHandler: () => {
       return handleNavigationSelection(1);

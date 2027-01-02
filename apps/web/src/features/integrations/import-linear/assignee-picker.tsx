@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { UserIcon } from '@core/component/UserIcon';
 import type { IUser } from '@core/user/types';
 import { Popover } from '@kobalte/core/popover';
@@ -16,7 +17,7 @@ export function ImportAssigneePicker(props: {
   let picked: IUser | undefined;
   const label = () => {
     const person = props.person;
-    if (!person) return 'Unassigned';
+    if (!person) return t('linearImport.unassigned');
     return person.name && person.name !== person.email
       ? `${person.name} (${person.email})`
       : person.email;
@@ -32,7 +33,7 @@ export function ImportAssigneePicker(props: {
         variant="secondary"
         size="sm"
         disabled={props.disabled}
-        aria-label={`Map ${props.label}`}
+        aria-label={t('linearImport.map', { label: props.label })}
         class="max-w-full min-w-40 justify-start sm:max-w-80"
       >
         <Show when={props.person}>
@@ -50,7 +51,9 @@ export function ImportAssigneePicker(props: {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Content class="menu-surface z-action-menu w-80 max-w-[calc(100vw-1rem)] menu-open-animation">
-          <Popover.Title class="sr-only">Map assignee</Popover.Title>
+          <Popover.Title class="sr-only">
+            {t('linearImport.mapTitle')}
+          </Popover.Title>
           <Button
             variant="ghost"
             onClick={() => {
@@ -58,13 +61,13 @@ export function ImportAssigneePicker(props: {
               setOpen(false);
             }}
           >
-            Unassigned
+            {t('linearImport.unassigned')}
           </Button>
           <PropertyEntitySelector
             config={{
               specificEntityType: 'USER',
               isMultiSelect: false,
-              placeholder: 'Search assignees...',
+              placeholder: t('linearImport.searchPeople'),
               additionalUsers: () => (props.person ? [props.person] : []),
             }}
             selectedOptions={() =>

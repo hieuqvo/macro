@@ -347,7 +347,9 @@ function WorkspaceContent(props: {
   );
 
   // An inline preview keeps its host's name.
-  useSplitDisplayName(() => (panel.isInlinePreview ? undefined : 'Calendar'));
+  useSplitDisplayName(() =>
+    panel.isInlinePreview ? undefined : t('calendarExtras.calendar')
+  );
 
   return (
     <Switch>

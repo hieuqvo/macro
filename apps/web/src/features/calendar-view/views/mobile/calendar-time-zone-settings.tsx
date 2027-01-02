@@ -51,7 +51,10 @@ export function CalendarTimeZoneSettingsGroup() {
           </Match>
           <Match when={timeZone.pending}>
             <CalendarSettingsRow label={t('calendar.yourTimeZone')}>
-              <Skeleton.Root label="Loading time zone" class="inline-flex">
+              <Skeleton.Root
+                label={t('calendarExtras.loadingZone')}
+                class="inline-flex"
+              >
                 <Skeleton.Box radius="full" class="h-8 w-32" />
               </Skeleton.Root>
             </CalendarSettingsRow>

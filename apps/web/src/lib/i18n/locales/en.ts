@@ -1,4 +1,5 @@
 import accessRequestLevels from './en/access-request-levels';
+import accessReview from './en/access-review';
 import accountManager from './en/account-manager';
 import activityFeed from './en/activity-feed';
 import agentActivity from './en/agent-activity';
@@ -40,6 +41,7 @@ import bookingPage from './en/booking-page';
 import bookingsList from './en/bookings-list';
 import bulkShare from './en/bulk-share';
 import calendar from './en/calendar';
+import calendarExtras from './en/calendar-extras';
 import calendarPrompt from './en/calendar-prompt';
 import calls from './en/calls';
 import callsView from './en/calls-view';
@@ -50,6 +52,7 @@ import channelLabels from './en/channel-labels';
 import channelNotificationStacks from './en/channel-notification-stacks';
 import channelSections from './en/channel-sections';
 import channelsView from './en/channels-view';
+import chatTips from './en/chat-tips';
 import codexConnect from './en/codex-connect';
 import commandMenu from './en/command-menu';
 import commands from './en/commands';
@@ -85,11 +88,15 @@ import emailConnect from './en/email-connect';
 import emailEmpty from './en/email-empty';
 import emailList from './en/email-list';
 import emailReading from './en/email-reading';
+import emailReminders from './en/email-reminders';
 import emailThread from './en/email-thread';
 import emailViews from './en/email-views';
 import entityActions from './en/entity-actions';
 import entityIcons from './en/entity-icons';
+import entityViews from './en/entity-views';
 import externalChat from './en/external-chat';
+import externalView from './en/external-view';
+import fileFallback from './en/file-fallback';
 import formBuilder from './en/form-builder';
 import formMessages from './en/form-messages';
 import formRespond from './en/form-respond';
@@ -100,13 +107,17 @@ import imap from './en/imap';
 import importJobs from './en/import-jobs';
 import importPlan from './en/import-plan';
 import importUnits from './en/import-units';
+import inboxDialogs from './en/inbox-dialogs';
 import inviteOffer from './en/invite-offer';
+import inviteWelcome from './en/invite-welcome';
+import linearImport from './en/linear-import';
 import listEmpty from './en/list-empty';
 import listHotkeys from './en/list-hotkeys';
 import localRuntime from './en/local-runtime';
 import localRuntimeErrors from './en/local-runtime-errors';
 import markdownEditor from './en/markdown-editor';
 import markdownImage from './en/markdown-image';
+import meetings from './en/meetings';
 import mentionMenu from './en/mention-menu';
 import messageActions from './en/message-actions';
 import mobile from './en/mobile';
@@ -175,9 +186,12 @@ import shortcutSheet from './en/shortcut-sheet';
 import signup from './en/signup';
 import signupTrust from './en/signup-trust';
 import skillMenu from './en/skill-menu';
+import slackExport from './en/slack-export';
 import slackImport from './en/slack-import';
 import slashMenu from './en/slash-menu';
+import smallNotices from './en/small-notices';
 import snooze from './en/snooze';
+import soupList from './en/soup-list';
 import splitMenu from './en/split-menu';
 import subRoutines from './en/sub-routines';
 import suggestions from './en/suggestions';
@@ -191,6 +205,7 @@ import teamJoin from './en/team-join';
 import teamMembers from './en/team-members';
 import teammatePeople from './en/teammate-people';
 import teammateSidebar from './en/teammate-sidebar';
+import themeEditor from './en/theme-editor';
 import timeTracking from './en/time-tracking';
 import toolApproval from './en/tool-approval';
 import tours from './en/tours';
@@ -200,6 +215,8 @@ import usage from './en/usage';
 import video from './en/video';
 import viewMenus from './en/view-menus';
 import viewShell from './en/view-shell';
+import viewTours from './en/view-tours';
+import whatsappLink from './en/whatsapp-link';
 
 /**
  * English, the source catalog. Each namespace lives in its own file under
@@ -306,6 +323,23 @@ export default {
   routineRuns,
   routineProblems,
   routineProgress,
+  meetings,
+  emailReminders,
+  externalView,
+  slackExport,
+  whatsappLink,
+  accessReview,
+  fileFallback,
+  calendarExtras,
+  viewTours,
+  inviteWelcome,
+  chatTips,
+  inboxDialogs,
+  linearImport,
+  entityViews,
+  soupList,
+  themeEditor,
+  smallNotices,
   setup,
   setupPlan,
   agentCreator,

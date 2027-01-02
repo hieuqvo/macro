@@ -1,4 +1,5 @@
 /** Email queries adapted to the entity data model. */
+import { t } from '@app/lib/i18n';
 import { throwOnErr } from '@core/util/result';
 import { emailClient } from '@service-email/client';
 import type { PreviewViewStandardLabel } from '@service-email/generated/schemas';
@@ -43,7 +44,7 @@ function selectEmailEntities(data: {
       return {
         ...email,
         type: 'email',
-        name: email.name || 'No Subject',
+        name: email.name || t('entityViews.noSubject'),
         createdAt: email.createdAt,
         updatedAt: email.updatedAt,
         frecencyScore: email.frecencyScore ?? undefined,

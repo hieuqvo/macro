@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import MegaphoneIcon from '@phosphor/megaphone-simple.svg';
 import PlusIcon from '@phosphor/plus.svg';
 import UserIcon from '@phosphor/user.svg';
@@ -121,7 +122,11 @@ export function ChatList(props: {
                 pinActions={props.adding.has(chat.jid)}
                 status={
                   <Show when={shared()}>
-                    {(by) => <>Shared with you by {by().ownerName}</>}
+                    {(by) => (
+                      <>
+                        {t('whatsappLink.sharedBy', { name: by().ownerName })}
+                      </>
+                    )}
                   </Show>
                 }
                 actions={
@@ -133,8 +138,8 @@ export function ChatList(props: {
                         size="sm"
                         aria-label={
                           props.adding.has(chat.jid)
-                            ? 'Adding…'
-                            : 'Add to Macro'
+                            ? t('whatsappLink.adding')
+                            : t('whatsappLink.add')
                         }
                         disabled={props.adding.has(chat.jid)}
                         onClick={() => props.onAdd(chat)}
@@ -143,8 +148,8 @@ export function ChatList(props: {
                         {/* Phones keep every row's action visible, so just the + there. */}
                         <span class="mobile:hidden">
                           {props.adding.has(chat.jid)
-                            ? 'Adding…'
-                            : 'Add to Macro'}
+                            ? t('whatsappLink.adding')
+                            : t('whatsappLink.add')}
                         </span>
                       </Button>
                     }
@@ -157,7 +162,7 @@ export function ChatList(props: {
                           size="sm"
                           onClick={() => props.onOpenChat(mine().chatId)}
                         >
-                          Open
+                          {t('whatsappLink.open')}
                         </Button>
                       )}
                     </Match>
@@ -167,10 +172,13 @@ export function ChatList(props: {
                           type="button"
                           variant="ghost"
                           size="sm"
-                          aria-label={`Open ${chat.name}, shared with you by ${by().ownerName}`}
+                          aria-label={t('whatsappLink.openShared', {
+                            chat: chat.name,
+                            name: by().ownerName,
+                          })}
                           onClick={() => props.onOpenChat(by().chatId)}
                         >
-                          Open
+                          {t('whatsappLink.open')}
                         </Button>
                       )}
                     </Match>
@@ -195,11 +203,11 @@ export function UnsupportedChatList(props: {
   return (
     <div class="px-2 pt-3">
       <ConversationSection
-        title={`Can't be added (${props.chats.length})`}
+        title={t('whatsappLink.cannotAddCount', { count: props.chats.length })}
         open={open() || props.forceOpen}
         onOpenChange={setOpen}
       >
-        <ul class="flex flex-col" aria-label="Can't be added">
+        <ul class="flex flex-col" aria-label={t('whatsappLink.cannotAdd')}>
           <For each={props.chats}>
             {(chat) => (
               <li>

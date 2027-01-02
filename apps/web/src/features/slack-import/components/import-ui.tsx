@@ -1,3 +1,4 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import ChatCircleIcon from '@icon/system/regular/chat-circle.svg';
 import HashIcon from '@icon/system/regular/hash.svg';
 import InfoIcon from '@icon/system/regular/info.svg';
@@ -10,8 +11,36 @@ import { match } from 'ts-pattern';
 import type { ImportConversation, ImportJobStatus } from '../context/contracts';
 import type { ConversationKind } from '../core/export';
 
-/** `completed_with_errors` → `Completed with errors`. */
-export function humanize(value: string): string {
+const STATUS_TEXT: Record<string, TranslationKey> = {
+  idle: 'slackExport.idle',
+  uploading: 'slackExport.uploading',
+  processing: 'slackExport.processing',
+  completed: 'slackExport.completed',
+  completed_with_errors: 'slackExport.completedWithErrors',
+  cancelling: 'slackExport.cancelling',
+  failed: 'slackExport.failed',
+  cancelled: 'slackExport.cancelled',
+  awaiting_uploads: 'slackExport.awaitingUploads',
+  queued: 'slackExport.queued',
+  importing: 'slackExport.importing',
+  skipped: 'slackExport.skipped',
+  pending: 'slackExport.pending',
+  discovering: 'slackExport.discovering',
+  selecting: 'slackExport.selecting',
+  preparing: 'slackExport.preparing',
+  finalizing: 'slackExport.finalizing',
+  monitoring: 'slackExport.monitoring',
+  interrupted: 'slackExport.interrupted',
+  terminal: 'slackExport.terminal',
+  target_unavailable: 'slackExport.targetUnavailable',
+  unresolvable_direct_message: 'slackExport.unresolvableDirectMessage',
+  uploads_incomplete: 'slackExport.uploadsIncomplete',
+};
+
+/** A status or warning code in words: `completed_with_errors` → `Completed with errors`. */
+export function statusText(value: string): string {
+  const known = STATUS_TEXT[value];
+  if (known) return t(known);
   const text = value.replaceAll('_', ' ');
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
@@ -141,10 +170,18 @@ export function Notice(props: {
 }
 
 export const CONVERSATION_KIND_LABEL: Record<ConversationKind, string> = {
-  public_channel: 'Public channel',
-  private_channel: 'Private channel',
-  direct_message: 'Direct message',
-  group_direct_message: 'Group DM',
+  get public_channel() {
+    return t('slackExport.publicChannel');
+  },
+  get private_channel() {
+    return t('slackExport.privateChannel');
+  },
+  get direct_message() {
+    return t('slackExport.directMessage');
+  },
+  get group_direct_message() {
+    return t('slackExport.groupDm');
+  },
 };
 
 export function ConversationKindIcon(props: {

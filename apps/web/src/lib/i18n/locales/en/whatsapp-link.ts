@@ -1,0 +1,145 @@
+export default {
+  newTitle: 'New WhatsApp chat',
+  newBody: 'Message anyone on WhatsApp by their phone number.',
+  phone: 'Phone number',
+  phonePlaceholder: '+ country code and number',
+  cancel: 'Cancel',
+  lookingUp: 'Looking up…',
+  start: 'Start chat',
+  direct: 'Direct messages',
+  groups: 'Groups',
+  communities: 'Communities',
+  sharedBy: 'Shared with you by {{name}}',
+  adding: 'Adding…',
+  add: 'Add to Macro',
+  open: 'Open',
+  openShared: 'Open {{chat}}, shared with you by {{name}}',
+  cannotAddCount: {
+    one: "Can't be added ({{count}})",
+    other: "Can't be added ({{count}})",
+  },
+  cannotAdd: "Can't be added",
+  signedOut:
+    'WhatsApp signed this device out. Link it again to keep your chats syncing.',
+  linkBody:
+    'Link your personal WhatsApp as a linked device. Only chats you choose come into Macro.',
+  linkOnComputer:
+    'To link, open Macro on a computer, go to External → WhatsApp, and scan the code it shows with this phone.',
+  reconnect: 'Reconnect',
+  connect: 'Connect',
+  yours: 'Your WhatsApp',
+  connected: 'Connected',
+  accountOptions: 'WhatsApp account options',
+  disconnect: 'Disconnect',
+  importHistory: 'Import WhatsApp history',
+  import: 'Import',
+  importFailed: "Couldn't start importing your WhatsApp history. Try again.",
+  step1: 'Open WhatsApp on your phone',
+  step2: 'Go to Settings → Linked devices',
+  step3: 'Tap Link a device',
+  step4: 'Point your phone at this code',
+  refreshing: 'Refreshing code…',
+  preparing: 'Preparing code…',
+  scanLabel: 'Scan this code with WhatsApp on your phone',
+  expired: 'Code expired',
+  newCode: 'Show a new code',
+  confirmDesktop: 'Confirm on your desktop',
+  passkeyBody:
+    "WhatsApp asks you to confirm this link with your phone's passkey. Keep Bluetooth on and your phone nearby.",
+  scanCamera: "Scan this code with your phone's camera to confirm",
+  notWhatsapp: "Scan with your phone's camera, not WhatsApp.",
+  confirmPhone: 'Confirm on your phone.',
+  checking: 'Checking with WhatsApp…',
+  waiting: 'Waiting for your phone…',
+  retry: 'Try again',
+  confirmPasskey: 'Confirm with passkey',
+  passkeyDesktop:
+    "WhatsApp asks for your phone's passkey, which only the Macro desktop app can use. Finish this same request there.",
+  continueDesktop: 'Continue in Macro desktop',
+  passkeyPhone:
+    "WhatsApp asks for your phone's passkey, which only the Macro desktop app can use. Start linking again from Macro on your computer.",
+  scanBody: 'Scan this code with the phone that has your WhatsApp account.',
+  enterBody: 'Enter this code on the phone that has your WhatsApp account.',
+  passkeyConfirm: 'WhatsApp wants to confirm it’s you before linking.',
+  linkedBody: 'Your phone linked WhatsApp to Macro.',
+  newCodeBody: 'Get a new code to try again.',
+  linkTitle: 'Link WhatsApp',
+  noNewCode: "Couldn't get a new code. Try again.",
+  enterSteps:
+    'In WhatsApp, open Linked devices, tap Link with phone number instead, and enter this code.',
+  linkedLoading: 'Linked. Loading your chats…',
+  linkCancelled: 'Linking was cancelled.',
+  linkFailed: "Linking didn't finish.",
+  loadConnectionFailed: "Couldn't load your WhatsApp connection.",
+  loadChatsFailed: "Couldn't load your chats.",
+  disconnectFailed: "Couldn't disconnect WhatsApp. Try again.",
+  disconnected:
+    'Disconnected. Macro will disappear from WhatsApp → Linked devices on your phone shortly.',
+  disconnectedHere:
+    'Disconnected in Macro. To finish, remove Macro under WhatsApp → Linked devices on your phone.',
+  loadingConnection: 'Loading your WhatsApp connection',
+  searchLabel: 'Search WhatsApp chats',
+  search: 'Search chats and contacts',
+  newChat: 'New chat',
+  contacts: 'Contacts',
+  noMatch:
+    'No chats or contacts match your search. To message someone else, start a new chat with their number.',
+  allAdded: 'Every WhatsApp chat you can add is already in Macro.',
+  loadingChats: 'Loading chats',
+  disconnectTitle: 'Disconnect WhatsApp?',
+  disconnectBody:
+    'Macro stops syncing and sending from this account. Chats and their history stay in Macro.',
+  linkStartFailed: "Couldn't start linking WhatsApp. Try again.",
+  notAllowed:
+    "Your WhatsApp isn't allowed to add this chat. Check that you're still in it.",
+  gone: 'This chat is no longer on your WhatsApp.',
+  already: 'This chat is already in Macro.',
+  reconnectFirst:
+    'Your WhatsApp is disconnected. Reconnect it, then add the chat.',
+  tooMany: 'Too many requests at once. Wait a second, then add it again.',
+  busy: 'Macro is catching up with your WhatsApp. Try again in a moment.',
+  serverError:
+    'Macro hit an error adding this chat. If it keeps happening, tell us.',
+  unavailable: 'WhatsApp is temporarily unavailable. Try again in a moment.',
+  rejected: "WhatsApp didn't accept this chat: {{detail}}.",
+  sessionExpired: 'Your Macro session expired. Sign in again to add this chat.',
+  unreachable: "Couldn't reach Macro. Check your connection and try again.",
+  invalidNumber: 'Enter the full number, starting with + and the country code.',
+  notOnWhatsapp: "{{phoneNumber}} isn't on WhatsApp.",
+  noAnswer:
+    "WhatsApp didn't answer. Check that your phone is online, then try again.",
+  lookupLimit:
+    "You've looked up many numbers recently. WhatsApp blocks accounts that check too many, so try again in an hour.",
+  announcements: 'Announcements',
+  notInGroup: "Your WhatsApp isn't in this group anymore",
+  isCommunity: 'A community has no messages of its own; add one of its groups',
+  ownChat: "Your chat with yourself can't be added",
+  notListed: "This chat isn't in your WhatsApp chat list yet",
+  directChat: 'Direct chat',
+  announcementGroup: 'Announcement group',
+  communityGroup: 'Community group',
+  group: 'Group',
+  archived: 'Archived',
+  today: 'Today',
+  yesterday: 'Yesterday',
+  historyOne:
+    'Open WhatsApp on your phone and keep it open, then import the earlier messages of {{name}}.',
+  historyMany: {
+    one: 'Open WhatsApp on your phone and keep it open, then import earlier messages of {{count}} chats.',
+    other:
+      'Open WhatsApp on your phone and keep it open, then import earlier messages of {{count}} chats.',
+  },
+  pkInvalid:
+    'This connection request is no longer valid. Start connecting again.',
+  pkUnverified:
+    'Your phone did not verify you. Unlock your phone and try again.',
+  pkUpdate:
+    'Update Macro desktop to confirm WhatsApp passkeys, then try again.',
+  pkUnavailable:
+    'WhatsApp authentication was cancelled or unavailable. Check Bluetooth, keep your phone nearby, and try again.',
+  pkFailed:
+    'WhatsApp authentication could not finish. Check Bluetooth and try again.',
+  pkNotPassed:
+    "Your phone confirmed, but Macro couldn't pass it on to WhatsApp. Try again.",
+  teammate: 'a teammate',
+};

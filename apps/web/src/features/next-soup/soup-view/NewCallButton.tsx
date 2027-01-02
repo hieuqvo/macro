@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { joinChannelCall } from '@channel/Call/join-channel-call';
 import { NewMeetingButton } from '@channel/Call/NewMeetingButton';
 import { RecipientSelector } from '@core/component/RecipientSelector';
@@ -66,7 +67,7 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
                 });
           channelId = result.channel_id;
         } catch {
-          toast.failure('Failed to create channel for call');
+          toast.failure(t('soupList.callChannelFailed'));
           return;
         }
       }
@@ -76,7 +77,7 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
       reset();
     } catch (err) {
       console.error('Failed to start call', err);
-      toast.failure('Failed to start call');
+      toast.failure(t('soupList.callFailed'));
     } finally {
       setIsSubmitting(false);
     }
@@ -107,7 +108,7 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
                   <XIcon class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
                 </Dialog.CloseButton>
                 <Dialog.Title as="span" class="text-sm font-medium p-0 m-0">
-                  New Call
+                  {t('soupList.newCall')}
                 </Dialog.Title>
               </div>
               <div class="flex flex-col p-4 gap-4">
@@ -115,7 +116,7 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
                   createSource={useCombinedRecipientSource}
                   selectedOptions={selectedOptions()}
                   setSelectedOptions={setSelectedOptions}
-                  placeholder="To: Macro users or email addresses"
+                  placeholder={t('soupList.callTo')}
                   triedToSubmit={triedToSubmit}
                   focusOnMount
                   triggerMode="input"
@@ -128,7 +129,9 @@ export function NewCallButton(props: { presentation?: 'sidebar' | 'toolbar' }) {
                     onClick={handleStartCall}
                   >
                     <PhoneCallIcon class="size-3.5" />
-                    {isSubmitting() ? 'Starting...' : 'Start Call'}
+                    {isSubmitting()
+                      ? t('soupList.starting')
+                      : t('soupList.startCall')}
                   </Button>
                 </div>
               </div>

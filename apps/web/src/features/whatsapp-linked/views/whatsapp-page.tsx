@@ -1,5 +1,6 @@
 import { SearchBar } from '@app/components/view-shell';
 import { ViewSkeleton } from '@app/components/view-shell/ViewSkeleton';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { isMobile } from '@core/mobile/isMobile';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -36,17 +37,17 @@ function Notice(props: { children: string }) {
   );
 }
 
-function LoadFailure(props: { what: string; onRetry: () => void }) {
+function LoadFailure(props: { message: string; onRetry: () => void }) {
   return (
     <div class="flex items-center gap-3 px-4 py-2 text-sm text-ink-muted">
-      <span role="alert">Couldn't load {props.what}.</span>
+      <span role="alert">{props.message}</span>
       <Button
         type="button"
         size="sm"
         variant="secondary"
         onClick={props.onRetry}
       >
-        Try again
+        {t('whatsappLink.retry')}
       </Button>
     </div>
   );
@@ -103,15 +104,15 @@ export function WhatsAppPage(props: {
     const result = await whatsapp.disconnect(generation);
     setConfirmingDisconnect(false);
     if (result.isErr()) {
-      toast.failure("Couldn't disconnect WhatsApp. Try again.");
+      toast.failure(t('whatsappLink.disconnectFailed'));
       return;
     }
     // WhatsApp unlinks the device asynchronously; its Linked devices list is
     // the authority either way.
     toast.success(
       result.value.remoteUnlinkRequested
-        ? 'Disconnected. Macro will disappear from WhatsApp → Linked devices on your phone shortly.'
-        : 'Disconnected in Macro. To finish, remove Macro under WhatsApp → Linked devices on your phone.'
+        ? t('whatsappLink.disconnected')
+        : t('whatsappLink.disconnectedHere')
     );
   };
 
@@ -140,14 +141,14 @@ export function WhatsAppPage(props: {
       <Switch>
         <Match when={whatsapp.account.isPending}>
           <ViewSkeleton.Rows
-            label="Loading your WhatsApp connection"
+            label={t('whatsappLink.loadingConnection')}
             count={2}
             class="px-2 py-3"
           />
         </Match>
         <Match when={!status()}>
           <LoadFailure
-            what="your WhatsApp connection"
+            message={t('whatsappLink.loadConnectionFailed')}
             onRetry={whatsapp.account.refetch}
           />
         </Match>
@@ -158,8 +159,8 @@ export function WhatsAppPage(props: {
                 <div class="flex min-w-0 flex-wrap items-center gap-3 touch:flex-col-reverse touch:flex-nowrap touch:items-stretch">
                   <div class="flex min-w-64 max-w-md flex-1 items-center gap-2 touch:min-w-0 touch:max-w-none">
                     <SearchBar
-                      label="Search WhatsApp chats"
-                      placeholder="Search chats and contacts"
+                      label={t('whatsappLink.searchLabel')}
+                      placeholder={t('whatsappLink.search')}
                       value={query()}
                       onValueChange={setQuery}
                       class="min-w-0 flex-1"
@@ -168,11 +169,13 @@ export function WhatsAppPage(props: {
                       type="button"
                       variant="secondary"
                       size="sm"
-                      aria-label="New chat"
+                      aria-label={t('whatsappLink.newChat')}
                       onClick={() => setStartingChat(true)}
                     >
                       <NotePencilIcon class="size-3.5" />
-                      <span class="mobile:hidden">New chat</span>
+                      <span class="mobile:hidden">
+                        {t('whatsappLink.newChat')}
+                      </span>
                     </Button>
                   </div>
                   <div class="ml-auto min-w-0 touch:ml-0">
@@ -225,7 +228,7 @@ export function WhatsAppPage(props: {
                         <Show when={sections().contacts.length}>
                           <div class="px-2 pt-(--sidebar-section-gap)">
                             <ConversationSection
-                              title="Contacts"
+                              title={t('whatsappLink.contacts')}
                               open={
                                 searching() ||
                                 whatsapp.sections.isOpen(CONTACTS_SECTION)
@@ -238,7 +241,7 @@ export function WhatsAppPage(props: {
                               }
                             >
                               <ChatList
-                                label="Contacts"
+                                label={t('whatsappLink.contacts')}
                                 chats={sections().contacts}
                                 adding={adding()}
                                 errors={addErrors()}
@@ -261,8 +264,8 @@ export function WhatsAppPage(props: {
                         >
                           <p class="px-4 py-2 text-sm text-ink-extra-muted">
                             {searching()
-                              ? 'No chats or contacts match your search. To message someone else, start a new chat with their number.'
-                              : 'Every WhatsApp chat you can add is already in Macro.'}
+                              ? t('whatsappLink.noMatch')
+                              : t('whatsappLink.allAdded')}
                           </p>
                         </Show>
                         <Show when={sections().unsupported.length}>
@@ -276,10 +279,16 @@ export function WhatsAppPage(props: {
                   }}
                 </Match>
                 <Match when={chats.isPending}>
-                  <ViewSkeleton.Rows label="Loading chats" class="px-2 pt-3" />
+                  <ViewSkeleton.Rows
+                    label={t('whatsappLink.loadingChats')}
+                    class="px-2 pt-3"
+                  />
                 </Match>
                 <Match when={chats.isError}>
-                  <LoadFailure what="your chats" onRetry={chats.refetch} />
+                  <LoadFailure
+                    message={t('whatsappLink.loadChatsFailed')}
+                    onRetry={chats.refetch}
+                  />
                 </Match>
               </Switch>
               <NewChatDialog
@@ -294,9 +303,9 @@ export function WhatsAppPage(props: {
               <ConfirmDialog
                 open={confirmingDisconnect()}
                 onOpenChange={setConfirmingDisconnect}
-                title="Disconnect WhatsApp?"
-                body="Macro stops syncing and sending from this account. Chats and their history stay in Macro."
-                confirmLabel="Disconnect"
+                title={t('whatsappLink.disconnectTitle')}
+                body={t('whatsappLink.disconnectBody')}
+                confirmLabel={t('whatsappLink.disconnect')}
                 tone="danger"
                 pending={whatsapp.isDisconnecting()}
                 onConfirm={() => disconnect(current().account.generation)}
@@ -314,7 +323,7 @@ export function WhatsAppPage(props: {
                 onConnect={() => pairing.start()}
               />
               <Show when={pairing.startFailed() && !pairing.open()}>
-                <Notice>Couldn't start linking WhatsApp. Try again.</Notice>
+                <Notice>{t('whatsappLink.linkStartFailed')}</Notice>
               </Show>
             </div>
           )}

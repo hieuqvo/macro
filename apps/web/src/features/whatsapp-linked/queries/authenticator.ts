@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { invoke } from '@app/lib/tauri/invoke';
 import { isPlatform, isTauri } from '@core/util/platform';
 import { Channel } from '@tauri-apps/api/core';
@@ -17,29 +18,14 @@ export function canAuthenticatePasskey(): boolean {
 /** The desktop app's errors (`whatsapp_passkey::AuthenticationError`) in words. */
 function passkeyFailure(error: unknown): PasskeyFailure {
   const message = match(error)
-    .with(
-      'invalid',
-      () =>
-        'This connection request is no longer valid. Start connecting again.'
-    )
-    .with(
-      'unverified',
-      () => 'Your phone did not verify you. Unlock your phone and try again.'
-    )
+    .with('invalid', () => t('whatsappLink.pkInvalid'))
+    .with('unverified', () => t('whatsappLink.pkUnverified'))
     // Desktop builds from before the command answer "command ... not found".
-    .with(
-      P.string.regex(/not found/i),
-      () => 'Update Macro desktop to confirm WhatsApp passkeys, then try again.'
+    .with(P.string.regex(/not found/i), () => t('whatsappLink.pkUpdate'))
+    .with(P.union('unavailable', 'unsupported'), () =>
+      t('whatsappLink.pkUnavailable')
     )
-    .with(
-      P.union('unavailable', 'unsupported'),
-      () =>
-        'WhatsApp authentication was cancelled or unavailable. Check Bluetooth, keep your phone nearby, and try again.'
-    )
-    .otherwise(
-      () =>
-        'WhatsApp authentication could not finish. Check Bluetooth and try again.'
-    );
+    .otherwise(() => t('whatsappLink.pkFailed'));
   return { kind: 'passkey-failed', message };
 }
 

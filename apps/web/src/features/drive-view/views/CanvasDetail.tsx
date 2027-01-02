@@ -36,12 +36,15 @@ function CanvasDetailContent(props: {
   const analytics = useAnalytics();
   const download = createFileDownload(() => ({
     id: `${props.data.documentMetadata.documentId}:${props.data.documentMetadata.documentVersionId}`,
-    name: documentDownloadName(props.data.documentMetadata, 'Unknown Filename'),
+    name: documentDownloadName(
+      props.data.documentMetadata,
+      t('fileFallback.unknownName')
+    ),
     load: async () => {
       const blob = props.savedFile() ?? props.data.file;
       if (!blob)
         return err([
-          { code: 'NOT_READY', message: 'Canvas content is still loading.' },
+          { code: 'NOT_READY', message: t('fileFallback.canvasLoading') },
         ]);
       analytics.track('download', { blockType: 'canvas' });
       return ok({ blob });
@@ -96,7 +99,8 @@ export function CanvasDetailDocument(props: {
               type: 'document',
               id: props.documentId,
               name:
-                props.data.documentMetadata.documentName ?? 'Unknown Filename',
+                props.data.documentMetadata.documentName ??
+                t('fileFallback.unknownName'),
               fileType: 'canvas',
             }}
           />

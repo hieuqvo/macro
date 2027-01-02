@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { type Accessor, createMemo, createSignal, onCleanup } from 'solid-js';
 import type {
@@ -206,8 +207,7 @@ export function createImportController(
     try {
       await cleanup;
     } catch {
-      if (!disposed)
-        setWarning('Temporary archive storage could not be removed.');
+      if (!disposed) setWarning(t('slackExport.storageNotRemoved'));
     }
   }
 
@@ -227,8 +227,7 @@ export function createImportController(
     try {
       await options.onJobCreated?.(durableJob!);
     } catch {
-      if (!disposed)
-        setWarning('Import created; progress tracking could not be started.');
+      if (!disposed) setWarning(t('slackExport.trackingFailed'));
     }
   }
 
@@ -382,8 +381,7 @@ export function createImportController(
     try {
       await options.onFinalized?.(result);
     } catch {
-      if (!disposed)
-        setWarning('Import saved; the display could not be refreshed.');
+      if (!disposed) setWarning(t('slackExport.displayFailed'));
     }
   }
 
@@ -440,9 +438,7 @@ export function createImportController(
       await finalize();
     } catch {
       if (!disposed && stage() !== 'cancelling') {
-        setError(
-          'Import interrupted. Recover the job if necessary, then explicitly finalize with skips or cancel.'
-        );
+        setError(t('slackExport.interruptedNote'));
         setStage('interrupted');
       }
     } finally {
@@ -474,10 +470,7 @@ export function createImportController(
     jobId: () => receipt()?.jobId,
     error,
     warning: () =>
-      warning() ??
-      (source.error()
-        ? 'Progress could not be refreshed. The server import may still be running.'
-        : undefined),
+      warning() ?? (source.error() ? t('slackExport.stillRunning') : undefined),
     skips: () => {
       const found = discovery();
       const skips = new Map<string, ImportSkip>();
@@ -518,7 +511,7 @@ export function createImportController(
           setStage('selecting');
         } catch {
           if (!disposed && stage() !== 'cancelling') {
-            setError('The archive could not be read. Choose a new file.');
+            setError(t('slackExport.unreadable'));
             setStage('interrupted');
           }
           await releaseLocal();
@@ -575,7 +568,7 @@ export function createImportController(
         releaseFile = options.protectFile();
       } catch {
         setStage('interrupted');
-        setError('The local file could not be protected.');
+        setError(t('slackExport.notProtected'));
         await releaseLocal();
         return;
       }
@@ -595,10 +588,7 @@ export function createImportController(
       try {
         await ensureJob();
       } catch {
-        if (!disposed)
-          setError(
-            'The job receipt could not be recovered. Retry with the same import.'
-          );
+        if (!disposed) setError(t('slackExport.notRecovered'));
       } finally {
         commandBusy = false;
       }
@@ -613,7 +603,7 @@ export function createImportController(
       } catch {
         if (!disposed) {
           setStage('interrupted');
-          setError('Finalization was not confirmed. Retry or cancel.');
+          setError(t('slackExport.notFinalized'));
         }
       } finally {
         commandBusy = false;
@@ -639,7 +629,7 @@ export function createImportController(
       } catch {
         if (!disposed) {
           setStage('interrupted');
-          setError('Cancellation was not confirmed. Retry cancel.');
+          setError(t('slackExport.cancelUnconfirmed'));
         }
       } finally {
         commandBusy = false;
@@ -650,10 +640,7 @@ export function createImportController(
       try {
         await source.refresh();
       } catch {
-        if (!disposed)
-          setWarning(
-            'Progress could not be refreshed. The server import may still be running.'
-          );
+        if (!disposed) setWarning(t('slackExport.stillRunning'));
       }
     },
     dispose,

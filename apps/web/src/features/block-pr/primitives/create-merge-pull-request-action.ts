@@ -93,7 +93,7 @@ export function createMergePullRequestAction(options: {
     // Older deployed servers return only completed merges, without the status tag.
     const state = response.status ?? 'merged';
     if (state === 'merged') {
-      toast.success(`Merged ${prDisplayName(target)}`);
+      toast.success(t('prPage.mergedNamed', { name: prDisplayName(target) }));
       options.onMerged?.(target);
     } else if (state === 'enqueued') {
       toast.success(t('entityActions.toastPrMergeQueued'));
@@ -201,9 +201,7 @@ export function createMergePullRequestAction(options: {
     } catch (error) {
       operation.finish('error');
       if (!isCurrentQueryAccount(account)) return;
-      toast.failure(
-        pullRequestFailureMessage(error, 'Failed to merge pull request')
-      );
+      toast.failure(pullRequestFailureMessage(error, t('prPage.mergeFailed')));
     }
   };
   return {

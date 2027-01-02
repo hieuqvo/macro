@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { startCallRinger } from '@channel/Call/CallStartedNotifier';
 import { getMeetingPath } from '@channel/Call/call-link';
 import { createMeetingInvitationEventsEffect } from '@channel/Call/meeting-invitation-events';
@@ -60,9 +61,9 @@ function IncomingMeetingInvitationsReceiver() {
     notify: async (invitation, handlers) => {
       if (notification === 'not-supported') return;
       const handle = await notification.showNotification({
-        title: invitation.title || 'Incoming call',
+        title: invitation.title || t('meetings.incomingCall'),
         options: {
-          body: `${invitation.callerName} is calling`,
+          body: t('meetings.isCalling', { name: invitation.callerName }),
           requireInteraction: true,
           tag: meetingInvitationRingKey(invitation, invitation.recipientId),
         },
@@ -130,7 +131,7 @@ function installDebugMeetingInvitation(
     receive({
       meetingId: `debug-${crypto.randomUUID()}`,
       shareToken: 'debug',
-      title: options.title ?? 'Quick Call',
+      title: options.title ?? t('meetings.quickCall'),
       createdBy: options.createdBy,
       invitedAt: new Date(now).toISOString(),
       expiresAt: new Date(now + MEETING_INVITATION_RING_MS).toISOString(),

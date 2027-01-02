@@ -1,5 +1,6 @@
 import { useChanges } from '@app/features/changes/changes';
 import type { ChangesController } from '@app/features/changes/primitives/create-changes';
+import { t } from '@app/lib/i18n';
 import { Tabs } from '@ui';
 import { createSignal } from 'solid-js';
 import { PrChangesView } from './pr-changes';
@@ -50,7 +51,7 @@ export function PrLargePreview(props: {
                     }
                     options={[
                       { value: 'overview', label: 'Overview' },
-                      { value: 'changes', label: 'Changes' },
+                      { value: 'changes', label: t('prPage.changesRow') },
                     ]}
                   />
                 </div>

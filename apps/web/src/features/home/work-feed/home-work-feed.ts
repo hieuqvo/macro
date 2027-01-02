@@ -5,6 +5,7 @@ import {
   createSoupRowStore,
 } from '@app/features/soup';
 import { withEntityNotifications } from '@app/features/soup/entity-notifications';
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import type { EntityData, WithNotification } from '@entity';
 import { revalidateNotificationReaders } from '@queries/notification/revalidation';
@@ -150,7 +151,7 @@ export function useWorkFeedHomeDataSource(
         : undefined,
     warning: () =>
       enabled() && feed.query.error && shown()
-        ? 'Home could not be refreshed.'
+        ? t('chatTips.refreshFailed')
         : undefined,
     loadMore: async () => {
       if (!hasMore()) return;

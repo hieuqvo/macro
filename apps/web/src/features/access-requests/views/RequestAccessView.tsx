@@ -1,4 +1,4 @@
-import { t } from '@app/lib/i18n';
+import { formatLocale, t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { Button } from '@ui';
 import { Show } from 'solid-js';
@@ -43,18 +43,26 @@ export function RequestAccessView(props: {
           </span>
           <Show when={composer.coolingDown()}>
             <span class="text-xs text-ink-muted">
-              {props.source.state()?.mine?.status === 'denied'
-                ? 'Request denied. You can request again after '
-                : 'You can send another request after '}
-              {new Date(composer.retryAfter()!).toLocaleString()}.
+              {t(
+                props.source.state()?.mine?.status === 'denied'
+                  ? 'accessReview.deniedWait'
+                  : 'accessReview.wait',
+                {
+                  when: new Date(composer.retryAfter()!).toLocaleString(
+                    formatLocale()
+                  ),
+                }
+              )}
             </span>
           </Show>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <div class="flex items-center gap-2">
-            <span class="text-xs text-ink-muted">Access level</span>
+            <span class="text-xs text-ink-muted">
+              {t('accessReview.level')}
+            </span>
             <AccessLevelSelect
-              label="Requested access level"
+              label={t('accessReview.requestedLevel')}
               value={composer.level()}
               levels={composer.levels()}
               onChange={composer.setSelected}
@@ -78,8 +86,8 @@ export function RequestAccessView(props: {
           >
             {composer.pending()
               ? composer.unchanged()
-                ? 'Request sent'
-                : 'Change request'
+                ? t('accessReview.sent')
+                : t('accessReview.change')
               : t('accessRequestLevels.request')}
           </Button>
           <Show when={composer.pending()}>
@@ -89,7 +97,7 @@ export function RequestAccessView(props: {
               disabled={props.source.busy()}
               onClick={() => fireAndForget(cancel(), 'access-requests')}
             >
-              Cancel request
+              {t('accessReview.cancel')}
             </Button>
           </Show>
         </div>

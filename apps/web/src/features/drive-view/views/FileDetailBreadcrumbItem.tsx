@@ -1,6 +1,7 @@
 import { DocumentTitleHoverCard } from '@app/components/entity-detail/DocumentTitleHoverCard';
 import { ViewBreadcrumbs } from '@app/components/view-shell';
 import { useBlockEntityCommands } from '@app/features/next-soup/actions';
+import { t } from '@app/lib/i18n';
 import { FileDownloadHeader } from '@components/app/FileDownloadHeader';
 import { useSplitHeaderScope } from '@components/app/SplitHeaderScope';
 import type { FileOperation } from '@components/app/split-layout/components/SplitFileMenu';
@@ -51,7 +52,7 @@ export function FileDetailBreadcrumbItem(props: {
     accessible()?.rawName ??
     props.documentMetadata.documentName ??
     props.fallbackName ??
-    'Untitled';
+    t('fileFallback.untitled');
   useSplitDisplayName(documentName);
   const appearance = () =>
     accessible()?.appearance === undefined

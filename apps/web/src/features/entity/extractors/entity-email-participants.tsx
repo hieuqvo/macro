@@ -1,4 +1,5 @@
 import { isViewerAddress } from '@app/features/email-message/core/email-user';
+import { t } from '@app/lib/i18n';
 import { HoverCard } from '@core/component/HoverCard';
 import { StaticMarkdown } from '@core/component/LexicalMarkdown/component/core/StaticMarkdown';
 import { unifiedListMarkdownTheme } from '@core/component/LexicalMarkdown/theme';
@@ -165,7 +166,7 @@ async function copyEmail(email: string) {
     return true;
   } catch (error) {
     Telemetry.error(error, { surface: 'email-participants' });
-    toast.failure('Failed to copy email');
+    toast.failure(t('entityViews.emailCopyFailed'));
     return false;
   }
 }

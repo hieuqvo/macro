@@ -2,6 +2,7 @@ import { useTouchTopBarsFloat, ViewShell } from '@app/components/view-shell';
 import { ChangesSplit, ChangesToggle } from '@app/features/changes/changes';
 import { useOptionalChanges } from '@app/features/changes/context/changes-controller';
 import { AskMacroButton } from '@app/features/chat/ChatWithAgentButton';
+import { t } from '@app/lib/i18n';
 import { useGlobalNotificationSource } from '@components/app/GlobalAppState';
 import { HeaderActionButton } from '@components/app/HeaderActionButton';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
@@ -169,7 +170,7 @@ export function PrDetailActions(props: {
 }) {
   const { openShare, copyLink, ShareModal } = usePrShare(
     () => props.detail?.id ?? '',
-    () => props.detail?.pullRequest.name ?? 'Pull request'
+    () => props.detail?.pullRequest.name ?? t('prPage.pullRequest')
   );
 
   return (
@@ -177,7 +178,7 @@ export function PrDetailActions(props: {
       <Show when={props.detail}>
         {(detail) => (
           <>
-            <HeaderActionGroup label="Actions">
+            <HeaderActionGroup label={t('prPage.actionsGroup')}>
               <AskMacroButton
                 grouped
                 entity={{
@@ -187,11 +188,11 @@ export function PrDetailActions(props: {
                 }}
               />
             </HeaderActionGroup>
-            <HeaderActionGroup label="Sharing">
+            <HeaderActionGroup label={t('prPage.sharingGroup')}>
               <HeaderActionButton
                 grouped
-                label="Share"
-                tooltip="Share pull request"
+                label={t('prPage.share')}
+                tooltip={t('prPage.sharePullRequest')}
                 icon={
                   <IconShared class="size-3.5 touch:size-6 shrink-0 pointer-events-none" />
                 }
@@ -200,8 +201,8 @@ export function PrDetailActions(props: {
               <CopyButton
                 as={ButtonGroup.Button}
                 variant="ghost"
-                aria-label="Copy Share Link"
-                tooltip="Copy Share Link"
+                aria-label={t('prPage.copyShareLinkLabel')}
+                tooltip={t('prPage.copyShareLinkLabel')}
                 size="icon-sm"
                 onClick={copyLink}
                 icon={<IconLink class="size-3.5" />}
@@ -230,7 +231,7 @@ export function StandalonePrDetail(props: { foreignEntityId: string }) {
     const data = detail.data();
     return (
       data?.pullRequest.name ??
-      (data ? prDisplayName(data.prRef) : 'Pull request')
+      (data ? prDisplayName(data.prRef) : t('prPage.pullRequest'))
     );
   };
   const githubUrl = () => {
@@ -382,7 +383,7 @@ export function PrMetadata(props: {
             <button
               type="button"
               class={PR_PILL_CLASS}
-              aria-label="Open Changes pane"
+              aria-label={t('prPage.openChangesPane')}
               aria-expanded={changes?.layout.changesVisible()}
               onClick={() => changes?.layout.open()}
             >
@@ -437,9 +438,9 @@ export function PrDescription(props: {
 function PrLoadErrorBanner(props: { onRetry: () => void }) {
   return (
     <div class="mt-6 flex flex-col items-start gap-3 rounded-lg border border-edge-muted px-3 py-2 text-xs text-ink-muted">
-      <span>Couldn't load this pull request from cached GitHub data.</span>
+      <span>{t('prPage.loadFailedCached')}</span>
       <Button variant="secondary" size="sm" onClick={props.onRetry}>
-        Retry
+        {t('prPage.retryLoad')}
       </Button>
     </div>
   );

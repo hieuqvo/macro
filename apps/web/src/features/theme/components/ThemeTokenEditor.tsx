@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretDownIcon from '@icon/system/regular/caret-down.svg';
 import CheckIcon from '@icon/system/regular/check.svg';
 import PlusIcon from '@icon/system/regular/plus.svg';
@@ -47,13 +48,43 @@ const TOKEN_SELECT_OPTIONS: TokenOption[] = TOKEN_OPTIONS.map((token) => ({
 }));
 
 const tokenSections = [
-  { label: 'Surface', tokens: surfaceTokens, defaultOpen: true, ramp: true },
-  { label: 'Content', tokens: contentTokens, ramp: true },
-  { label: 'Edge', tokens: edgeTokens },
-  { label: 'Accent', tokens: ['accent'] as const },
-  { label: 'Palette', tokens: paletteTokens },
   {
-    label: 'Semantic surfaces',
+    get label() {
+      return t('themeEditor.surface');
+    },
+    tokens: surfaceTokens,
+    defaultOpen: true,
+    ramp: true,
+  },
+  {
+    get label() {
+      return t('themeEditor.content');
+    },
+    tokens: contentTokens,
+    ramp: true,
+  },
+  {
+    get label() {
+      return t('themeEditor.edge');
+    },
+    tokens: edgeTokens,
+  },
+  {
+    get label() {
+      return t('themeEditor.accent');
+    },
+    tokens: ['accent'] as const,
+  },
+  {
+    get label() {
+      return t('themeEditor.palette');
+    },
+    tokens: paletteTokens,
+  },
+  {
+    get label() {
+      return t('themeEditor.semantic');
+    },
     tokens: [
       'surface',
       'inset',
@@ -71,7 +102,9 @@ const tokenSections = [
     defaultOpen: true,
   },
   {
-    label: 'Ink',
+    get label() {
+      return t('themeEditor.ink');
+    },
     tokens: [
       'ink',
       'ink-muted',
@@ -81,19 +114,27 @@ const tokenSections = [
     ] as const,
   },
   {
-    label: 'Links',
+    get label() {
+      return t('themeEditor.links');
+    },
     tokens: ['link', 'link-hover', 'link-visited'] as const,
   },
   {
-    label: 'Interaction',
+    get label() {
+      return t('themeEditor.interaction');
+    },
     tokens: ['hover', 'active', 'selected'] as const,
   },
   {
-    label: 'Status',
+    get label() {
+      return t('themeEditor.status');
+    },
     tokens: ['success', 'warning', 'failure', 'priority-urgent'] as const,
   },
   {
-    label: 'Task statuses',
+    get label() {
+      return t('themeEditor.taskStatuses');
+    },
     tokens: [
       'task-status-not-started',
       'task-status-in-progress',
@@ -202,7 +243,7 @@ function ColorControl(props: {
       onC={(value) => write({ c: value })}
       onH={(value) => write({ h: value })}
       onAlpha={(value) => write({ alpha: value })}
-      ariaLabel={`Edit ${props.token}`}
+      ariaLabel={t('themeEditor.edit', { name: props.token })}
       title={tokenLabel(props.token)}
       subtitle={props.token}
       trigger={
@@ -283,7 +324,7 @@ function TokenPill(props: {
       <button
         type="button"
         class="mr-1 grid size-5 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-hover hover:text-ink"
-        aria-label={`Remove ${props.label}`}
+        aria-label={t('themeEditor.removeNamed', { name: props.label })}
         onClick={props.onRemove}
       >
         <XIcon class="size-3" />
@@ -353,7 +394,7 @@ function AssignmentControls(props: { token: string; value: string }) {
           return (
             <>
               <span class="rounded-full bg-ink/5 px-2 py-1 font-mono text-[10px] text-ink-muted">
-                custom
+                {t('themeEditor.custom')}
               </span>
               <Button
                 variant="ghost"
@@ -362,7 +403,7 @@ function AssignmentControls(props: { token: string; value: string }) {
                   commit({ kind: 'linked', token: 'accent', alpha: 1 })
                 }
               >
-                <PlusIcon class="size-3" /> link
+                <PlusIcon class="size-3" /> {t('themeEditor.link')}
               </Button>
             </>
           );
@@ -376,13 +417,13 @@ function AssignmentControls(props: { token: string; value: string }) {
           return (
             <>
               <TokenPill
-                label={`${props.token} linked token`}
+                label={t('themeEditor.linkedToken', { name: props.token })}
                 value={current.token}
                 onChange={(token) => commit({ ...current, token })}
                 onRemove={makeCustom}
               />
               <TokenSlider
-                label="Alpha"
+                label={t('themeEditor.alpha')}
                 value={current.alpha}
                 color={`var(--color-${current.token})`}
                 onPreview={(alpha) => preview(withAlpha(alpha))}
@@ -401,7 +442,7 @@ function AssignmentControls(props: { token: string; value: string }) {
                   })
                 }
               >
-                <PlusIcon class="size-3" /> mix
+                <PlusIcon class="size-3" /> {t('themeEditor.mix')}
               </Button>
             </>
           );
@@ -418,13 +459,13 @@ function AssignmentControls(props: { token: string; value: string }) {
         return (
           <>
             <TokenPill
-              label={`${props.token} first mix token`}
+              label={t('themeEditor.firstMix', { name: props.token })}
               value={current.first}
               onChange={(first) => commit({ ...current, first })}
               onRemove={makeCustom}
             />
             <TokenSlider
-              label="Mix"
+              label={t('themeEditor.mixLabel')}
               value={1 - current.mix}
               color={`var(--color-${props.token})`}
               track={`linear-gradient(90deg in ${current.space ?? 'oklch'}, var(--color-${current.first}), var(--color-${current.second}))`}
@@ -432,7 +473,7 @@ function AssignmentControls(props: { token: string; value: string }) {
               onCommit={(secondMix) => commit(withSecondMix(secondMix))}
             />
             <TokenPill
-              label={`${props.token} second mix token`}
+              label={t('themeEditor.secondMix', { name: props.token })}
               value={current.second}
               onChange={(second) => commit({ ...current, second })}
               onRemove={() =>
@@ -444,7 +485,7 @@ function AssignmentControls(props: { token: string; value: string }) {
               }
             />
             <TokenSlider
-              label="Alpha"
+              label={t('themeEditor.alpha')}
               value={current.alpha}
               color={`var(--color-${current.second})`}
               onPreview={(alpha) => preview(withAlpha(alpha))}
@@ -544,9 +585,11 @@ function RampEditor(props: { tokens: readonly string[] }) {
     <div class="border-b border-edge-muted bg-inset/50 px-4 py-4">
       <div class="mb-4 flex flex-wrap items-center gap-4">
         <div class="mr-auto">
-          <div class="text-xs font-medium text-ink">Ramp editor</div>
+          <div class="text-xs font-medium text-ink">
+            {t('themeEditor.ramp')}
+          </div>
           <div class="text-[11px] text-ink-extra-muted">
-            Drag a stop to attach it to the sRGB interpolation.
+            {t('themeEditor.rampHelp')}
           </div>
         </div>
         <Checkbox
@@ -555,7 +598,7 @@ function RampEditor(props: { tokens: readonly string[] }) {
           class="flex items-center gap-2 text-xs text-ink-muted"
         >
           <Checkbox.Control />
-          <Checkbox.Label>Overwrite custom stops</Checkbox.Label>
+          <Checkbox.Label>{t('themeEditor.overwrite')}</Checkbox.Label>
         </Checkbox>
       </div>
 
@@ -568,7 +611,7 @@ function RampEditor(props: { tokens: readonly string[] }) {
           />
           <div class="min-w-0">
             <div class="text-[10px] uppercase tracking-wide text-ink-extra-muted">
-              From
+              {t('themeEditor.from')}
             </div>
             <code class="text-xs text-ink-muted">{from()}</code>
           </div>
@@ -581,7 +624,7 @@ function RampEditor(props: { tokens: readonly string[] }) {
           />
           <div class="min-w-0">
             <div class="text-[10px] uppercase tracking-wide text-ink-extra-muted">
-              To
+              {t('themeEditor.to')}
             </div>
             <code class="text-xs text-ink-muted">{to()}</code>
           </div>
@@ -605,7 +648,7 @@ function RampEditor(props: { tokens: readonly string[] }) {
                 max="0.96"
                 step="0.01"
                 value={positions()[token] ?? 0.5}
-                aria-label={`${token} ramp position`}
+                aria-label={t('themeEditor.rampPosition', { name: token })}
                 class="theme-ramp-stop pointer-events-none absolute inset-x-2 top-0 h-11 appearance-none bg-transparent"
                 classList={{ 'is-attached': attached() }}
                 style={{ '--stop-color': `var(--color-${token})` }}
@@ -633,8 +676,8 @@ function RampEditor(props: { tokens: readonly string[] }) {
                 onClick={() => (attached() ? detach(token) : attach(token))}
                 title={
                   attached()
-                    ? `Make ${token} custom`
-                    : `Link ${token} to this ramp`
+                    ? t('themeEditor.makeCustom', { name: token })
+                    : t('themeEditor.linkRamp', { name: token })
                 }
               >
                 <span
@@ -643,7 +686,7 @@ function RampEditor(props: { tokens: readonly string[] }) {
                 />
                 {token}
                 <span class="text-ink-extra-muted">
-                  {attached() ? 'linked' : 'custom'}
+                  {attached() ? 'linked' : t('themeEditor.custom')}
                 </span>
               </button>
             );

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { SidePanel } from '@components/app/side-panel';
 import type { SplitContent } from '@components/app/split-layout/layoutManager';
 import { CrmRecordIcon } from '@core/component/CrmRecordIcon';
@@ -99,7 +100,7 @@ function OriginRow(props: { origin: PrOrigin }) {
 }
 
 function ChannelRow(props: { id: string }) {
-  const name = useChannelName(props.id, 'Channel');
+  const name = useChannelName(props.id, t('prPage.channel'));
   return (
     <LinkRow icon={HashIcon} content={{ type: 'channel', id: props.id }}>
       {name()}
@@ -118,10 +119,10 @@ function LinkGroup(props: { label: string; children: JSX.Element }) {
 
 function priorityDetail(links: PrLinks) {
   const { priority } = links;
-  if (priority.id === 'none') return 'Link a task with a priority to set one';
-  if (priority.source === 'label') return 'From a GitHub label';
+  if (priority.id === 'none') return t('prPage.linkPriority');
+  if (priority.source === 'label') return t('prPage.fromLabel');
   const task = priorityTaskName(links);
-  return task ? `From ${task}` : 'From a linked task';
+  return task ? t('prPage.fromTask', { task }) : t('prPage.fromLinkedTask');
 }
 
 /**
@@ -150,19 +151,23 @@ export function PrLinkedWorkSection(props: {
   };
 
   return (
-    <SidePanel.Section id="pr-linked-work" title="Linked work" order={25}>
+    <SidePanel.Section
+      id="pr-linked-work"
+      title={t('prPage.linkedWork')}
+      order={25}
+    >
       <Switch>
         <Match when={!props.pullRequest}>
-          <Skeleton.List label="Loading linked work" count={2} />
+          <Skeleton.List label={t('prPage.loadingLinkedWork')} count={2} />
         </Match>
         <Match when={query.isError()}>
-          <div class="text-ink-placeholder">Linked work couldn’t be loaded</div>
+          <div class="text-ink-placeholder">{t('prPage.linkedWorkFailed')}</div>
           <Button
             variant="ghost"
             size="xs"
             onClick={() => fireAndForget(query.retry(), 'pr-side-panel')}
           >
-            Retry
+            {t('prPage.retryLoad')}
           </Button>
         </Match>
         <Match when={links()}>
@@ -170,7 +175,7 @@ export function PrLinkedWorkSection(props: {
             <div class="flex flex-col gap-3 text-xs">
               <Show when={current().origin}>
                 {(origin) => (
-                  <LinkGroup label="Started from">
+                  <LinkGroup label={t('prPage.startedFrom')}>
                     <OriginRow origin={origin()} />
                     <div class="text-ink-placeholder">
                       {prOriginDescription(origin())}
@@ -178,7 +183,7 @@ export function PrLinkedWorkSection(props: {
                   </LinkGroup>
                 )}
               </Show>
-              <LinkGroup label="Priority">
+              <LinkGroup label={t('prPage.priority')}>
                 <div class="flex h-6 items-center gap-2">
                   <PrPriorityIcon
                     priority={current().priority.id}
@@ -192,12 +197,12 @@ export function PrLinkedWorkSection(props: {
                   {priorityDetail(current())}
                 </div>
               </LinkGroup>
-              <LinkGroup label="Tickets">
+              <LinkGroup label={t('prPage.tickets')}>
                 <Show
                   when={current().tasks.length > 0}
                   fallback={
                     <div class="text-ink-placeholder">
-                      Mention a task in the pull request to link it
+                      {t('prPage.mentionTask')}
                     </div>
                   }
                 >
@@ -213,14 +218,14 @@ export function PrLinkedWorkSection(props: {
                         content={{ type: 'md', id: task.id }}
                         class={cn(task.closed && 'text-ink-muted line-through')}
                       >
-                        {task.name || 'Untitled task'}
+                        {task.name || t('prPage.untitledTask')}
                       </LinkRow>
                     )}
                   </For>
                 </Show>
               </LinkGroup>
               <Show when={current().companyIds.length > 0}>
-                <LinkGroup label="Customers">
+                <LinkGroup label={t('prPage.customers')}>
                   <For each={current().companyIds}>
                     {(id) => (
                       <LinkRow
@@ -234,14 +239,14 @@ export function PrLinkedWorkSection(props: {
                         }
                         content={{ type: 'company', id }}
                       >
-                        {query.companyName(id) ?? 'Customer'}
+                        {query.companyName(id) ?? t('prPage.customer')}
                       </LinkRow>
                     )}
                   </For>
                 </LinkGroup>
               </Show>
               <Show when={current().channelIds.length > 0}>
-                <LinkGroup label="Channels">
+                <LinkGroup label={t('prPage.channels')}>
                   <For each={current().channelIds}>
                     {(id) => <ChannelRow id={id} />}
                   </For>
@@ -251,7 +256,7 @@ export function PrLinkedWorkSection(props: {
           )}
         </Match>
         <Match when={true}>
-          <Skeleton.List label="Loading linked work" count={2} />
+          <Skeleton.List label={t('prPage.loadingLinkedWork')} count={2} />
         </Match>
       </Switch>
     </SidePanel.Section>

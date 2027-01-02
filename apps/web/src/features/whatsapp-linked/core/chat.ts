@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { isSameDay } from '@core/util/time';
 import { match } from 'ts-pattern';
 /** Where a WhatsApp chat already is in Macro for this viewer. */
@@ -23,7 +24,7 @@ export function communityTitle(
   community: ChatCommunity | undefined
 ): string {
   if (!community) return name;
-  return `${community.name} · ${community.announcements ? 'Announcements' : name}`;
+  return `${community.name} · ${community.announcements ? t('whatsappLink.announcements') : name}`;
 }
 
 /** A conversation in the connected account's WhatsApp chat list. */
@@ -126,7 +127,9 @@ export function nameInCommunity(item: {
   name: string;
   community?: ChatCommunity;
 }): string {
-  return item.community?.announcements ? 'Announcements' : item.name;
+  return item.community?.announcements
+    ? t('whatsappLink.announcements')
+    : item.name;
 }
 
 const fold = (text: string) =>
@@ -157,16 +160,10 @@ export type CannotAdd =
 /** The reason a chat can't be added, in the page's words. */
 export function cannotAddMessage(reason: CannotAdd): string {
   return match(reason)
-    .with('not_in_group', () => "Your WhatsApp isn't in this group anymore")
-    .with(
-      'community',
-      () => 'A community has no messages of its own; add one of its groups'
-    )
-    .with('own_chat', () => "Your chat with yourself can't be added")
-    .with(
-      'not_in_chat_list',
-      () => "This chat isn't in your WhatsApp chat list yet"
-    )
+    .with('not_in_group', () => t('whatsappLink.notInGroup'))
+    .with('community', () => t('whatsappLink.isCommunity'))
+    .with('own_chat', () => t('whatsappLink.ownChat'))
+    .with('not_in_chat_list', () => t('whatsappLink.notListed'))
     .exhaustive();
 }
 
@@ -184,14 +181,14 @@ export function cannotAddLabel(chat: WhatsAppChat): string | undefined {
 export function chatMetadata(chat: WhatsAppChat): string {
   return [
     chat.kind === 'direct'
-      ? 'Direct chat'
+      ? t('whatsappLink.directChat')
       : chat.community?.announcements
-        ? 'Announcement group'
+        ? t('whatsappLink.announcementGroup')
         : chat.community
-          ? 'Community group'
-          : 'Group',
+          ? t('whatsappLink.communityGroup')
+          : t('whatsappLink.group'),
     chat.phoneNumber !== chat.name ? chat.phoneNumber : undefined,
-    chat.archived ? 'Archived' : undefined,
+    chat.archived ? t('whatsappLink.archived') : undefined,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -203,11 +200,11 @@ export function formatActivityDate(
   now: Date = new Date()
 ): string {
   const date = new Date(value);
-  if (isSameDay(date, now)) return 'Today';
+  if (isSameDay(date, now)) return t('whatsappLink.today');
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
-  if (isSameDay(date, yesterday)) return 'Yesterday';
-  return date.toLocaleDateString('en-US', {
+  if (isSameDay(date, yesterday)) return t('whatsappLink.yesterday');
+  return date.toLocaleDateString(formatLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

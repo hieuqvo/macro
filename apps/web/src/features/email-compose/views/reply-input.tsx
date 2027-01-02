@@ -562,7 +562,9 @@ function LoadedReplyInputView(
                   attachment.type === 'local'
                     ? attachment.file.name
                     : attachment.type === 'remote' && attachment.uploadPending
-                      ? `${attachment.fileName} — upload unfinished`
+                      ? t('smallNotices.uploadUnfinished', {
+                          name: attachment.fileName,
+                        })
                       : attachment.fileName,
                 mimeType:
                   attachment.type === 'local'

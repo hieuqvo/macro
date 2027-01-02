@@ -122,8 +122,8 @@ export function EventContent(props: EventContentProps) {
           <Show when={everyoneElseDeclined()}>
             <span
               role="img"
-              aria-label="Everyone else declined"
-              title="Everyone else declined"
+              aria-label={t('calendarExtras.othersDeclined')}
+              title={t('calendarExtras.othersDeclined')}
               class="calendar-event-everyone-declined-indicator flex size-2.5 shrink-0 items-center justify-center rounded-[2px]"
             >
               <ExclamationIcon aria-hidden="true" class="size-2" />

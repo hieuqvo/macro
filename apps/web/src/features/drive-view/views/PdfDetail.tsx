@@ -58,7 +58,7 @@ function PdfDetailContent(props: {
   const hasModificationData = useHasModificationData();
   const hasComments = useHasComments();
   const fileName =
-    props.data.documentMetadata.documentName ?? 'Unknown Filename';
+    props.data.documentMetadata.documentName ?? t('fileFallback.unknownName');
   const auth = () => ({
     isAuthenticated: !!isAuth(),
     openLogin: openLoginModal,
@@ -182,7 +182,8 @@ export function PdfDetailDocument(props: {
               type: 'document',
               id: props.documentId,
               name:
-                props.data.documentMetadata.documentName ?? 'Unknown Filename',
+                props.data.documentMetadata.documentName ??
+                t('fileFallback.unknownName'),
               fileType: 'pdf',
             }}
           />
@@ -192,7 +193,8 @@ export function PdfDetailDocument(props: {
         documentId={props.documentId}
         documentVersionId={props.data.documentMetadata.documentVersionId}
         documentName={
-          props.data.documentMetadata.documentName ?? 'Unknown Filename'
+          props.data.documentMetadata.documentName ??
+          t('fileFallback.unknownName')
         }
         documentProxy={props.data.documentProxy}
         viewLocation={props.data.viewLocation}

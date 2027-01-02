@@ -1,10 +1,13 @@
-import { plural } from '@core/util/string';
+import { t } from '@app/lib/i18n';
 import type { EntityData, Notification, WithNotification } from '@entity';
 import {
   getSortedKeyProperties,
   soupPropertyToProperty,
 } from '@entity/extractors-property/property-helpers';
-import { withoutReplyQuotes } from '@notifications/notification-metadata';
+import {
+  accessLevelName,
+  withoutReplyQuotes,
+} from '@notifications/notification-metadata';
 import type { SoupProperty } from '@service-storage/generated/schemas/soupProperty';
 import { match } from 'ts-pattern';
 
@@ -75,10 +78,14 @@ function notificationContent(notification: Notification): string | undefined {
   const metadata = notification.notification_metadata;
   if (metadata.tag === 'entity_access_requested')
     return notification.entity_type === 'harness'
-      ? 'Requested to use'
-      : `Requested ${metadata.content.accessLevel} access`;
+      ? t('soupList.requestedUse')
+      : t('soupList.requestedLevel', {
+          level: accessLevelName(metadata.content.accessLevel),
+        });
   if (metadata.tag === 'entity_access_granted')
-    return `Granted you ${metadata.content.accessLevel} access`;
+    return t('soupList.grantedLevel', {
+      level: accessLevelName(metadata.content.accessLevel),
+    });
   const field =
     NOTIFICATION_CONTENT_FIELD[notification.notification_metadata.tag];
   if (!field) return undefined;
@@ -196,9 +203,7 @@ export function getFirstName(value: string) {
 
 /** Fallback shown in place of message text when a message is just attachments. */
 export const attachmentSummary = (count: number): string | undefined =>
-  count <= 0
-    ? undefined
-    : `sent ${count === 1 ? 'an' : count} ${plural('attachment', count)}`;
+  count <= 0 ? undefined : t('soupList.sentAttachments', { count: count });
 
 /**
  * A reply's line on its thread card: its own words, without the quotes it

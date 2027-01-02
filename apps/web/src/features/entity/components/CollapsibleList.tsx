@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ChevronDownIcon from '@icon/system/regular/caret-down.svg?component-solid';
 import { cn } from '@ui';
 import { createSignal, For, type JSX, Show } from 'solid-js';
@@ -33,7 +34,7 @@ function ToggleButton(props: ToggleButtonProps) {
         />
         <Show
           when={!props.showAll}
-          fallback={props.collapseText ?? 'Show less'}
+          fallback={props.collapseText ?? t('entityViews.showLess')}
         >
           {props.getExpandTextFn(props.itemsLength - props.visibleCount)}
         </Show>
@@ -93,7 +94,8 @@ export function CollapsibleList<T>(props: CollapsibleListProps<T>) {
   const position = () => props.togglePosition ?? 'top';
 
   const getExpandTextFn = () =>
-    props.expandText ?? ((count: number) => `Show ${count} More`);
+    props.expandText ??
+    ((count: number) => t('entityViews.showMore', { count }));
 
   // Let the virtualizer (virtua) handle scroll anchoring on item resize via
   // its built-in ACTION_ITEM_RESIZE logic and overflow-anchor: none. Manually

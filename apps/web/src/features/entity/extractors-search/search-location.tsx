@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Show } from 'solid-js';
 import { match } from 'ts-pattern';
 import type { ContentHitData } from '../types/search';
@@ -11,11 +12,16 @@ interface SearchLocationProps {
  */
 function getLocationDescription(hit: ContentHitData): string | undefined {
   return match(hit)
-    .with({ type: 'pdf' }, (h) => `Page ${h.location.searchPage}`)
-    .with(
-      { type: 'agent' },
-      (h) =>
-        `${h.location.author === 'user' ? 'User' : 'Agent'} · Turn ${h.location.messageTurn + 1}`
+    .with({ type: 'pdf' }, (h) =>
+      t('entityViews.page', { page: String(h.location.searchPage) })
+    )
+    .with({ type: 'agent' }, (h) =>
+      t(
+        h.location.author === 'user'
+          ? 'entityViews.userTurn'
+          : 'entityViews.agentTurn',
+        { turn: String(h.location.messageTurn + 1) }
+      )
     )
     .otherwise(() => undefined);
 }

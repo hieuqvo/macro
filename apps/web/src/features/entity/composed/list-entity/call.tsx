@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { formatCallDuration } from '@block-call/utils';
 import { UserIcon } from '@core/component/UserIcon';
 import { isMacroId } from '@core/user/macroId';
@@ -42,7 +43,7 @@ function ParticipantsTooltip(props: {
     <div class="min-w-48 max-w-72">
       <div class="flex items-center gap-2 text-ink-muted border-b border-edge-muted/50 pb-1.5 mb-1.5">
         <UserCircleIcon class="size-3.5 text-ink-muted" />
-        <span class="text-xs">Participants</span>
+        <span class="text-xs">{t('entityViews.participants')}</span>
       </div>
       <div class="flex flex-col gap-1.5 max-h-64 overflow-y-auto">
         <For each={props.participantIds}>
@@ -52,8 +53,8 @@ function ParticipantsTooltip(props: {
           {(guest) => (
             <div class="inline-flex items-center gap-1.5 px-2 py-1 text-xs text-ink-muted">
               <UserCircleIcon class="size-4" />
-              <span>{guest.displayName.trim() || 'Guest'}</span>
-              <span class="text-ink-extra-muted">Guest</span>
+              <span>{guest.displayName.trim() || t('entityViews.guest')}</span>
+              <span class="text-ink-extra-muted">{t('entityViews.guest')}</span>
             </div>
           )}
         </For>
@@ -149,7 +150,11 @@ export function CallNarrowBody(props: {
       <span class="text-ink-extra-muted text-xs flex items-center gap-2">
         <Show
           when={props.entity.durationMs}
-          fallback={props.entity.isActive ? 'In progress' : 'No duration'}
+          fallback={
+            props.entity.isActive
+              ? t('entityViews.callInProgress')
+              : t('entityViews.noDuration')
+          }
         >
           {(ms) => formatCallDuration(ms())}
         </Show>

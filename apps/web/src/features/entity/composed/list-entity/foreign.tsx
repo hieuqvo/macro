@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ArrowSquareOut from '@icon/system/regular/arrow-square-out.svg';
 import ChatCircle from '@icon/system/regular/chat-circle.svg';
 import Check from '@icon/system/regular/check.svg';
@@ -94,16 +95,16 @@ function checkCounts(entity: GithubPullRequestEntity): CheckCounts {
 }
 
 function checkOverviewTitle(counts: CheckCounts) {
-  if (counts.total === 0) return 'No checks';
+  if (counts.total === 0) return t('entityViews.noChecks');
 
   if (counts.failed > 0) {
     return counts.failed === counts.total
-      ? 'All checks failed'
-      : 'Some checks failed';
+      ? t('entityViews.allFailed')
+      : t('entityViews.someFailed');
   }
-  if (counts.pending > 0) return 'Checks pending';
-  if (counts.successful === counts.total) return 'All checks succeeded';
-  return 'Checks completed';
+  if (counts.pending > 0) return t('entityViews.checksPending');
+  if (counts.successful === counts.total) return t('entityViews.allSucceeded');
+  return t('entityViews.checksCompleted');
 }
 
 function checkOverviewTitleClass(state: CheckVisualState): string {
@@ -124,21 +125,51 @@ function showCheckCountSummary(counts: CheckCounts) {
 }
 
 const CHECK_RUN_STATE_LABELS: Record<string, string> = {
-  action_required: 'Action required',
-  cancelled: 'Cancelled',
-  completed: 'Completed',
-  failure: 'Failed',
-  in_progress: 'In progress',
-  neutral: 'Neutral',
-  pending: 'Pending',
-  queued: 'Queued',
-  requested: 'Requested',
-  skipped: 'Skipped',
-  stale: 'Stale',
-  startup_failure: 'Startup failure',
-  success: 'Success',
-  timed_out: 'Timed out',
-  waiting: 'Waiting',
+  get action_required() {
+    return t('entityViews.actionRequired');
+  },
+  get cancelled() {
+    return t('entityViews.cancelled');
+  },
+  get completed() {
+    return t('entityViews.completed');
+  },
+  get failure() {
+    return t('entityViews.failed');
+  },
+  get in_progress() {
+    return t('entityViews.inProgress');
+  },
+  get neutral() {
+    return t('entityViews.neutral');
+  },
+  get pending() {
+    return t('entityViews.pending');
+  },
+  get queued() {
+    return t('entityViews.queued');
+  },
+  get requested() {
+    return t('entityViews.requested');
+  },
+  get skipped() {
+    return t('entityViews.skipped');
+  },
+  get stale() {
+    return t('entityViews.stale');
+  },
+  get startup_failure() {
+    return t('entityViews.startupFailure');
+  },
+  get success() {
+    return t('entityViews.success');
+  },
+  get timed_out() {
+    return t('entityViews.timedOut');
+  },
+  get waiting() {
+    return t('entityViews.waiting');
+  },
 };
 
 type CheckVisualState =
@@ -337,9 +368,17 @@ function GithubPullRequestChecksPopover(props: {
           </div>
           <Show when={showCheckCountSummary(counts())}>
             <div class="flex items-center gap-2 text-xs text-ink-extra-muted tabular-nums">
-              <span>{counts().successful} succeeded</span>
-              <span>{counts().failed} failed</span>
-              <span>{counts().skipped} skipped</span>
+              <span>
+                {t('entityViews.succeededCount', {
+                  count: counts().successful,
+                })}
+              </span>
+              <span>
+                {t('entityViews.failedCount', { count: counts().failed })}
+              </span>
+              <span>
+                {t('entityViews.skippedCount', { count: counts().skipped })}
+              </span>
             </div>
           </Show>
         </div>
@@ -351,9 +390,11 @@ function GithubPullRequestChecksPopover(props: {
             <div class="flex flex-col items-center gap-2 px-4 py-6 text-center">
               <CircleDashed class="size-6 text-ink-extra-muted" />
               <div class="flex flex-col gap-1">
-                <div class="text-sm font-medium text-ink">No checks yet</div>
+                <div class="text-sm font-medium text-ink">
+                  {t('entityViews.noChecksYet')}
+                </div>
                 <div class="max-w-56 text-xs text-ink-extra-muted">
-                  GitHub has not reported any check runs for this pull request.
+                  {t('entityViews.notReported')}
                 </div>
               </div>
             </div>
@@ -394,8 +435,8 @@ function GithubPullRequestChecksPopover(props: {
                           class="w-[7ch] shrink-0 text-right tabular-nums text-ink-extra-muted/70"
                           title={
                             check.status === 'completed'
-                              ? 'Duration'
-                              : 'Elapsed'
+                              ? t('entityViews.duration')
+                              : t('entityViews.elapsed')
                           }
                         >
                           {duration()}
@@ -462,7 +503,8 @@ export function GithubAuthorBadge(props: {
 }) {
   const login = () =>
     props.entity.metadata.authorLogin?.replace(/\[bot\]$/, '');
-  const name = () => props.displayName || login() || 'GitHub user';
+  const name = () =>
+    props.displayName || login() || t('entityViews.githubUser');
   const avatarUrl = () => {
     const id = props.entity.metadata.authorId;
     if (id !== undefined)
@@ -475,7 +517,7 @@ export function GithubAuthorBadge(props: {
   return (
     <span
       class="inline-flex min-w-0 items-center gap-1.5"
-      title={`Authored by ${name()}`}
+      title={t('entityViews.authoredBy', { name: name() })}
     >
       <Show when={avatarUrl()}>
         {(url) => (
@@ -510,8 +552,8 @@ export function GithubPullRequestPills(props: {
           props.entity.metadata.hasConflicts
         }
       >
-        <Pill class="text-failure" title="The branch conflicts with its base">
-          Conflicts
+        <Pill class="text-failure" title={t('entityViews.conflictsWith')}>
+          {t('entityViews.conflicts')}
         </Pill>
       </Show>
       <Show

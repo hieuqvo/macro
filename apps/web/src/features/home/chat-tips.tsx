@@ -1,5 +1,7 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { LIST_VIEW_DOCS_URL } from '@app/constants/docs-links';
 import { openAgentsPage } from '@app/features/agents-view/primitives/open-page';
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { useSettingsState } from '@core/constant/SettingsState';
 import ArrowUpRightIcon from '@icon/system/regular/arrow-up-right.svg';
@@ -38,28 +40,30 @@ export function ChatTipsSection() {
   return (
     <section>
       <div class="mb-2 flex items-center px-1">
-        <span class="text-sm text-ink-muted">Tips</span>
+        <span class="text-sm text-ink-muted">{t('chatTips.tips')}</span>
       </div>
       <div class="flex flex-col gap-2">
         <SetupRow
           icon={<AtIcon class="size-4" />}
-          title="@mention anything"
-          desc="Attach files, documents, emails & more as context for the AI"
+          title={t('chatTips.mention')}
+          desc={t('chatTips.mentionHelp')}
         />
         <SetupRow
           icon={<PaperPlaneTiltIcon class="size-4" />}
-          title="Send in the background"
+          title={t('chatTips.background')}
           desc={
-            <>
-              Press <Hotkey shortcut="meta+enter" theme="subtle" /> to send and
-              get notified when the AI responds
-            </>
+            <RichMessage
+              message={t('chatTips.backgroundHelp')}
+              tags={{
+                key: () => <Hotkey shortcut="meta+enter" theme="subtle" />,
+              }}
+            />
           }
         />
         <SetupRow
           icon={<PlugsConnectedIcon class="size-4" />}
-          title="Connect your tools"
-          desc="Give the agent access to Linear, Notion, PostHog & more"
+          title={t('chatTips.tools')}
+          desc={t('chatTips.toolsHelp')}
           trailing={
             /* The arrow MUST stay BLACK. See comment at top of file. */
             <ChevronRightIcon class={SETUP_ROW_ARROW_CLASSES} />
@@ -68,8 +72,8 @@ export function ChatTipsSection() {
         />
         <SetupRow
           icon={<PuzzlePieceIcon class="size-4" />}
-          title="Connect your own agents"
-          desc="Use Macro as a tool from Claude Code, Cursor, or any MCP client"
+          title={t('chatTips.agents')}
+          desc={t('chatTips.agentsHelp')}
           trailing={
             /* The arrow MUST stay BLACK. See comment at top of file. */
             <ChevronRightIcon class={SETUP_ROW_ARROW_CLASSES} />
@@ -78,8 +82,8 @@ export function ChatTipsSection() {
         />
         <SetupRow
           icon={<BookOpenIcon class="size-4" />}
-          title="Learn about the agent"
-          desc="What it can do and how to get the most out of it"
+          title={t('chatTips.learn')}
+          desc={t('chatTips.learnHelp')}
           trailing={
             /* The arrow MUST stay BLACK. See comment at top of file. */
             <ArrowUpRightIcon class={SETUP_ROW_ARROW_CLASSES} />

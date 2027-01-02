@@ -1,3 +1,5 @@
+import { t } from '@app/lib/i18n';
+
 /** The tool a pull request was started from. */
 export type PrOriginTool =
   | 'claude'
@@ -46,11 +48,21 @@ export const PR_ORIGIN_LABELS: Record<PrOriginTool, string> = {
 };
 
 export const PR_ORIGIN_SIGNAL_LABELS: Record<PrOriginSignal, string> = {
-  'agent-session': 'opened by a Macro agent session',
-  'session-link': 'session linked in the description',
-  description: 'named in the description',
-  author: 'opened by its bot account',
-  branch: 'from its branch name',
+  get 'agent-session'() {
+    return t('prPage.signalSession');
+  },
+  get 'session-link'() {
+    return t('prPage.signalLink');
+  },
+  get description() {
+    return t('prPage.signalDescription');
+  },
+  get author() {
+    return t('prPage.signalAuthor');
+  },
+  get branch() {
+    return t('prPage.signalBranch');
+  },
 };
 
 /** The tool behind a Macro agent harness slug. */

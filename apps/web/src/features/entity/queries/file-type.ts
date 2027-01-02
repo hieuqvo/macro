@@ -1,4 +1,5 @@
 /** File-type mutations used by document entities. */
+import { t } from '@app/lib/i18n';
 import { setFileType } from '@core/component/FileList/itemOperations';
 import { toast } from '@core/component/Toast/Toast';
 import { cacheSessionGeneration } from '@graphql-cache/session-generation';
@@ -38,7 +39,7 @@ export function createUpdateFileTypeMutation() {
     mutationFn: async ({ id, fileType }) => {
       const success = await setFileType({ id, fileType });
       if (!success) {
-        throw new Error('Failed to update file type');
+        throw new Error(t('entityViews.typeFailed'));
       }
       return true;
     },
@@ -48,7 +49,7 @@ export function createUpdateFileTypeMutation() {
       return { generation };
     },
     onError: (_error, { id, oldFileType }, context) => {
-      toast.failure('Failed to update file type');
+      toast.failure(t('entityViews.typeFailed'));
       if (context) {
         if (cacheSessionGeneration.isCurrent(context.generation))
           rollbackFileTypeUpdate(oldFileType, id);
