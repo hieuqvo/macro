@@ -1,4 +1,3 @@
-import { t } from '@app/lib/i18n';
 import { rangeTimeZoneLabel } from '../availability/zone-label';
 import type { CalendarEvent, CalendarTimeFormat } from '../types';
 import { calendarDescriptionText } from './calendar-description';
@@ -15,7 +14,7 @@ import { eventRecurrenceDescriptionInEnglish } from './recurrence';
 
 /** What an event is called in a file name or an email subject. */
 export function eventDisplayTitle(event: Pick<CalendarEvent, 'title'>) {
-  return event.title.trim() || t('calendar.searchUntitled');
+  return event.title.trim() || 'Untitled event';
 }
 
 function personLabel(person: CalendarPerson) {
