@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { EventType } from './types';
 
 /** A connected inbox whose primary calendar a personal booking link can book on. */
@@ -39,13 +40,13 @@ export function bookingAccountLabel(
   const account = bookingAccountFor(event, accounts);
   if (!event.emailLinkId) {
     if (accounts.length === 1 && account) return undefined;
-    return account?.emailAddress ?? PRIMARY_ACCOUNT_LABEL;
+    return account?.emailAddress ?? primaryAccountLabel();
   }
-  return account?.emailAddress ?? 'Disconnected account';
+  return account?.emailAddress ?? t('bookingLinks.disconnected');
 }
 
 /** A link on the primary inbox, when that inbox lists no bookable calendar. */
-export const PRIMARY_ACCOUNT_LABEL = 'Primary account';
+export const primaryAccountLabel = () => t('bookingLinks.primary');
 
 /** Why a personal link cannot book on the account it names, if it cannot. */
 export function bookingAccountIssue(
@@ -54,9 +55,8 @@ export function bookingAccountIssue(
 ): string | undefined {
   if (!event.emailLinkId || !accounts.length) return undefined;
   const account = bookingAccountFor(event, accounts);
-  if (!account)
-    return 'This account is no longer connected. Choose another account for bookings.';
+  if (!account) return t('bookingLinks.accountGone');
   if (event.googleMeet && !account.videoMeetings)
-    return `${account.emailAddress} can't add video meetings. Choose a Macro call or a custom location.`;
+    return t('bookingLinks.noVideo', { email: account.emailAddress });
   return undefined;
 }

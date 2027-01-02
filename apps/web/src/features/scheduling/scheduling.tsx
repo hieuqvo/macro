@@ -1,6 +1,7 @@
 import { useViewControlHotkeys } from '@app/components/view-shell';
 import { useConnectCalendar } from '@app/features/calendar/hooks/use-connect-calendar';
 import { openChatWithInput } from '@app/features/chat/ChatWithAgentButton';
+import { t } from '@app/lib/i18n';
 import { createSearchParams, useBeforeLeave } from '@app/lib/split-router';
 import {
   useSplitDisplayName,
@@ -63,7 +64,7 @@ export function SchedulingHost(props: ParentProps) {
     const result: SchedulingScope[] = [
       {
         id: user.userId() ?? 'me',
-        name: 'Personal',
+        name: t('bookingLinks.personal'),
         canEdit: true,
         canManageBookings: true,
       },
@@ -123,12 +124,12 @@ export function BookingLinksWorkspace() {
     scopeId: panel.splitHotkeyScope,
     enabled: () => panel.isPanelActive() && !isTouchDevice(),
     search: {
-      description: 'Search scheduling',
+      description: t('bookingsList.searchScheduling'),
       run: () => focusSearch?.() ?? false,
     },
   });
   const [search, setSearch] = createSearchParams(bookingLinksSearch);
-  useSplitDisplayName(() => 'Scheduling');
+  useSplitDisplayName(() => t('bookingsList.scheduling'));
   let beforeLeave:
     | ((signal: AbortSignal) => boolean | Promise<boolean>)
     | undefined;
@@ -138,7 +139,9 @@ export function BookingLinksWorkspace() {
   return (
     <SplitPanel.Root>
       <SplitPanel.Body>
-        <Suspense fallback={<Skeleton.Pane label="Loading booking links" />}>
+        <Suspense
+          fallback={<Skeleton.Pane label={t('bookingsList.loadingLinks')} />}
+        >
           <SchedulingHost>
             <BookingWorkspaceView
               registerSearchFocus={(focus) => (focusSearch = focus)}

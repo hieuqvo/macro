@@ -1,4 +1,5 @@
 import { ViewSidebar } from '@app/components/view-shell';
+import { t } from '@app/lib/i18n';
 import ArrowLeft from '@icon/system/regular/arrow-left.svg';
 import Info from '@icon/system/regular/info.svg';
 import { Button } from '@ui';
@@ -14,8 +15,8 @@ export function AvailabilityTopBar(props: {
     <div class="flex min-w-0 items-center gap-2">
       <Show when={props.editing}>
         <Button
-          aria-label="Back to availability"
-          tooltip="Back to availability"
+          aria-label={t('scheduleHours.back')}
+          tooltip={t('scheduleHours.back')}
           variant="ghost"
           size="icon-sm"
           disabled={props.disabled}
@@ -28,16 +29,16 @@ export function AvailabilityTopBar(props: {
         <ViewSidebar.Title caret={false} class="pl-2">
           {props.editing
             ? props.creating
-              ? 'Create schedule'
-              : 'Edit schedule'
-            : 'Availability'}
+              ? t('scheduleHours.createSchedule')
+              : t('scheduleHours.editSchedule')
+            : t('bookingLinks.availability')}
         </ViewSidebar.Title>
         <Show when={!props.editing}>
           <Button
-            aria-label="About availability"
+            aria-label={t('scheduleHours.about')}
             variant="ghost"
             size="icon-sm"
-            tooltip="Set your available hours and make exceptions for specific dates."
+            tooltip={t('scheduleHours.aboutHelp')}
           >
             <Info class="size-4 text-ink-muted" />
           </Button>

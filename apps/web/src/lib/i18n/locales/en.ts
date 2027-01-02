@@ -35,7 +35,9 @@ import appearance from './en/appearance';
 import artifacts from './en/artifacts';
 import auth from './en/auth';
 import billing from './en/billing';
+import bookingLinks from './en/booking-links';
 import bookingPage from './en/booking-page';
+import bookingsList from './en/bookings-list';
 import bulkShare from './en/bulk-share';
 import calendar from './en/calendar';
 import calendarPrompt from './en/calendar-prompt';
@@ -131,6 +133,7 @@ import routineTriggers from './en/routine-triggers';
 import routinesList from './en/routines-list';
 import runtimeSharing from './en/runtime-sharing';
 import savedViews from './en/saved-views';
+import scheduleHours from './en/schedule-hours';
 import searchOperators from './en/search-operators';
 import searchResults from './en/search-results';
 import searchView from './en/search-view';
@@ -284,6 +287,9 @@ export default {
   formRespond,
   formSettings,
   formMessages,
+  bookingLinks,
+  scheduleHours,
+  bookingsList,
   setup,
   setupPlan,
   agentCreator,

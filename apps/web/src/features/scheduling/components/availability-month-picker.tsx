@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CalendarBlank from '@icon/system/regular/calendar-blank.svg';
 import { Popover } from '@kobalte/core/popover';
 import { Button, Calendar as MiniCalendar } from '@ui';
@@ -36,7 +37,7 @@ export function AvailabilityMonthPicker(props: {
         ref={setTrigger}
         variant="ghost"
         size="sm"
-        aria-label="Choose availability month"
+        aria-label={t('scheduleHours.chooseMonth')}
         disabled={props.disabled}
       >
         <CalendarBlank class="size-3.5" />
@@ -47,7 +48,7 @@ export function AvailabilityMonthPicker(props: {
       >
         <Popover.Content class="portal-scope menu-surface z-action-menu w-72 max-w-[calc(100vw-1rem)] p-4 outline-none">
           <Popover.Title class="sr-only">
-            Choose availability month
+            {t('scheduleHours.chooseMonth')}
           </Popover.Title>
           <MiniCalendar
             required

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useLocale } from '@kobalte/core/i18n';
 import { Slider } from '@ui';
 import { createUniqueId, For, Show } from 'solid-js';
@@ -33,10 +34,10 @@ export function BookingRuleTimeline(props: {
       )
     );
   const describe = () => {
-    if (!Number.isFinite(props.value)) return 'Set value';
-    if (props.days)
-      return `${props.value} ${props.value === 1 ? 'day' : 'days'}`;
-    if (!Number.isInteger(props.value)) return `${props.value} minutes`;
+    if (!Number.isFinite(props.value)) return t('bookingLinks.setValue');
+    if (props.days) return t('bookingLinks.dayCount', { count: props.value });
+    if (!Number.isInteger(props.value))
+      return t('bookingLinks.minuteCount', { count: props.value });
     return describeBookingValue(props.value, MINUTE_UNITS);
   };
   const keyboard = (event: KeyboardEvent) => {
@@ -139,9 +140,11 @@ export function BookingRuleTimeline(props: {
         </div>
       </Show>
       <span id={descriptionId} class="sr-only">
-        {props.marks.length > 2 ? 'Scaled time. ' : ''}
-        Arrow keys adjust by one {props.days ? 'day' : 'minute'}. The manual
-        input below accepts exact values. {props.error}
+        {props.marks.length > 2 ? `${t('bookingLinks.scaled')} ` : ''}
+        {props.days
+          ? t('bookingLinks.arrowDay')
+          : t('bookingLinks.arrowMinute')}{' '}
+        {props.error}
       </span>
     </Slider>
   );

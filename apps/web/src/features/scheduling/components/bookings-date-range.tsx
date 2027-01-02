@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import Calendar from '@icon/system/regular/calendar-blank.svg';
 import CaretDown from '@icon/system/regular/caret-down.svg';
@@ -34,7 +35,7 @@ export function BookingsDateRange(props: {
   };
   const form = () => (
     <form
-      aria-label="Bookings date range"
+      aria-label={t('bookingsList.dateRange')}
       noValidate
       class="flex flex-col gap-4"
       onSubmit={(event) => {
@@ -42,11 +43,11 @@ export function BookingsDateRange(props: {
         const start = Date.parse(`${from()}T00:00:00Z`);
         const end = Date.parse(`${to()}T00:00:00Z`);
         if (!Number.isFinite(start) || !Number.isFinite(end)) {
-          setError('Choose a start and end date.');
+          setError(t('bookingsList.chooseRange'));
           return;
         }
         if (start > end) {
-          setError('End date must be on or after start date.');
+          setError(t('bookingsList.endAfterStart'));
           return;
         }
         props.onChange(from(), to());
@@ -54,25 +55,25 @@ export function BookingsDateRange(props: {
         setOpen(false);
       }}
     >
-      <Field label="From">
+      <Field label={t('bookingsList.from')}>
         <DatePicker
-          aria-label="From"
+          aria-label={t('bookingsList.from')}
           required
           value={from()}
           max={to() || undefined}
           onChange={setFrom}
         />
       </Field>
-      <Field label="Through">
+      <Field label={t('bookingsList.through')}>
         <DatePicker
-          aria-label="Through"
+          aria-label={t('bookingsList.through')}
           required
           value={to()}
           min={from() || undefined}
           onChange={setTo}
         />
       </Field>
-      <p class="text-xs text-ink-muted">Dates use your browser’s time zone.</p>
+      <p class="text-xs text-ink-muted">{t('bookingsList.browserZone')}</p>
       <Show when={error()}>
         <p role="alert" class="text-xs text-failure">
           {error()}
@@ -91,23 +92,23 @@ export function BookingsDateRange(props: {
                 setOpen(false);
               }}
             >
-              Cancel
+              {t('bookingsList.cancel')}
             </Button>
           }
         >
           <MobileDrawer.Close
             as={Button}
             type="button"
-            aria-label="Cancel"
+            aria-label={t('bookingsList.cancel')}
             variant="ghost"
             size="md"
             onClick={reset}
           >
-            Cancel
+            {t('bookingsList.cancel')}
           </MobileDrawer.Close>
         </Show>
         <Button type="submit" variant="secondary" size="md">
-          Apply dates
+          {t('bookingsList.applyDates')}
         </Button>
       </div>
     </form>
@@ -125,7 +126,7 @@ export function BookingsDateRange(props: {
         >
           <Popover.Trigger
             type="button"
-            aria-label="Bookings date range"
+            aria-label={t('bookingsList.dateRange')}
             class={selectTriggerClasses(
               'w-auto min-w-0 max-w-full text-sm font-normal touch:h-9'
             )}
@@ -139,7 +140,7 @@ export function BookingsDateRange(props: {
           <Popover.Portal>
             <Popover.Content class="menu-surface z-action-menu w-72 max-w-[min(var(--kb-popper-content-available-width),calc(100vw-1rem))] max-h-[var(--kb-popper-content-available-height)] overflow-y-auto p-4 outline-none">
               <Popover.Title class="mb-4 text-sm font-medium">
-                Bookings date range
+                {t('bookingsList.dateRange')}
               </Popover.Title>
               {form()}
             </Popover.Content>

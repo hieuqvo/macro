@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { createMemo, createSignal, For, Index, onMount, Show } from 'solid-js';
 import { createPointerAutoScroll } from '../../../components/drag-drop/create-pointer-auto-scroll';
 import { type AvailabilityState, mergeWindows } from '../core/availability';
@@ -6,7 +7,7 @@ import {
   availabilityDateRange,
   availabilityTimeLabel,
 } from '../core/availability-month';
-import { type TimeWindow, WEEKDAYS } from '../core/types';
+import { type TimeWindow, weekdayName, weekdayNames } from '../core/types';
 
 export type AvailabilityColumn = {
   target: { kind: 'date'; date: string };
@@ -112,7 +113,7 @@ export function AvailabilityCalendar(props: {
   };
   onMount(() => props.onCancelReady(cancel));
   const dateLabel = (date: string) =>
-    new Intl.DateTimeFormat('en', {
+    new Intl.DateTimeFormat(formatLocale(), {
       weekday: 'long',
       month: 'short',
       day: 'numeric',
@@ -121,7 +122,7 @@ export function AvailabilityCalendar(props: {
   return (
     <div
       ref={scroll}
-      aria-label="Availability calendar"
+      aria-label={t('scheduleHours.calendar')}
       class="min-h-0 w-full flex-1 overflow-auto overscroll-contain bg-panel"
       onScroll={updateDate}
       onKeyDown={(event) => {
@@ -137,20 +138,23 @@ export function AvailabilityCalendar(props: {
           ref={header}
           class="sticky top-0 z-20 grid h-12 shrink-0 grid-cols-7 border-b border-edge-muted bg-panel"
         >
-          <For each={WEEKDAYS}>
+          <For each={weekdayNames()}>
             {(label, day) => (
               <button
                 type="button"
                 class="flex min-w-0 flex-col items-center justify-center gap-0.5 border-r border-edge-muted px-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent disabled:opacity-50"
                 classList={{ 'bg-accent/10': props.selectedWeekday === day() }}
-                aria-label={`${label}: ${props.weekdayStates[day()]}. Edit recurring hours`}
+                aria-label={t('scheduleHours.editRecurring', {
+                  day: label,
+                  state: t(`scheduleHours.${props.weekdayStates[day()]}_state`),
+                })}
                 aria-expanded={props.selectedWeekday === day()}
                 disabled={props.disabled}
                 onClick={(event) =>
                   props.onSelectWeekday(day(), event.currentTarget)
                 }
               >
-                <span>{label.slice(0, 3)}</span>
+                <span>{weekdayName(day(), 'short')}</span>
                 <span
                   class="text-[10px] capitalize"
                   classList={{
@@ -161,7 +165,7 @@ export function AvailabilityCalendar(props: {
                       props.weekdayStates[day()] === 'unset',
                   }}
                 >
-                  {props.weekdayStates[day()]}
+                  {t(`scheduleHours.${props.weekdayStates[day()]}_state`)}
                 </span>
               </button>
             )}
@@ -178,7 +182,9 @@ export function AvailabilityCalendar(props: {
               return (
                 <div
                   role="group"
-                  aria-label={`${dateLabel(date())}. Click or drag to select dates.`}
+                  aria-label={t('scheduleHours.clickOrDrag', {
+                    date: dateLabel(date()),
+                  })}
                   aria-current={date() === props.today ? 'date' : undefined}
                   data-availability-day
                   data-availability-date={date()}
@@ -276,7 +282,7 @@ export function AvailabilityCalendar(props: {
                     </span>
                     <Show when={column().overridden}>
                       <span class="text-[9px] text-ink-extra-muted">
-                        Override
+                        {t('scheduleHours.override')}
                       </span>
                     </Show>
                   </div>

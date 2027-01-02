@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { TZDateMini } from '@date-fns/tz';
 import type { Booking } from './types';
 
@@ -62,10 +63,9 @@ export function insightRangeError(range: InsightRange): string | undefined {
   const from = dateStamp(range.from);
   const to = dateStamp(range.to);
   if (!Number.isFinite(from) || !Number.isFinite(to))
-    return 'Choose a start and end date.';
-  if (from > to) return 'End date must be on or after start date.';
-  if ((to - from) / DAY_MS >= 366)
-    return 'Choose a date range of up to 366 days.';
+    return t('bookingsList.chooseRange');
+  if (from > to) return t('bookingsList.endAfterStart');
+  if ((to - from) / DAY_MS >= 366) return t('bookingsList.maxRange');
 }
 
 export function previousInsightRange(range: InsightRange): InsightRange {
@@ -222,7 +222,7 @@ export function buildInsightPeriod(
 
 export function insightComparison(current: number, previous: number): string {
   if (current === previous) return '0%';
-  if (previous === 0) return 'New';
+  if (previous === 0) return t('bookingsList.newComparison');
   const delta = Math.round(((current - previous) / previous) * 100);
   return `${delta > 0 ? '+' : ''}${delta}%`;
 }

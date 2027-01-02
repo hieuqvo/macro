@@ -1,3 +1,4 @@
+import { interfaceLanguage, t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 
 export type SchedulingMode = 'individual' | 'collective' | 'roundRobin';
@@ -189,22 +190,28 @@ export type BookingReceipt = {
   token: string;
   scheduleTimeZone: string;
 };
-export const WEEKDAYS = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-];
+/** A weekday's name in the interface language; Sunday is 0. */
+export function weekdayName(
+  day: number,
+  style: 'long' | 'short' = 'long'
+): string {
+  // January 1, 2023 was a Sunday.
+  return new Intl.DateTimeFormat(interfaceLanguage(), {
+    weekday: style,
+    timeZone: 'UTC',
+  }).format(Date.UTC(2023, 0, 1 + day));
+}
+
+export function weekdayNames(): string[] {
+  return Array.from({ length: 7 }, (_, day) => weekdayName(day));
+}
 
 export function newSchedule(timeZone: string): AvailabilitySchedule {
   return {
     id: crypto.randomUUID(),
-    name: 'Working hours',
+    name: t('bookingLinks.workingHours'),
     timeZone,
-    weekly: WEEKDAYS.map((_, day) => ({
+    weekly: weekdayNames().map((_, day) => ({
       day,
       windows: day > 0 && day < 6 ? [{ start: '09:00', end: '17:00' }] : [],
       unavailableWindows: [],
@@ -243,13 +250,17 @@ export function newDefaultBookingLink(
   userId: string,
   firstName: string
 ): EventType {
-  const displayName = firstName || 'My';
-  const title = `${displayName}'s Booking Link`;
+  const title = firstName
+    ? t('bookingLinks.defaultTitle', { name: firstName })
+    : t('bookingLinks.defaultMine');
   return {
     id: crypto.randomUUID(),
     title,
-    slug: slugify(title),
-    description: `Book a meeting with ${displayName}`,
+    // English, as the guests' address holds only plain letters.
+    slug: slugify(`${firstName || 'My'}'s Booking Link`),
+    description: firstName
+      ? t('bookingLinks.defaultDescription', { name: firstName })
+      : t('bookingLinks.defaultMineDescription'),
     durationMinutes: 30,
     location: '',
     macroCall: true,
@@ -293,10 +304,10 @@ export function meetingPlace(event: MeetingPlaceSource): MeetingPlace {
 
 export function meetingPlaceLabel(event: MeetingPlaceSource): string {
   return match(meetingPlace(event))
-    .with({ kind: 'macro-call' }, () => 'Macro call')
-    .with({ kind: 'video' }, () => 'Video meeting')
+    .with({ kind: 'macro-call' }, () => t('bookingLinks.macroCall'))
+    .with({ kind: 'video' }, () => t('bookingLinks.videoMeeting'))
     .with({ kind: 'location' }, (place) => place.location)
-    .with({ kind: 'unnamed' }, () => 'Meeting')
+    .with({ kind: 'unnamed' }, () => t('bookingLinks.meeting'))
     .exhaustive();
 }
 
@@ -312,11 +323,11 @@ export function slugify(value: string): string {
 export function validateSchedule(
   schedule: AvailabilitySchedule
 ): string | undefined {
-  if (!schedule.name.trim()) return 'Give this schedule a name.';
+  if (!schedule.name.trim()) return t('bookingLinks.nameSchedule');
   try {
     new Intl.DateTimeFormat('en', { timeZone: schedule.timeZone });
   } catch {
-    return 'Choose a valid time zone.';
+    return t('bookingLinks.validZone');
   }
   for (const day of [...schedule.weekly, ...schedule.overrides]) {
     for (const ranges of [day.windows, day.unavailableWindows ?? []]) {
@@ -330,13 +341,13 @@ export function validateSchedule(
           !/^([01]\d|2[0-3]):[0-5]\d$/.test(w.end) ||
           w.start >= w.end
         )
-          return 'Each time range must end after it starts.';
+          return t('bookingLinks.endAfterStart');
         if (i > 0 && windows[i - 1].end > w.start)
-          return 'Time ranges cannot overlap.';
+          return t('bookingLinks.noOverlap');
       }
     }
     if ((day.unavailableWindows?.length ?? 0) > MAX_UNAVAILABLE_WINDOWS)
-      return `Use at most ${MAX_UNAVAILABLE_WINDOWS} time-off ranges per day.`;
+      return t('bookingLinks.maxTimeOff', { max: MAX_UNAVAILABLE_WINDOWS });
     if (
       day.windows.some((available) =>
         day.unavailableWindows?.some(
@@ -346,13 +357,13 @@ export function validateSchedule(
         )
       )
     )
-      return 'Available hours and time off cannot overlap.';
+      return t('bookingLinks.availableTimeOff');
   }
   if (
     new Set(schedule.overrides.map((o) => o.date)).size !==
     schedule.overrides.length
   )
-    return 'Use only one override per date.';
+    return t('bookingLinks.oneOverride');
 }
 
 /** Structured validation is the source of truth for both editor and legacy messages. */
@@ -362,17 +373,17 @@ export function eventIdentityIssues(
 ): EventValidationIssue[] {
   const issues: EventValidationIssue[] = [];
   if (!event.title.trim())
-    issues.push({ field: 'title', message: 'Give this booking link a title.' });
+    issues.push({ field: 'title', message: t('bookingLinks.giveTitle') });
   if (event.slug.trim()) {
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(event.slug))
       issues.push({
         field: 'slug',
-        message: 'Use lowercase letters, numbers, and hyphens for the link.',
+        message: t('bookingLinks.slugFormat'),
       });
     else if (others.some((e) => e.id !== event.id && e.slug === event.slug))
       issues.push({
         field: 'slug',
-        message: 'Another booking link uses this link.',
+        message: t('bookingLinks.slugTaken'),
       });
   }
   return issues;
@@ -381,7 +392,7 @@ export function eventIdentityIssues(
 export function eventHostIssues(event: EventType): EventValidationIssue[] {
   return event.hosts.length
     ? []
-    : [{ field: 'hosts', message: 'Choose at least one host.' }];
+    : [{ field: 'hosts', message: t('bookingLinks.chooseHost') }];
 }
 
 export const EVENT_DURATION_MINUTES = { min: 5, max: 480 } as const;
@@ -393,7 +404,7 @@ export function eventDurationIssues(event: EventType): EventValidationIssue[] {
     ? [
         {
           field: 'durationMinutes',
-          message: 'Duration must be between 5m and 8h.',
+          message: t('bookingLinks.durationRange'),
         },
       ]
     : [];
@@ -408,7 +419,7 @@ export function eventRuleIssues(event: EventType): EventValidationIssue[] {
   )
     issues.push({
       field: 'intervalMinutes',
-      message: 'Time-slot interval must be 5–480 minutes.',
+      message: t('bookingLinks.intervalRange'),
     });
   if (
     event.horizonDays < 1 ||
@@ -417,7 +428,7 @@ export function eventRuleIssues(event: EventType): EventValidationIssue[] {
   )
     issues.push({
       field: 'horizonDays',
-      message: 'Booking window must be 1–365 days.',
+      message: t('bookingLinks.windowRange'),
     });
   for (const field of [
     'beforeMinutes',
@@ -428,7 +439,7 @@ export function eventRuleIssues(event: EventType): EventValidationIssue[] {
     if (!Number.isInteger(value) || value < 0 || value > 10080)
       issues.push({
         field,
-        message: 'Buffers and notice must be between 0 and 10,080 minutes.',
+        message: t('bookingLinks.bufferRange'),
       });
   }
   if (
@@ -439,7 +450,7 @@ export function eventRuleIssues(event: EventType): EventValidationIssue[] {
   )
     issues.push({
       field: 'horizonDays',
-      message: 'The booking window must extend beyond the notice period.',
+      message: t('bookingLinks.windowNotice'),
     });
   if (
     event.dailyLimit !== null &&
@@ -449,7 +460,7 @@ export function eventRuleIssues(event: EventType): EventValidationIssue[] {
   )
     issues.push({
       field: 'dailyLimit',
-      message: 'Daily limit must be 1–100 bookings.',
+      message: t('bookingLinks.limitRange'),
     });
   return issues;
 }
@@ -460,7 +471,7 @@ export function eventQuestionIssues(event: EventType): EventValidationIssue[] {
     .map((question) => ({
       field: 'questions',
       questionId: question.id,
-      message: 'Every booking question needs a label.',
+      message: t('bookingLinks.questionLabel'),
     }));
 }
 
