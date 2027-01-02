@@ -54,4 +54,8 @@ export default {
     'Connect your Slack account to choose channels. No Slack admin role is needed, but your workspace may require app approval.',
   connecting: 'Connecting Slack…',
   connect: 'Connect Slack to continue',
+  withHistory: 'Import with history',
+  withHistoryDescription:
+    'Upload a Slack export from a workspace owner or admin.',
+  importSlack: 'Import Slack',
 };
