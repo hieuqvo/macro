@@ -15417,6 +15417,8 @@ export default {
       'Khi {?isInvoice} và đến hạn trong vòng {dueWithinDays} ngày, tạo công việc thanh toán với mức ưu tiên {priority}.',
     invoicesIsInvoice: 'đó là hóa đơn cần thanh toán',
     invoicesPriority: 'Mức ưu tiên của công việc',
+    replyStyle:
+      'Viết ngắn gọn như thư tôi tự viết, thân thiện, đi thẳng vào ý chính, bằng ngôn ngữ của cuộc trao đổi.',
   },
   routineKnobs: {
     yes: 'có',

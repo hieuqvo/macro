@@ -17,7 +17,8 @@ function catalogText(text: string): string {
 
 /**
  * A catalog routine with the text people read in the interface language. What
- * AI reads (its instructions, its knobs' values) stays as the server sends it.
+ * AI reads (its instructions, its knobs' values but for the writing style) stays
+ * as the server sends it.
  */
 export function translatedTemplate(template: RoutineTemplate): RoutineTemplate {
   const { code } = template;
@@ -39,6 +40,9 @@ function translatedStep(step: CodeStep & { type: 'code' }) {
     knobs: step.knobs?.map((knob) => ({
       ...knob,
       label: catalogText(knob.label),
+      // The step's sentence shows this one, and AI follows it in any language.
+      ...(knob.type === 'text' &&
+        knob.name === 'style' && { value: catalogText(knob.value) }),
     })),
   };
 }

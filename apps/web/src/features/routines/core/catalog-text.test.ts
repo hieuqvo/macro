@@ -28,6 +28,26 @@ it('translates what people read and keeps what AI reads', async () => {
   expect(translatedTemplate(added).title).toBe('A routine added later');
 });
 
+it('translates the writing style a sentence shows', async () => {
+  setInterfaceLanguage('vi');
+  const value =
+    'Keep it as short as a reply I would write myself, friendly and direct.';
+  const drafts = {
+    ...inbox,
+    code: {
+      ...inbox.code,
+      type: 'code' as const,
+      code: '',
+      knobs: [{ type: 'text' as const, name: 'style', label: '', value }],
+    },
+  };
+  await vi.waitFor(() =>
+    expect(translatedTemplate(drafts).code).toMatchObject({
+      knobs: [{ value: expect.stringContaining('Viết ngắn gọn') }],
+    })
+  );
+});
+
 it('says when a routine runs in the interface language', async () => {
   setInterfaceLanguage('vi');
   const weekly = { ...newScheduleTrigger('week'), daysOfWeek: ['2', '4', '6'] };

@@ -203,4 +203,6 @@ export default {
     "When {?isInvoice} and it's due within {dueWithinDays} days, make a task to pay it with {priority} priority.",
   invoicesIsInvoice: "it's an invoice or bill to pay",
   invoicesPriority: 'Task priority',
+  replyStyle:
+    'Keep it as short as a reply I would write myself, friendly and direct.',
 };
