@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useSplitLayout } from '@components/app/split-layout/layout';
 import { toast } from '@core/component/Toast/Toast';
 import { useSettingsState } from '@core/constant/SettingsState';
@@ -18,7 +19,7 @@ export function useOpenAgentDm() {
       // elsewhere the conversation took the settings split's place.
       if (isMobile()) settings.closeSettings();
     } catch {
-      toast.failure('Could not open this conversation. Please try again.');
+      toast.failure(t('agentConversations.openFailed'));
     }
   };
 

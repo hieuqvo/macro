@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { markdownToSearchText } from '@macro-inc/lexical-core/utils/parsers';
 import { z } from 'zod';
 import { searchFiltersSchema } from '../../next-soup/core/search-filters';
@@ -16,22 +17,50 @@ export const intentSchema = z.enum([
 export type Intent = z.infer<typeof intentSchema>;
 export const intents = intentSchema.options;
 export const intentLabels: Record<Intent, string> = {
-  ai: 'AI',
-  search: 'Search',
-  email: 'Email',
-  note: 'Note',
-  task: 'Task',
-  calendar: 'Event',
-  message: 'Message',
+  get ai() {
+    return t('universalInput.intentAi');
+  },
+  get search() {
+    return t('universalInput.intentSearch');
+  },
+  get email() {
+    return t('universalInput.intentEmail');
+  },
+  get note() {
+    return t('universalInput.intentNote');
+  },
+  get task() {
+    return t('universalInput.intentTask');
+  },
+  get calendar() {
+    return t('universalInput.intentEvent');
+  },
+  get message() {
+    return t('universalInput.intentMessage');
+  },
 };
 export const actionLabels: Record<Intent, string> = {
-  ai: 'Ask AI',
-  search: 'Search Macro',
-  email: 'Send email',
-  note: 'Create note',
-  task: 'Create task',
-  calendar: 'Create event',
-  message: 'Send message',
+  get ai() {
+    return t('universalInput.actionAskAi');
+  },
+  get search() {
+    return t('universalInput.actionSearch');
+  },
+  get email() {
+    return t('universalInput.actionEmail');
+  },
+  get note() {
+    return t('universalInput.actionNote');
+  },
+  get task() {
+    return t('universalInput.actionTask');
+  },
+  get calendar() {
+    return t('universalInput.actionEvent');
+  },
+  get message() {
+    return t('universalInput.actionMessage');
+  },
 };
 export const fieldsSchema = z.object({
   title: z.string().default(''),
@@ -236,14 +265,16 @@ export type SubmissionResult = {
 
 export function missingFields(input: Submission): string | undefined {
   const f = input.fields;
-  if (!input.text.trim()) return 'Type something to begin';
+  if (!input.text.trim()) return t('universalInput.typeToBegin');
   if (['note', 'task'].includes(input.intent) && !f.title.trim())
-    return 'Add a title';
+    return t('universalInput.addTitle');
   if (['email', 'message'].includes(input.intent)) {
     const addresses =
       input.intent === 'email' ? [f.recipients, f.cc, f.bcc] : [f.recipients];
-    if (!addresses.some((value) => value.trim())) return 'Choose a recipient';
-    if (!f.body.trim()) return 'Add the outgoing message';
+    if (!addresses.some((value) => value.trim()))
+      return t('universalInput.chooseRecipient');
+    if (!f.body.trim()) return t('universalInput.addMessage');
   }
-  if (input.intent === 'email' && !f.subject.trim()) return 'Add a subject';
+  if (input.intent === 'email' && !f.subject.trim())
+    return t('universalInput.addSubject');
 }

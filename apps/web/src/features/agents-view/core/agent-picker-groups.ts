@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { type RosterAgent, rosterForAgentPicker } from './roster';
 
 /** Keep ready-to-use choices ahead of agents that need setup. */
@@ -6,7 +7,7 @@ export function agentPickerGroups(roster: readonly RosterAgent[]) {
   return [
     {
       id: 'builtin' as const,
-      label: 'Built-in',
+      label: t('agentsView.builtIn'),
       agents: agents.filter(
         (agent) => !agent.unavailableReason && agent.share === 'system'
       ),
@@ -14,7 +15,7 @@ export function agentPickerGroups(roster: readonly RosterAgent[]) {
     {
       id: 'personal' as const,
       // A powered-off computer's agent is still one of yours, just off.
-      label: 'Your agents',
+      label: t('agentsView.yourAgents'),
       agents: agents.filter(
         (agent) =>
           (!agent.unavailableReason || agent.poweredOff) &&
@@ -23,7 +24,7 @@ export function agentPickerGroups(roster: readonly RosterAgent[]) {
     },
     {
       id: 'connection' as const,
-      label: 'Needs connection',
+      label: t('agentsView.needsConnection'),
       agents: agents.filter(
         (agent) => agent.unavailableReason && !agent.poweredOff
       ),

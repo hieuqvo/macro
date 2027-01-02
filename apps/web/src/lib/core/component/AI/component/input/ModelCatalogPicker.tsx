@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MobileDrawer } from '@components/app/mobile/MobileDrawer';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { isMobileWidth } from '@core/mobile/mobileWidth';
@@ -77,7 +78,7 @@ export function ModelRow(props: ModelRowProps) {
       title={props.option.description ?? props.option.label}
       aria-label={
         props.option.locked
-          ? `${props.option.label}, upgrade required`
+          ? t('aiChat.upgradeRequired', { model: props.option.label })
           : undefined
       }
       onSelect={props.onSelect}
@@ -141,7 +142,8 @@ export function ModelCatalogPicker(props: ModelCatalogPickerProps) {
 
   const selected = () =>
     props.options.find((option) => option.id === props.value) ?? null;
-  const displayValue = () => selected()?.label ?? props.placeholder ?? 'Model';
+  const displayValue = () =>
+    selected()?.label ?? props.placeholder ?? t('aiChat.model');
   const title = () =>
     typeof props.triggerLabel === 'string'
       ? props.triggerLabel
@@ -256,7 +258,7 @@ function ModelCatalogSheet(
     const sections =
       showAll() || queryText || catalog().frontier.length === 0
         ? catalog().providers
-        : [{ label: 'Suggested', options: catalog().frontier }];
+        : [{ label: t('aiChat.suggested'), options: catalog().frontier }];
     return sections
       .map((section) => ({
         ...section,
@@ -309,7 +311,7 @@ function ModelCatalogSheet(
       >
         <MobileDrawer.Overlay />
         <MobileDrawer.Content
-          aria-label="Choose a model"
+          aria-label={t('aiChat.chooseModel')}
           on:keydown={(event: KeyboardEvent) => {
             if (event.key !== 'Escape' || event.isComposing) return;
             // Corvu and Kobalte have separate dismissal stacks. Consume the
@@ -325,8 +327,8 @@ function ModelCatalogSheet(
               <Button
                 variant="ghost"
                 size="icon-md"
-                aria-label="Back to Suggested"
-                tooltip="Back to Suggested"
+                aria-label={t('aiChat.backToSuggested')}
+                tooltip={t('aiChat.backToSuggested')}
                 onClick={() => {
                   setShowAll(false);
                   setQuery('');
@@ -337,7 +339,7 @@ function ModelCatalogSheet(
               </Button>
             </Show>
             <MobileDrawer.Title class="min-w-0 flex-1 truncate font-medium">
-              {showAll() ? 'All models' : 'Choose a model'}
+              {showAll() ? t('aiChat.allModels') : t('aiChat.chooseModel')}
             </MobileDrawer.Title>
           </div>
           <div class="mx-4 mb-2 flex h-9 shrink-0 items-center gap-2 px-3">
@@ -345,8 +347,8 @@ function ModelCatalogSheet(
             <input
               ref={searchInput}
               type="text"
-              aria-label={props.searchPlaceholder ?? 'Search models'}
-              placeholder={props.searchPlaceholder ?? 'Search models'}
+              aria-label={props.searchPlaceholder ?? t('aiChat.searchModels')}
+              placeholder={props.searchPlaceholder ?? t('aiChat.searchModels')}
               value={query()}
               onInput={(event) => setQuery(event.currentTarget.value)}
               class="h-full min-w-0 w-full border-0 bg-transparent p-0 text-base outline-none placeholder:text-ink-extra-muted"
@@ -356,8 +358,8 @@ function ModelCatalogSheet(
             <Show when={groups().length === 0}>
               <div role="status" class="px-4 py-3 text-sm text-ink-muted">
                 {props.options.length === 0
-                  ? (props.emptyMessage ?? 'No models available.')
-                  : 'No models match that search.'}
+                  ? (props.emptyMessage ?? t('aiChat.noModels'))
+                  : t('aiChat.noModelsMatch')}
               </div>
             </Show>
             <For each={groups()}>
@@ -379,7 +381,9 @@ function ModelCatalogSheet(
                           aria-checked={option.id === props.value}
                           aria-label={
                             option.locked
-                              ? `${option.label}, upgrade required`
+                              ? t('aiChat.upgradeRequired', {
+                                  model: option.label,
+                                })
                               : undefined
                           }
                           aria-disabled={props.disabled || undefined}
@@ -419,7 +423,7 @@ function ModelCatalogSheet(
                   }}
                 >
                   <SquaresFour class="size-4 shrink-0 text-ink-muted" />
-                  <span class="flex-1">More models</span>
+                  <span class="flex-1">{t('aiChat.moreModels')}</span>
                   <CaretRight class="size-4" />
                 </MobileDrawer.Item>
               </MobileDrawer.Section>
@@ -485,8 +489,8 @@ export function ModelCatalogMenu(
               searchEl = element;
               props.searchRef?.(element);
             }}
-            aria-label={props.searchPlaceholder ?? 'Search models'}
-            placeholder={props.searchPlaceholder ?? 'Search models'}
+            aria-label={props.searchPlaceholder ?? t('aiChat.searchModels')}
+            placeholder={props.searchPlaceholder ?? t('aiChat.searchModels')}
             value={query()}
             onInput={(event) => setQuery(event.currentTarget.value)}
             onMouseDown={(event: MouseEvent) => event.stopPropagation()}
@@ -505,7 +509,7 @@ export function ModelCatalogMenu(
       {props.children}
       <Show when={props.options.length === 0}>
         <div class="px-3 py-2 text-xs text-ink-muted" role="status">
-          {props.emptyMessage ?? 'No models available.'}
+          {props.emptyMessage ?? t('aiChat.noModels')}
         </div>
       </Show>
       <Show
@@ -520,7 +524,7 @@ export function ModelCatalogMenu(
               }
             >
               <ModelList
-                label="Suggested"
+                label={t('aiChat.suggested')}
                 options={catalog().frontier}
                 value={props.value}
                 disabled={props.disabled}
@@ -543,11 +547,11 @@ export function ModelCatalogMenu(
                       <Dropdown.Sub>
                         <Dropdown.SubTrigger class="h-8 gap-2">
                           <SquaresFour class="size-4 shrink-0 text-ink-muted" />
-                          <span class="flex-1">More models</span>
+                          <span class="flex-1">{t('aiChat.moreModels')}</span>
                           <CaretRight class="size-3.5" />
                         </Dropdown.SubTrigger>
                         <Dropdown.SubContent
-                          aria-label="All models"
+                          aria-label={t('aiChat.allModels')}
                           class="w-72 max-w-[calc(100vw-1rem)] max-h-[min(28rem,var(--kb-popper-content-available-height))] overflow-y-auto overscroll-contain"
                           onOpenAutoFocus={(event: Event) =>
                             event.preventDefault()
@@ -582,7 +586,7 @@ export function ModelCatalogMenu(
                       }}
                     >
                       <SquaresFour class="size-4 shrink-0 text-ink-muted" />
-                      <span class="flex-1">More models</span>
+                      <span class="flex-1">{t('aiChat.moreModels')}</span>
                       <CaretRight class="size-3.5" />
                     </Dropdown.Item>
                   </Show>
@@ -598,7 +602,7 @@ export function ModelCatalogMenu(
                     searchEl?.focus();
                   }}
                 >
-                  Back to Suggested
+                  {t('aiChat.backToSuggested')}
                 </Dropdown.Item>
               </Show>
               <For each={catalog().providers}>
@@ -620,9 +624,7 @@ export function ModelCatalogMenu(
       >
         <Dropdown.Group class="max-h-72 overflow-y-auto overscroll-contain">
           <Dropdown.GroupLabel>
-            {filtered().length === 1
-              ? '1 matching model'
-              : `${filtered().length} matching models`}
+            {t('aiChat.matchingModels', { count: filtered().length })}
           </Dropdown.GroupLabel>
           <For each={filtered()}>
             {(option) => (
@@ -638,7 +640,7 @@ export function ModelCatalogMenu(
           </For>
           <Show when={filtered().length === 0}>
             <div class="px-3 py-4 text-sm text-ink-muted">
-              No models match that search.
+              {t('aiChat.noModelsMatch')}
             </div>
           </Show>
         </Dropdown.Group>

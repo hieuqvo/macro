@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   DEFAULT_MODEL,
   MODEL_PRETTYNAME,
@@ -30,14 +31,30 @@ const ALL_AVAILABLE: ModelOption[] = PAID_MODELS.map((id) => ({
 }));
 
 const MODEL_DESCRIPTION: Record<TModel, string> = {
-  [Model.sonnet55]: 'Everyday writing, coding, and questions',
-  [Model.opus55]: 'Complex tasks and deeper analysis',
-  [Model.haiku55]: 'Quick answers and lighter tasks',
-  [Model.gpt63Astra]: 'Frontier reasoning for the hardest problems',
-  [Model.gpt62Sol]: 'Balanced reasoning, coding, and speed',
-  [Model.gpt61Terra]: 'Fast writing, visual reasoning, and computer use',
-  [Model.gpt6Luna]: 'Fast help with everyday tasks',
-  [Model.gemini4Hydrogen]: 'Fast answers over data and documents',
+  get [Model.sonnet55]() {
+    return t('aiChat.modelSonnet');
+  },
+  get [Model.opus55]() {
+    return t('aiChat.modelOpus');
+  },
+  get [Model.haiku55]() {
+    return t('aiChat.modelHaiku');
+  },
+  get [Model.gpt63Astra]() {
+    return t('aiChat.modelAstra');
+  },
+  get [Model.gpt62Sol]() {
+    return t('aiChat.modelSol');
+  },
+  get [Model.gpt61Terra]() {
+    return t('aiChat.modelTerra');
+  },
+  get [Model.gpt6Luna]() {
+    return t('aiChat.modelLuna');
+  },
+  get [Model.gemini4Hydrogen]() {
+    return t('aiChat.modelGemini');
+  },
 };
 
 const isModel = (id: string): id is TModel =>
@@ -68,7 +85,9 @@ export function ModelSelector(props: ModelSelectorProps) {
         if (isModel(id)) props.onLocked?.(id);
       }}
       compact={props.compact || isMobile()}
-      ariaLabel={`Choose model, ${MODEL_PRETTYNAME[model()]}`}
+      ariaLabel={t('aiChat.chooseModelCurrent', {
+        model: MODEL_PRETTYNAME[model()],
+      })}
       placement="top-end"
       triggerClass={cn(
         'h-8 w-auto gap-1.5 border-0 px-2 text-sm text-ink-subtle hover:bg-hover',

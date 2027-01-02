@@ -5,6 +5,7 @@ import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
 import agentCards from './en/agent-cards';
 import agentControls from './en/agent-controls';
+import agentConversations from './en/agent-conversations';
 import agentCreator from './en/agent-creator';
 import agentNavigation from './en/agent-navigation';
 import agentNotificationSettings from './en/agent-notification-settings';
@@ -15,8 +16,11 @@ import agentScreen from './en/agent-screen';
 import agentSessionLoad from './en/agent-session-load';
 import agentSetup from './en/agent-setup';
 import agentStrips from './en/agent-strips';
+import agentUpdates from './en/agent-updates';
 import agentWork from './en/agent-work';
+import agentsTour from './en/agents-tour';
 import agentsView from './en/agents-view';
+import aiChat from './en/ai-chat';
 import aiToolRows from './en/ai-tool-rows';
 import aiUsage from './en/ai-usage';
 import apiKeys from './en/api-keys';
@@ -157,6 +161,7 @@ import teammateSidebar from './en/teammate-sidebar';
 import timeTracking from './en/time-tracking';
 import tours from './en/tours';
 import tutorials from './en/tutorials';
+import universalInput from './en/universal-input';
 import usage from './en/usage';
 import video from './en/video';
 import viewMenus from './en/view-menus';
@@ -228,6 +233,11 @@ export default {
   routineTriggers,
   routineCatalog,
   routineKnobs,
+  universalInput,
+  agentUpdates,
+  agentConversations,
+  agentsTour,
+  aiChat,
   setup,
   setupPlan,
   agentCreator,

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { useUserId } from '@core/context/user';
 import { NotificationStack } from '@ui';
 import { Show } from 'solid-js';
@@ -29,14 +30,14 @@ export function AgentUpdatesStack(props: {
         }}
       >
         <NotificationStack
-          label="Updates from coding agents"
+          label={t('agentUpdates.stackLabel')}
           title={
             <>
               <span class="size-2 rounded-full bg-warning" aria-hidden="true" />
               <strong>
-                {model.updates().length === 1
-                  ? '1 update from a coding agent'
-                  : `${model.updates().length} updates from coding agents`}
+                {t('agentUpdates.stackTitle', {
+                  count: model.updates().length,
+                })}
               </strong>
             </>
           }

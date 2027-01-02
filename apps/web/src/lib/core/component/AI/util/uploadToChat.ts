@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import {
   SUPPORTED_ATTACHMENT_EXTENSIONS,
   SUPPORTED_IMAGE_ATTACHMENT_EXTENSIONS,
@@ -168,8 +169,8 @@ export function useUploadAttachment(): UploadQueue {
 
             const errorMessage =
               result.error === 'upload'
-                ? `Failed to upload ${filename}`
-                : `Failed to process ${filename} (extraction error)`;
+                ? t('aiChat.uploadFailed', { file: filename })
+                : t('aiChat.processFailed', { file: filename });
             toast.failure(errorMessage);
             console.error('Upload result error:', result);
           }
@@ -186,7 +187,10 @@ export function useUploadAttachment(): UploadQueue {
 
           // Show error toast
           toast.failure(
-            `Failed to upload ${filename}: ${error.message || 'Unknown error'}`
+            t('aiChat.uploadFailedReason', {
+              file: filename,
+              reason: error.message || t('aiChat.unknownError'),
+            })
           );
           console.error('Upload error:', error);
         });
@@ -196,7 +200,7 @@ export function useUploadAttachment(): UploadQueue {
   const upload = (files: File[]) => {
     const allValid = files.every(isFileSupported);
     if (files.length === 0 || !allValid) {
-      toast.failure('Invalid attachment file(s)');
+      toast.failure(t('aiChat.invalidFiles'));
       return [];
     }
 

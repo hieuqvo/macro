@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { match } from 'ts-pattern';
 import {
   type ConversationState,
@@ -119,20 +120,26 @@ type GroupDefinition = {
 const STATUS_GROUPS: GroupDefinition[] = [
   {
     id: 'waiting',
-    label: 'Needs you',
+    get label() {
+      return t('agentsView.groupNeedsYou');
+    },
     counted: true,
     contains: (facts) => facts.state === 'waiting',
   },
   {
     id: 'working',
-    label: 'Working',
+    get label() {
+      return t('agentsView.statusWorking');
+    },
     counted: true,
     contains: (facts) =>
       facts.state === 'working' || facts.state === 'starting',
   },
   {
     id: 'recent',
-    label: 'Recent',
+    get label() {
+      return t('agentsView.groupRecent');
+    },
     counted: false,
     contains: (facts) => facts.state === 'dormant',
   },

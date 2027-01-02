@@ -1,4 +1,5 @@
 import { defaultTaskPropertyValues } from '@app/features/block-md/util/taskComposerProperties';
+import { t } from '@app/lib/i18n';
 import { useQuickAccess } from '@core/context/quickAccess';
 import { normalizeNameText } from '@core/util/name-match-score';
 import {
@@ -178,7 +179,7 @@ export function createTaskFieldSource(
           ...(fields.due_date &&
           !dueDate &&
           !manual[SYSTEM_PROPERTY_IDS.DUE_DATE]
-            ? ['Due date']
+            ? [t('universalInput.dueDate')]
             : []),
           ...inferred.unresolved.filter((name) => {
             const field = definitions().find((f) =>

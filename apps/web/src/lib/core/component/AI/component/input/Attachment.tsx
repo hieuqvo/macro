@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { Attachment, AttachmentPreview } from '@core/component/AI/types';
 import { isImageAttachment } from '@core/component/AI/util/attachment';
 import { ImagePreview } from '@core/component/ImagePreview';
@@ -35,14 +36,14 @@ export function AttachmentList(props: AttachmentListProps) {
 
 function uploadingFilename(preview: AttachmentPreview): string {
   const metadata = preview.metadata;
-  if (!metadata) return 'File';
+  if (!metadata) return t('aiChat.file');
   if (metadata.type === 'document' && 'document_name' in metadata) {
     return metadata.document_name;
   }
   if (metadata.type === 'image' && 'image_name' in metadata) {
     return metadata.image_name;
   }
-  return 'File';
+  return t('aiChat.file');
 }
 
 function UploadingAttachment(props: AttachmentPreview) {
@@ -87,7 +88,7 @@ function ImageAttachment(props: {
         isDss={false}
         onError={(e) => {
           console.error('Failed to load image', e);
-          toast.failure('Failed to load image');
+          toast.failure(t('aiChat.imageFailed'));
           props.onRemove();
         }}
       />
