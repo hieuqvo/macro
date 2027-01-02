@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { formatCompactRelativeTimestamp } from '@entity/utils/timestamp';
 import CheckCircle from '@icon/system/regular/check-circle.svg';
 import ClipboardText from '@icon/system/regular/clipboard-text.svg';
@@ -33,88 +34,125 @@ function reviewSummary(
   const approved = payload.items.filter(
     (item) => item.status === 'completed' || item.status === 'submitting'
   ).length;
-  const actor = payload.by === viewerId ? 'You' : 'Owner';
-  const count = `${total} ${total === 1 ? 'item' : 'items'}`;
-  let summary: string;
+  const actor =
+    payload.by === viewerId ? t('agentSession.you') : t('agentSession.owner');
+  const items = t('agentSessionParts.items', { count: total });
+  const parts: string[] = [];
   if (payload.outcome === 'dismissed') {
-    summary = `${actor} dismissed ${count}`;
+    parts.push(t('agentSessionParts.dismissed', { actor, items }));
   } else if (payload.outcome === 'refused') {
     // Nothing started; the review is open again, unchanged.
-    return { summary: 'Not started · review still open', failed: true };
+    return { summary: t('agentSession.notStarted'), failed: true };
   } else if (settled) {
-    summary = `Review finished · ${completed} of ${count} completed`;
+    parts.push(
+      t('agentSessionParts.reviewFinished', { done: completed, items })
+    );
   } else if (payload.outcome === 'approved') {
-    summary = `${actor} approved ${count}`;
+    parts.push(t('agentSessionParts.approved', { actor, items }));
   } else {
-    summary = `${actor} approved ${approved} of ${count}`;
+    parts.push(
+      t('agentSessionParts.approvedSome', { actor, done: approved, items })
+    );
   }
-  if (failed) summary += ` · ${failed} failed`;
-  if (uncertain) summary += ` · ${uncertain} unconfirmed`;
-  return { summary, failed: failed > 0 || uncertain > 0 };
+  if (failed) parts.push(t('agentSessionParts.failedCount', { count: failed }));
+  if (uncertain)
+    parts.push(t('agentSessionParts.unconfirmedCount', { count: uncertain }));
+  return { summary: parts.join(' · '), failed: failed > 0 || uncertain > 0 };
 }
 
-function countLabel(count: number, one: string, many: string) {
-  return `${count} ${count === 1 ? one : many}`;
-}
-
-/** Events stored before Linear and Jira imports carry no source: Notion's. */
-function importLabel(source: ImportWorkspace = 'notion') {
+/**
+ * The importing app, or `undefined` for Notion, whose import rows name no
+ * source. Events stored before Linear and Jira imports carry none either.
+ */
+function importSource(source: ImportWorkspace = 'notion'): string | undefined {
   return match(source)
-    .with('notion', () => 'Import')
-    .with('linear', () => 'Linear import')
-    .with('jira', () => 'Jira import')
-    .with('asana', () => 'Asana import')
-    .with('hubspot', () => 'HubSpot import')
-    .with('attio', () => 'Attio import')
-    .with('clickup', () => 'ClickUp import')
-    .with('google_drive', () => 'Google Drive import')
+    .with('notion', () => undefined)
+    .with('linear', () => 'Linear')
+    .with('jira', () => 'Jira')
+    .with('asana', () => 'Asana')
+    .with('hubspot', () => 'HubSpot')
+    .with('attio', () => 'Attio')
+    .with('clickup', () => 'ClickUp')
+    .with('google_drive', () => 'Google Drive')
     .exhaustive();
 }
 
 function importPlanSummary(plan: ImportPlan) {
   // Tracker plans copy projects and turn issues into tasks.
   const counts = match(plan.source ?? 'notion')
-    .with('notion', () => {
-      let notion = `${plan.copy} to copy`;
-      if (plan.taskLists)
-        notion += ` · ${countLabel(plan.taskLists, 'task list', 'task lists')}`;
-      return notion;
-    })
-    .with('linear', 'jira', 'asana', 'clickup', () =>
-      [
-        countLabel(plan.taskLists, 'task', 'tasks'),
-        ...(plan.copy ? [countLabel(plan.copy, 'project', 'projects')] : []),
-      ].join(' · ')
-    )
-    .with('hubspot', 'attio', () => countLabel(plan.copy, 'record', 'records'))
-    .with('google_drive', () => countLabel(plan.copy, 'item', 'items'))
+    .with('notion', () => [
+      t('agentSessionParts.toCopy', { count: plan.copy }),
+      ...(plan.taskLists
+        ? [t('agentSessionParts.taskLists', { count: plan.taskLists })]
+        : []),
+    ])
+    .with('linear', 'jira', 'asana', 'clickup', () => [
+      t('agentSessionParts.tasks', { count: plan.taskLists }),
+      ...(plan.copy
+        ? [t('agentSessionParts.projects', { count: plan.copy })]
+        : []),
+    ])
+    .with('hubspot', 'attio', () => [
+      t('agentSessionParts.records', { count: plan.copy }),
+    ])
+    .with('google_drive', () => [
+      t('agentSessionParts.items', { count: plan.copy }),
+    ])
     .exhaustive();
-  let summary = `${importLabel(plan.source)} plan ready · ${counts}`;
+  const source = importSource(plan.source);
+  const parts = [
+    source
+      ? t('agentSessionParts.planReadyFrom', { source })
+      : t('agentSessionParts.planReady'),
+    ...counts,
+  ];
   if (plan.byHand)
-    summary += ` · ${plan.byHand} ${plan.byHand === 1 ? 'needs' : 'need'} you`;
-  return { summary, failed: false };
+    parts.push(t('agentSessionParts.needYou', { count: plan.byHand }));
+  return { summary: parts.join(' · '), failed: false };
 }
 
 /** Counts only: an import report's error text can quote source content. */
 function importSettlementSummary(report: ImportSettlement) {
-  const ending = match(report.outcome)
-    .with('completed', () => 'finished')
-    .with('failed', () => 'failed')
-    .with('cancelled', () => 'cancelled')
+  const source = importSource(report.source);
+  const heading = match(report.outcome)
+    .with('completed', () =>
+      source
+        ? t('agentSessionParts.importFinishedFrom', { source })
+        : t('agentSessionParts.importFinished')
+    )
+    .with('failed', () =>
+      source
+        ? t('agentSessionParts.importFailedFrom', { source })
+        : t('agentSessionParts.importFailed')
+    )
+    .with('cancelled', () =>
+      source
+        ? t('agentSessionParts.importCancelledFrom', { source })
+        : t('agentSessionParts.importCancelled')
+    )
     .exhaustive();
-  const heading = `${importLabel(report.source)} ${ending}`;
-  let summary = `${heading} · ${report.imported} of ${report.planned} imported`;
+  const parts = [
+    heading,
+    t('agentSessionParts.importedOf', {
+      done: report.imported,
+      total: report.planned,
+    }),
+  ];
   const failures = report.failureCount ?? report.failures.length;
-  if (failures) summary += ` · ${failures} failed`;
-  if (report.partialDatabaseRows) {
-    const rows = report.partialDatabaseRows;
-    summary += ` · ${rows} ${rows === 1 ? 'row' : 'rows'} from unfinished databases`;
-  }
-  const handCount = report.handItems.length;
-  if (handCount)
-    summary += ` · ${handCount} ${handCount === 1 ? 'needs' : 'need'} you`;
+  if (failures)
+    parts.push(t('agentSessionParts.failedCount', { count: failures }));
+  if (report.partialDatabaseRows)
+    parts.push(
+      t('agentSessionParts.unfinishedRows', {
+        count: report.partialDatabaseRows,
+      })
+    );
+  if (report.handItems.length)
+    parts.push(
+      t('agentSessionParts.needYou', { count: report.handItems.length })
+    );
   return {
-    summary,
+    summary: parts.join(' · '),
     failed: report.outcome === 'failed' || failures > 0,
   };
 }
@@ -130,7 +168,9 @@ export function SessionEventRow(props: {
     match(props.event)
       .with({ kind: 'app.connected' }, (event) => ({
         icon: Plug,
-        summary: `${event.payload.app} connected`,
+        summary: t('agentSessionParts.appConnected', {
+          app: event.payload.app,
+        }),
         failed: false,
         review: false,
       }))
@@ -159,7 +199,7 @@ export function SessionEventRow(props: {
       }))
       .exhaustive((_unknown) => ({
         icon: Info,
-        summary: 'System event',
+        summary: t('agentSession.systemEvent'),
         failed: false,
         review: false,
       }));
@@ -200,7 +240,7 @@ export function SessionEventRow(props: {
             class="shrink-0"
             onClick={() => open()(props.event.subjectId)}
           >
-            View review
+            {t('agentSession.viewReview')}
           </Button>
         )}
       </Show>

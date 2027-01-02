@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import ShieldCheck from '@icon/system/regular/shield-check.svg';
 import { Card, Item } from '@ui';
 import { Show } from 'solid-js';
@@ -19,7 +20,7 @@ export function PermissionCard(
       variant="filled"
       depth={3}
       role="region"
-      aria-label="Permission request"
+      aria-label={t('agentRequests.permissionRequest')}
       class="overflow-hidden"
     >
       <Card.Header>
@@ -28,11 +29,11 @@ export function PermissionCard(
             <ShieldCheck />
           </Item.Media>
           <Item.Content class="gap-0.5">
-            <Card.Title>Approval needed</Card.Title>
+            <Card.Title>{t('agentRequests.approvalNeeded')}</Card.Title>
             <Card.Description class="leading-5">
               {props.canAnswer
-                ? 'Review this action before the agent continues.'
-                : 'Waiting for a session editor to approve this action.'}
+                ? t('agentRequests.reviewAction')
+                : t('agentRequests.waitingApproval')}
             </Card.Description>
           </Item.Content>
         </Item>

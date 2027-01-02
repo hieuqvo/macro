@@ -60,9 +60,9 @@ export function AgentSessionRow(props: {
         aria-label={props.title}
         aria-description={[
           props.failed
-            ? 'Last turn failed'
+            ? t('agentsView.lastTurnFailed')
             : conversationStateLabel(props.state),
-          props.unread ? 'Unread' : undefined,
+          props.unread ? t('agentsView.statusUnread') : undefined,
         ]
           .filter(Boolean)
           .join(' · ')}

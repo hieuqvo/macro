@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import { CalendarDraftComposer } from '@core/component/AI/component/tool/calendar/DraftComposer';
 import { EmailDraftComposer } from '@core/component/AI/component/tool/email/DraftComposer';
 import type { UserToolReviewSink } from '@core/component/AI/component/tool/user-tool-review';
@@ -153,10 +154,7 @@ export function ReviewStack(props: {
     canAct: () =>
       !locked() &&
       record().items.find((item) => item.id === id)?.status === 'pending',
-    lockedNotice: () =>
-      !props.canAct
-        ? 'Only the person whose account this review uses can submit it.'
-        : undefined,
+    lockedNotice: () => (!props.canAct ? t('importPlan.ownerOnly') : undefined),
     onEdit: (draft) => {
       controller.edit(id, toDraft(draft));
     },
@@ -181,13 +179,15 @@ export function ReviewStack(props: {
   const progress = () =>
     [
       completed() > 0
-        ? `${completed()} ${reviewWording(record().kind).done.toLowerCase()}`
+        ? t(reviewWording(record().kind).countDone, { count: completed() })
         : '',
-      dismissed() > 0 ? `${dismissed()} dismissed` : '',
+      dismissed() > 0
+        ? t('importPlan.countDismissed', { count: dismissed() })
+        : '',
       needsAttention() > 0
-        ? `${needsAttention()} ${needsAttention() === 1 ? 'needs' : 'need'} attention`
+        ? t('importPlan.countAttention', { count: needsAttention() })
         : '',
-      pending() > 0 ? `${pending()} remaining` : '',
+      pending() > 0 ? t('importPlan.countRemaining', { count: pending() }) : '',
     ]
       .filter(Boolean)
       .join(' · ');
@@ -210,12 +210,15 @@ export function ReviewStack(props: {
           onNavigate={navigate}
         />
         <span class="sr-only" role="status">
-          Draft {index() + 1} of {record().items.length}
+          {t('importPlan.draftOf', {
+            index: index() + 1,
+            total: record().items.length,
+          })}
         </span>
       </Show>
       <Show when={record().presentedAt == null}>
         <p role="status" class="mb-2 text-xs text-ink-muted">
-          Preparing saved review…
+          {t('importPlan.preparingReview')}
         </p>
       </Show>
       <Show when={controller.error()}>
@@ -231,10 +234,10 @@ export function ReviewStack(props: {
             disabled={working()}
             onClick={() => fireAndForget(controller.reload(), 'agent-reviews')}
           >
-            Reload saved review
+            {t('importPlan.reload')}
           </Button>
           <span class="text-xs text-ink-muted">
-            Reloading replaces unsaved edits with the saved draft.
+            {t('importPlan.reloadHint')}
           </span>
         </div>
       </Show>
@@ -255,7 +258,7 @@ export function ReviewStack(props: {
       </Show>
       <Show when={startedByAgent(record(), current())}>
         <p class="mb-2 px-1 text-xs text-ink-muted">
-          Started by the agent at your request
+          {t('importPlan.startedAtYourRequest')}
         </p>
       </Show>
       <ReviewDeck
@@ -337,7 +340,7 @@ export function ReviewStack(props: {
               setConfirmationOpen(true);
             }}
           >
-            {reviewWording(record().kind).verb} all ({pending()})
+            {t(reviewWording(record().kind).all, { count: pending() })}
           </Button>
         </footer>
         <ConfirmDialog
@@ -376,40 +379,41 @@ function mapDraft<T>(
 function reviewWording(kind: Review['kind']) {
   return match(kind)
     .with('email', () => ({
-      verb: 'Send',
-      noun: 'email',
-      working: 'Sending…',
-      done: 'Sent',
-      batchBody:
-        'Each email will be sent to the recipients shown in its draft.',
+      all: 'importPlan.sendAll' as const,
+      batch: 'importPlan.sendCount' as const,
+      countDone: 'importPlan.countSent' as const,
+      working: t('importPlan.sending'),
+      done: t('importPlan.sent'),
+      batchBody: t('importPlan.emailBatch'),
     }))
     .with('calendar', () => ({
-      verb: 'Create',
-      noun: 'event',
-      working: 'Creating…',
-      done: 'Created',
-      batchBody:
-        'These events will be created and guests will receive invitations.',
+      all: 'importPlan.createAll' as const,
+      batch: 'importPlan.createCount' as const,
+      countDone: 'importPlan.countCreated' as const,
+      working: t('importPlan.creating'),
+      done: t('importPlan.created'),
+      batchBody: t('importPlan.eventBatch'),
     }))
     .with('import', () => ({
-      verb: 'Import',
-      noun: 'import',
-      working: 'Importing…',
-      done: 'Imported',
-      batchBody: 'These imports will start right away.',
+      all: 'importPlan.importAll' as const,
+      batch: 'importPlan.importCount' as const,
+      countDone: 'importPlan.countImported' as const,
+      working: t('importPlan.importing'),
+      done: t('importPlan.imported'),
+      batchBody: t('importPlan.importBatch'),
     }))
     .with('crm_deletion', () => ({
-      verb: 'Delete',
-      noun: 'deletion',
-      working: 'Deleting…',
-      done: 'Deleted',
-      batchBody: 'These companies and people will be deleted.',
+      all: 'importPlan.deleteAll' as const,
+      batch: 'importPlan.deleteCount' as const,
+      countDone: 'importPlan.countDeleted' as const,
+      working: t('importPlan.deleting'),
+      done: t('importPlan.deleted'),
+      batchBody: t('importPlan.deletionBatch'),
     }))
     .exhaustive();
 }
 function batchLabel(kind: Review['kind'], count: number): string {
-  const wording = reviewWording(kind);
-  return `${wording.verb} ${count} ${wording.noun}${count === 1 ? '' : 's'}`;
+  return t(reviewWording(kind).batch, { count });
 }
 function statusLabel(
   status: ReviewItem['status'] | undefined,
@@ -418,12 +422,9 @@ function statusLabel(
   return match(status)
     .with('submitting', () => reviewWording(kind).working)
     .with('completed', () => reviewWording(kind).done)
-    .with('dismissed', () => 'Dismissed')
-    .with(
-      'unknown',
-      () => 'Outcome unknown — check the destination before trying again.'
-    )
-    .with('pending', undefined, () => 'Draft')
+    .with('dismissed', () => t('importPlan.dismissed'))
+    .with('unknown', () => t('importPlan.outcomeUnknown'))
+    .with('pending', undefined, () => t('importPlan.draft'))
     .exhaustive();
 }
 function reviewSummary(
@@ -433,12 +434,12 @@ function reviewSummary(
 ): ReviewSummary {
   const summary = {
     id: item.id,
-    title: 'Import plan',
+    title: t('importPlan.plan'),
     description: '',
     status: item.error
-      ? 'Needs attention'
+      ? t('importPlan.needsAttention')
       : item.status === 'unknown'
-        ? 'Check status'
+        ? t('importPlan.checkStatus')
         : statusLabel(item.status, review.kind),
     needsAttention: Boolean(item.error) || item.status === 'unknown',
   };
@@ -448,7 +449,7 @@ function reviewSummary(
       if (!email) return summary;
       return {
         ...summary,
-        title: email.subject || '(No subject)',
+        title: email.subject || t('importPlan.noSubject'),
         description:
           email.to
             .map((recipient) =>
@@ -456,7 +457,7 @@ function reviewSummary(
                 ? `${recipient.name} <${recipient.email}>`
                 : recipient.email
             )
-            .join(', ') || 'No recipients',
+            .join(', ') || t('importPlan.noRecipients'),
       };
     })
     .with({ kind: 'calendar' }, (review) => {
@@ -465,8 +466,8 @@ function reviewSummary(
       const time = event.time;
       const description =
         time.kind === 'allDay'
-          ? `${time.startDate} · All day`
-          : new Date(time.startsAt).toLocaleString(undefined, {
+          ? t('importPlan.allDay', { date: time.startDate })
+          : new Date(time.startsAt).toLocaleString(formatLocale(), {
               month: 'short',
               day: 'numeric',
               hour: 'numeric',
@@ -475,7 +476,7 @@ function reviewSummary(
             });
       return {
         ...summary,
-        title: event.title || '(Untitled event)',
+        title: event.title || t('importPlan.untitledEvent'),
         description,
       };
     })

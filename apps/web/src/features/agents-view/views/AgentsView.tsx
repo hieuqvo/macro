@@ -274,7 +274,7 @@ function AgentsWorkspace(props: AgentsViewProps) {
       knownKindForBot(botId, rosterSource.roster())
     );
 
-  onMount(() => panel.handle.setDisplayName('Agents'));
+  onMount(() => panel.handle.setDisplayName(t('agentsView.agents')));
 
   let composerFocus: (() => void) | undefined;
   const showComposer = () => {
@@ -463,7 +463,7 @@ function AgentsWorkspace(props: AgentsViewProps) {
       referredFrom: 'agents',
     });
     if (result.status === 'reused' && result.owner !== result.sourceOwner) {
-      toast.alert('Content already open');
+      toast.alert(t('agentsView.contentAlreadyOpen'));
     }
   };
   const startConversation = (start: StartConversation) => {
@@ -504,9 +504,9 @@ function AgentsWorkspace(props: AgentsViewProps) {
   };
   const backToPreviousPage = () => leaveAgentsPage(panel.handle);
   const pageTitle = () => {
-    if (page() === 'routines') return 'Routines';
-    if (page() === 'agents') return 'Agents';
-    if (page() === 'connections') return 'Integrations';
+    if (page() === 'routines') return t('agentsView.routines');
+    if (page() === 'agents') return t('agentsView.agents');
+    if (page() === 'connections') return t('agentsView.integrations');
     if (page() === 'archived') return t('viewMenus.archived');
     return undefined;
   };

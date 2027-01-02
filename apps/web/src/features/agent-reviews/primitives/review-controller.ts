@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { ThrownResultError, thrownResultErrorHasCode } from '@core/util/result';
 import { INVALID_REVIEW_DECISION } from '@service-agent-harness/reviews';
@@ -71,9 +72,7 @@ export function createReviewController(
       await saveDrafts();
       return true;
     } catch {
-      setError(
-        'This review could not be saved. Your edits remain here. Reload the saved review before trying again.'
-      );
+      setError(t('importPlan.saveFailed'));
       return false;
     } finally {
       setSaving(false);
@@ -115,9 +114,7 @@ export function createReviewController(
         setValidation(failure.message);
         return false;
       }
-      setError(
-        'The review changed or the request could not be confirmed. Reload its saved status before taking another action.'
-      );
+      setError(t('importPlan.unconfirmed'));
       return false;
     } finally {
       setBusy(false);
@@ -137,7 +134,7 @@ export function createReviewController(
       setError(undefined);
       return true;
     } catch {
-      setError('The saved review could not be loaded. Please try again.');
+      setError(t('importPlan.savedLoadFailed'));
       return false;
     } finally {
       setBusy(false);

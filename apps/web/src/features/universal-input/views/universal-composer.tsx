@@ -33,8 +33,18 @@ import type { UniversalInputController } from '../primitives/universal-input';
 
 type TypeOption = { value: Intent | 'auto'; label: string };
 const TYPE_OPTIONS: TypeOption[] = [
-  { value: 'auto', label: 'Auto' },
-  ...intents.map((value) => ({ value, label: intentLabels[value] })),
+  {
+    value: 'auto',
+    get label() {
+      return t('universalInput.auto');
+    },
+  },
+  ...intents.map((value) => ({
+    value,
+    get label() {
+      return intentLabels[value];
+    },
+  })),
 ];
 
 function ComposerFooter(props: {
@@ -47,9 +57,11 @@ function ComposerFooter(props: {
     const intent = s.draft().intent;
     // The event draft speaks the interface language; the other drafts don't yet.
     if (s.sending() && !s.savingEmailDraft())
-      return intent === 'calendar' ? t('calendar.draftCreating') : 'Working…';
+      return intent === 'calendar'
+        ? t('calendar.draftCreating')
+        : t('universalInput.working');
     if (intent === 'calendar') return t('calendar.createEvent');
-    return intent ? actionLabels[intent] : 'Continue';
+    return intent ? actionLabels[intent] : t('universalInput.continue');
   };
   return (
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -64,7 +76,9 @@ function ComposerFooter(props: {
             disabled={s.sending() || s.pending() || !!s.emailDraftValidation()}
             onClick={() => fireAndForget(s.saveEmailDraft(), 'universal-input')}
           >
-            {s.savingEmailDraft() ? 'Saving…' : 'Save as draft'}
+            {s.savingEmailDraft()
+              ? t('universalInput.saving')
+              : t('universalInput.saveAsDraft')}
           </Button>
         </Show>
         {props.modelControl}
@@ -121,13 +135,13 @@ export function UniversalComposer(props: {
   registerHotkey({
     ...typeHotkeys,
     hotkey: 'shift+cmd+arrowright',
-    description: 'Next content type',
+    description: t('universalInput.nextType'),
     keyDownHandler: (event) => cycleType(1, event),
   });
   registerHotkey({
     ...typeHotkeys,
     hotkey: 'shift+cmd+arrowleft',
-    description: 'Previous content type',
+    description: t('universalInput.previousType'),
     keyDownHandler: (event) => cycleType(-1, event),
   });
   const fields = () => (
@@ -154,10 +168,14 @@ export function UniversalComposer(props: {
             disabled={s.sending()}
             disallowEmptySelection
           >
-            <Select.Label class="sr-only">Content type</Select.Label>
+            <Select.Label class="sr-only">
+              {t('universalInput.contentType')}
+            </Select.Label>
             <Tooltip
               as="span"
-              label={`Change type · ${IS_MAC ? '⌘' : 'Ctrl'} + Shift + ←/→`}
+              label={t('universalInput.changeType', {
+                keys: `${IS_MAC ? '⌘' : 'Ctrl'} + Shift + ←/→`,
+              })}
               disabled={typeMenuOpen()}
             >
               <Select.Trigger
@@ -169,7 +187,7 @@ export function UniversalComposer(props: {
                   {(selection) => {
                     const selected = selection.selectedOption();
                     return selected.value === 'auto'
-                      ? `Auto${type() ? ` · ${intentLabels[type()!]}` : ''}`
+                      ? `${t('universalInput.auto')}${type() ? ` · ${intentLabels[type()!]}` : ''}`
                       : selected.label;
                   }}
                 </Select.Value>
@@ -196,21 +214,25 @@ export function UniversalComposer(props: {
             </Show>
             <Show when={s.pending() && type() !== 'search'}>
               <span role="status" class="text-xs text-ink-muted">
-                {type() ? 'Updating fields…' : 'Finding the shape…'}
+                {type()
+                  ? t('universalInput.updatingFields')
+                  : t('universalInput.findingShape')}
               </span>
             </Show>
           </div>
         </div>
         <div
           role="region"
-          aria-label="Suggested fields"
+          aria-label={t('universalInput.suggestedFields')}
           class="min-h-0 space-y-4 overscroll-contain [overflow-y:var(--universal-input-body-overflow,visible)] empty:hidden"
         >
           <Show when={a.attachmentCount()}>
             <div class="flex items-center gap-2 text-xs text-ink-muted">
-              <span>{a.attachmentCount()} attached item(s) · AI context</span>
+              <span>
+                {t('universalInput.attached', { count: a.attachmentCount() })}
+              </span>
               <Button size="sm" variant="ghost" onClick={a.clearAttachments}>
-                Remove
+                {t('universalInput.remove')}
               </Button>
             </div>
           </Show>
@@ -222,8 +244,7 @@ export function UniversalComposer(props: {
           >
             <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-panel px-3 py-2.5">
               <p class="text-xs text-ink-muted">
-                Connect Google to send email and create calendar events. Then
-                return here to compose.
+                {t('universalInput.connectGoogleHint')}
               </p>
               <Button
                 size="sm"
@@ -233,7 +254,7 @@ export function UniversalComposer(props: {
                   fireAndForget(a.connectGoogle(), 'universal-input')
                 }
               >
-                Connect Google
+                {t('universalInput.connectGoogle')}
               </Button>
             </div>
           </Show>
@@ -248,7 +269,7 @@ export function UniversalComposer(props: {
                 <Suspense
                   fallback={
                     <Skeleton.Root
-                      label="Loading task properties"
+                      label={t('universalInput.loadingTaskProperties')}
                       class="flex gap-2"
                     >
                       <Skeleton.Box radius="full" class="h-6 w-20" />
@@ -310,7 +331,7 @@ export function UniversalComposer(props: {
           {result().message}
           <Show when={result().open}>
             <Button size="sm" variant="ghost" onClick={() => result().open?.()}>
-              Open
+              {t('universalInput.open')}
             </Button>
           </Show>
         </div>
@@ -320,7 +341,7 @@ export function UniversalComposer(props: {
   return (
     <section
       class="contents"
-      aria-label="Create or find something"
+      aria-label={t('universalInput.region')}
       ref={attachHotkeys}
     >
       {props.layout({

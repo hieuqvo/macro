@@ -80,7 +80,7 @@ export function AgentSessionListItem(props: Props) {
     <AgentSessionRow
       id={props.entity.id}
       domId={props.domId}
-      title={props.entity.name || 'Untitled conversation'}
+      title={props.entity.name || t('agentWork.untitledConversation')}
       kind={mode()}
       state={state()}
       failed={failed()}

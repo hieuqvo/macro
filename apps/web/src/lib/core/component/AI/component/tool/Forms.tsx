@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import ListChecks from '@icon/system/regular/list-checks.svg';
 import { invalidateAuthoredForm } from '@queries/storage/form-tools';
@@ -39,14 +40,14 @@ function Card(props: {
 function mutationStatus(result: FormMutation | undefined) {
   if (!result) return undefined;
   return result.state === 'completed'
-    ? 'Saved'
+    ? t('aiTools.saved')
     : result.state === 'savedPendingProjection'
-      ? 'Draft saved'
-      : 'Partially saved';
+      ? t('aiTools.draftSaved')
+      : t('aiTools.partiallySaved');
 }
 function mutationHandler<
   Name extends 'CreateForm' | 'EditForm' | 'SetFormAccess',
->(name: Name, label: string) {
+>(name: Name, label: () => string) {
   return createToolRenderer({
     name,
     handleResponse: (ctx) => {
@@ -59,7 +60,7 @@ function mutationHandler<
     },
     render: (ctx) => (
       <Card
-        label={label}
+        label={label()}
         status={mutationStatus(ctx.response?.data)}
         renderContext={ctx.renderContext}
       >
@@ -70,8 +71,8 @@ function mutationHandler<
     ),
   });
 }
-const createForm = mutationHandler('CreateForm', 'Create form');
-const editForm = mutationHandler('EditForm', 'Edit form');
+const createForm = mutationHandler('CreateForm', () => t('aiTools.createForm'));
+const editForm = mutationHandler('EditForm', () => t('aiTools.editForm'));
 type ReadResponse = NamedTool<'ReadForm', 'response'>['data'];
 function authoringRead(result?: ReadResponse) {
   return result?.view === 'authoring' ? result : undefined;
@@ -83,8 +84,8 @@ const readForm = createToolRenderer({
   name: 'ReadForm',
   render: (ctx) => (
     <Card
-      label="Read form"
-      status={ctx.response ? 'Loaded' : undefined}
+      label={t('aiTools.readForm')}
+      status={ctx.response ? t('aiTools.loaded') : undefined}
       renderContext={ctx.renderContext}
     >
       <Switch>
@@ -95,9 +96,11 @@ const readForm = createToolRenderer({
               <Show when={read().summary}>
                 {(summary) => (
                   <p class="text-sm text-ink-muted">
-                    {summary().submitted} submitted responses ·{' '}
-                    {summary().stopped} signed-in respondents stopped ·{' '}
-                    {summary().rows} rows in the table (including other sources)
+                    {t('aiToolSentences.formStats', {
+                      submitted: summary().submitted,
+                      stopped: summary().stopped,
+                      rows: summary().rows,
+                    })}
                   </p>
                 )}
               </Show>
@@ -110,24 +113,24 @@ const readForm = createToolRenderer({
               <p>{read().detail.form.name}</p>
               <p>
                 {read().acceptingResponses
-                  ? 'Accepting responses'
-                  : 'Not accepting responses'}
+                  ? t('aiTools.acceptingResponses')
+                  : t('aiTools.notAcceptingResponses')}
               </p>
               <a
                 href={read().respondentUrl}
                 class="text-accent hover:underline"
               >
-                Open respondent page
+                {t('aiTools.openRespondentPage')}
               </a>
               <For each={read().detail.sections}>
                 {(section) => (
                   <p>
                     {section.title ||
                       (section.kind === 'gate'
-                        ? 'Gate'
+                        ? t('aiTools.gate')
                         : section.kind === 'booking'
-                          ? 'Booking'
-                          : 'Questions')}
+                          ? t('aiTools.booking')
+                          : t('aiTools.questions'))}
                   </p>
                 )}
               </For>
@@ -142,14 +145,21 @@ const listForms = createToolRenderer({
   name: 'ListForms',
   render: (ctx) => (
     <Card
-      label="Find forms"
-      status={ctx.response ? `${ctx.response.data.total} found` : undefined}
+      label={t('aiTools.findForms')}
+      status={
+        ctx.response
+          ? t('aiTools.foundCount', { count: ctx.response.data.total })
+          : undefined
+      }
       renderContext={ctx.renderContext}
     >
       <Show when={ctx.response?.data}>
         {(result) => (
           <div class="space-y-2 text-sm">
-            <For each={result().forms} fallback={<p>No matching forms.</p>}>
+            <For
+              each={result().forms}
+              fallback={<p>{t('aiTools.noMatchingForms')}</p>}
+            >
               {(item) => (
                 <div>
                   <a class="text-accent hover:underline" href={item.editorUrl}>
@@ -162,9 +172,7 @@ const listForms = createToolRenderer({
               )}
             </For>
             <Show when={result().truncated}>
-              <p class="text-ink-muted">
-                Showing the first 50. Narrow the search to see more.
-              </p>
+              <p class="text-ink-muted">{t('aiTools.firstFifty')}</p>
             </Show>
           </div>
         )}
@@ -172,7 +180,9 @@ const listForms = createToolRenderer({
     </Card>
   ),
 });
-const setFormAccess = mutationHandler('SetFormAccess', 'Set form access');
+const setFormAccess = mutationHandler('SetFormAccess', () =>
+  t('aiTools.setFormAccess')
+);
 export const formsToolHandlers: FormToolHandlerMap = {
   CreateForm: createForm,
   ReadForm: readForm,

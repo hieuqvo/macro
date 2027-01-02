@@ -1,3 +1,5 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { formatLocale, t } from '@app/lib/i18n';
 import { useChannelName } from '@core/context/channels';
 import EyeIcon from '@icon/system/regular/eye.svg';
 import {
@@ -22,11 +24,11 @@ function parseDate(value: string | null | undefined) {
 }
 
 function formatDay(date: Date) {
-  if (isToday(date)) return 'Today';
-  if (isYesterday(date)) return 'Yesterday';
+  if (isToday(date)) return t('aiTools.today');
+  if (isYesterday(date)) return t('aiTools.yesterday');
 
   const now = new Date();
-  return date.toLocaleDateString(undefined, {
+  return date.toLocaleDateString(formatLocale(), {
     month: 'short',
     day: 'numeric',
     year: isSameYear(date, now) ? undefined : 'numeric',
@@ -34,7 +36,7 @@ function formatDay(date: Date) {
 }
 
 function formatTime(date: Date) {
-  return date.toLocaleTimeString(undefined, {
+  return date.toLocaleTimeString(formatLocale(), {
     hour: 'numeric',
     minute: '2-digit',
   });
@@ -66,9 +68,9 @@ function formatTimeRange(
     return `${formatDateTime(from)} → ${formatDateTime(to)}`;
   }
 
-  if (from) return `after ${formatDateTime(from)}`;
-  if (to) return `before ${formatDateTime(to)}`;
-  return 'time range';
+  if (from) return t('aiTools.rangeAfter', { time: formatDateTime(from) });
+  if (to) return t('aiTools.rangeBefore', { time: formatDateTime(to) });
+  return t('aiTools.timeRange');
 }
 
 function formatReadChannelWindow(args: {
@@ -78,25 +80,32 @@ function formatReadChannelWindow(args: {
   direction?: 'older' | 'newer' | null;
 }) {
   return match(args)
-    .with(
-      { windowType: 'timeRange' },
-      ({ from, to }) => `filtered by activity ${formatTimeRange(from, to)}`
+    .with({ windowType: 'timeRange' }, ({ from, to }) =>
+      t('aiTools.filteredByActivity', { range: formatTimeRange(from, to) })
     )
     .with(
       { windowType: 'page', direction: P.union('older', 'newer') },
-      ({ direction }) => `page ${direction}`
+      ({ direction }) =>
+        t(
+          direction === 'older'
+            ? 'aiToolSentences.pageOlder'
+            : 'aiToolSentences.pageNewer'
+        )
     )
-    .with({ windowType: 'page' }, () => 'page')
-    .with({ windowType: 'aroundMessage' }, () => 'around message')
-    .with({ windowType: 'messages' }, () => 'specific messages')
-    .with({ windowType: 'latest' }, () => 'latest')
-    .exhaustive(() => 'latest');
+    .with({ windowType: 'page' }, () => t('aiTools.page'))
+    .with({ windowType: 'aroundMessage' }, () => t('aiTools.aroundMessage'))
+    .with({ windowType: 'messages' }, () => t('aiTools.specificMessages'))
+    .with({ windowType: 'latest' }, () => t('aiTools.latest'))
+    .exhaustive(() => t('aiTools.latest'));
 }
 
 export const readChannelMessagesHandler = createToolRenderer({
   name: 'ReadChannelMessages',
   render: (ctx) => {
-    const channelName = useChannelName(ctx.tool.data.channelId, 'Channel');
+    const channelName = useChannelName(
+      ctx.tool.data.channelId,
+      t('aiTools.channel')
+    );
     const messageCount = () => ctx.response?.data.messages?.length ?? 0;
     const windowLabel = () =>
       formatReadChannelWindow({
@@ -118,11 +127,12 @@ export const readChannelMessagesHandler = createToolRenderer({
         <div class="flex min-w-0 flex-1 flex-col gap-1">
           <div class="flex min-w-0 items-center justify-between gap-3 overflow-hidden">
             <span class="min-w-0 truncate">
-              Read messages in <span class="text-ink">{channelName()}</span>
+              {t('aiTools.readMessagesIn')}{' '}
+              <span class="text-ink">{channelName()}</span>
             </span>
             {ctx.response && (
               <span class="shrink-0 whitespace-nowrap text-xs text-ink-extra-muted">
-                {messageCount()} messages
+                {t('aiToolCounts.anyMessages', { count: messageCount() })}
               </span>
             )}
           </div>
@@ -138,13 +148,21 @@ export const readChannelMessagesHandler = createToolRenderer({
 export const readChannelMessageContextHandler = createToolRenderer({
   name: 'ReadChannelMessageContext',
   render: (ctx) => {
-    const channelName = useChannelName(ctx.tool.data.channelId, 'Channel');
+    const channelName = useChannelName(
+      ctx.tool.data.channelId,
+      t('aiTools.channel')
+    );
 
     return (
       <BaseTool type="call" icon={EyeIcon} renderContext={ctx.renderContext}>
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <span class="min-w-0 truncate">
-            Read <span class="text-ink">{channelName()}</span> message context
+            <RichMessage
+              message={t('aiToolSentences.messageContext', {
+                name: channelName() ?? '',
+              })}
+              tags={{ channel: (text) => <span class="text-ink">{text}</span> }}
+            />
           </span>
         </div>
       </BaseTool>
@@ -155,18 +173,26 @@ export const readChannelMessageContextHandler = createToolRenderer({
 export const readChannelThreadHandler = createToolRenderer({
   name: 'ReadChannelThread',
   render: (ctx) => {
-    const channelName = useChannelName(ctx.tool.data.channelId, 'Channel');
+    const channelName = useChannelName(
+      ctx.tool.data.channelId,
+      t('aiTools.channel')
+    );
     const replyCount = () => ctx.response?.data.replies?.length ?? 0;
 
     return (
       <BaseTool type="call" icon={EyeIcon} renderContext={ctx.renderContext}>
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <span class="min-w-0 truncate">
-            Read <span class="text-ink">{channelName()}</span> thread
+            <RichMessage
+              message={t('aiToolSentences.channelThread', {
+                name: channelName() ?? '',
+              })}
+              tags={{ channel: (text) => <span class="text-ink">{text}</span> }}
+            />
           </span>
           {ctx.response && (
             <span class="shrink-0 whitespace-nowrap text-xs text-ink-extra-muted">
-              {replyCount()} replies
+              {t('aiToolCounts.anyReplies', { count: replyCount() })}
             </span>
           )}
         </div>

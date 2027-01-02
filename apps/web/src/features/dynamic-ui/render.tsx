@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Telemetry } from '@macro-inc/observability';
 import { Skeleton } from '@ui/components/Skeleton';
 import { createMemo, ErrorBoundary, For, type JSX, Suspense } from 'solid-js';
@@ -145,14 +146,17 @@ export function Compose(props: { view: ComposedView }): JSX.Element {
         });
         return (
           <div class="border-edge-muted text-ink-extra-muted rounded border border-dashed p-3 text-xs">
-            Failed to render view: {String(err)}
+            {t('agentCards.renderFailed', { error: String(err) })}
           </div>
         );
       }}
     >
       <Suspense
         fallback={
-          <Skeleton.Root label="Loading view" class="flex flex-col gap-2 p-3">
+          <Skeleton.Root
+            label={t('agentCards.loadingView')}
+            class="flex flex-col gap-2 p-3"
+          >
             <Skeleton.Line size="sm" width="1/3" />
             <Skeleton.Box radius="lg" class="h-24 w-full" />
           </Skeleton.Root>

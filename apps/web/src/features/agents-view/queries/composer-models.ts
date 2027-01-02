@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import {
   type AgentModelTarget,
@@ -95,18 +96,18 @@ export function createComposerModels(agent: Accessor<RosterAgent | undefined>) {
     message: () => {
       const selected = agent();
       if (!selected?.runtime.connected && (!target() || query.isError))
-        return 'Connect the machine to load models.';
-      if (!target()) return 'This machine does not provide model discovery.';
+        return t('agentsView.connectMachineForModels');
+      if (!target()) return t('agentsView.noModelDiscovery');
       if (query.isError)
         return (
           providerCredentialRejectedMessage(query.error) ??
-          'Could not load models from this machine.'
+          t('agentsView.machineModelsFailed')
         );
-      if (query.isPending) return 'Loading models…';
+      if (query.isPending) return t('agentsView.loadingModels');
       if (data()?.status === 'unsupported') {
-        return 'This machine does not provide model discovery.';
+        return t('agentsView.noModelDiscovery');
       }
-      return 'This machine returned no models.';
+      return t('agentsView.machineNoModels');
     },
   };
 }

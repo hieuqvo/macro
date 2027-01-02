@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 import { t } from '@app/lib/i18n';
 import { ItemPreview } from '@core/component/ItemPreview';
 import ChatCircleDots from '@icon/system/regular/chat-circle-dots.svg';
@@ -42,7 +43,9 @@ export const editChannelMessageHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
           <span class="min-w-0">
-            {ctx.response ? 'Edited a message in' : 'Edit a message in'}{' '}
+            {ctx.response
+              ? t('aiTools.editedMessageIn')
+              : t('aiTools.editMessageIn')}{' '}
             <ChannelPreview channelId={ctx.tool.data.channelId} />
           </span>
           <Tool.ResultToggle
@@ -61,7 +64,9 @@ export const deleteChannelMessageHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={Trash} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Deleted a message in' : 'Delete a message in'}{' '}
+        {ctx.response
+          ? t('aiTools.deletedMessageIn')
+          : t('aiTools.deleteMessageIn')}{' '}
         <ChannelPreview channelId={ctx.tool.data.channelId} />
       </div>
     </BaseTool>
@@ -72,16 +77,25 @@ export const reactToChannelMessageHandler = createToolRenderer({
   name: 'ReactToChannelMessage',
   render: (ctx) => {
     const removing = () => ctx.tool.data.action === 'remove';
-    const verb = () => {
-      if (removing()) return ctx.response ? 'Removed' : 'Remove';
-      return ctx.response ? 'Reacted' : 'React';
+    const message = () => {
+      const done = !!ctx.response;
+      if (removing())
+        return t(
+          done ? 'aiToolSentences.unreacted' : 'aiToolSentences.unreact',
+          { emoji: ctx.tool.data.emoji }
+        );
+      return t(done ? 'aiToolSentences.reacted' : 'aiToolSentences.react', {
+        emoji: ctx.tool.data.emoji,
+      });
     };
 
     return (
       <BaseTool icon={Smiley} renderContext={ctx.renderContext} type="call">
         <div class="min-w-0 flex-1">
-          {verb()} <span class="text-ink">{ctx.tool.data.emoji}</span>{' '}
-          {removing() ? 'from' : 'to'} a message in{' '}
+          <RichMessage
+            message={message()}
+            tags={{ emoji: (text) => <span class="text-ink">{text}</span> }}
+          />{' '}
           <ChannelPreview channelId={ctx.tool.data.channelId} />
         </div>
       </BaseTool>
@@ -108,15 +122,18 @@ export const openDirectMessageHandler = createToolRenderer({
             when={ctx.response?.data}
             fallback={
               <>
-                Open a direct message with{' '}
+                {t('aiTools.openDirectMessage')}{' '}
                 <span class="text-ink">{participants()}</span>
               </>
             }
           >
             {(response) => (
               <>
-                {response().created ? 'Started' : 'Opened'}{' '}
-                <ChannelPreview channelId={response().channelId} /> with{' '}
+                {response().created
+                  ? t('aiTools.started')
+                  : t('aiTools.opened')}{' '}
+                <ChannelPreview channelId={response().channelId} />{' '}
+                {t('aiTools.with')}{' '}
                 <span class="text-ink">{participants()}</span>
               </>
             )}

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MarkdownTextarea } from '@core/component/LexicalMarkdown/component/core/MarkdownTextarea';
 import { triggerFocusInput } from '@core/directive/focusInput';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -25,9 +26,9 @@ export function EmailDraft(props: {
   const a = props.actions;
   const [showCopies, setShowCopies] = createSignal(false);
   const recipientFields = [
-    { key: 'recipients', label: 'To' },
-    { key: 'cc', label: 'Cc' },
-    { key: 'bcc', label: 'Bcc' },
+    { key: 'recipients', label: t('universalInput.to') },
+    { key: 'cc', label: t('universalInput.cc') },
+    { key: 'bcc', label: t('universalInput.bcc') },
   ] as const;
   type RecipientKey = (typeof recipientFields)[number]['key'];
   const inputs: Partial<Record<RecipientKey, HTMLInputElement>> = {};
@@ -51,7 +52,7 @@ export function EmailDraft(props: {
   onCleanup(() => a.captureEmailEditor?.(undefined));
   return (
     <div>
-      <ComposeFieldRow label="From">
+      <ComposeFieldRow label={t('universalInput.from')}>
         <FromInboxSelector
           pill
           class="w-fit max-w-full"
@@ -85,7 +86,7 @@ export function EmailDraft(props: {
                         });
                       }}
                     >
-                      Cc/Bcc
+                      {t('universalInput.ccBcc')}
                     </button>
                   ) : undefined
                 }
@@ -113,7 +114,7 @@ export function EmailDraft(props: {
                   focusOnMount={false}
                   disabled={s.sending()}
                   includeSelf
-                  placeholder="Macro users or email addresses"
+                  placeholder={t('universalInput.recipientsPlaceholder')}
                 />
               </ComposeFieldRow>
             </Show>
@@ -133,12 +134,15 @@ export function EmailDraft(props: {
             if (value !== s.fields().body) s.edit('body', value);
           }}
           captureEditor={a.captureEmailEditor}
-          placeholder="Outgoing message"
+          placeholder={t('universalInput.outgoingMessage')}
           floatingFormatMenu
           autoLinkMatchMode="common-tlds"
           portalScope="local"
           domRef={(element) =>
-            element.setAttribute('aria-label', 'Outgoing message')
+            element.setAttribute(
+              'aria-label',
+              t('universalInput.outgoingMessage')
+            )
           }
           class="h-auto min-h-28 text-base text-ink [&>[contenteditable]]:min-h-28"
           onEnter={(event) => {

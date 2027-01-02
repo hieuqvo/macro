@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { Button, cn, Item, Card as UiCard } from '@ui';
 import {
   createContext,
@@ -226,6 +227,14 @@ export function CardFooter(
   );
 }
 
+/** `3 events`; a noun without a message is shown as given. */
+function countLabel(count: number, noun?: string): string {
+  if (!noun) return t('agentCards.itemCount', { count });
+  if (noun === 'events') return t('agentCards.eventCount', { count });
+  if (noun === 'tags') return t('agentCards.tagCount', { count });
+  return `${count} ${noun}`;
+}
+
 /**
  * What a fixed card is hiding, and the way to see it: "4 more below" with
  * "Show all 9", which grows the card in place. The count of everything while
@@ -243,12 +252,12 @@ export function CardHiddenCount(props: {
     <Show
       when={hidden() > 0}
       fallback={
-        <UiCard.Metadata>
-          {props.total} {props.noun ?? (props.total === 1 ? 'item' : 'items')}
-        </UiCard.Metadata>
+        <UiCard.Metadata>{countLabel(props.total, props.noun)}</UiCard.Metadata>
       }
     >
-      <UiCard.Metadata>{hidden()} more below</UiCard.Metadata>
+      <UiCard.Metadata>
+        {t('agentCards.moreBelow', { count: hidden() })}
+      </UiCard.Metadata>
       <Button
         size="sm"
         variant="ghost"
@@ -258,7 +267,7 @@ export function CardHiddenCount(props: {
           card?.expand();
         }}
       >
-        Show all {props.total}
+        {t('agentCards.showAll', { count: props.total })}
       </Button>
     </Show>
   );

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Calendar from '@icon/system/regular/calendar.svg';
 import { createSignal } from 'solid-js';
 import { BaseTool } from './BaseTool';
@@ -12,7 +13,10 @@ type BookingManagementTool =
   | 'GetBookingRescheduleSlots'
   | 'ChangeBooking';
 
-function bookingManagementHandler(name: BookingManagementTool, label: string) {
+function bookingManagementHandler(
+  name: BookingManagementTool,
+  label: () => string
+) {
   return createToolRenderer({
     name,
     render: (ctx) => {
@@ -21,11 +25,18 @@ function bookingManagementHandler(name: BookingManagementTool, label: string) {
       const status = () => {
         const data = result();
         if (data === undefined) return undefined;
-        if ('bookings' in data) return `${data.bookings.length} bookings`;
-        if ('slots' in data) return `${data.slots.length} times`;
-        if ('current' in data) return `${data.current.counts.total} events`;
+        if ('bookings' in data)
+          return t('aiTools.bookingCount', { count: data.bookings.length });
+        if ('slots' in data)
+          return t('aiTools.timeCount', { count: data.slots.length });
+        if ('current' in data)
+          return t('aiToolCounts.anyEvents', {
+            count: data.current.counts.total,
+          });
         if ('status' in data) return data.status;
-        return name === 'UpdateBookingSettings' ? 'Saved' : 'Loaded';
+        return name === 'UpdateBookingSettings'
+          ? t('aiTools.saved')
+          : t('aiTools.loaded');
       };
       return (
         <BaseTool
@@ -40,7 +51,7 @@ function bookingManagementHandler(name: BookingManagementTool, label: string) {
             ) : undefined
           }
         >
-          <span class="min-w-0 flex-1">{label}</span>
+          <span class="min-w-0 flex-1">{label()}</span>
           <Tool.ResultToggle
             expanded={expanded()}
             onToggle={() => setExpanded((value) => !value)}
@@ -55,25 +66,25 @@ function bookingManagementHandler(name: BookingManagementTool, label: string) {
 
 export const readBookingSettingsHandler = bookingManagementHandler(
   'ReadBookingSettings',
-  'Read booking settings'
+  () => t('aiTools.readBookingSettings')
 );
 export const updateBookingSettingsHandler = bookingManagementHandler(
   'UpdateBookingSettings',
-  'Update booking settings'
+  () => t('aiTools.updateBookingSettings')
 );
 export const listBookingsHandler = bookingManagementHandler(
   'ListBookings',
-  'List bookings'
+  () => t('aiTools.listBookings')
 );
 export const getBookingInsightsHandler = bookingManagementHandler(
   'GetBookingInsights',
-  'Booking insights'
+  () => t('aiTools.bookingInsights')
 );
 export const getBookingRescheduleSlotsHandler = bookingManagementHandler(
   'GetBookingRescheduleSlots',
-  'Find replacement times'
+  () => t('aiTools.findReplacementTimes')
 );
 export const changeBookingHandler = bookingManagementHandler(
   'ChangeBooking',
-  'Change booking'
+  () => t('aiTools.changeBooking')
 );

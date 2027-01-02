@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Newspaper from '@icon/system/regular/newspaper.svg';
 import { isSessionArchived } from '@service-agent-harness/session-archive';
 import { createSignal, For, Show } from 'solid-js';
@@ -24,26 +25,31 @@ export const readAgentSessionHandler = createToolRenderer({
                   {isSessionArchived(result()) ? ' · Archived' : ''}
                 </p>
                 <Show when={result().truncated}>
-                  <p class="text-ink-muted">
-                    Some history or message text was omitted.
-                  </p>
+                  <p class="text-ink-muted">{t('aiTools.historyOmitted')}</p>
                 </Show>
                 <For each={result().messages}>
                   {(message) => (
                     <div>
                       <div class="text-ink-muted">
-                        {message.role} · Turn {message.turn}
+                        {t('aiToolSentences.messageTurn', {
+                          role: message.role,
+                          turn: message.turn,
+                        })}
                       </div>
                       <pre class="whitespace-pre-wrap break-words font-sans">
                         {message.content}
                       </pre>
                       <Show when={message.truncated}>
-                        <span class="text-ink-muted">Message truncated</span>
+                        <span class="text-ink-muted">
+                          {t('aiTools.messageTruncated')}
+                        </span>
                       </Show>
                       <Show when={message.failure}>
                         {(failure) => (
                           <p class="whitespace-pre-wrap break-words">
-                            Failed: {failure()}
+                            {t('aiToolSentences.failure', {
+                              reason: failure(),
+                            })}
                           </p>
                         )}
                       </Show>
@@ -55,13 +61,17 @@ export const readAgentSessionHandler = createToolRenderer({
           </Show>
         }
       >
-        <span class="min-w-0 flex-1">Read agent session</span>
+        <span class="min-w-0 flex-1">{t('aiTools.readAgentSession')}</span>
         <Tool.ResultToggle
           expanded={expanded()}
           onToggle={() => setExpanded((value) => !value)}
           showToggle={!!response()}
           status={
-            response() ? `${response()?.messages.length} messages` : undefined
+            response()
+              ? t('aiToolCounts.anyMessages', {
+                  count: response()?.messages.length ?? 0,
+                })
+              : undefined
           }
         />
       </BaseTool>

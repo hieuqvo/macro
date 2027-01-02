@@ -31,6 +31,7 @@ import { prepareEmailBody } from '@app/features/email-compose/primitives/prepare
 import { uploadAttachmentDocuments } from '@app/features/email-compose/upload-documents';
 import { ComposeLayout } from '@app/features/email-compose/views/compose-layout';
 import { EmailComposeToolbar } from '@app/features/email-compose/views/compose-toolbar';
+import { t } from '@app/lib/i18n';
 import { toast } from '@core/component/Toast/Toast';
 import { useUserId } from '@core/context/user';
 import { isMobile } from '@core/mobile/isMobile';
@@ -122,7 +123,7 @@ async function uploadAttachmentDocument(
     result.destination !== 'dss' ||
     result.type !== 'document'
   ) {
-    toast.failure(`Failed to attach ${file.name}`);
+    toast.failure(t('aiTools.attachFailed', { file: file.name }));
     return undefined;
   }
   return { documentId: result.documentId };
@@ -163,20 +164,20 @@ export function EmailDraftComposer(props: EmailDraftComposerProps) {
   const fromAddress = () => explicitFrom() ?? sendingLink()?.email_address;
   const senderNotice = () => {
     if (sendingLink()) return undefined;
-    if (emailLinksQuery.isPending) return 'Resolving sender...';
+    if (emailLinksQuery.isPending) return t('aiTools.resolvingSender');
     if (!queryReadyGate(emailLinksQuery)) {
-      return 'Could not load your inboxes. Try again.';
+      return t('aiTools.inboxesFailed');
     }
     if (explicitFrom()) {
-      return `${explicitFrom()} is unavailable. Choose a connected sending inbox.`;
+      return t('aiTools.senderUnavailable', { email: explicitFrom() ?? '' });
     }
     if (props.initialData.replyingToId) {
       if (replyInboxQuery.isPending || replyInboxQuery.isFetching) {
-        return 'Resolving sender...';
+        return t('aiTools.resolvingSender');
       }
-      return 'Could not resolve the reply sender. Try again or choose a sending inbox.';
+      return t('aiTools.replySenderFailed');
     }
-    return 'Connect an inbox to send email.';
+    return t('aiTools.connectInbox');
   };
   const canRetrySender = () =>
     !sendingLink() &&
@@ -310,12 +311,12 @@ export function EmailDraftComposer(props: EmailDraftComposerProps) {
     if (recipients().to.length === 0) {
       errors.push({
         type: 'no_recipient',
-        message: 'Add at least one recipient',
+        message: t('aiTools.addRecipient'),
       });
     }
 
     if (!prepareEmailBody(editor())?.bodyText.trim()) {
-      errors.push({ type: 'no_message', message: 'Write a message' });
+      errors.push({ type: 'no_message', message: t('aiTools.writeMessage') });
     }
 
     setValidationErrors(errors);
@@ -384,7 +385,7 @@ export function EmailDraftComposer(props: EmailDraftComposerProps) {
       state: () => ({ type: 'editing', intent: { type: 'immediate' } }),
       selectedTime: () => undefined,
       confirmedTime: () => undefined,
-      actionLabel: () => 'Send email',
+      actionLabel: () => t('aiTools.sendEmail'),
       operation: () => 'idle',
       onSelect: () => false,
       onCancel: async () => false,
@@ -515,7 +516,7 @@ export function EmailDraftComposer(props: EmailDraftComposerProps) {
                       disabled={uiDisabled()}
                       onClick={retrySender}
                     >
-                      Retry
+                      {t('aiTools.retry')}
                     </Button>
                   </Show>
                 </div>

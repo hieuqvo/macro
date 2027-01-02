@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { BlockTool } from '@components/app/block-tool';
 import type { FileOperation } from '@components/app/split-layout/components/SplitFileMenu';
 import { Permissions } from '@core/component/SharePermissions';
@@ -13,7 +14,7 @@ import { isSessionArchived } from '@service-agent-harness/session-archive';
 import type { Accessor } from 'solid-js';
 import { useAgentSession } from '../context/AgentSessionContext';
 import {
-  MACHINE_SESSION_PUBLIC_LINK_REASON,
+  machineSessionPublicLinkReason,
   sessionRunsOnMachine,
 } from '../core/session-runtime';
 import { changeSessionArchiveState } from '../queries/change-session-archive-state';
@@ -37,7 +38,9 @@ export function agentSessionFileOperations(
       ? [
           {
             id: 'archive',
-            label: archived ? 'Unarchive' : 'Archive',
+            label: archived
+              ? t('agentSession.unarchive')
+              : t('agentSession.archive'),
             icon: TrayIcon,
             action: setArchived,
           },
@@ -48,7 +51,7 @@ export function agentSessionFileOperations(
     ...(repositoryUrl
       ? [
           {
-            label: 'Open repository',
+            label: t('agentSession.openRepository'),
             icon: GitBranch,
             action: () => openExternalUrl(repositoryUrl),
           },
@@ -131,7 +134,7 @@ export function useAgentSessionHeader(props: {
       blockAlias: 'agent',
       userPermissions: permissions(),
       publicLinkViewOnlyReason: sessionRunsOnMachine(response)
-        ? MACHINE_SESSION_PUBLIC_LINK_REASON
+        ? machineSessionPublicLinkReason()
         : undefined,
     };
   });
@@ -140,8 +143,10 @@ export function useAgentSessionHeader(props: {
     openExternally: {
       label: () => {
         const provider = props.session()?.external?.provider;
-        if (!provider) return 'Open externally';
-        return `Open in ${provider.charAt(0).toUpperCase()}${provider.slice(1)}`;
+        if (!provider) return t('agentSession.openExternally');
+        return t('agentSessionParts.openIn', {
+          provider: `${provider.charAt(0).toUpperCase()}${provider.slice(1)}`,
+        });
       },
       icon: ArrowSquareOut,
       action: () => {
@@ -151,7 +156,7 @@ export function useAgentSessionHeader(props: {
       condition: () => Boolean(props.session()?.external?.url),
     },
     share: {
-      label: 'Share',
+      label: t('agentSession.share'),
       icon: ShareIcon,
       action: openShare,
       condition: () => Boolean(entity()),

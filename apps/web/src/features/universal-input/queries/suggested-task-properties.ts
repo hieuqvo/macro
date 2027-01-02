@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { normalizeNameText } from '@core/util/name-match-score';
 import type { PropertyApiValues } from '@property/types';
 import { propertyNameMatches } from '@property/utils/transforms';
@@ -87,7 +88,7 @@ export function suggestedTaskProperties(
   try {
     parsed = suggestions.parse(JSON.parse(raw || '[]'));
   } catch {
-    return { values, unresolved: ['task fields'] };
+    return { values, unresolved: [t('universalInput.taskFields')] };
   }
   for (const suggestion of parsed) {
     const fields = definitions.filter((f) =>

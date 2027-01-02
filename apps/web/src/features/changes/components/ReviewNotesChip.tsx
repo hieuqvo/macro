@@ -1,10 +1,12 @@
+import { RichMessage } from '@app/components/RichMessage';
+import { t } from '@app/lib/i18n';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
 import NoteIcon from '@icon/system/regular/note.svg';
 import XIcon from '@icon/system/regular/x.svg';
 import { Button, cn } from '@ui';
 import { Index, Show } from 'solid-js';
 import {
-  describeNoteLines,
+  noteLinesLabel,
   orderNotes,
   type ReviewNote,
   sendableNotes,
@@ -30,7 +32,7 @@ export function ReviewNotesChip(props: {
     <div
       class="flex flex-col rounded-[10px] bg-selected text-xs text-ink-muted shadow-[inset_0_0_0_1px_color-mix(in_oklch,var(--color-accent)_30%,transparent)]"
       role="group"
-      aria-label="Queued review notes"
+      aria-label={t('sessionChanges.queuedNotes')}
     >
       <div class="flex items-center gap-2 px-2.5 py-1.5">
         <button
@@ -40,8 +42,8 @@ export function ReviewNotesChip(props: {
           aria-controls={LIST_ID}
           title={
             props.expanded
-              ? 'Hide queued notes'
-              : 'Show queued notes so you can read and edit them'
+              ? t('sessionChanges.hideNotes')
+              : t('sessionChanges.showNotes')
           }
           onClick={() => props.onToggleExpanded()}
         >
@@ -53,8 +55,14 @@ export function ReviewNotesChip(props: {
           />
           <NoteIcon class="size-3.5 shrink-0" />
           <span class="min-w-0 flex-1">
-            <b class="font-semibold tabular-nums">{count()}</b>{' '}
-            {count() === 1 ? 'review note' : 'review notes'} queued
+            <RichMessage
+              message={t('sessionChanges.notesQueued', { count: count() })}
+              tags={{
+                count: (text) => (
+                  <b class="font-semibold tabular-nums">{text}</b>
+                ),
+              }}
+            />
           </span>
         </button>
         <Button
@@ -64,7 +72,7 @@ export function ReviewNotesChip(props: {
           disabled={!canSend()}
           onClick={() => props.onSend()}
         >
-          Send to agent
+          {t('sessionChanges.sendToAgent')}
         </Button>
       </div>
       <Show when={props.expanded}>
@@ -80,23 +88,25 @@ export function ReviewNotesChip(props: {
                     when={props.onOpenNote}
                     fallback={
                       <span class="min-w-0 flex-1 truncate font-mono text-[11px] text-ink-placeholder">
-                        {note().path} · {describeNoteLines(note())}
+                        {note().path} · {noteLinesLabel(note())}
                       </span>
                     }
                   >
                     <button
                       type="button"
                       class="min-w-0 flex-1 truncate text-left font-mono text-[11px] text-ink-placeholder hover:text-ink"
-                      title={`Show ${note().path} in the changes pane`}
+                      title={t('sessionChanges.showPath', {
+                        path: note().path,
+                      })}
                       onClick={() => props.onOpenNote?.(note())}
                     >
-                      {note().path} · {describeNoteLines(note())}
+                      {note().path} · {noteLinesLabel(note())}
                     </button>
                   </Show>
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    tooltip="Remove note"
+                    tooltip={t('sessionChanges.removeNote')}
                     onClick={() => props.onRemove(note().id)}
                   >
                     <XIcon class="size-3 touch:size-6 shrink-0 pointer-events-none" />
@@ -104,7 +114,10 @@ export function ReviewNotesChip(props: {
                 </div>
                 <textarea
                   class="min-h-13 w-full resize-y rounded-md border border-edge bg-input px-2 py-1.5 font-sans text-xs text-ink outline-none placeholder:text-ink-placeholder focus:border-input-focus"
-                  aria-label={`Review note on ${note().path}, ${describeNoteLines(note())}`}
+                  aria-label={t('sessionChanges.noteOn', {
+                    path: note().path,
+                    lines: noteLinesLabel(note()),
+                  })}
                   value={note().text}
                   onInput={(event) =>
                     props.onUpdate(note().id, event.currentTarget.value)

@@ -145,7 +145,7 @@ export function createInputActions(
     messageChannels().map(
       (channel): Recipient => ({
         id: channel.id,
-        label: channel.data.name ?? 'Channel',
+        label: channel.data.name ?? t('universalInput.channel'),
         kind: 'channel',
       })
     )
@@ -210,7 +210,7 @@ export function createInputActions(
         emailAddress: selectedInbox(fields())?.email_address,
       });
     } catch {
-      toast.failure('Could not connect Google. Please try again.');
+      toast.failure(t('universalInput.googleConnectFailed'));
     } finally {
       setConnectingGoogle(false);
     }
@@ -248,18 +248,18 @@ export function createInputActions(
   const validateEmailDraft: InputCapabilities['validateEmailDraft'] = (
     input
   ) => {
-    if (input.intent !== 'email') return 'Choose Email';
-    if (attachmentCount())
-      return 'Attached context is supported for AI. Remove it or choose AI.';
-    if (!selectedInbox(input.fields))
-      return 'Connect or choose an email account';
+    if (input.intent !== 'email') return t('universalInput.chooseEmail');
+    if (attachmentCount()) return t('universalInput.attachmentsNeedAi');
+    if (!selectedInbox(input.fields)) return t('universalInput.chooseInbox');
     const unresolved = [
       ...recipients(input.fields).unresolved,
       ...resolveRecipients(input.fields.cc, person, true, true).unresolved,
       ...resolveRecipients(input.fields.bcc, person, true, true).unresolved,
     ];
     if (unresolved.length)
-      return `Choose a specific recipient for ${unresolved.join(', ')}`;
+      return t('universalInput.chooseSpecificRecipient', {
+        names: unresolved.join(', '),
+      });
   };
   // The event draft speaks the interface language, so it checks its own title
   // and times rather than leaving them to the shared English checks.
@@ -273,29 +273,36 @@ export function createInputActions(
   const validateMessage = (fields: InputFields) => {
     const resolved = recipients(fields, true);
     if (resolved.unresolved.length)
-      return `Choose a specific recipient for ${resolved.unresolved.join(', ')}`;
-    if (!resolved.recipients.length) return 'Choose at least one recipient';
+      return t('universalInput.chooseSpecificRecipient', {
+        names: resolved.unresolved.join(', '),
+      });
+    if (!resolved.recipients.length)
+      return t('universalInput.chooseAnyRecipient');
     if (
       resolved.recipients.some((p) => p.kind === 'channel') &&
       resolved.recipients.length !== 1
     )
-      return 'Choose one channel, or a group of people';
+      return t('universalInput.chooseOneDestination');
   };
   const validate: InputCapabilities['validate'] = (input) => {
     if (input.intent === 'search') {
       const draft = search(input.fields);
       if (draft.unresolved.length)
-        return `Choose a specific person or channel for ${draft.unresolved.join(', ')}`;
+        return t('universalInput.chooseSpecificSource', {
+          names: draft.unresolved.join(', '),
+        });
       if (searchNeedsWord(draft.text, draft.bindings))
-        return 'Add search text to search by sender or speaker.';
+        return t('universalInput.addSearchText');
     }
     if (input.intent === 'task') {
       const unresolved = taskFields.values(input.fields).unresolved;
       if (unresolved.length)
-        return `Choose a value for ${unresolved.join(', ')}`;
+        return t('universalInput.chooseValue', {
+          names: unresolved.join(', '),
+        });
     }
     if (attachmentCount() && input.intent !== 'ai')
-      return 'Attached context is supported for AI. Remove it or choose AI.';
+      return t('universalInput.attachmentsNeedAi');
     if (input.intent === 'calendar') return validateCalendar(input.fields);
     if (input.intent === 'email') {
       const problem = validateEmailDraft(input);
@@ -306,7 +313,7 @@ export function createInputActions(
             resolveRecipients(value, person, true, true).recipients.length
         )
       )
-        return 'Choose a recipient';
+        return t('universalInput.chooseRecipient');
     }
     if (input.intent === 'message') return validateMessage(input.fields);
     // A draft with no agent picked starts on the saved chat default, so it
@@ -319,7 +326,7 @@ export function createInputActions(
         (conversationDefaults.defaults().chat !== undefined &&
           roster.loading()))
     )
-      return 'Loading models';
+      return t('universalInput.loadingModels');
     if (input.intent === 'ai' && selectedAgent()?.unavailableReason)
       return selectedAgent()?.unavailableReason;
     // A channel runs on its newest model in the agent's list. Without the
@@ -334,7 +341,9 @@ export function createInputActions(
       input.intent === 'ai' &&
       (unresolved(picked) || (!catalog.available() && unresolved(fromDefault)))
     )
-      return catalog.pending() ? 'Loading models' : 'Could not load models';
+      return catalog.pending()
+        ? t('universalInput.loadingModels')
+        : t('universalInput.modelsFailed');
   };
   const emailDrafts = new Map<string, SubmissionDraft>();
   // Each submission saves into one draft and keeps it until the submission
@@ -404,7 +413,7 @@ export function createInputActions(
     assertQueryAccount(account);
     emailDrafts.delete(input.id);
     return {
-      message: 'Email draft saved',
+      message: t('universalInput.emailDraftSaved'),
       open: saved.threadId
         ? () => host.navigate({ type: 'email', id: saved.threadId! })
         : undefined,
@@ -443,7 +452,7 @@ export function createInputActions(
           }),
         };
         return {
-          message: 'Started conversation',
+          message: t('universalInput.startedConversation'),
           open: () => host.navigate(content),
         };
       })
@@ -458,7 +467,7 @@ export function createInputActions(
           clientFilters: preset?.clientFilters ?? {},
         };
         return {
-          message: 'Search opened',
+          message: t('universalInput.searchOpened'),
           open: () => openSearch(opened),
           takesKeyboard: true,
         };
@@ -473,7 +482,7 @@ export function createInputActions(
         );
         if (!created) throw new Error('Could not create the note');
         return {
-          message: 'Note created',
+          message: t('universalInput.noteCreated'),
           open: openDocument(created.documentId),
         };
       })
@@ -492,7 +501,7 @@ export function createInputActions(
         );
         if (!created) throw new Error('Could not create the task');
         return {
-          message: 'Task created',
+          message: t('universalInput.taskCreated'),
           open: openDocument(created.documentId),
         };
       })
@@ -525,7 +534,7 @@ export function createInputActions(
         });
         emailDrafts.delete(input.id);
         return {
-          message: 'Email sent',
+          message: t('universalInput.emailSent'),
           open: sent.threadId
             ? () => host.navigate({ type: 'email', id: sent.threadId! })
             : undefined,
@@ -585,7 +594,7 @@ export function createInputActions(
           },
         });
         return {
-          message: 'Message sent',
+          message: t('universalInput.messageSent'),
           open: () => host.navigate({ type: 'channel', id: channelId }),
         };
       })

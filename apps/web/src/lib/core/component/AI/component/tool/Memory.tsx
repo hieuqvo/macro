@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import Brain from '@phosphor-icons/core/regular/brain.svg';
 import { createSignal } from 'solid-js';
 import { BaseTool } from './BaseTool';
@@ -20,7 +21,7 @@ function MemoryResult(props: {
       response={
         expanded() && props.text !== undefined ? (
           <pre class="whitespace-pre-wrap break-words p-3 font-sans text-sm text-ink">
-            {props.text || props.emptyText || 'No saved memory.'}
+            {props.text || props.emptyText || t('aiTools.noMemory')}
           </pre>
         ) : undefined
       }
@@ -42,9 +43,9 @@ export const readMemoryHandler = createToolRenderer({
   name: 'ReadMemory',
   render: (ctx) => (
     <MemoryResult
-      label="Read memory"
+      label={t('aiTools.readMemory')}
       text={ctx.response?.data.content}
-      status={ctx.response ? 'Private' : ''}
+      status={ctx.response ? t('aiTools.private') : ''}
       renderContext={ctx.renderContext}
     />
   ),
@@ -54,9 +55,9 @@ export const updateMemoryHandler = createToolRenderer({
   name: 'UpdateMemory',
   render: (ctx) => (
     <MemoryResult
-      label="Update memory"
+      label={t('aiTools.updateMemory')}
       text={ctx.response?.data.content}
-      status={ctx.response ? 'Saved' : ''}
+      status={ctx.response ? t('aiTools.saved') : ''}
       renderContext={ctx.renderContext}
     />
   ),
@@ -66,8 +67,8 @@ export const getUserActivityHandler = createToolRenderer({
   name: 'GetUserActivity',
   render: (ctx) => (
     <MemoryResult
-      label="Read activity"
-      emptyText="No activity for these dates."
+      label={t('aiTools.readActivity')}
+      emptyText={t('aiTools.noActivity')}
       text={ctx.response?.data.reports
         .map(
           (report) =>
@@ -76,7 +77,9 @@ export const getUserActivityHandler = createToolRenderer({
         .join('\n\n')}
       status={
         ctx.response
-          ? `${ctx.response.data.reports.length} ${ctx.response.data.reports.length === 1 ? 'report' : 'reports'}`
+          ? t('aiToolCounts.reports', {
+              count: ctx.response.data.reports.length,
+            })
           : ''
       }
       renderContext={ctx.renderContext}

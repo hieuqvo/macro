@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretRight from '@icon/system/regular/caret-right.svg';
 import MagnifyingGlass from '@icon/system/regular/magnifying-glass.svg';
 import { createSignal, For, Show } from 'solid-js';
@@ -22,9 +23,16 @@ export const discoverConnectorsHandler = createToolRenderer({
     const summary = () => {
       const response = result();
       if (!response) return '';
-      return response.operation === 'search'
-        ? `${response.apps.length} apps found${response.more_results ? ' (narrow search for more)' : ''}`
-        : `${response.app.name}: ${response.connected ? 'connected' : 'not connected'} · ${response.tools.length}${response.tools_truncated ? '+' : ''} tools`;
+      if (response.operation === 'search') {
+        const count = response.apps.length;
+        return response.more_results
+          ? t('aiToolCounts.appsFoundMore', { count })
+          : t('aiToolCounts.appsFound', { count });
+      }
+      const tools = `${response.tools.length}${response.tools_truncated ? '+' : ''}`;
+      return response.connected
+        ? t('aiToolCounts.appConnected', { app: response.app.name, tools })
+        : t('aiToolCounts.appNotConnected', { app: response.app.name, tools });
     };
     return (
       <BaseTool
@@ -46,12 +54,12 @@ export const discoverConnectorsHandler = createToolRenderer({
           </Show>
         }
       >
-        <span class="flex-1">Discover connectors</span>
+        <span class="flex-1">{t('aiTools.discoverConnectors')}</span>
         <Show when={ctx.response}>
           <span class="text-ink-muted text-xs">{summary()}</span>
           <button
             type="button"
-            aria-label="Show connector results"
+            aria-label={t('aiTools.showConnectors')}
             aria-expanded={expanded()}
             onClick={() => setExpanded((value) => !value)}
           >

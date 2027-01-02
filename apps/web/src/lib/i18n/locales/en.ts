@@ -1,10 +1,13 @@
 import accessRequestLevels from './en/access-request-levels';
 import accountManager from './en/account-manager';
 import activityFeed from './en/activity-feed';
+import agentActivity from './en/agent-activity';
 import agentAssignee from './en/agent-assignee';
 import agentAutoArchive from './en/agent-auto-archive';
 import agentCards from './en/agent-cards';
+import agentChip from './en/agent-chip';
 import agentControls from './en/agent-controls';
+import agentConversations from './en/agent-conversations';
 import agentCreator from './en/agent-creator';
 import agentNavigation from './en/agent-navigation';
 import agentNotificationSettings from './en/agent-notification-settings';
@@ -12,12 +15,20 @@ import agentPermissions from './en/agent-permissions';
 import agentPermissionsChat from './en/agent-permissions-chat';
 import agentRequests from './en/agent-requests';
 import agentScreen from './en/agent-screen';
+import agentSession from './en/agent-session';
 import agentSessionLoad from './en/agent-session-load';
+import agentSessionParts from './en/agent-session-parts';
 import agentSetup from './en/agent-setup';
 import agentStrips from './en/agent-strips';
+import agentUpdates from './en/agent-updates';
 import agentWork from './en/agent-work';
+import agentsTour from './en/agents-tour';
 import agentsView from './en/agents-view';
+import aiChat from './en/ai-chat';
+import aiToolCounts from './en/ai-tool-counts';
 import aiToolRows from './en/ai-tool-rows';
+import aiToolSentences from './en/ai-tool-sentences';
+import aiTools from './en/ai-tools';
 import aiUsage from './en/ai-usage';
 import apiKeys from './en/api-keys';
 import appearance from './en/appearance';
@@ -52,6 +63,7 @@ import cursorConnect from './en/cursor-connect';
 import databaseAnswers from './en/database-answers';
 import dateLabels from './en/date-labels';
 import dictation from './en/dictation';
+import diffView from './en/diff-view';
 import documentLoading from './en/document-loading';
 import documentPreview from './en/document-preview';
 import drive from './en/drive';
@@ -70,6 +82,8 @@ import githubConnect from './en/github-connect';
 import home from './en/home';
 import imap from './en/imap';
 import importJobs from './en/import-jobs';
+import importPlan from './en/import-plan';
+import importUnits from './en/import-units';
 import inviteOffer from './en/invite-offer';
 import listEmpty from './en/list-empty';
 import listHotkeys from './en/list-hotkeys';
@@ -92,6 +106,7 @@ import planRaise from './en/plan-raise';
 import plans from './en/plans';
 import prPage from './en/pr-page';
 import promptBlock from './en/prompt-block';
+import promptOrigin from './en/prompt-origin';
 import propertyPopover from './en/property-popover';
 import relativeTime from './en/relative-time';
 import reviewsView from './en/reviews-view';
@@ -109,6 +124,7 @@ import savedViews from './en/saved-views';
 import searchOperators from './en/search-operators';
 import searchResults from './en/search-results';
 import searchView from './en/search-view';
+import sessionChanges from './en/session-changes';
 import settingsAccount from './en/settings-account';
 import settingsAgents from './en/settings-agents';
 import settingsAppearance from './en/settings-appearance';
@@ -155,8 +171,10 @@ import teamMembers from './en/team-members';
 import teammatePeople from './en/teammate-people';
 import teammateSidebar from './en/teammate-sidebar';
 import timeTracking from './en/time-tracking';
+import toolApproval from './en/tool-approval';
 import tours from './en/tours';
 import tutorials from './en/tutorials';
+import universalInput from './en/universal-input';
 import usage from './en/usage';
 import video from './en/video';
 import viewMenus from './en/view-menus';
@@ -228,6 +246,24 @@ export default {
   routineTriggers,
   routineCatalog,
   routineKnobs,
+  universalInput,
+  agentUpdates,
+  agentConversations,
+  agentsTour,
+  aiChat,
+  aiTools,
+  aiToolCounts,
+  aiToolSentences,
+  toolApproval,
+  agentSession,
+  agentSessionParts,
+  promptOrigin,
+  importPlan,
+  importUnits,
+  agentActivity,
+  sessionChanges,
+  agentChip,
+  diffView,
   setup,
   setupPlan,
   agentCreator,

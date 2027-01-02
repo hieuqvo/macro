@@ -1,4 +1,4 @@
-import { t } from '@app/lib/i18n';
+import { formatLocale, t } from '@app/lib/i18n';
 import { ItemPreview } from '@core/component/ItemPreview';
 import Timer from '@icon/system/regular/timer.svg';
 import type { NamedTool } from '@service-cognition/generated/tools/tool';
@@ -21,7 +21,7 @@ export function formatMinutes(minutes: number): string {
 
 /** An entry's day as the logger chose it, never shifted by a time zone. */
 function formatDay(day: string): string {
-  return new Date(`${day}T00:00:00Z`).toLocaleDateString(undefined, {
+  return new Date(`${day}T00:00:00Z`).toLocaleDateString(formatLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -33,8 +33,10 @@ function readStatus(
   read: NamedTool<'ReadTimeEntries', 'response'>['data'] | undefined
 ): string | undefined {
   if (!read) return undefined;
-  if (read.entries.length === 0) return 'No time logged';
-  return `${formatMinutes(read.totalMinutes)} logged`;
+  if (read.entries.length === 0) return t('aiTools.noTimeLogged');
+  return t('aiTools.timeLoggedTotal', {
+    time: formatMinutes(read.totalMinutes),
+  });
 }
 
 function TaskPreview(props: { taskId: string }) {
@@ -117,7 +119,9 @@ export const timeTrackingHandlers = {
         hasResult={!!ctx.response}
         status={
           ctx.response
-            ? `${formatMinutes(ctx.response.data.totalMinutes)} total`
+            ? t('aiTools.timeTotal', {
+                time: formatMinutes(ctx.response.data.totalMinutes),
+              })
             : undefined
         }
         response={
@@ -132,7 +136,7 @@ export const timeTrackingHandlers = {
         }
       >
         <span class="shrink-0">
-          Log{' '}
+          {t('aiTools.logTime')}{' '}
           <span class="text-ink">{formatMinutes(ctx.tool.data.minutes)}</span>{' '}
           <span class="text-ink-placeholder">·</span>
         </span>
@@ -161,7 +165,8 @@ export const timeTrackingHandlers = {
         }
       >
         <span class="shrink-0">
-          Read <span class="text-ink">time logged</span>{' '}
+          {t('aiTools.read')}{' '}
+          <span class="text-ink">{t('aiTools.timeLogged')}</span>{' '}
           <span class="text-ink-placeholder">·</span>
         </span>
         <TaskPreview taskId={ctx.tool.data.task_id} />

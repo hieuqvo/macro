@@ -26,6 +26,7 @@ import {
   UserToolComposer,
   type UserToolRequest,
 } from '@app/features/agent-interactions/components/LiveElicitation';
+import { t } from '@app/lib/i18n';
 import type {
   AnsweredField,
   AnsweredValue,
@@ -41,18 +42,18 @@ type ElicitationPartData = Extract<MessagePart, { kind: 'elicitation' }>;
 
 function outcomeLabel(part: ElicitationPartData): string {
   return match(part.outcome)
-    .with({ kind: 'pending' }, () => 'Not answered')
+    .with({ kind: 'pending' }, () => t('agentSession.notAnswered'))
     .with({ kind: 'accepted' }, () =>
       match(part.request.kind)
-        .with('url', () => 'Opened')
-        .with('user_tool', () => 'Confirmed')
-        .otherwise(() => 'Answered')
+        .with('url', () => t('agentSession.opened'))
+        .with('user_tool', () => t('agentSession.confirmed'))
+        .otherwise(() => t('agentSession.answered'))
     )
-    .with({ kind: 'declined' }, () => 'Skipped')
-    .with({ kind: 'cancelled' }, () => 'Cancelled')
-    .with({ kind: 'completed' }, () => 'Finished')
-    .with({ kind: 'errored' }, () => 'Refused')
-    .with({ kind: 'unrecognized' }, () => 'Answered')
+    .with({ kind: 'declined' }, () => t('agentSession.skipped'))
+    .with({ kind: 'cancelled' }, () => t('agentSession.cancelled'))
+    .with({ kind: 'completed' }, () => t('agentSession.finished'))
+    .with({ kind: 'errored' }, () => t('agentSession.refused'))
+    .with({ kind: 'unrecognized' }, () => t('agentSession.answered'))
     .exhaustive();
 }
 
@@ -74,7 +75,7 @@ export function ElicitationPart(props: {
           request.turn === props.turn
       );
 
-  const agentName = () => bot()?.name ?? 'The agent';
+  const agentName = () => bot()?.name ?? t('agentSession.theAgent');
   const identity = () => ({
     kind: 'elicitation' as const,
     requestId: props.part.requestId,
@@ -85,15 +86,17 @@ export function ElicitationPart(props: {
   const respond: RespondToElicitation = (answer) =>
     interactions.respond({ ...identity(), answer });
   const waitingFor = () =>
-    interactions.canAnswer() ? 'Waiting for you' : 'Waiting for an editor';
+    interactions.canAnswer()
+      ? t('agentSession.waitingForYou')
+      : t('agentSession.waitingForEditor');
 
   const summary = (): ElicitationSummary => ({
-    title: `${agentName()} is asking`,
+    title: t('agentSession.isAsking', { name: agentName() }),
     status: waitingFor(),
     message: props.part.message,
     notice: interactions.canAnswer()
       ? undefined
-      : 'Only people who can edit this session can answer.',
+      : t('agentSession.editorsOnly'),
   });
 
   return (
@@ -214,7 +217,9 @@ function answerText(value: AnsweredValue): string {
       { kind: 'number' },
       (v) => v.text
     )
-    .with({ kind: 'boolean' }, (v) => (v.checked ? 'Yes' : 'No'))
+    .with({ kind: 'boolean' }, (v) =>
+      v.checked ? t('agentSession.yes') : t('agentSession.no')
+    )
     .with({ kind: 'choice' }, (v) => v.choice.title ?? v.choice.value)
     .with({ kind: 'choices' }, (v) =>
       v.choices.map((choice) => choice.title ?? choice.value).join(', ')
@@ -238,7 +243,7 @@ function ResolvedQuestion(props: { part: ElicitationPartData }) {
 
   return (
     <ToolCard
-      title="Question"
+      title={t('agentSession.question')}
       fixedTitle
       subtitle={props.part.message}
       status={props.part.outcome.kind === 'errored' ? 'failed' : 'completed'}

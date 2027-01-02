@@ -1,5 +1,5 @@
 import { refreshBookingLinkResult } from '@app/features/scheduling/queries/agent-sync';
-import { DEFAULT_LANGUAGE } from '@app/lib/i18n';
+import { DEFAULT_LANGUAGE, t } from '@app/lib/i18n';
 import { formatDuration } from '@core/util/duration';
 import { fireAndForget } from '@core/util/fireAndForget';
 import Link from '@icon/system/regular/link.svg';
@@ -43,8 +43,8 @@ function LinkCard(props: {
                       )}{' '}
                       ·{' '}
                       {link.draft.event.enabled
-                        ? 'Accepting bookings'
-                        : 'Paused'}{' '}
+                        ? t('aiTools.acceptingBookings')
+                        : t('aiTools.paused')}{' '}
                       · {link.draft.schedule.timeZone}
                     </p>
                     <p class="mt-1 break-all text-ink-muted">{link.url}</p>
@@ -64,7 +64,7 @@ function LinkCard(props: {
         status={
           props.status ??
           (props.links
-            ? `${props.links.length} ${props.links.length === 1 ? 'link' : 'links'}`
+            ? t('aiToolCounts.links', { count: props.links.length })
             : undefined)
         }
       />
@@ -75,7 +75,7 @@ export const listBookingLinksHandler = createToolRenderer({
   name: 'ListBookingLinks',
   render: (ctx) => (
     <LinkCard
-      label="Booking links"
+      label={t('aiTools.bookingLinks')}
       links={ctx.response?.data.links}
       renderContext={ctx.renderContext}
     />
@@ -99,11 +99,11 @@ function mutationHandler(name: 'CreateBookingLink' | 'EditBookingLink') {
         <LinkCard
           label={
             name === 'CreateBookingLink'
-              ? 'Create booking link'
-              : 'Edit booking link'
+              ? t('aiTools.createBookingLink')
+              : t('aiTools.editBookingLink')
           }
           links={saved() ? [saved()!] : undefined}
-          status={saved() ? 'Saved' : undefined}
+          status={saved() ? t('aiTools.saved') : undefined}
           renderContext={ctx.renderContext}
         />
       );

@@ -4,6 +4,7 @@
  * or has failed), its files, and the patch behind them.
  */
 
+import { t } from '@app/lib/i18n';
 import { type Accessor, createMemo, createSignal } from 'solid-js';
 import type { ChangesSource, QueryStatus } from '../context/changes-context';
 import {
@@ -89,7 +90,7 @@ export function createChangesModel(options: {
     try {
       await source.refresh();
     } catch {
-      setRefreshError('The changes could not be refreshed. Try again.');
+      setRefreshError(t('sessionChanges.refreshFailed'));
     } finally {
       setRefreshing(false);
     }

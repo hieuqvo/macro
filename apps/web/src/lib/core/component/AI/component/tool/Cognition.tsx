@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import CaretRight from '@icon/system/regular/caret-right.svg';
 import Sparkle from '@icon/system/regular/sparkle.svg';
 import { createSignal, Show } from 'solid-js';
@@ -28,12 +29,14 @@ function CognitionResult(props: {
       <Show when={props.result !== undefined}>
         <button
           type="button"
-          aria-label={`Show ${props.label.toLowerCase()} result`}
+          aria-label={t('aiTools.showResult', {
+            name: props.label.toLowerCase(),
+          })}
           aria-expanded={expanded()}
           onClick={() => setExpanded(!expanded())}
           class="flex items-center gap-2"
         >
-          <span>{props.summary ?? 'Complete'}</span>
+          <span>{props.summary ?? t('aiTools.complete')}</span>
           <CaretRight
             class="size-3.5"
             classList={{ 'rotate-90': expanded() }}
@@ -48,7 +51,7 @@ export const generateObjectHandler = createToolRenderer({
   name: 'GenerateObject',
   render: (ctx) => (
     <CognitionResult
-      label="Generate structured answer"
+      label={t('aiTools.generateAnswer')}
       result={ctx.response?.data}
       renderContext={ctx.renderContext}
     />
@@ -59,10 +62,12 @@ export const decideHandler = createToolRenderer({
   name: 'Decide',
   render: (ctx) => (
     <CognitionResult
-      label="Classify supplied information"
+      label={t('aiTools.classify')}
       summary={
         ctx.response
-          ? `${Object.keys(ctx.response.data.probabilities).length} estimates`
+          ? t('aiTools.estimates', {
+              count: Object.keys(ctx.response.data.probabilities).length,
+            })
           : undefined
       }
       result={ctx.response?.data}

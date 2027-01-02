@@ -4,19 +4,19 @@ import { Skeleton as UiSkeleton } from '@ui/components/Skeleton';
 import type { ParentProps } from 'solid-js';
 
 const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+  'agentCards.monthJan',
+  'agentCards.monthFeb',
+  'agentCards.monthMar',
+  'agentCards.monthApr',
+  'agentCards.monthMay',
+  'agentCards.monthJun',
+  'agentCards.monthJul',
+  'agentCards.monthAug',
+  'agentCards.monthSep',
+  'agentCards.monthOct',
+  'agentCards.monthNov',
+  'agentCards.monthDec',
+] as const;
 
 /**
  * A calendar page as an item's media: the month over the day of the month,
@@ -37,7 +37,7 @@ export function DateTile(props: { date: Date; past?: boolean }) {
           props.past ? 'text-ink-disabled' : 'text-ink-subtle'
         )}
       >
-        {MONTHS[props.date.getMonth()]}
+        {t(MONTHS[props.date.getMonth()])}
       </span>
       <span class="text-[15px] leading-[18px] font-semibold tabular-nums">
         {props.date.getDate()}

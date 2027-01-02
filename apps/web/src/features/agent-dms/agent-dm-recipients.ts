@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { MACRO_NEW_BOT_ID } from '@core/constant/macroNew';
 import { useUserId } from '@core/context/user';
 import { type CombinedRecipientItem, recipientEntityMapper } from '@core/user';
@@ -19,7 +20,7 @@ export function useAgentDmRecipients() {
         id: MACRO_NEW_BOT_ID,
         name: 'Macro',
         handle: 'macro',
-        description: 'Your private conversation with Macro',
+        description: t('agentConversations.privateConversation'),
       }),
       ...visibleAgents
         .filter((agent) =>

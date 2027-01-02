@@ -1,4 +1,5 @@
 import { ChangesToggle } from '@app/features/changes/changes';
+import { t } from '@app/lib/i18n';
 import { BlockToolbar } from '@components/app/block-toolbar';
 import { HeaderActionGroup } from '@components/app/HeaderActionGroup';
 import {
@@ -57,7 +58,7 @@ export function AgentSessionHeader(props: {
             {(url) => <AgentPullRequestChip url={url()} />}
           </Show>
           <ChangesToggle />
-          <HeaderActionGroup label="Session actions">
+          <HeaderActionGroup label={t('agentSession.sessionActions')}>
             <Show when={actions.openExternally.condition?.()}>
               <ToolButton tool={actions.openExternally} grouped />
             </Show>

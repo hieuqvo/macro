@@ -3,6 +3,7 @@ import {
   EntityPropertiesSection,
   EntityTagsSection,
 } from '@app/features/property/side-panel/properties';
+import { t } from '@app/lib/i18n';
 import { FolderLink, SidePanel } from '@components/app/side-panel';
 import {
   EntityMetadata,
@@ -24,7 +25,9 @@ export function ChatSidePanelSections() {
     <>
       <SidePanel.Footer>
         <Suspense
-          fallback={<Skeleton.Section label="Loading chat details" count={3} />}
+          fallback={
+            <Skeleton.Section label={t('aiChat.loadingDetails')} count={3} />
+          }
         >
           <ChatDetailsContent chatId={chatId} />
         </Suspense>
@@ -37,7 +40,7 @@ export function ChatSidePanelSections() {
       />
       <SidePanel.Section
         id="properties"
-        title="Properties"
+        title={t('aiChat.properties')}
         defaultOpen
         order={30}
         render={(renderSection) => (
@@ -78,7 +81,7 @@ function ChatDetailsContent(props: { chatId: string }) {
         })()}
       >
         {(folder) => (
-          <EntityMetadataRow label="Folder">
+          <EntityMetadataRow label={t('aiChat.folder')}>
             <FolderLink projectId={folder().id} projectName={folder().name} />
           </EntityMetadataRow>
         )}

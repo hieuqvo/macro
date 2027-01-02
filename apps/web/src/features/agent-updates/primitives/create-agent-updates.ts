@@ -1,6 +1,7 @@
 import { createInteractionController } from '@app/features/agent-interactions/primitives/create-interaction-controller';
 import { createToolApprovalController } from '@app/features/block-agent/primitives/create-tool-approval-controller';
 import { issueSessionAction } from '@app/features/block-agent/queries/issue-session-action';
+import { t } from '@app/lib/i18n';
 import { AgentSession } from '@core/agent-session/AgentSession';
 import { toast } from '@core/component/Toast/Toast';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -132,7 +133,7 @@ export function createAgentUpdates(
         setMessages(snapshot.messages);
         applyMetadata(snapshot.metadata);
       } catch {
-        if (!state.released) source.onFailure("Couldn't load agent updates");
+        if (!state.released) source.onFailure(t('agentUpdates.loadFailed'));
       }
     }
     fireAndForget(load(), 'agent-updates');

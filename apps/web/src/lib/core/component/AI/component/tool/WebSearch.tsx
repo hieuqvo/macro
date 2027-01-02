@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { UnfurlLink } from '@core/component/Link';
 import Globe from '@icon/system/regular/globe.svg';
 import { createSignal, For } from 'solid-js';
@@ -14,9 +15,9 @@ const handler = createToolRenderer({
     const hasResults = () => hitCount() > 0;
     const statusText = () => {
       if (!ctx.response) return undefined;
-      if (hitCount() === 0) return 'No Results';
-      if (hitCount() === 1) return '1 result';
-      return `${hitCount()} results`;
+      if (hitCount() === 0) return t('aiTools.noResults');
+
+      return t('aiToolCounts.results', { count: hitCount() });
     };
 
     return (
@@ -44,7 +45,7 @@ const handler = createToolRenderer({
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <div class="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
             <span class="min-w-0 truncate">
-              {ctx.response ? 'Searched for' : 'Search for'}{' '}
+              {ctx.response ? t('aiTools.searchedFor') : t('aiTools.searchFor')}{' '}
               <span class="text-ink">{ctx.tool.data.query}</span>
             </span>
           </div>

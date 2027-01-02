@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   AgentSessionEntity,
   ChatEntity,
@@ -63,8 +64,8 @@ export function selectRecentAgentConversations(
           (
             entity.name ||
             (entity.type === 'agent_session'
-              ? 'Untitled conversation'
-              : 'Untitled chat')
+              ? t('agentWork.untitledConversation')
+              : t('agentsView.untitledChat'))
           )
             .toLocaleLowerCase()
             .includes(query)

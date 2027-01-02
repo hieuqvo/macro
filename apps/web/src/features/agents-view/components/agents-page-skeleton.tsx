@@ -33,7 +33,9 @@ export function AgentsPageSkeleton(props: { page: AgentsPage }) {
     .with('agents', 'connections', 'archived', (page) => (
       <Skeleton.List
         label={
-          page === 'connections' ? 'Loading connections' : 'Loading agents'
+          page === 'connections'
+            ? t('agentsView.loadingConnections')
+            : t('agentsView.loadingAgents')
         }
         variant="entity"
         count={6}

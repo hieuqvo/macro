@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { currentModelId } from '@core/component/AI/constant/model';
 import {
   CURSOR_BOT_HANDLE,
@@ -119,7 +120,7 @@ export function runtimeLabel(
     case 'macrod':
       return (
         runtimes.find((runtime) => runtime.id === harnessId)?.name ??
-        'Disconnected machine'
+        t('agentsView.disconnectedMachine')
       );
     default:
       return harness;
@@ -162,27 +163,27 @@ function availability(
 ): Pick<RosterAgent, 'connectLabel' | 'unavailableReason'> {
   if (agent.harness === 'cursor' && input.cursorNeedsConnection)
     return {
-      connectLabel: 'Connect Cursor',
+      connectLabel: t('agentsView.connectCursor'),
       unavailableReason: state.connected
         ? undefined
-        : 'Connect Cursor to start it',
+        : t('agentsView.connectCursorToStart'),
     };
   if (state.needsRuntimeAccess)
     return {
-      connectLabel: 'Request access',
-      unavailableReason: 'You need access to its machine',
+      connectLabel: t('agentsView.requestAccess'),
+      unavailableReason: t('agentsView.needMachineAccess'),
     };
   if (state.poweredOff)
     return {
-      unavailableReason: 'Turn its computer on in Settings → Machines',
+      unavailableReason: t('agentsView.turnComputerOn'),
     };
   if (state.disconnected)
     return {
-      connectLabel: 'Reconnect machine',
-      unavailableReason: 'Its machine is disconnected',
+      connectLabel: t('agentsView.reconnectMachine'),
+      unavailableReason: t('agentsView.machineDisconnected'),
     };
   if (agent.harness === 'cursor' && !state.connected)
-    return { unavailableReason: 'Connect Cursor to start it' };
+    return { unavailableReason: t('agentsView.connectCursorToStart') };
   return {};
 }
 
@@ -262,15 +263,17 @@ export function buildAgentRoster(input: RosterInput): RosterAgent[] {
       kind: 'coder',
       name: CURSOR_BOT_NAME,
       handle: CURSOR_BOT_HANDLE,
-      description: 'Cursor cloud agents, run with your Cursor account.',
+      description: t('agentsView.cursorDescription'),
       harness: 'cursor',
       defaultModel: input.cursorDefaultModel,
       share: 'system',
       runtime: { label: 'Cursor', connected: input.cursorConnected },
       unavailableReason: input.cursorConnected
         ? undefined
-        : 'Connect Cursor to start it',
-      connectLabel: input.cursorNeedsConnection ? 'Connect Cursor' : undefined,
+        : t('agentsView.connectCursorToStart'),
+      connectLabel: input.cursorNeedsConnection
+        ? t('agentsView.connectCursor')
+        : undefined,
     },
     ...input.agents.map((agent) => persistedAgent(agent, input)),
   ];

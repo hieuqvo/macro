@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { channelChoices } from '../../constant/model-channels';
 import { modelProvider } from '../ProviderIcon';
 
@@ -99,7 +100,8 @@ export function modelProviderLabel(option: CatalogModelOption): string {
   const group = option.group?.toLowerCase() ?? '';
   const matches = (pattern: RegExp) =>
     pattern.test(id) || pattern.test(name) || pattern.test(group);
-  if (matches(/^(auto|automatic|default)(?:$|[ -])/)) return 'Automatic';
+  if (matches(/^(auto|automatic|default)(?:$|[ -])/))
+    return t('aiChat.automatic');
   const known =
     modelProvider(option.id) ??
     modelProvider(id) ??
@@ -116,7 +118,7 @@ export function modelProviderLabel(option: CatalogModelOption): string {
   }
   return (
     PROVIDER_PATTERNS.find(([pattern]) => matches(pattern))?.[1] ??
-    'Other models'
+    t('aiChat.otherModels')
   );
 }
 
@@ -146,13 +148,13 @@ export function buildModelCatalog(
   }
   // Major providers first, then the rest alphabetically; automatic routing
   // stays discoverable immediately below the frontier section.
-  const leading = ['Automatic', 'Anthropic', 'OpenAI', 'Google'];
+  const leading = [t('aiChat.automatic'), 'Anthropic', 'OpenAI', 'Google'];
   providers.sort((a, b) => {
     const rank = (label: string) => {
       const index = leading.indexOf(label);
       return index >= 0
         ? index
-        : label === 'Other models'
+        : label === t('aiChat.otherModels')
           ? leading.length + 1
           : leading.length;
     };

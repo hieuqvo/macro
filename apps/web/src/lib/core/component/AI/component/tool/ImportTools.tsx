@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import TrayArrowDown from '@icon/system/regular/tray-arrow-down.svg';
 import { queryReadyGate } from '@queries/gate';
 import { useWorkspaceImportReportQuery } from '@queries/import';
@@ -36,7 +37,9 @@ export const createImportEntityHandler = createToolRenderer({
       type="call"
     >
       <div class="min-w-0 flex-1 truncate">
-        {ctx.tool.data.status === 'imported' ? 'Record import of' : 'Stage'}{' '}
+        {ctx.tool.data.status === 'imported'
+          ? t('aiTools.recordImport')
+          : t('aiTools.stageImport')}{' '}
         <span class="text-ink">
           {itemLabel(ctx.tool.data.metadata) ?? ctx.tool.data.foreignId}
         </span>
@@ -52,14 +55,12 @@ export const importNotionPageHandler = createToolRenderer({
     const hasResponse = () => ctx.response !== undefined;
     const status = () =>
       match(ctx.response?.data.outcome)
-        .with('imported', () => 'Imported')
-        .with(
-          'already_imported',
-          'already_imported_by_teammate',
-          () => 'Already imported'
+        .with('imported', () => t('aiTools.imported'))
+        .with('already_imported', 'already_imported_by_teammate', () =>
+          t('aiTools.alreadyImported')
         )
-        .with('previously_declined', () => 'Previously declined')
-        .with('import_in_progress', () => 'Importing')
+        .with('previously_declined', () => t('aiTools.previouslyDeclined'))
+        .with('import_in_progress', () => t('aiTools.importing'))
         .otherwise(() => undefined);
 
     return (
@@ -77,7 +78,7 @@ export const importNotionPageHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3 overflow-hidden">
           <div class="min-w-0 flex-1 truncate">
-            Import Notion page{' '}
+            {t('aiTools.importNotionPage')}{' '}
             <span class="text-ink">{ctx.tool.data.pageUrl}</span>
           </div>
           <Tool.ResultToggle
@@ -109,25 +110,40 @@ function WorkspaceScanProgress(props: {
     <Show when={queryReadyGate(report) ? report.data.scanned : undefined}>
       {(scanned) => (
         <span class="shrink-0 text-ink-muted">
-          {scanned().pages}{' '}
-          {match(props.source)
-            .with('notion', () => 'pages')
-            .with('linear', 'jira', 'clickup', () => 'issues')
-            .with('asana', () => 'tasks')
-            .with('hubspot', 'attio', () => 'records')
-            .with('google_drive', () => 'items')
-            .exhaustive()}
-          <Show
-            when={
-              props.source !== 'hubspot' &&
-              props.source !== 'attio' &&
-              props.source !== 'google_drive'
-            }
-          >
-            , {scanned().dataSources}{' '}
-            {props.source === 'notion' ? 'databases' : 'projects'}
-          </Show>{' '}
-          found
+          {t('aiToolSentences.found', {
+            items: [
+              match(props.source)
+                .with('notion', () =>
+                  t('aiToolCounts.importPages', { count: scanned().pages })
+                )
+                .with('linear', 'jira', 'clickup', () =>
+                  t('aiToolCounts.importIssues', { count: scanned().pages })
+                )
+                .with('asana', () =>
+                  t('aiToolCounts.importTasks', { count: scanned().pages })
+                )
+                .with('hubspot', 'attio', () =>
+                  t('aiToolCounts.importRecords', { count: scanned().pages })
+                )
+                .with('google_drive', () =>
+                  t('aiToolCounts.importItems', { count: scanned().pages })
+                )
+                .exhaustive(),
+              ...(props.source === 'hubspot' ||
+              props.source === 'attio' ||
+              props.source === 'google_drive'
+                ? []
+                : [
+                    props.source === 'notion'
+                      ? t('aiToolCounts.importDatabases', {
+                          count: scanned().dataSources,
+                        })
+                      : t('aiToolCounts.importProjects', {
+                          count: scanned().dataSources,
+                        }),
+                  ]),
+            ].join(', '),
+          })}
         </span>
       )}
     </Show>
@@ -173,9 +189,9 @@ function WorkspaceImportTool(
       .exhaustive();
   const label = () =>
     match(ctx.tool.data.action)
-      .with('plan', () => `Plan a ${source()} import`)
-      .with('status', () => `Check the ${source()} import`)
-      .with('cancel', () => `Stop the ${source()} import`)
+      .with('plan', () => t('aiTools.planImport', { source: source() }))
+      .with('status', () => t('aiTools.checkImport', { source: source() }))
+      .with('cancel', () => t('aiTools.stopImport', { source: source() }))
       .exhaustive();
   return (
     <BaseTool
@@ -249,7 +265,7 @@ export const deleteImportEntityHandler = createToolRenderer({
       renderContext={ctx.renderContext}
       type="call"
     >
-      Decline an import candidate
+      {t('aiTools.declineImport')}
     </BaseTool>
   ),
 });
@@ -262,7 +278,7 @@ export const listImportEntitiesHandler = createToolRenderer({
       renderContext={ctx.renderContext}
       type="call"
     >
-      List import candidates
+      {t('aiTools.listImports')}
     </BaseTool>
   ),
 });

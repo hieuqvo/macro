@@ -48,12 +48,12 @@ export const moveToTrashHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={Trash} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Moved' : 'Move'}{' '}
+        {ctx.response ? t('aiTools.moved') : t('aiTools.move')}{' '}
         <EntityPreview
           id={ctx.tool.data.entityId}
           type={ctx.tool.data.entityType}
         />{' '}
-        to the trash
+        {t('aiTools.toTrash')}
       </div>
     </BaseTool>
   ),
@@ -68,7 +68,7 @@ export const duplicateItemHandler = createToolRenderer({
           when={ctx.response?.data}
           fallback={
             <>
-              Duplicate{' '}
+              {t('aiTools.duplicate')}{' '}
               <EntityPreview
                 id={ctx.tool.data.entityId}
                 type={ctx.tool.data.entityType}
@@ -78,12 +78,12 @@ export const duplicateItemHandler = createToolRenderer({
         >
           {(response) => (
             <>
-              Duplicated{' '}
+              {t('aiTools.duplicated')}{' '}
               <EntityPreview
                 id={response().sourceId}
                 type={response().entityType}
               />{' '}
-              as{' '}
+              {t('aiTools.as')}{' '}
               <EntityPreview
                 id={response().copyId}
                 type={response().entityType}
@@ -101,28 +101,42 @@ export const renameItemHandler = createToolRenderer({
   render: (ctx) => (
     <BaseTool icon={PencilSimple} renderContext={ctx.renderContext} type="call">
       <div class="min-w-0 flex-1">
-        {ctx.response ? 'Renamed' : 'Rename'}{' '}
+        {ctx.response ? t('aiTools.renamed') : t('aiTools.rename')}{' '}
         <EntityPreview
           id={ctx.tool.data.entityId}
           type={ctx.tool.data.entityType}
         />{' '}
-        to <span class="text-ink">{ctx.tool.data.name}</span>
+        {t('aiTools.to')} <span class="text-ink">{ctx.tool.data.name}</span>
       </div>
     </BaseTool>
   ),
 });
 
 const ACCESS_LABELS: Record<ShareAccess, string> = {
-  off: 'Off',
-  view: 'Can view',
-  comment: 'Can comment',
-  edit: 'Can edit',
+  get off() {
+    return t('aiTools.off');
+  },
+  get view() {
+    return t('aiTools.canView');
+  },
+  get comment() {
+    return t('aiTools.canComment');
+  },
+  get edit() {
+    return t('aiTools.canEdit');
+  },
 };
 
 const LINK_LABELS = {
-  off: 'Off',
-  public: 'Anyone with the link',
-  team: 'Team members with the link',
+  get off() {
+    return t('aiTools.off');
+  },
+  get public() {
+    return t('aiTools.linkAnyone');
+  },
+  get team() {
+    return t('aiTools.linkTeam');
+  },
 } as const;
 
 export const updateSharingHandler = createToolRenderer({
@@ -133,15 +147,15 @@ export const updateSharingHandler = createToolRenderer({
       const data = ctx.tool.data;
       return [
         data.linkScope != null && {
-          label: 'Link',
+          label: t('aiTools.link'),
           value: LINK_LABELS[data.linkScope],
         },
         data.linkAccess != null && {
-          label: 'Link access',
+          label: t('aiTools.linkAccess'),
           value: ACCESS_LABELS[data.linkAccess],
         },
         data.teamAccess != null && {
-          label: 'Team',
+          label: t('aiTools.team'),
           value: ACCESS_LABELS[data.teamAccess],
         },
       ].filter((detail) => !!detail);
@@ -192,7 +206,9 @@ export const updateSharingHandler = createToolRenderer({
       >
         <div class="flex min-w-0 flex-1 items-center justify-between gap-3">
           <span class="min-w-0">
-            {ctx.response ? 'Updated sharing on' : 'Update sharing on'}{' '}
+            {ctx.response
+              ? t('aiTools.updatedSharing')
+              : t('aiTools.updateSharing')}{' '}
             <EntityPreview
               id={ctx.tool.data.entityId}
               type={ctx.tool.data.entityType}

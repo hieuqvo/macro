@@ -30,7 +30,7 @@ export function UnifiedModelTrigger(props: {
   const tooltip = () =>
     [
       name(),
-      effort() && `${effort()} effort`,
+      effort() && t('agentsView.effortLevel', { effort: effort() ?? '' }),
       state.speeds?.length && state.speeds.length > 1
         ? t(`agentControls.tier${speedTier(state.speedValue)}`)
         : undefined,

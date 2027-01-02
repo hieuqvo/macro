@@ -30,16 +30,21 @@ function getRecipientsLabel(data: SendEmail) {
     ).values()
   );
 
-  if (labels.length === 0) return 'recipient';
+  if (labels.length === 0) return t('aiTools.recipient');
   if (labels.length === 1) return labels[0]!;
-  if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
-  return `${labels[0]}, ${labels[1]}, +${labels.length - 2} more`;
+  if (labels.length === 2)
+    return t('aiTools.listAnd', { first: labels[0], last: labels[1] });
+  return t('aiToolSentences.recipientsMore', {
+    first: labels[0]!,
+    second: labels[1]!,
+    count: labels.length - 2,
+  });
 }
 
 function getAttachmentsLabel(data: SendEmail) {
   const count = data.attachments?.length ?? 0;
   if (count === 0) return undefined;
-  return `${count} ${count === 1 ? 'attachment' : 'attachments'}`;
+  return t('aiToolCounts.attachments', { count: count });
 }
 
 function getUserAction(response: SendEmailResponse | undefined) {
@@ -123,7 +128,7 @@ function DraftPreviewButton(props: {
         <EntityIcon targetType="email" size="xs" />
       </div>
       <div class="flex-1 text-left leading-5 min-w-0 truncate">
-        {props.subject || 'Draft email'}
+        {props.subject || t('aiTools.draftEmail')}
       </div>
     </button>
   );
@@ -144,18 +149,22 @@ export function SentEmailResponse(props: {
           <div class="flex items-center justify-between gap-3 text-xs text-ink-extra-muted">
             <div class="flex min-w-0 flex-wrap items-center gap-2">
               <span>
-                Email sent to{' '}
+                {t('aiTools.emailSentTo')}{' '}
                 <span class="text-ink">{getRecipientsLabel(props.args)}</span>
               </span>
               <Show when={props.args.from?.trim()}>
                 {(from) => (
                   <span>
-                    from <span class="text-ink">{from()}</span>
+                    {t('aiTools.from')} <span class="text-ink">{from()}</span>
                   </span>
                 )}
               </Show>
               <Show when={getAttachmentsLabel(props.args)}>
-                {(label) => <span>with {label()}</span>}
+                {(label) => (
+                  <span>
+                    {t('aiTools.withAttachments')} {label()}
+                  </span>
+                )}
               </Show>
               <Suspense
                 fallback={
@@ -177,7 +186,11 @@ export function SentEmailResponse(props: {
           initialData={props.args}
           messageId={props.messageId}
           toolCallId={props.toolCallId}
-          header={<div class="text-xs text-ink-extra-muted/60">Email sent</div>}
+          header={
+            <div class="text-xs text-ink-extra-muted/60">
+              {t('aiTools.emailSent')}
+            </div>
+          }
         />
       </div>
     </details>
@@ -196,7 +209,7 @@ export function SendEmailCall(props: {
       type="call"
     >
       <span class="min-w-0 truncate">
-        Send email to{' '}
+        {t('aiTools.sendEmailTo')}{' '}
         <span class="text-ink">{getRecipientsLabel(props.args)}</span>
       </span>
     </BaseTool>
@@ -214,11 +227,15 @@ export function DraftEmailResponse(props: {
       <div class="flex items-center justify-between gap-3 text-xs text-ink-extra-muted">
         <div class="flex min-w-0 flex-wrap items-center gap-2">
           <span>
-            Email saved as draft for{' '}
+            {t('aiTools.emailDraftFor')}{' '}
             <span class="text-ink">{getRecipientsLabel(props.args)}</span>
           </span>
           <Show when={getAttachmentsLabel(props.args)}>
-            {(label) => <span>with {label()}</span>}
+            {(label) => (
+              <span>
+                {t('aiTools.withAttachments')} {label()}
+              </span>
+            )}
           </Show>
           <DraftPreviewButton
             draftId={props.draftId}
@@ -256,14 +273,14 @@ const handler = createToolRenderer({
               toolCallId={ctx.tool.id}
               header={
                 <div class="text-xs text-ink-extra-muted/60">
-                  Email not sent
+                  {t('aiTools.emailNotSent')}
                 </div>
               }
             />
           </Match>
           <Match when={response() === 'Rejected'}>
             <BaseTool renderContext={ctx.renderContext} type="response">
-              Email send rejected
+              {t('aiTools.emailRejected')}
             </BaseTool>
           </Match>
           <Match when={sentResponse}>

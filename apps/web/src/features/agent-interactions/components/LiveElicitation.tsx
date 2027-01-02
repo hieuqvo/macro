@@ -1,3 +1,4 @@
+import { RichMessage } from '@app/components/RichMessage';
 /**
  * The live controls for a question the agent is waiting on, shared by the
  * session's card and the channel's Magic Chip: a form's fields and Submit,
@@ -13,6 +14,7 @@
  * these.
  */
 
+import { t } from '@app/lib/i18n';
 import { CalendarDraftComposer } from '@core/component/AI/component/tool/calendar/DraftComposer';
 import { EmailDraftComposer } from '@core/component/AI/component/tool/email/DraftComposer';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -165,11 +167,16 @@ export function QuestionFields(props: {
         {(question) => (
           <div class="flex flex-col gap-2">
             <div class="text-xs text-ink-muted">
-              Opens{' '}
-              <span class="font-medium text-ink">
-                {urlHost(question().url)}
-              </span>{' '}
-              in a new tab.
+              <RichMessage
+                message={t('agentRequests.opensHost', {
+                  host: urlHost(question().url),
+                })}
+                tags={{
+                  host: (text) => (
+                    <span class="font-medium text-ink">{text}</span>
+                  ),
+                }}
+              />
             </div>
             <div class="rounded-md border border-edge-muted bg-surface px-2 py-1 font-mono text-xs text-ink-muted break-all">
               {question().url}
@@ -180,7 +187,7 @@ export function QuestionFields(props: {
       <Match when={unrecognized(props.question)}>
         {(question) => (
           <div class="text-xs text-ink-extra-muted italic">
-            This client cannot display a "{question().mode}" request.
+            {t('agentRequests.cannotDisplayRequest', { mode: question().mode })}
           </div>
         )}
       </Match>
@@ -236,7 +243,7 @@ export function QuestionActions(props: {
             disabled={props.locked || !question().draft.answered()}
             onClick={() => submit(question().draft)}
           >
-            Submit
+            {t('agentRequests.submit')}
           </Button>
         )}
       </Match>
@@ -250,7 +257,7 @@ export function QuestionActions(props: {
               fireAndForget(open(question().url), 'agent-interactions')
             }
           >
-            Open
+            {t('agentRequests.open')}
           </Button>
         )}
       </Match>
@@ -263,7 +270,7 @@ export function QuestionActions(props: {
       disabled={props.locked}
       onClick={() => respond({ action: 'decline' })}
     >
-      Skip
+      {t('agentRequests.skip')}
     </Button>
   );
 
@@ -435,10 +442,7 @@ export function UserToolComposer(props: {
         }
       >
         <div class="flex flex-col items-start gap-2 text-sm text-ink-muted">
-          <p>
-            Booking links are now confirmed in conversation. Dismiss this older
-            request and ask the agent to summarize the details.
-          </p>
+          <p>{t('agentRequests.bookingOld')}</p>
           <Button
             size="xs"
             variant="ghost"
@@ -450,7 +454,7 @@ export function UserToolComposer(props: {
               )
             }
           >
-            Dismiss request
+            {t('agentRequests.dismissRequest')}
           </Button>
         </div>
       </Match>
@@ -473,7 +477,7 @@ export function UserToolComposer(props: {
               <Button
                 variant="ghost"
                 size="xs"
-                tooltip="The agent continues without sending it"
+                tooltip={t('agentRequests.continuesWithout')}
                 disabled={locked()}
                 onClick={() =>
                   fireAndForget(
@@ -482,7 +486,7 @@ export function UserToolComposer(props: {
                   )
                 }
               >
-                Skip
+                {t('agentRequests.skip')}
               </Button>
             </div>
           </Show>

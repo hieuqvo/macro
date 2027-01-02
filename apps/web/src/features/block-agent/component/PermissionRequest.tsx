@@ -1,4 +1,5 @@
 import { PermissionCard } from '@app/features/agent-interactions/components/PermissionCard';
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import type { PendingPermission } from '@service-agent-fold/generated/types';
 import { useOptionalAgentSession } from '../context/AgentSessionContext';
@@ -26,7 +27,7 @@ export function PermissionRequest(props: { request: PendingPermission }) {
     const part = tool();
     if (part?.kind !== 'tool_use') return undefined;
     return part.detail.kind === 'terminal'
-      ? 'Run command'
+      ? t('agentSession.runCommand')
       : toolLabel(part.name);
   };
   return (

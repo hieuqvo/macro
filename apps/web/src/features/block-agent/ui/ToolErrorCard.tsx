@@ -8,6 +8,7 @@
  * tokens and Tailwind.
  */
 
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import Check from '@icon/system/regular/check.svg';
 import Copy from '@icon/system/regular/copy.svg';
@@ -17,18 +18,34 @@ import { ToolCard } from './ToolCard';
 
 /** Display names for well-known tool ids (from opencode's v1 card). */
 const TOOL_NAMES: Record<string, string> = {
-  read: 'Read',
-  list: 'List',
+  get read() {
+    return t('agentSession.toolRead');
+  },
+  get list() {
+    return t('agentSession.toolList');
+  },
   glob: 'Glob',
   grep: 'Grep',
-  task: 'Task',
-  webfetch: 'Webfetch',
-  websearch: 'Web Search',
+  get task() {
+    return t('agentSession.toolTask');
+  },
+  get webfetch() {
+    return t('agentSession.toolWebfetch');
+  },
+  get websearch() {
+    return t('agentSession.toolWebSearch');
+  },
   bash: 'Shell',
   shell: 'Shell',
-  patch: 'Patch',
-  apply_patch: 'Patch',
-  question: 'Questions',
+  get patch() {
+    return t('agentSession.toolPatch');
+  },
+  get apply_patch() {
+    return t('agentSession.toolPatch');
+  },
+  get question() {
+    return t('agentSession.toolQuestions');
+  },
 };
 
 export interface ToolErrorCardProps {
@@ -62,9 +79,9 @@ export function ToolErrorCard(props: ToolErrorCardProps) {
   /** First "head: rest" segment of the error, capitalized; "Failed" if none. */
   const subtitle = createMemo(() => {
     const parts = tail().split(': ');
-    if (parts.length <= 1) return 'Failed';
+    if (parts.length <= 1) return t('agentSession.failed');
     const head = (parts[0] ?? '').trim();
-    if (!head) return 'Failed';
+    if (!head) return t('agentSession.failed');
     return head[0].toUpperCase() + head.slice(1);
   });
 
@@ -105,7 +122,9 @@ export function ToolErrorCard(props: ToolErrorCardProps) {
           variant="ghost"
           size="sm"
           class="shrink-0 px-1 text-ink-extra-muted hover:text-ink-muted"
-          aria-label={copied() ? 'Copied' : 'Copy error'}
+          aria-label={
+            copied() ? t('agentSession.copied') : t('agentSession.copyError')
+          }
           onMouseDown={(event) => event.preventDefault()}
           onClick={(event) => {
             event.stopPropagation();

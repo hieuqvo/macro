@@ -21,6 +21,7 @@
  * nothing else.
  */
 
+import { t } from '@app/lib/i18n';
 import type {
   ElicitationPropertySchema,
   ElicitationSchema,
@@ -171,10 +172,10 @@ function validateField(
   // one has no valid answer: the user's move is decline, not submit.
   if (field.type === 'unrecognized') {
     return required
-      ? `This client cannot answer a ${field.typeName} field`
+      ? t('agentRequests.cannotAnswer', { field: field.typeName })
       : undefined;
   }
-  if (isBlank(value)) return required ? 'Required' : undefined;
+  if (isBlank(value)) return required ? t('agentRequests.required') : undefined;
   if (!value) return undefined;
 
   return match(field)
@@ -185,10 +186,10 @@ function validateField(
             .with({ kind: 'option' }, ({ value }) =>
               text.options.some((option) => option.value === value)
                 ? undefined
-                : 'Not one of the offered choices'
+                : t('agentRequests.notOffered')
             )
             .with({ kind: 'custom' }, () =>
-              text.customField ? undefined : 'Choose one of the offered choices'
+              text.customField ? undefined : t('agentRequests.chooseOffered')
             )
             .exhaustive()
         : value.kind === 'text'
@@ -212,10 +213,10 @@ function length(
   text: string
 ): string | undefined {
   if (field.minLength != null && text.length < field.minLength) {
-    return `At least ${field.minLength} characters`;
+    return t('agentRequests.minLength', { min: String(field.minLength) });
   }
   if (field.maxLength != null && text.length > field.maxLength) {
-    return `At most ${field.maxLength} characters`;
+    return t('agentRequests.maxLength', { max: String(field.maxLength) });
   }
   return undefined;
 }
@@ -226,13 +227,13 @@ function bounds(
   whole: boolean
 ): string | undefined {
   const parsed = Number(text);
-  if (!Number.isFinite(parsed)) return 'Not a number';
-  if (whole && !Number.isInteger(parsed)) return 'Must be a whole number';
+  if (!Number.isFinite(parsed)) return t('agentRequests.notNumber');
+  if (whole && !Number.isInteger(parsed)) return t('agentRequests.wholeNumber');
   if (field.minimum != null && parsed < field.minimum) {
-    return `At least ${field.minimum}`;
+    return t('agentRequests.minimum', { min: String(field.minimum) });
   }
   if (field.maximum != null && parsed > field.maximum) {
-    return `At most ${field.maximum}`;
+    return t('agentRequests.maximum', { max: String(field.maximum) });
   }
   return undefined;
 }
@@ -243,10 +244,10 @@ function count(
 ): string | undefined {
   const chosen = selected(value);
   if (field.minItems != null && chosen < field.minItems) {
-    return `Choose at least ${field.minItems}`;
+    return t('agentRequests.chooseMin', { min: String(field.minItems) });
   }
   if (field.maxItems != null && chosen > field.maxItems) {
-    return `Choose at most ${field.maxItems}`;
+    return t('agentRequests.chooseMax', { max: String(field.maxItems) });
   }
   return membership(field, value);
 }
@@ -257,12 +258,12 @@ function membership(
   value: MultiSelectValue
 ): string | undefined {
   if (value.custom?.trim() && !field.customField) {
-    return 'Choose one of the offered choices';
+    return t('agentRequests.chooseOffered');
   }
   const stray = value.values.some(
     (chosen) => !field.options.some((option) => option.value === chosen)
   );
-  return stray ? 'Not one of the offered choices' : undefined;
+  return stray ? t('agentRequests.notOffered') : undefined;
 }
 
 /**
