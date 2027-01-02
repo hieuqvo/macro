@@ -35,9 +35,9 @@ it('translates the writing style a sentence shows', async () => {
   const drafts = {
     ...inbox,
     code: {
-      ...inbox.code,
       type: 'code' as const,
-      code: '',
+      title: '',
+      source: '',
       knobs: [{ type: 'text' as const, name: 'style', label: '', value }],
     },
   };

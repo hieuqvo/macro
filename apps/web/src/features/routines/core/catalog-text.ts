@@ -37,12 +37,12 @@ function translatedStep(step: CodeStep & { type: 'code' }) {
     title: catalogText(step.title),
     summary: step.summary && catalogText(step.summary),
     sentence: step.sentence && catalogText(step.sentence),
-    knobs: step.knobs?.map((knob) => ({
-      ...knob,
-      label: catalogText(knob.label),
-      // The step's sentence shows this one, and AI follows it in any language.
-      ...(knob.type === 'text' &&
-        knob.name === 'style' && { value: catalogText(knob.value) }),
-    })),
+    knobs: step.knobs?.map((knob) => {
+      const label = catalogText(knob.label);
+      // The step's sentence shows the style, and AI follows it in any language.
+      return knob.type === 'text' && knob.name === 'style'
+        ? { ...knob, label, value: catalogText(knob.value) }
+        : { ...knob, label };
+    }),
   };
 }
