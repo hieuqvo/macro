@@ -1,3 +1,4 @@
+import { formatLocale, type TranslationKey, t } from '@app/lib/i18n';
 import { formatTimeLabel, getDefaultTimezone } from '@core/util/cron';
 import { SYSTEM_PROPERTY_IDS } from '@property/identifiers';
 import { match } from 'ts-pattern';
@@ -142,137 +143,207 @@ export const routineEvents: {
 }[] = [
   {
     value: 'channel.created',
-    label: 'Channel created',
+    get label() {
+      return t('routineTriggers.channelCreated');
+    },
     group: 'Channels',
-    description: 'A channel you can access is created.',
+    get description() {
+      return t('routineTriggers.channelCreatedHint');
+    },
   },
   {
     value: 'channel.message_posted',
-    label: 'Message sent in channel',
+    get label() {
+      return t('routineTriggers.messageSent');
+    },
     group: 'Channels',
-    description: 'Someone sends a message in a selected channel.',
+    get description() {
+      return t('routineTriggers.messageSentHint');
+    },
   },
   {
     value: 'channel.mentioned',
-    label: '@ mentioned in channel',
+    get label() {
+      return t('routineTriggers.mentioned');
+    },
     group: 'Channels',
-    description: 'You are @ mentioned in a selected channel.',
+    get description() {
+      return t('routineTriggers.mentionedHint');
+    },
   },
   {
     value: 'document.created',
-    label: 'Document created',
+    get label() {
+      return t('routineTriggers.documentCreated');
+    },
     group: 'Documents',
-    description:
-      'A document you can access is created. Tasks have their own trigger.',
+    get description() {
+      return t('routineTriggers.documentCreatedHint');
+    },
   },
   {
     value: 'document.deleted',
-    label: 'Document deleted',
+    get label() {
+      return t('routineTriggers.documentDeleted');
+    },
     group: 'Documents',
-    description: 'A selected document is deleted.',
+    get description() {
+      return t('routineTriggers.documentDeletedHint');
+    },
   },
   {
     value: 'task.created',
-    label: 'Task created',
+    get label() {
+      return t('routineTriggers.taskCreated');
+    },
     group: 'Tasks',
-    description: 'A task you can access is created.',
+    get description() {
+      return t('routineTriggers.taskCreatedHint');
+    },
   },
   {
     value: 'task.status_changed',
-    label: 'Status changed',
+    get label() {
+      return t('routineTriggers.statusChanged');
+    },
     group: 'Tasks',
-    description:
-      'A task’s status changes. Choose statuses like Completed to run only on those.',
+    get description() {
+      return t('routineTriggers.statusChangedHint');
+    },
   },
   {
     value: 'task.priority_changed',
-    label: 'Priority changed',
+    get label() {
+      return t('routineTriggers.priorityChanged');
+    },
     group: 'Tasks',
-    description:
-      'A task’s priority changes. Choose priorities like Urgent to run only on those.',
+    get description() {
+      return t('routineTriggers.priorityChangedHint');
+    },
   },
   {
     value: 'task.property_changed',
-    label: 'Assignees changed',
+    get label() {
+      return t('routineTriggers.assigneesChanged');
+    },
     group: 'Tasks',
-    description: 'Someone is assigned to a task, or its assignees change.',
+    get description() {
+      return t('routineTriggers.assigneesChangedHint');
+    },
     preset: taskProperty(SYSTEM_PROPERTY_IDS.ASSIGNEES),
   },
   {
     value: 'task.property_changed',
-    label: 'Due date changed',
+    get label() {
+      return t('routineTriggers.dueDateChanged');
+    },
     group: 'Tasks',
-    description: 'A task’s due date is set, moved, or cleared.',
+    get description() {
+      return t('routineTriggers.dueDateChangedHint');
+    },
     preset: taskProperty(SYSTEM_PROPERTY_IDS.DUE_DATE),
   },
   {
     value: 'task.due',
-    label: 'Task is due',
+    get label() {
+      return t('routineTriggers.taskDue');
+    },
     group: 'Tasks',
-    description: 'At its due time, or 9:00 on its due day when it has no time.',
+    get description() {
+      return t('routineTriggers.taskDueHint');
+    },
   },
   {
     value: 'task.starting',
-    label: 'Task starts',
+    get label() {
+      return t('routineTriggers.taskStarts');
+    },
     group: 'Tasks',
-    description:
-      'At its start time, or 9:00 on its start day when it has no time.',
+    get description() {
+      return t('routineTriggers.taskStartsHint');
+    },
   },
   {
     value: 'task.property_changed',
-    label: 'Project changed',
+    get label() {
+      return t('routineTriggers.projectChanged');
+    },
     group: 'Tasks',
-    description: 'A task moves to a project, or out of one.',
+    get description() {
+      return t('routineTriggers.projectChangedHint');
+    },
     preset: taskProperty(SYSTEM_PROPERTY_IDS.PROJECT),
   },
   {
     value: 'task.property_changed',
-    label: 'Effort changed',
+    get label() {
+      return t('routineTriggers.effortChanged');
+    },
     group: 'Tasks',
-    description: 'A task’s effort estimate changes.',
+    get description() {
+      return t('routineTriggers.effortChangedHint');
+    },
     preset: taskProperty(SYSTEM_PROPERTY_IDS.EFFORT),
   },
   {
     value: 'task.property_changed',
-    label: 'Any property changed',
+    get label() {
+      return t('routineTriggers.anyPropertyChanged');
+    },
     group: 'Tasks',
-    description:
-      'Any property on a task changes, including status and priority.',
+    get description() {
+      return t('routineTriggers.anyPropertyChangedHint');
+    },
   },
   {
     value: 'email.message_received',
-    label: 'New email received',
+    get label() {
+      return t('routineTriggers.emailReceived');
+    },
     group: 'Email',
-    description:
-      'New mail arrives in your inbox. Excludes spam, trash, drafts and historical imports.',
+    get description() {
+      return t('routineTriggers.emailReceivedHint');
+    },
   },
   {
     value: 'email.labeled',
-    label: 'Email labeled',
+    get label() {
+      return t('routineTriggers.emailLabeled');
+    },
     group: 'Email',
-    description:
-      'An email gets a Gmail label or an Outlook category, as it arrives or later. Choose labels to run only on those.',
+    get description() {
+      return t('routineTriggers.emailLabeledHint');
+    },
   },
   {
     value: 'call.started',
-    label: 'Call started',
+    get label() {
+      return t('routineTriggers.callStarted');
+    },
     group: 'Calls',
-    description:
-      'A call you start begins. The routine gets the call and who has joined so far.',
+    get description() {
+      return t('routineTriggers.callStartedHint');
+    },
   },
   {
     value: 'call.ended',
-    label: 'Call ended',
+    get label() {
+      return t('routineTriggers.callEnded');
+    },
     group: 'Calls',
-    description:
-      'A call you joined ends. The routine gets the call’s participants and transcript.',
+    get description() {
+      return t('routineTriggers.callEndedHint');
+    },
   },
   {
     value: 'github',
-    label: 'Workflow failed',
+    get label() {
+      return t('routineTriggers.workflowFailed');
+    },
     group: 'GitHub',
-    description:
-      'A GitHub Actions workflow finishes without passing. Test workflow_run.name to watch one workflow.',
+    get description() {
+      return t('routineTriggers.workflowFailedHint');
+    },
     preset: github(
       ['workflow_run'],
       ['completed'],
@@ -287,23 +358,35 @@ export const routineEvents: {
   },
   {
     value: 'github',
-    label: 'Workflow finished',
+    get label() {
+      return t('routineTriggers.workflowFinished');
+    },
     group: 'GitHub',
-    description: 'A GitHub Actions workflow finishes, whatever its result.',
+    get description() {
+      return t('routineTriggers.workflowFinishedHint');
+    },
     preset: github(['workflow_run'], ['completed']),
   },
   {
     value: 'github',
-    label: 'Pull request opened',
+    get label() {
+      return t('routineTriggers.prOpened');
+    },
     group: 'GitHub',
-    description: 'Someone opens a pull request.',
+    get description() {
+      return t('routineTriggers.prOpenedHint');
+    },
     preset: github(['pull_request'], ['opened']),
   },
   {
     value: 'github',
-    label: 'Pull request merged',
+    get label() {
+      return t('routineTriggers.prMerged');
+    },
     group: 'GitHub',
-    description: 'A pull request is merged.',
+    get description() {
+      return t('routineTriggers.prMergedHint');
+    },
     preset: github(
       ['pull_request'],
       ['closed'],
@@ -312,54 +395,79 @@ export const routineEvents: {
   },
   {
     value: 'github',
-    label: 'Review requested',
+    get label() {
+      return t('routineTriggers.reviewRequested');
+    },
     group: 'GitHub',
-    description: 'Someone asks for a review on a pull request.',
+    get description() {
+      return t('routineTriggers.reviewRequestedHint');
+    },
     preset: github(['pull_request'], ['review_requested']),
   },
   {
     value: 'github',
-    label: 'Review submitted',
+    get label() {
+      return t('routineTriggers.reviewSubmitted');
+    },
     group: 'GitHub',
-    description:
-      'Someone approves, comments on, or requests changes to a pull request.',
+    get description() {
+      return t('routineTriggers.reviewSubmittedHint');
+    },
     preset: github(['pull_request_review'], ['submitted']),
   },
   {
     value: 'github',
-    label: 'Issue opened',
+    get label() {
+      return t('routineTriggers.issueOpened');
+    },
     group: 'GitHub',
-    description: 'Someone opens an issue.',
+    get description() {
+      return t('routineTriggers.issueOpenedHint');
+    },
     preset: github(['issues'], ['opened']),
   },
   {
     value: 'github',
-    label: 'Comment added',
+    get label() {
+      return t('routineTriggers.commentAdded');
+    },
     group: 'GitHub',
-    description: 'Someone comments on an issue or pull request.',
+    get description() {
+      return t('routineTriggers.commentAddedHint');
+    },
     preset: github(['issue_comment'], ['created']),
   },
   {
     value: 'github',
-    label: 'Code pushed',
+    get label() {
+      return t('routineTriggers.codePushed');
+    },
     group: 'GitHub',
-    description:
-      'Commits are pushed. Test ref, e.g. refs/heads/main, to watch one branch.',
+    get description() {
+      return t('routineTriggers.codePushedHint');
+    },
     preset: github(['push']),
   },
   {
     value: 'github',
-    label: 'Release published',
+    get label() {
+      return t('routineTriggers.releasePublished');
+    },
     group: 'GitHub',
-    description: 'A release is published.',
+    get description() {
+      return t('routineTriggers.releasePublishedHint');
+    },
     preset: github(['release'], ['published']),
   },
   {
     value: 'github',
-    label: 'Any GitHub event',
+    get label() {
+      return t('routineTriggers.anyGithubEvent');
+    },
     group: 'GitHub',
-    description:
-      'Any event Macro’s GitHub app receives, narrowed by the event names, actions, and payload tests you choose.',
+    get description() {
+      return t('routineTriggers.anyGithubEventHint');
+    },
     preset: github([]),
   },
 ];
@@ -367,10 +475,18 @@ export const routineEvents: {
 // Preserve saved selectors while keeping the creation menu focused on the
 // supported product catalog. Editing another field must not drop old triggers.
 const legacyEventLabels: Partial<Record<RoutineEventName, string>> = {
-  'task.property_changed': 'Property changed',
-  'document.updated': 'Document details changed',
-  'channel.message_patched': 'Message edited',
-  'channel.message_attachment_created': 'Attachment added',
+  get 'task.property_changed'() {
+    return t('routineTriggers.propertyChanged');
+  },
+  get 'document.updated'() {
+    return t('routineTriggers.documentUpdated');
+  },
+  get 'channel.message_patched'() {
+    return t('routineTriggers.messageEdited');
+  },
+  get 'channel.message_attachment_created'() {
+    return t('routineTriggers.attachmentAdded');
+  },
 };
 
 /** How a trigger's panel offers the values of a task property. */
@@ -391,38 +507,58 @@ export type TaskTriggerProperty = {
 const TASK_TRIGGER_PROPERTIES: TaskTriggerProperty[] = [
   {
     definitionId: SYSTEM_PROPERTY_IDS.STATUS,
-    anyLabel: 'Any status',
+    get anyLabel() {
+      return t('routineTriggers.anyStatus');
+    },
     kind: 'options',
   },
   {
     definitionId: SYSTEM_PROPERTY_IDS.PRIORITY,
-    anyLabel: 'Any priority',
+    get anyLabel() {
+      return t('routineTriggers.anyPriority');
+    },
     kind: 'options',
   },
   {
     definitionId: SYSTEM_PROPERTY_IDS.EFFORT,
-    anyLabel: 'Any effort',
+    get anyLabel() {
+      return t('routineTriggers.anyEffort');
+    },
     kind: 'options',
   },
   {
     definitionId: SYSTEM_PROPERTY_IDS.ASSIGNEES,
-    anyLabel: 'Anyone',
+    get anyLabel() {
+      return t('searchView.anyone');
+    },
     kind: 'entities',
     entityType: 'USER',
-    specificLabel: 'Specific people',
-    placeholder: 'Search people…',
+    get specificLabel() {
+      return t('routineTriggers.specificPeople');
+    },
+    get placeholder() {
+      return t('routineTriggers.searchPeople');
+    },
   },
   {
     definitionId: SYSTEM_PROPERTY_IDS.PROJECT,
-    anyLabel: 'Any project',
+    get anyLabel() {
+      return t('routineTriggers.anyProject');
+    },
     kind: 'entities',
     entityType: 'INITIATIVE',
-    specificLabel: 'Specific projects',
-    placeholder: 'Search projects…',
+    get specificLabel() {
+      return t('routineTriggers.specificProjects');
+    },
+    get placeholder() {
+      return t('routineTriggers.searchProjects');
+    },
   },
   {
     definitionId: SYSTEM_PROPERTY_IDS.DUE_DATE,
-    anyLabel: 'Any date',
+    get anyLabel() {
+      return t('routineTriggers.anyDate');
+    },
     kind: 'none',
   },
 ];
@@ -483,12 +619,12 @@ export const MAX_CONDITION_CHARS = 500;
 
 export function conditionPlaceholder(trigger: EventTriggerDraft) {
   return match(eventScopeKind(trigger))
-    .with('THREAD', () => 'Is this email an invoice or a receipt?')
-    .with('TASK', () => 'Is this task a bug report?')
-    .with('DOCUMENT', () => 'Is this document meeting notes?')
-    .with('CHANNEL', () => 'Is someone asking for help?')
-    .with('CALL_RECORD', () => 'Was this a call with a customer?')
-    .with('GITHUB', () => 'Does this failure look like a flaky test?')
+    .with('THREAD', () => t('routineTriggers.conditionEmail'))
+    .with('TASK', () => t('routineTriggers.conditionTask'))
+    .with('DOCUMENT', () => t('routineTriggers.conditionDocument'))
+    .with('CHANNEL', () => t('routineTriggers.conditionChannel'))
+    .with('CALL_RECORD', () => t('routineTriggers.conditionCall'))
+    .with('GITHUB', () => t('routineTriggers.conditionGithub'))
     .exhaustive();
 }
 
@@ -508,9 +644,9 @@ export function isGlobalEvent(events: readonly RoutineEventName[]) {
 export function callEventScopeLabel(events: readonly RoutineEventName[]) {
   const started = events.includes('call.started');
   const ended = events.includes('call.ended');
-  if (started && ended) return 'Your calls';
-  if (started) return 'Calls you start';
-  return 'Calls you join';
+  if (started && ended) return t('routineTriggers.yourCalls');
+  if (started) return t('routineTriggers.callsYouStart');
+  return t('routineTriggers.callsYouJoin');
 }
 
 function sameNames(left: readonly string[], right: readonly string[]) {
@@ -531,7 +667,7 @@ function githubTriggerLabel(selector: GithubSelectorDraft | undefined) {
       sameNames(item.preset.github.actions, selector.actions)
   );
   if (preset) return preset.label;
-  if (!selector?.events.length) return 'Any GitHub event';
+  if (!selector?.events.length) return t('routineTriggers.anyGithubEvent');
   return `GitHub ${selector.events.join(', ')}`;
 }
 
@@ -586,12 +722,42 @@ export function eventTriggerLabel(trigger: EventTriggerDraft) {
 export type TriggerFrequency = ScheduleTriggerDraft['frequency'];
 export const triggerFrequencies: { value: TriggerFrequency; label: string }[] =
   [
-    { value: 'hour', label: 'Hourly' },
-    { value: 'day', label: 'Daily' },
-    { value: 'week', label: 'Weekly' },
-    { value: 'month', label: 'Monthly' },
-    { value: 'once', label: 'Once' },
-    { value: 'custom', label: 'Custom (cron)' },
+    {
+      value: 'hour',
+      get label() {
+        return t('routineTriggers.hourly');
+      },
+    },
+    {
+      value: 'day',
+      get label() {
+        return t('routineTriggers.daily');
+      },
+    },
+    {
+      value: 'week',
+      get label() {
+        return t('routineTriggers.weekly');
+      },
+    },
+    {
+      value: 'month',
+      get label() {
+        return t('routineTriggers.monthly');
+      },
+    },
+    {
+      value: 'once',
+      get label() {
+        return t('routineTriggers.once');
+      },
+    },
+    {
+      value: 'custom',
+      get label() {
+        return t('routineTriggers.customCron');
+      },
+    },
   ];
 export function newScheduleTrigger(
   frequency: TriggerFrequency,
@@ -616,19 +782,18 @@ function validateEventTrigger(
   trigger: EventTriggerDraft,
   creating: boolean
 ): string | null {
-  if (!trigger.events.length) return 'Choose an activity event.';
+  if (!trigger.events.length) return t('routineTriggers.chooseEvent');
   if (creating && trigger.ids?.length === 0)
-    return 'Choose at least one item for this event trigger.';
-  if ((trigger.ids?.length ?? 0) > 100)
-    return 'Choose up to 100 items per event trigger.';
+    return t('routineTriggers.chooseItem');
+  if ((trigger.ids?.length ?? 0) > 100) return t('routineTriggers.maxItems');
   if ((trigger.property?.values.length ?? 0) > 100)
-    return 'Choose up to 100 values per event trigger.';
+    return t('routineTriggers.maxValues');
   if ((trigger.inboxes?.length ?? 0) > MAX_INBOXES)
-    return `Choose up to ${MAX_INBOXES} inboxes per email trigger.`;
+    return t('routineTriggers.maxInboxes', { max: MAX_INBOXES });
   if ((trigger.labels?.length ?? 0) > 100)
-    return 'Choose up to 100 labels per event trigger.';
+    return t('routineTriggers.maxLabels');
   if ([...(trigger.condition?.trim() ?? '')].length > MAX_CONDITION_CHARS)
-    return `Keep the condition under ${MAX_CONDITION_CHARS} characters.`;
+    return t('routineTriggers.maxCondition', { max: MAX_CONDITION_CHARS });
   return (
     validateGithubSelector(trigger.github) ??
     validatePayloadTests(trigger.match)
@@ -646,17 +811,17 @@ function validateGithubSelector(
 ): string | null {
   if (!selector) return null;
   if (selector.events.length > 32 || selector.actions.length > 32)
-    return 'Choose up to 32 GitHub events and 32 actions.';
+    return t('routineTriggers.maxGithub');
   if (
     ![...selector.events, ...selector.actions].every((name) =>
       GITHUB_NAME.test(name)
     )
   )
-    return 'GitHub event and action names are lowercase words joined by underscores, like workflow_run.';
+    return t('routineTriggers.githubNames');
   if (selector.repositories.length > 100)
-    return 'Choose up to 100 repositories.';
+    return t('routineTriggers.maxRepositories');
   if (!selector.repositories.every((name) => GITHUB_REPOSITORY.test(name)))
-    return 'Name repositories as owner/name.';
+    return t('routineTriggers.repositoryNames');
   return null;
 }
 
@@ -673,20 +838,23 @@ function validatePayloadTests(
 ): string | null {
   if (!tests) return null;
   if (tests.length > MAX_PAYLOAD_TESTS)
-    return `Add up to ${MAX_PAYLOAD_TESTS} payload tests.`;
+    return t('routineTriggers.maxTests', { max: MAX_PAYLOAD_TESTS });
   for (const test of tests) {
     const segments = test.path.split('.');
     if (segments.length > 16 || segments.some((segment) => !segment.trim()))
-      return 'Write each payload field as keys joined by dots, like workflow_run.conclusion.';
+      return t('routineTriggers.payloadPath');
     if (test.op === 'exists' || test.op === 'missing') continue;
-    if (!test.value.trim()) return `Give ${test.path} a value to test.`;
+    if (!test.value.trim())
+      return t('routineTriggers.payloadValue', { field: test.path });
     if ([...test.value].length > MAX_PAYLOAD_VALUE_CHARS)
-      return `Keep payload test values under ${MAX_PAYLOAD_VALUE_CHARS} characters.`;
+      return t('routineTriggers.payloadValueLength', {
+        max: MAX_PAYLOAD_VALUE_CHARS,
+      });
     if (
       (test.op === 'in' || test.op === 'notIn') &&
       payloadTestValues(test).length > MAX_PAYLOAD_VALUES
     )
-      return `List up to ${MAX_PAYLOAD_VALUES} values per payload test.`;
+      return t('routineTriggers.maxPayloadValues', { max: MAX_PAYLOAD_VALUES });
   }
   return null;
 }
@@ -694,14 +862,12 @@ export function validateTriggers(
   triggers: RoutineTriggerDraft[],
   creating = false
 ): string | null {
-  if (!triggers.length)
-    return 'Add a trigger to tell this routine when to run.';
+  if (!triggers.length) return t('routineTriggers.addTrigger');
   const events = triggers.filter((trigger) => trigger.kind === 'event');
   const scheduleCount = triggers.length - events.length;
   if (scheduleCount + Number(events.length > 0) > 16)
-    return 'A routine can have up to 16 schedule and activity trigger groups.';
-  if (events.length > 32)
-    return 'A routine can have up to 32 activity filters.';
+    return t('routineTriggers.maxGroups');
+  if (events.length > 32) return t('routineTriggers.maxFilters');
   for (const trigger of triggers) {
     if (trigger.kind === 'event') {
       const error = validateEventTrigger(trigger, creating);
@@ -710,10 +876,8 @@ export function validateTriggers(
     }
     if (trigger.frequency === 'once') {
       const at = new Date(trigger.onceAt).getTime();
-      if (!Number.isFinite(at))
-        return 'Choose a date and time for the one-off trigger.';
-      if (creating && at <= Date.now())
-        return 'Choose a future time for the one-off trigger.';
+      if (!Number.isFinite(at)) return t('routineTriggers.onceMissing');
+      if (creating && at <= Date.now()) return t('routineTriggers.oncePast');
       continue;
     }
     if (trigger.frequency === 'custom') {
@@ -723,62 +887,96 @@ export function validateTriggers(
         parts.length > 7 ||
         parts.some((part) => !/^[-\w*/?,]+$/.test(part))
       )
-        return 'Use a cron expression with seconds, minutes, hours, day, month, weekday, and an optional year.';
+        return t('routineTriggers.cronShape');
     } else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(trigger.time))
-      return 'Choose a valid time.';
+      return t('routineTriggers.validTime');
     if (trigger.frequency === 'week' && !trigger.daysOfWeek.length)
-      return 'Select at least one day for the weekly trigger.';
+      return t('routineTriggers.weekdayMissing');
     if (
       trigger.frequency === 'month' &&
       (!/^\d+$/.test(trigger.dayOfMonth) ||
         Number(trigger.dayOfMonth) < 1 ||
         Number(trigger.dayOfMonth) > 31)
     )
-      return 'Choose a day between 1 and 31.';
+      return t('routineTriggers.dayRange');
     try {
       new Intl.DateTimeFormat(undefined, { timeZone: trigger.timezone });
     } catch {
-      return 'Choose a valid time zone.';
+      return t('routineTriggers.validTimeZone');
     }
   }
   return null;
 }
 /** Cron day numbers (1 is Sunday) in the order a week reads, Monday first. */
 const WEEK_ORDER = ['2', '3', '4', '5', '6', '7', '1'];
-const DAY_NAMES: Record<string, { short: string; plural: string }> = {
-  '1': { short: 'Sun', plural: 'Sundays' },
-  '2': { short: 'Mon', plural: 'Mondays' },
-  '3': { short: 'Tue', plural: 'Tuesdays' },
-  '4': { short: 'Wed', plural: 'Wednesdays' },
-  '5': { short: 'Thu', plural: 'Thursdays' },
-  '6': { short: 'Fri', plural: 'Fridays' },
-  '7': { short: 'Sat', plural: 'Saturdays' },
+const DAY_NAMES: Record<
+  string,
+  { short: TranslationKey; plural: TranslationKey }
+> = {
+  '1': {
+    short: 'routineTriggers.sundayShort',
+    plural: 'routineTriggers.sundays',
+  },
+  '2': {
+    short: 'routineTriggers.mondayShort',
+    plural: 'routineTriggers.mondays',
+  },
+  '3': {
+    short: 'routineTriggers.tuesdayShort',
+    plural: 'routineTriggers.tuesdays',
+  },
+  '4': {
+    short: 'routineTriggers.wednesdayShort',
+    plural: 'routineTriggers.wednesdays',
+  },
+  '5': {
+    short: 'routineTriggers.thursdayShort',
+    plural: 'routineTriggers.thursdays',
+  },
+  '6': {
+    short: 'routineTriggers.fridayShort',
+    plural: 'routineTriggers.fridays',
+  },
+  '7': {
+    short: 'routineTriggers.saturdayShort',
+    plural: 'routineTriggers.saturdays',
+  },
 };
 const CRON_DAY_NAMES = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+/** A day's name; `DAY_NAMES` has every cron day. */
+function dayName(day: string, form: 'short' | 'plural'): string {
+  const names = DAY_NAMES[day];
+  return names ? t(names[form]) : day;
+}
 
 /** Weekly days in words: "Weekdays", "Mondays", "Mon, Wed and Fri". */
 function describeDays(days: readonly string[]): string {
   const sorted = WEEK_ORDER.filter((day) => days.includes(day));
   // No days chosen yet: the schedule is still being set up.
-  if (!sorted.length) return 'Weekly';
+  if (!sorted.length) return t('routineTriggers.weekly');
   const key = sorted.join(',');
-  if (sorted.length === 7) return 'Every day';
-  if (key === '2,3,4,5,6') return 'Weekdays';
-  if (key === '7,1') return 'Weekends';
+  if (sorted.length === 7) return t('routineTriggers.everyDay');
+  if (key === '2,3,4,5,6') return t('routineTriggers.weekdays');
+  if (key === '7,1') return t('routineTriggers.weekends');
   const [only] = sorted;
-  if (sorted.length === 1 && only) return DAY_NAMES[only]?.plural ?? '';
-  const names = sorted.map((day) => DAY_NAMES[day]?.short ?? day);
-  return `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+  if (sorted.length === 1 && only) return dayName(only, 'plural');
+  const names = sorted.map((day) => dayName(day, 'short'));
+  return t('routineTriggers.dayList', {
+    days: names.slice(0, -1).join(', '),
+    last: names.at(-1) ?? '',
+  });
 }
 
 function ordinal(day: number): string {
   const tens = day % 100;
-  if (tens >= 11 && tens <= 13) return `${day}th`;
-  return `${day}${match(day % 10)
-    .with(1, () => 'st')
-    .with(2, () => 'nd')
-    .with(3, () => 'rd')
-    .otherwise(() => 'th')}`;
+  if (tens >= 11 && tens <= 13)
+    return t('routineTriggers.dayOfMonthTh', { day });
+  return match(day % 10)
+    .with(1, () => t('routineTriggers.dayOfMonthSt', { day }))
+    .with(2, () => t('routineTriggers.dayOfMonthNd', { day }))
+    .with(3, () => t('routineTriggers.dayOfMonthRd', { day }))
+    .otherwise(() => t('routineTriggers.dayOfMonthTh', { day }));
 }
 
 /** A cron day-of-week field as day numbers, or undefined if it isn't one. */
@@ -813,31 +1011,35 @@ export function describeCronExpression(cron: string): string | undefined {
   if (second !== '0' || month !== '*' || (year && year !== '*')) return;
   if (!minute || !/^\d+$/.test(minute) || weekday === undefined) return;
   if (hour === '*' && day === '*' && (weekday === '*' || weekday === '?'))
-    return minute === '0' ? 'Every hour' : `Every hour at :${pad(minute)}`;
+    return minute === '0'
+      ? t('routineTriggers.everyHour')
+      : t('routineTriggers.everyHourAt', { minute: pad(minute) });
   if (!hour || !/^\d+$/.test(hour)) return;
   const time = formatTimeLabel(`${pad(hour)}:${pad(minute)}`);
   if (day && /^\d+$/.test(day) && (weekday === '*' || weekday === '?'))
-    return `Monthly on the ${ordinal(Number(day))} at ${time}`;
+    return t('routineTriggers.monthlyOn', { day: ordinal(Number(day)), time });
   if (day !== '*' && day !== '?') return;
   const days = cronDays(weekday);
-  return days?.length ? `${describeDays(days)} at ${time}` : undefined;
+  return days?.length
+    ? t('routineTriggers.daysAt', { days: describeDays(days), time })
+    : undefined;
 }
 
 /** A one-off time in the viewer's words, such as "Oct 31 at 9:00 AM". */
 function describeOnce(onceAt: string): string {
   const at = new Date(onceAt);
-  if (!onceAt || Number.isNaN(at.getTime())) return 'Once';
+  if (!onceAt || Number.isNaN(at.getTime())) return t('routineTriggers.once');
   const sameYear = at.getFullYear() === new Date().getFullYear();
-  const date = at.toLocaleDateString(undefined, {
+  const date = at.toLocaleDateString(formatLocale(), {
     month: 'short',
     day: 'numeric',
     ...(sameYear ? {} : { year: 'numeric' }),
   });
-  const time = at.toLocaleTimeString(undefined, {
+  const time = at.toLocaleTimeString(formatLocale(), {
     hour: 'numeric',
     minute: '2-digit',
   });
-  return `${date} at ${time}`;
+  return t('routineTriggers.daysAt', { days: date, time });
 }
 
 /**
@@ -848,21 +1050,26 @@ export function describeTrigger(trigger: RoutineTriggerDraft): string {
   if (trigger.kind === 'event') return eventTriggerLabel(trigger);
   const time = formatTimeLabel(trigger.time);
   return match(trigger.frequency)
-    .with('week', () => `${describeDays(trigger.daysOfWeek)} at ${time}`)
+    .with('week', () =>
+      t('routineTriggers.daysAt', {
+        days: describeDays(trigger.daysOfWeek),
+        time,
+      })
+    )
     .with('month', () => {
       const day = Number(trigger.dayOfMonth);
       return Number.isInteger(day) && day >= 1 && day <= 31
-        ? `Monthly on the ${ordinal(day)} at ${time}`
-        : `Monthly at ${time}`;
+        ? t('routineTriggers.monthlyOn', { day: ordinal(day), time })
+        : t('routineTriggers.monthlyAt', { time });
     })
-    .with('day', () => `Every day at ${time}`)
-    .with('hour', () => 'Every hour')
+    .with('day', () => t('routineTriggers.everyDayAt', { time }))
+    .with('hour', () => t('routineTriggers.everyHour'))
     .with('once', () => describeOnce(trigger.onceAt))
     .with(
       'custom',
       () =>
         describeCronExpression(trigger.cron) ??
-        `Custom schedule (${trigger.cron.trim()})`
+        t('routineTriggers.customSchedule', { cron: trigger.cron.trim() })
     )
     .exhaustive();
 }
@@ -903,7 +1110,7 @@ export function describeTriggers(triggers: RoutineTriggerDraft[]): string {
       trigger.kind === 'event'
         ? eventTriggerLabel(trigger)
         : (triggerFrequencies.find((f) => f.value === trigger.frequency)
-            ?.label ?? 'Scheduled')
+            ?.label ?? t('routineTriggers.scheduled'))
     )
   );
 }

@@ -15,6 +15,7 @@ import {
   StatusDropSlot,
   StatusGlyph,
   StatusRowHandle,
+  statusName,
   UnsavedDot,
 } from '../../components/status-card';
 import { useMobileSettingsLeaveGuard } from '../../context/mobile-settings';
@@ -66,7 +67,7 @@ function MobileStatusPage(props: {
   return (
     <div class="absolute inset-0 z-10 bg-panel">
       <SettingsPage
-        title={props.status.label || t('settingsTasks.name')}
+        title={statusName(props.status) || t('settingsTasks.name')}
         onBack={props.onClose}
         backLabel={t('settingsTasks.statuses')}
         showTitleInSheet
@@ -191,7 +192,7 @@ function MobileStatusRow(props: {
     >
       <Show when={card.editable()}>
         <StatusRowHandle
-          name={props.status.label}
+          name={statusName(props.status)}
           handle={props.handle}
           onMove={(direction) => card.actions.move(props.status.id, direction)}
         />
@@ -199,7 +200,9 @@ function MobileStatusRow(props: {
       <Button
         variant="row"
         size="xl"
-        aria-label={t('settingsTasks.editStatus', { name: props.status.label })}
+        aria-label={t('settingsTasks.editStatus', {
+          name: statusName(props.status),
+        })}
         class="h-full min-w-0 flex-1 justify-start gap-3 pr-3 pl-0 text-left"
         onClick={() => props.onOpen()}
       >
@@ -207,7 +210,7 @@ function MobileStatusRow(props: {
           <StatusGlyph status={props.status} />
         </span>
         <span class="min-w-0 truncate text-base text-ink">
-          {props.status.label || t('settingsTasks.name')}
+          {statusName(props.status) || t('settingsTasks.name')}
         </span>
         <Show when={card.changed().has(props.status.id)}>
           <UnsavedDot />

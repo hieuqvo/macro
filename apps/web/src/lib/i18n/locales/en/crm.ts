@@ -1010,4 +1010,46 @@ export default {
   // The foot of a contact chip's hover card, which only a pointer opens.
   mentionContactCardHint: 'Click to view contact details',
   mentionCompanyCardHint: 'Click to view company details',
+  settingsEmailSync: 'Email sync',
+  settingsKeepPersonalOut: 'Keep personal emails out',
+  settingsKeepPersonalOutDescription:
+    'Leave out people who email from gmail.com, outlook.com, and other personal providers. When off, they are added as people without a company.',
+  settingsKeepPersonalOutAdminOnly:
+    'Leave out people who email from gmail.com, outlook.com, and other personal providers. Only team admins can change this.',
+  stageMoved: '{{stage}} moved to position {{position}} of {{total}}',
+  stageDragHint: 'Drag to reorder, or use the arrow keys',
+  stageReorder:
+    'Reorder {{stage}}. Press the up or down arrow keys to move it.',
+  stageRename: 'Rename {{stage}}',
+  stageName: 'Stage name',
+  stageSave: 'Save',
+  stageSaveName: 'Save stage name',
+  stageCancel: 'Cancel',
+  stageCancelRename: 'Cancel rename',
+  stageMoveUp: 'Move {{stage}} up',
+  stageMoveDown: 'Move {{stage}} down',
+  stageLastRequired: 'At least one stage is required',
+  stageDelete: 'Delete stage',
+  stageDeleteNamed: 'Delete {{stage}}',
+  defaultStagesScope:
+    "New pipelines start with these stages. Changing them changes no existing pipeline; edit a pipeline's stages from its Stage field.",
+  defaultStagesOwnerOnly: '{{scope}} Only the team owner can change them.',
+  defaultStagesAdminsOnly: '{{scope}} Only team admins can change them.',
+  settingsDefaultStages: 'Default stages for new pipelines',
+  stagesCustomize: 'Customize',
+  stagesResetToDefaults: 'Reset to defaults',
+  stagesLoadFailed: 'Stages could not be loaded.',
+  stagesLoading: 'Loading stages',
+  stageNewName: 'New stage name',
+  stageAddPlaceholder: 'Add stage',
+  stageAdd: 'Add',
+  stageDeleteConfirm: 'Delete',
+  stagesResetTitle: 'Reset default stages',
+  stagesResetConfirm: 'Reset',
+  stagesResetBody:
+    "New pipelines start with Macro's default stages again. Existing pipelines keep their stages.",
+  settingsLoadingAccess: 'Loading member access',
+  settingsLoading: 'Loading CRM settings',
+  stageDeleteBody:
+    'New pipelines no longer start with <stage>{{stage}}</stage>. Existing pipelines keep their stages.',
 };

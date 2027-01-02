@@ -2,7 +2,7 @@ import { promptActionOf } from '@app/features/block-agent/component/prompt-actio
 import { createRecentAgentSelections } from '@app/features/block-agent/context/recent-agent-selections';
 import { requestRuntimeAccess } from '@app/features/runtime-sharing/core/request-access';
 import { LocalRuntimePrompt } from '@app/features/settings/components/local-runtime-prompt';
-import { t } from '@app/lib/i18n';
+import { interfaceLanguage, t } from '@app/lib/i18n';
 import {
   type InputAttachmentData,
   uploadInputAttachments,
@@ -44,6 +44,7 @@ import { useAiBillingSummaryQuery } from '@queries/auth/ai-billing';
 import type { PromptAttachment } from '@service-agent-harness/generated/schemas';
 import { Tabs } from '@ui';
 import { tourTarget } from '@ui/components/Tour';
+import { cn } from '@ui/utils/classname';
 import {
   children,
   createEffect,
@@ -1070,8 +1071,15 @@ export function NewChatPage(props: {
               variant: 'track' as const,
               fullWidth: true,
               class: ownMode.autoAvailable()
-                ? 'w-72 max-w-full touch:w-36'
-                : 'w-56 max-w-full touch:w-24',
+                ? cn(
+                    // Longer labels than English's need wider options.
+                    interfaceLanguage() === 'en' ? 'w-72' : 'w-96',
+                    'max-w-full touch:w-36'
+                  )
+                : cn(
+                    interfaceLanguage() === 'en' ? 'w-56' : 'w-64',
+                    'max-w-full touch:w-24'
+                  ),
             }
           : {
               variant: 'grouped' as const,

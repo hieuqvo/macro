@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   ActionConfiguration,
   RoutineSuggestion,
@@ -193,7 +194,7 @@ export function suggestionItem(
     chain: {
       trigger: first ? describeTrigger(first) : '',
       // A code step by its title; a lone Ask AI routine has no steps.
-      action: step?.kind === 'code' ? step.title : 'Ask AI',
+      action: step?.kind === 'code' ? step.title : t('routineCatalog.askAi'),
       actionAi: step?.kind !== 'code',
     },
     needsPersonalTags: false,

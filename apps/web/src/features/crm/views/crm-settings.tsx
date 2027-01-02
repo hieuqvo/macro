@@ -1,4 +1,5 @@
 import type { ItemDragOverlayData } from '@app/components/app/ItemDragAndDrop';
+import { RichMessage } from '@app/components/RichMessage';
 import { interfaceLanguage, t } from '@app/lib/i18n';
 import { isTouchDevice } from '@core/mobile/isTouchDevice';
 import { fireAndForget } from '@core/util/fireAndForget';
@@ -198,10 +199,10 @@ function StageEditorRow(props: {
       )}
     >
       <Show when={sortable}>
-        <Tooltip label="Drag to reorder, or use the arrow keys">
+        <Tooltip label={t('crm.stageDragHint')}>
           <Button
             {...(sortable?.dragActivators ?? {})}
-            aria-label={`Reorder ${props.label}. Press the up or down arrow keys to move it.`}
+            aria-label={t('crm.stageReorder', { stage: props.label })}
             variant="ghost"
             size="icon-sm"
             class="-mx-1.5 cursor-grab touch-none text-ink-extra-muted active:cursor-grabbing"
@@ -214,8 +215,8 @@ function StageEditorRow(props: {
       <StageIcon index={props.index} />
       <InlineStageInput
         value={value()}
-        label={`Rename ${props.label}`}
-        placeholder="Stage name"
+        label={t('crm.stageRename', { stage: props.label })}
+        placeholder={t('crm.stageName')}
         onInput={(next) => props.onDraft(next)}
         onKeyDown={(e) => {
           if (e.key === 'Enter') {
@@ -228,9 +229,9 @@ function StageEditorRow(props: {
       />
       <div class="flex shrink-0 items-center gap-0.5">
         <Show when={isEditing()}>
-          <Tooltip label="Save">
+          <Tooltip label={t('crm.stageSave')}>
             <Button
-              aria-label="Save stage name"
+              aria-label={t('crm.stageSaveName')}
               variant="primary"
               size="icon-sm"
               disabled={!hasChanged()}
@@ -240,9 +241,9 @@ function StageEditorRow(props: {
               <CheckIcon class="size-4" />
             </Button>
           </Tooltip>
-          <Tooltip label="Cancel">
+          <Tooltip label={t('crm.stageCancel')}>
             <Button
-              aria-label="Cancel rename"
+              aria-label={t('crm.stageCancelRename')}
               variant="ghost"
               size="icon-sm"
               disabled={props.pending}
@@ -253,9 +254,9 @@ function StageEditorRow(props: {
           </Tooltip>
         </Show>
         <Show when={reorderMode === 'buttons'}>
-          <Tooltip label="Move up">
+          <Tooltip label={t('viewMenus.moveUp')}>
             <Button
-              aria-label={`Move ${props.label} up`}
+              aria-label={t('crm.stageMoveUp', { stage: props.label })}
               variant="ghost"
               size="icon-sm"
               disabled={props.pending || isFirst()}
@@ -264,9 +265,9 @@ function StageEditorRow(props: {
               <CaretUpIcon class="size-4" />
             </Button>
           </Tooltip>
-          <Tooltip label="Move down">
+          <Tooltip label={t('viewMenus.moveDown')}>
             <Button
-              aria-label={`Move ${props.label} down`}
+              aria-label={t('crm.stageMoveDown', { stage: props.label })}
               variant="ghost"
               size="icon-sm"
               disabled={props.pending || isLast()}
@@ -278,12 +279,12 @@ function StageEditorRow(props: {
         </Show>
         <Tooltip
           label={
-            isLastStage() ? 'At least one stage is required' : 'Delete stage'
+            isLastStage() ? t('crm.stageLastRequired') : t('crm.stageDelete')
           }
         >
           <Button
             ref={props.deleteRef}
-            aria-label={`Delete ${props.label}`}
+            aria-label={t('crm.stageDeleteNamed', { stage: props.label })}
             variant="ghost"
             size="icon-sm"
             class="text-ink-extra-muted not-touch:hover:text-failure"
@@ -357,17 +358,17 @@ export function StagesSection() {
 
   const editing = () => defaultStages.isCustomized() && canEdit();
   const description = () => {
-    const scope =
-      "New pipelines start with these stages. Changing them changes no existing pipeline; edit a pipeline's stages from its Stage field.";
+    const scope = t('crm.defaultStagesScope');
     if (loading() || canEdit()) return scope;
     return crmPermissions.permissions().editStages === 'owner'
-      ? `${scope} Only the team owner can change them.`
-      : `${scope} Only team admins can change them.`;
+      ? t('crm.defaultStagesOwnerOnly', { scope })
+      : t('crm.defaultStagesAdminsOnly', { scope });
   };
 
   return (
     <SettingsSection
-      title="Default stages for new pipelines"
+      title={t('crm.settingsDefaultStages')}
+      target="Default stages for new pipelines"
       description={description()}
       actions={
         <Show when={canEdit() && !loading() && !failed()}>
@@ -381,7 +382,7 @@ export function StagesSection() {
                 loading={pending()}
                 onClick={handleCustomize}
               >
-                Customize
+                {t('crm.stagesCustomize')}
               </Button>
             }
           >
@@ -392,7 +393,7 @@ export function StagesSection() {
               disabled={blocked()}
               onClick={() => setShowResetModal(true)}
             >
-              Reset to defaults
+              {t('crm.stagesResetToDefaults')}
             </Button>
           </Show>
         </Show>
@@ -404,7 +405,7 @@ export function StagesSection() {
             <SettingsRow
               label={
                 <span role="alert" class="text-failure">
-                  Stages could not be loaded.
+                  {t('crm.stagesLoadFailed')}
                 </span>
               }
             >
@@ -416,14 +417,14 @@ export function StagesSection() {
                     fireAndForget(defaultStages.retry(), 'crm-default-stages')
                   }
                 >
-                  Try again
+                  {t('crm.tryAgain')}
                 </Button>
               </Show>
             </SettingsRow>
           </Match>
           <Match when={loading()}>
             <Skeleton.Root
-              label="Loading stages"
+              label={t('crm.stagesLoading')}
               class="flex flex-col px-4 py-2"
             >
               <For each={[96, 120, 80, 104]}>
@@ -463,8 +464,8 @@ export function StagesSection() {
               <PlusIcon class="size-3.5 shrink-0 text-ink-muted" />
               <InlineStageInput
                 value={newStageName()}
-                label="New stage name"
-                placeholder="Add stage"
+                label={t('crm.stageNewName')}
+                placeholder={t('crm.stageAddPlaceholder')}
                 onInput={setNewStageName}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleAddStage();
@@ -477,7 +478,7 @@ export function StagesSection() {
                 disabled={newStageName().trim() === '' || pending()}
                 onClick={handleAddStage}
               >
-                Add
+                {t('crm.stageAdd')}
               </Button>
             </div>
           </Match>
@@ -497,9 +498,9 @@ export function StagesSection() {
       <ConfirmDialog
         open={!!stageToDelete()}
         onOpenChange={(open) => !open && setStageToDelete(null)}
-        title="Delete stage"
+        title={t('crm.stageDelete')}
         tone="danger"
-        confirmLabel="Delete"
+        confirmLabel={t('crm.stageDeleteConfirm')}
         pending={replaceMutation.isPending}
         onConfirm={handleDeleteStage}
         onCloseAutoFocus={returnFocusTo(
@@ -512,34 +513,30 @@ export function StagesSection() {
           () => resetButton
         )}
         body={
-          <>
-            New pipelines no longer start with{' '}
-            <span class="font-medium text-ink">
-              {stageToDelete()?.label ?? ''}
-            </span>
-            . Existing pipelines keep their stages.
-          </>
+          <RichMessage
+            message={t('crm.stageDeleteBody', {
+              stage: stageToDelete()?.label ?? '',
+            })}
+            tags={{
+              stage: (text) => <span class="font-medium text-ink">{text}</span>,
+            }}
+          />
         }
       />
 
       <ConfirmDialog
         open={showResetModal()}
         onOpenChange={setShowResetModal}
-        title="Reset default stages"
+        title={t('crm.stagesResetTitle')}
         tone="danger"
-        confirmLabel="Reset"
+        confirmLabel={t('crm.stagesResetConfirm')}
         pending={resetMutation.isPending}
         onConfirm={handleReset}
         onCloseAutoFocus={returnFocusTo(
           () => resetButton,
           () => customizeButton
         )}
-        body={
-          <>
-            New pipelines start with Macro's default stages again. Existing
-            pipelines keep their stages.
-          </>
-        }
+        body={t('crm.stagesResetBody')}
       />
     </SettingsSection>
   );
@@ -729,7 +726,7 @@ function CrmContent(props: CrmSettingsProps) {
             >
               <Suspense
                 fallback={
-                  <Skeleton.Root label="Loading member access">
+                  <Skeleton.Root label={t('crm.settingsLoadingAccess')}>
                     <Skeleton.Box radius="xl" class="h-24 w-full" />
                   </Skeleton.Root>
                 }
@@ -785,7 +782,7 @@ export function Crm(props: CrmSettingsProps) {
     <Suspense
       fallback={
         <Skeleton.Root
-          label="Loading CRM settings"
+          label={t('crm.settingsLoading')}
           class="flex flex-col gap-4 p-6"
         >
           <Skeleton.Line size="lg" width={120} />

@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type { EntityType } from '@service-properties/generated/schemas/entityType';
 import type { RoutineKnob } from '@service-scheduled-action/generated/schemas/routineKnob';
 import { RoutineKnobEntityType } from '@service-scheduled-action/generated/schemas/routineKnobEntityType';
@@ -97,18 +98,18 @@ export function unusableReason(
 export function entityNoun(type: KnobEntityType): string {
   return (
     match(type)
-      .with('channel', () => 'channel')
-      .with('document', () => 'document')
-      .with('project', () => 'folder')
-      .with('database', () => 'database')
-      .with('user', () => 'person')
-      .with('task', () => 'task')
-      .with('email_thread', () => 'email thread')
-      .with('chat', () => 'chat')
-      .with('crm_company', () => 'company')
-      .with('crm_contact', () => 'contact')
+      .with('channel', () => t('routineKnobs.channel'))
+      .with('document', () => t('routineKnobs.document'))
+      .with('project', () => t('routineKnobs.folder'))
+      .with('database', () => t('routineKnobs.database'))
+      .with('user', () => t('routineKnobs.person'))
+      .with('task', () => t('routineKnobs.task'))
+      .with('email_thread', () => t('routineKnobs.emailThread'))
+      .with('chat', () => t('routineKnobs.chat'))
+      .with('crm_company', () => t('routineKnobs.company'))
+      .with('crm_contact', () => t('routineKnobs.contact'))
       // The app calls an initiative a project; a Macro project is a folder.
-      .with('initiative', () => 'project')
+      .with('initiative', () => t('routineKnobs.project'))
       .exhaustive()
   );
 }
@@ -157,13 +158,16 @@ export function knobTypeOfPicked(type: EntityType): KnobEntityType | undefined {
 /** The noun for what an entity knob may hold: its one kind, or "item". */
 export function entityKnobNoun(knob: { entity_types: KnobEntityType[] }) {
   const [only, ...rest] = knob.entity_types;
-  return only && !rest.length ? entityNoun(only) : 'item';
+  return only && !rest.length ? entityNoun(only) : t('routineKnobs.item');
 }
 
 /** "a channel", or "an item" for a knob that allows several kinds. */
 export function aEntityKnob(knob: { entity_types: KnobEntityType[] }) {
-  const noun = entityKnobNoun(knob);
-  return `${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun}`;
+  const item = entityKnobNoun(knob);
+  // Only English changes its article before a vowel.
+  return /^[aeiou]/.test(item)
+    ? t('routineKnobs.anItem', { item })
+    : t('routineKnobs.aItem', { item });
 }
 
 export const KNOB_LIMITS = {
@@ -256,13 +260,17 @@ export function knobToWire(knob: Knob): Knob {
 export function knobText(knob: Knob): string {
   return (
     match(knob)
-      .with({ type: 'boolean' }, (knob) => (knob.value ? 'yes' : 'no'))
+      .with({ type: 'boolean' }, (knob) =>
+        knob.value ? t('routineKnobs.yes') : t('routineKnobs.no')
+      )
       .with({ type: 'number' }, (knob) => String(knob.value))
       .with({ type: 'question' }, (knob) => knob.label)
       .with({ type: 'text' }, { type: 'choice' }, (knob) => knob.value)
       // Plain text has no name to show; the step's sentence shows the item.
       .with({ type: 'entity' }, (knob) =>
-        knob.value ? `the chosen ${entityKnobNoun(knob)}` : aEntityKnob(knob)
+        knob.value
+          ? t('routineKnobs.theChosen', { item: entityKnobNoun(knob) })
+          : aEntityKnob(knob)
       )
       .exhaustive()
   );
@@ -348,37 +356,39 @@ export function knobValueProblem(
   return match(knob)
     .with({ type: 'text' }, () =>
       typeof value !== 'string'
-        ? 'Enter text.'
+        ? t('routineKnobs.enterText')
         : [...value].length > KNOB_LIMITS.text
-          ? `Use at most ${KNOB_LIMITS.text} characters.`
+          ? t('routineKnobs.maxCharacters', { max: KNOB_LIMITS.text })
           : undefined
     )
     .with({ type: 'question' }, () =>
       typeof value !== 'string' || !value.trim()
-        ? 'Write the question AI should answer.'
+        ? t('routineKnobs.writeQuestion')
         : [...value].length > KNOB_LIMITS.question
-          ? `Use at most ${KNOB_LIMITS.question} characters.`
+          ? t('routineKnobs.maxCharacters', { max: KNOB_LIMITS.question })
           : undefined
     )
     .with({ type: 'number' }, (knob) => {
       if (typeof value !== 'number' || !Number.isFinite(value))
-        return 'Enter a number.';
+        return t('routineKnobs.enterNumber');
       if (knob.min !== undefined && value < knob.min)
-        return `Use ${knob.min} or more.`;
+        return t('routineKnobs.orMore', { min: knob.min });
       if (knob.max !== undefined && value > knob.max)
-        return `Use ${knob.max} or less.`;
+        return t('routineKnobs.orLess', { max: knob.max });
       return undefined;
     })
     .with({ type: 'choice' }, (knob) =>
       typeof value === 'string' && knob.options.includes(value)
         ? undefined
-        : 'Pick one of the options.'
+        : t('routineKnobs.pickOption')
     )
     .with({ type: 'boolean' }, () =>
-      typeof value === 'boolean' ? undefined : 'Turn it on or off.'
+      typeof value === 'boolean' ? undefined : t('routineKnobs.turnOnOrOff')
     )
     .with({ type: 'entity' }, (knob) =>
-      isEntityOf(knob, value) ? undefined : `Pick ${aEntityKnob(knob)}.`
+      isEntityOf(knob, value)
+        ? undefined
+        : t('routineKnobs.pickItem', { item: aEntityKnob(knob) })
     )
     .exhaustive();
 }
