@@ -152,16 +152,18 @@ function EnabledRoutineFromTemplate(props: {
   );
   return (
     <Switch
-      fallback={<RoutineDetailSkeleton label="Loading routine template" />}
+      fallback={
+        <RoutineDetailSkeleton label={t('routineEditor.loadingTemplate')} />
+      }
     >
       <Match when={query.isError}>
         <div class="flex size-full items-center justify-center p-3 text-sm text-ink-muted">
-          Unable to load this routine. Please try again.
+          {t('routineEditor.templateFailed')}
         </div>
       </Match>
       <Match when={query.isSuccess && !template()}>
         <div class="flex size-full items-center justify-center p-3 text-center text-sm text-ink-muted">
-          This routine belongs to someone else and isn't shared as a template.
+          {t('routineEditor.notShared')}
         </div>
       </Match>
       <Match when={state() === 'cannot_open'}>
@@ -232,12 +234,12 @@ function ShareRoutine(
     try {
       await publish('link');
     } catch {
-      toast.failure('Could not share this routine');
+      toast.failure(t('routineEditor.shareFailed'));
       return false;
     }
     const url = buildSimpleEntityUrl({ type: 'routine', id: props.routineId });
     if (await writeClipboardData({ 'text/plain': url })) return true;
-    toast.alert('Could not copy the link');
+    toast.alert(t('routineEditor.copyFailed'));
     return false;
   }
 
@@ -245,7 +247,9 @@ function ShareRoutine(
     try {
       await unshare.mutateAsync({ scheduleId: props.routineId });
     } catch {
-      toast.failure('Could not stop sharing', { subtext: 'Please try again' });
+      toast.failure(t('routineEditor.stopFailed'), {
+        subtext: t('routineEditor.tryAgain'),
+      });
     }
   }
 

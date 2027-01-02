@@ -1,3 +1,4 @@
+import { type TranslationKey, t } from '@app/lib/i18n';
 import type { DraftJobProgress } from '@service-scheduled-action/generated/schemas';
 import { match } from 'ts-pattern';
 
@@ -27,24 +28,39 @@ type FoundName = FoundNames['found'][number];
 type LeftName = FoundNames['left'][number];
 type ItemKind = FoundName['kind'];
 
-type KindWords = { one: string; many: string };
+type KindWords = { one: TranslationKey; many: TranslationKey };
 
 /** How a person calls each kind of item, as the app names them. */
 const KIND_WORDS: Record<ItemKind, KindWords> = {
-  channel: { one: 'channel', many: 'channels' },
-  person: { one: 'person', many: 'people' },
-  project: { one: 'folder', many: 'folders' },
-  initiative: { one: 'project', many: 'projects' },
-  document: { one: 'document', many: 'documents' },
-  task: { one: 'task', many: 'tasks' },
-  database: { one: 'database', many: 'databases' },
-  agent: { one: 'agent', many: 'agents' },
-  label: { one: 'label', many: 'labels' },
-  tag: { one: 'tag', many: 'tags' },
-  channel_label: { one: 'channel label', many: 'channel labels' },
+  channel: { one: 'routineProgress.channel', many: 'routineProgress.channels' },
+  person: { one: 'routineProgress.person', many: 'routineProgress.people' },
+  project: { one: 'routineProgress.folder', many: 'routineProgress.folders' },
+  initiative: {
+    one: 'routineProgress.project',
+    many: 'routineProgress.projects',
+  },
+  document: {
+    one: 'routineProgress.document',
+    many: 'routineProgress.documents',
+  },
+  task: { one: 'routineProgress.task', many: 'routineProgress.tasks' },
+  database: {
+    one: 'routineProgress.database',
+    many: 'routineProgress.databases',
+  },
+  agent: { one: 'routineProgress.agent', many: 'routineProgress.agents' },
+  label: { one: 'routineProgress.label', many: 'routineProgress.labels' },
+  tag: { one: 'routineProgress.tag', many: 'routineProgress.tags' },
+  channel_label: {
+    one: 'routineProgress.channelLabel',
+    many: 'routineProgress.channelLabels',
+  },
 };
 
-const ITEM: KindWords = { one: 'item', many: 'items' };
+const ITEM: KindWords = {
+  one: 'routineProgress.item',
+  many: 'routineProgress.items',
+};
 
 /** A kind's words; a kind a newer server reports reads as an item. */
 function kindWords(kind: ItemKind | null | undefined): KindWords {
@@ -62,7 +78,10 @@ function foundPhrase(item: FoundName): string {
   if (item.kind === 'channel' || item.kind === 'person') {
     return shownName(item.kind, item.name);
   }
-  return `your ${item.name} ${kindWords(item.kind).one}`;
+  return t('routineProgress.yours', {
+    name: item.name,
+    kind: t(kindWords(item.kind).one),
+  });
 }
 
 /** Why a name was left for the person: none or several items have it. */
@@ -70,8 +89,12 @@ function leftPhrase(left: LeftName): string {
   const words = kindWords(left.kind);
   const name = shownName(left.kind, left.name);
   return left.matches > 1
-    ? `${left.matches} ${words.many} are called ${name}`
-    : `no ${words.one} is called ${name}`;
+    ? t('routineProgress.manyCalled', {
+        count: left.matches,
+        kind: t(words.many),
+        name,
+      })
+    : t('routineProgress.noneCalled', { kind: t(words.one), name });
 }
 
 function capitalized(text: string) {
@@ -83,10 +106,17 @@ function leftDetail(left: LeftName[]): string | undefined {
   const [first, ...rest] = left;
   if (!first) return undefined;
   if (rest.length === 0) {
-    const pick = first.matches > 1 ? 'which' : 'one';
-    return `${capitalized(leftPhrase(first))}, so you'll pick ${pick}`;
+    return t(
+      first.matches > 1
+        ? 'routineProgress.pickWhich'
+        : 'routineProgress.pickOne',
+      { reason: capitalized(leftPhrase(first)) }
+    );
   }
-  return `You'll pick ${left.length}: ${left.map(leftPhrase).join('; ')}`;
+  return t('routineProgress.pickCount', {
+    count: left.length,
+    items: left.map(leftPhrase).join('; '),
+  });
 }
 
 const ORDER: MilestoneStep[] = ['find', 'write', 'check'];
@@ -110,12 +140,12 @@ function foundMilestone(
   const names = progress.names;
   if (!names) {
     const found = progress.found;
-    if (!found) return { label: 'Read your request' };
+    if (!found) return { label: t('routineProgress.readRequest') };
     return {
       label:
         found === 1
-          ? 'Found what it names'
-          : `Found the ${found} things it names`,
+          ? t('routineProgress.foundNames')
+          : t('routineProgress.foundCount', { count: found }),
     };
   }
   const phrases = names.found.map(foundPhrase);
@@ -124,17 +154,22 @@ function foundMilestone(
   if (!first) {
     return {
       label: names.left.length
-        ? 'Looked up what it names'
-        : 'Read your request',
+        ? t('routineProgress.lookedUp')
+        : t('routineProgress.readRequest'),
       detail,
     };
   }
-  if (!second) return { label: `Found ${first}`, detail };
+  if (!second)
+    return { label: t('routineProgress.foundOne', { first }), detail };
   if (rest.length === 0)
-    return { label: `Found ${first} and ${second}`, detail };
+    return { label: t('routineProgress.foundTwo', { first, second }), detail };
   return {
-    label: `Found ${first}, ${second} and ${rest.length} more`,
-    detail: detail ?? `Also ${rest.join(', ')}`,
+    label: t('routineProgress.foundMore', {
+      first,
+      second,
+      count: rest.length,
+    }),
+    detail: detail ?? t('routineProgress.also', { items: rest.join(', ') }),
   };
 }
 
@@ -143,10 +178,10 @@ function findMilestone(
   progress: DraftJobProgress
 ): Pick<DraftMilestone, 'label' | 'detail'> {
   return match(state)
-    .with('next', () => ({ label: 'Look up what it names' }))
+    .with('next', () => ({ label: t('routineProgress.lookUp') }))
     .with('now', () => ({
-      label: 'Looking up what it names',
-      detail: 'Channels, people, labels and more, by the names you used',
+      label: t('routineProgress.lookingUp'),
+      detail: t('routineProgress.lookingUpHelp'),
     }))
     .with('done', () => foundMilestone(progress))
     .exhaustive();
@@ -158,17 +193,16 @@ function writeMilestone(
 ): Pick<DraftMilestone, 'label' | 'detail'> {
   const steps = progress.check?.steps ?? [];
   return match(state)
-    .with('next', () => ({ label: 'Write the steps' }))
+    .with('next', () => ({ label: t('routineProgress.writeSteps') }))
     .with('now', () => ({
-      label: 'Writing the steps',
-      detail: 'Its trigger and every step, in one pass',
+      label: t('routineProgress.writingSteps'),
+      detail: t('routineProgress.writingHelp'),
     }))
     .with('done', () => {
-      if (steps.length === 0) return { label: 'Wrote the steps' };
+      if (steps.length === 0) return { label: t('routineProgress.wroteSteps') };
       const titles = steps.map((step) => step.title).filter(Boolean);
       return {
-        label:
-          steps.length === 1 ? 'Wrote 1 step' : `Wrote ${steps.length} steps`,
+        label: t('routineProgress.wroteCount', { count: steps.length }),
         detail: titles.length ? titles.join(' · ') : undefined,
       };
     })
@@ -188,23 +222,26 @@ function checkMilestone(
   state: MilestoneState,
   progress: DraftJobProgress
 ): Pick<DraftMilestone, 'label' | 'detail'> {
-  if (state === 'next') return { label: 'Check that it runs' };
+  if (state === 'next') return { label: t('routineProgress.checkRuns') };
   const problems = progress.check?.problems ?? 0;
   return match(checking(progress))
     .with('fixing', () => ({
       label:
         problems > 1
-          ? 'Fixing the problems the check found'
-          : 'Fixing a problem the check found',
-      detail: problems > 1 ? `${problems} problems to fix` : undefined,
+          ? t('routineProgress.fixingProblems')
+          : t('routineProgress.fixingProblem'),
+      detail:
+        problems > 1
+          ? t('routineProgress.problemCount', { count: problems })
+          : undefined,
     }))
     .with('finishing', () => ({
-      label: 'Finishing up',
+      label: t('routineProgress.finishing'),
       detail: progress.check?.name || undefined,
     }))
     .with('checking', () => ({
-      label: 'Checking that it runs',
-      detail: 'The same checks as saving it',
+      label: t('routineProgress.checkingRuns'),
+      detail: t('routineProgress.checkingHelp'),
     }))
     .exhaustive();
 }

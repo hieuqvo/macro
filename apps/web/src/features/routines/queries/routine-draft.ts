@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { appsByIntegration } from '@core/connectors/integration-id';
 import {
   buildCron,
@@ -281,7 +282,7 @@ function programTaskFor(
 /** Refused: a template's placeholder for an item to pick is never saved. */
 export class MissingMentionError extends Error {
   constructor() {
-    super('Mention one of your own items, or delete each missing one.');
+    super(t('routineProblems.mentionOwn'));
   }
 }
 
@@ -438,7 +439,7 @@ export function draftToUpdateBody(
       name:
         draft.name === previous.name
           ? previous.name
-          : draft.name.trim() || 'Untitled',
+          : draft.name.trim() || t('routineEditor.untitled'),
       trigger: serializedTrigger(
         { ...draft, triggers: draft.triggers },
         previous
@@ -482,7 +483,7 @@ export function scheduleToDuplicateBody(
   return {
     enabled: schedule.enabled,
     kind: schedule.kind,
-    name: `${schedule.name} copy`,
+    name: t('routineProblems.copyName', { name: schedule.name }),
     trigger,
     task: schedule.task,
     run_visibility: schedule.run_visibility,

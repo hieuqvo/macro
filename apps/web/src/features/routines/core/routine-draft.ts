@@ -1,3 +1,4 @@
+import { formatLocale, t } from '@app/lib/i18n';
 import {
   buildCron as buildCronExpression,
   type CronParts,
@@ -46,7 +47,7 @@ function normalizePrompt(value: string) {
 
 export function deriveScheduleName(prompt: string) {
   const summary = normalizePrompt(prompt);
-  if (!summary) return 'Untitled routine';
+  if (!summary) return t('routineProblems.untitledRoutine');
   return summary.length > 72 ? `${summary.slice(0, 71)}…` : summary;
 }
 
@@ -155,8 +156,10 @@ export function describeSchedule(draft: ScheduleDraft, timezone: string) {
   if (draft.triggers) return describeTriggers(draft.triggers);
   if (draft.frequency === 'once') {
     return draft.onceAt && !Number.isNaN(new Date(draft.onceAt).getTime())
-      ? `Once on ${formatDateTime(new Date(draft.onceAt).toISOString())}`
-      : 'Choose a date and time for a single run.';
+      ? t('routineProblems.onceOn', {
+          when: formatDateTime(new Date(draft.onceAt).toISOString()),
+        })
+      : t('routineProblems.chooseSingle');
   }
   return describeCron(cronParts(draft), draft.timezone ?? timezone);
 }
@@ -184,12 +187,12 @@ export function createEmptyDraft(model: string): ScheduleDraft {
 }
 
 export function formatDateTime(value: string | null | undefined) {
-  if (!value) return 'Never';
+  if (!value) return t('routineProblems.never');
 
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'Invalid date';
+  if (Number.isNaN(date.getTime())) return t('routineProblems.invalidDate');
 
-  return new Intl.DateTimeFormat(undefined, {
+  return new Intl.DateTimeFormat(formatLocale(), {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date);
@@ -202,7 +205,7 @@ function validateProgramDraft(
 ): string | null {
   const triggers = draft.triggers ?? [];
   if (draft.apps.length && !firstAgent(steps))
-    return 'Apps are for an Ask AI step. Add one, or remove the apps.';
+    return t('routineProblems.appsNeedAi');
   return (
     validateSteps(steps) ??
     subRoutineProblem(draft) ??
@@ -219,8 +222,10 @@ function subRoutineProblem(draft: ScheduleDraft): string | null {
   const name =
     draft.subRoutines?.find(
       (definition) => definition.id === failing.sub_routine
-    )?.name ?? failing.sub_routine;
-  return `Sub-routine “${name}” doesn’t type-check yet. Draft the routine again.`;
+    )?.name ??
+    failing.sub_routine ??
+    '';
+  return t('routineProblems.subRoutine', { name });
 }
 
 export function validateRoutineDraft(
@@ -228,40 +233,39 @@ export function validateRoutineDraft(
   creating = false
 ): string | null {
   if ([...(draft.description?.trim() ?? '')].length > MAX_DESCRIPTION_CHARS)
-    return `Keep the description under ${MAX_DESCRIPTION_CHARS.toLocaleString('en-US')} characters.`;
+    return t('routineProblems.descriptionLimit', {
+      count: MAX_DESCRIPTION_CHARS,
+    });
   if (draft.steps) return validateProgramDraft(draft.steps, draft, creating);
-  if (!draft.prompt.trim()) return 'Instructions are required.';
+  if (!draft.prompt.trim()) return t('routineProblems.needInstructions');
   if (!routineTargetSchema.safeParse(draft.target).success)
-    return 'Choose a valid model or agent.';
+    return t('routineProblems.validModel');
   if (draft.triggers) return validateTriggers(draft.triggers, creating);
   if (draft.frequency === 'once') {
     const at = new Date(draft.onceAt ?? '').getTime();
-    if (!Number.isFinite(at)) return 'Choose a date and time.';
-    if (creating && at <= Date.now()) return 'Choose a time in the future.';
+    if (!Number.isFinite(at)) return t('routineProblems.chooseDateTime');
+    if (creating && at <= Date.now()) return t('routineProblems.chooseFuture');
     return null;
   }
-  if (!isValidTime(draft.time)) return 'Choose a valid time.';
+  if (!isValidTime(draft.time)) return t('routineProblems.validTime');
   if (draft.frequency === 'week' && !draft.daysOfWeek.length)
-    return 'Select at least one day.';
+    return t('routineProblems.selectDay');
   if (
     draft.frequency === 'month' &&
     (!Number.isInteger(Number(draft.dayOfMonth)) ||
       Number(draft.dayOfMonth) < 1 ||
       Number(draft.dayOfMonth) > 31)
   )
-    return 'Pick a day between 1 and 31.';
+    return t('routineProblems.pickDay');
   try {
     new Intl.DateTimeFormat(undefined, {
       timeZone: draft.timezone ?? getDefaultTimezone(),
     });
   } catch {
-    return 'Choose a valid time zone, such as America/New_York.';
+    return t('routineProblems.validZone');
   }
   return null;
 }
-
-/** The routine editor isn't translated yet, so its lists stay English. */
-const APP_LIST = new Intl.ListFormat('en', { type: 'conjunction' });
 
 /**
  * Names the apps the routine requires that the viewer hasn't connected.
@@ -274,11 +278,13 @@ export function validateRoutineApps(
   if (!connectedSlugs) return null;
   const missing = apps.filter((app) => !connectedSlugs.has(app.app_slug));
   if (!missing.length) return null;
-  const names = APP_LIST.format(missing.map((app) => app.server_name));
-  return `Connect ${names}, which this routine requires.`;
+  const names = new Intl.ListFormat(formatLocale(), {
+    type: 'conjunction',
+  }).format(missing.map((app) => app.server_name));
+  return t('routineProblems.connectRequired', { names });
 }
 
 export function getErrorMessage(error: unknown): string {
   if (error instanceof Error && error.message) return error.message;
-  return 'Please try again.';
+  return t('routineProblems.tryAgain');
 }

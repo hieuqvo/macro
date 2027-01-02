@@ -520,7 +520,7 @@ export function TriggerMenu(props: {
             </For>
             <Show when={!recurring() && !results().length}>
               <p class="px-2 py-2 text-sm text-ink-muted">
-                No matching triggers
+                {t('routineEditor.noTriggers')}
               </p>
             </Show>
           </Dropdown.Group>
@@ -533,7 +533,7 @@ export function TriggerMenu(props: {
                 onTouchEnd={keepTapInMenu}
                 onSelect={() => remove()()}
               >
-                Remove trigger
+                {t('routineEditor.removeTrigger')}
               </Dropdown.Item>
             </Dropdown.Group>
           )}

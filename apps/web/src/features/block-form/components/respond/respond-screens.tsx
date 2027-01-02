@@ -4,10 +4,7 @@ import { t } from '@app/lib/i18n';
 import CheckCircle from '@icon/system/regular/check-circle.svg';
 import Lock from '@icon/system/regular/lock.svg';
 import Prohibit from '@icon/system/regular/prohibit.svg';
-import {
-  formatTimeRange,
-  UNTRANSLATED_LOCALE,
-} from '@property/utils/formatting';
+import { formatTimeRange } from '@property/utils/formatting';
 import { Button, cn } from '@ui';
 import { For, type JSX, Match, Show, Switch } from 'solid-js';
 import { match } from 'ts-pattern';
@@ -224,7 +221,7 @@ export function AnswerValue(props: {
         return (
           <span>
             {range
-              ? formatTimeRange(range, UNTRANSLATED_LOCALE)
+              ? formatTimeRange(range)
               : `${answer.value.start} – ${answer.value.end}`}
           </span>
         );

@@ -128,9 +128,13 @@ import relativeTime from './en/relative-time';
 import reviewsView from './en/reviews-view';
 import routineCatalog from './en/routine-catalog';
 import routineDrafts from './en/routine-drafts';
+import routineEditor from './en/routine-editor';
 import routineFilters from './en/routine-filters';
 import routineKnobs from './en/routine-knobs';
 import routineMenu from './en/routine-menu';
+import routineProblems from './en/routine-problems';
+import routineProgress from './en/routine-progress';
+import routineRuns from './en/routine-runs';
 import routineSuggestions from './en/routine-suggestions';
 import routineTemplates from './en/routine-templates';
 import routineTriggers from './en/routine-triggers';
@@ -298,6 +302,10 @@ export default {
   crmTransfer,
   crmTools,
   crmTour,
+  routineEditor,
+  routineRuns,
+  routineProblems,
+  routineProgress,
   setup,
   setupPlan,
   agentCreator,

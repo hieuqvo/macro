@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { codeSteps, type StepDraft } from './routine-steps';
 
 /** How AI takes part in a routine, shown as a chip before what it does. */
@@ -51,5 +52,5 @@ export function summarizeWork(
       chip: 'Ask AI',
       text: titles || instructionsGist(agent.instructions),
     };
-  return { text: titles || 'No steps' };
+  return { text: titles || t('routineRuns.noSteps') };
 }

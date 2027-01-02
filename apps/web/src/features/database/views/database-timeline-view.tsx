@@ -9,7 +9,6 @@ import { ganttPlacedRange } from '@app/components/gantt/gantt-time';
 import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import CaretRightIcon from '@icon/system/regular/caret-right.svg';
-import { UNTRANSLATED_LOCALE } from '@property/utils/formatting';
 import { cn, Layer } from '@ui';
 import { Button } from '@ui/components/Button';
 import {
@@ -401,7 +400,6 @@ function TimelineChart(
             range={range()}
             labelWidth={0}
             hours
-            english
             defaultSidebar="closed"
             class="flex-1"
           >
@@ -511,7 +509,7 @@ function TimelineChart(
                   <Gantt.CreateArea
                     onCreate={create()}
                     hint={(days) =>
-                      `${formatGanttDay(days.start, true, UNTRANSLATED_LOCALE)} → ${formatGanttDay(days.end - 1, true, UNTRANSLATED_LOCALE)}`
+                      `${formatGanttDay(days.start, true)} → ${formatGanttDay(days.end - 1, true)}`
                     }
                   />
                 </Gantt.Chart>

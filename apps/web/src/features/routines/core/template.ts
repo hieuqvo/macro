@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import type {
   RoutineTemplate,
   ShareRoutineTemplate,
@@ -38,7 +39,7 @@ export function parseMention(kind: string, json: string): Mention | undefined {
     return {
       kind: 'item',
       id,
-      label: field('documentName') || 'Untitled',
+      label: field('documentName') || t('routineEditor.untitled'),
       blockName: field('blockName') ?? 'md',
     };
   } catch {

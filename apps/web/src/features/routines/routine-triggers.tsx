@@ -1,4 +1,5 @@
 import { useFeatureFlag } from '@app/lib/analytics/posthog';
+import { t } from '@app/lib/i18n';
 import {
   enableEmailLabeledTrigger,
   enableEventRoutines,
@@ -49,8 +50,9 @@ function entityKind(trigger: EventTriggerDraft) {
 function RepositoryScopeLabel(props: { trigger: EventTriggerDraft }) {
   const label = () => {
     const repositories = props.trigger.github?.repositories ?? [];
-    if (!repositories.length) return 'All repositories';
-    if (repositories.length > 1) return `${repositories.length} repositories`;
+    if (!repositories.length) return t('routineEditor.allRepositories');
+    if (repositories.length > 1)
+      return t('routineEditor.repositoryCount', { count: repositories.length });
     return repositories[0];
   };
   return <span>{label()}</span>;
@@ -108,9 +110,7 @@ export function RoutineTriggers(props: {
   return (
     <>
       <Show when={needsGithub()}>
-        {connect(
-          'Connect your GitHub account so this routine can run on GitHub events.'
-        )}
+        {connect(t('routineEditor.connectToRun'))}
       </Show>
       <TriggerList
         triggers={props.triggers}
@@ -122,9 +122,7 @@ export function RoutineTriggers(props: {
         renderEventGroup={(group, options) => (
           <Show
             when={group !== 'GitHub' || github().linked !== false}
-            fallback={connect(
-              'Connect your GitHub account to run this routine on GitHub events.'
-            )}
+            fallback={connect(t('routineEditor.connectToRunThis'))}
           >
             {options()}
           </Show>
@@ -170,9 +168,7 @@ export function RoutineTriggers(props: {
               {(selector) => (
                 <Show
                   when={github().linked !== false}
-                  fallback={connect(
-                    'GitHub isn’t connected, so this trigger can’t run. Connect it to turn the routine on.'
-                  )}
+                  fallback={connect(t('routineEditor.githubOff'))}
                 >
                   <RoutineGithubSettings
                     selector={selector()}
@@ -203,7 +199,7 @@ export function RoutineTriggers(props: {
                 <Suspense
                   fallback={
                     <Skeleton.Root
-                      label="Loading selected items"
+                      label={t('routineEditor.loadingSelected')}
                       class="inline-flex"
                     >
                       <Skeleton.Line size="sm" width={80} />

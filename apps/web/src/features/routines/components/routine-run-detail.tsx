@@ -17,17 +17,33 @@ import type {
 import { failedStep, type RunOutcome, runOutcome } from '../core/step-history';
 
 const CODE_ACTS_AS_LABEL: Record<CodeActsAs, string> = {
-  owner: 'Code acted as you',
-  agent: 'Code acted as the agent',
+  get owner() {
+    return t('routineRuns.actedOwner');
+  },
+  get agent() {
+    return t('routineRuns.actedAgent');
+  },
 };
 
 const OUTCOME_LABEL: Record<RunOutcome, string> = {
-  running: 'Running',
-  succeeded: 'Succeeded',
-  failed: 'Failed',
-  stopped: 'Stopped',
-  skipped: 'Skipped',
-  nothing: 'Changed nothing',
+  get running() {
+    return t('routineRuns.running');
+  },
+  get succeeded() {
+    return t('routineRuns.succeeded');
+  },
+  get failed() {
+    return t('routineRuns.failed');
+  },
+  get stopped() {
+    return t('routineRuns.stopped');
+  },
+  get skipped() {
+    return t('routineRuns.skipped');
+  },
+  get nothing() {
+    return t('routineRuns.nothing');
+  },
 };
 
 /** What a run ended as, in words. */
@@ -55,11 +71,12 @@ function runMeta(record: HistoryRecord): string {
     record.startedAt && record.endedAt
       ? Date.parse(record.endedAt) - Date.parse(record.startedAt)
       : Number.NaN;
-  if (Number.isFinite(took) && took >= 0) parts.push(`took ${seconds(took)}`);
+  if (Number.isFinite(took) && took >= 0)
+    parts.push(t('routineRuns.took', { duration: seconds(took) }));
   const steps = record.steps ?? [];
   // The Ask AI step is a call; code's own AI calls are among its calls.
   const calls = steps.filter((step) => step.kind === 'agent').length;
-  if (calls) parts.push(calls === 1 ? '1 AI call' : `${calls} AI calls`);
+  if (calls) parts.push(t('routineRuns.aiCalls', { count: calls }));
   const actsAs = record.run?.codeActsAs;
   if (actsAs && steps.some((step) => step.kind === 'code'))
     parts.push(CODE_ACTS_AS_LABEL[actsAs]);
@@ -87,7 +104,7 @@ function StepOutput(props: { output: unknown }) {
         aria-expanded={open()}
         onClick={() => setOpen(!open())}
       >
-        {open() ? 'Hide output' : 'Show output'}
+        {open() ? t('routineRuns.hideOutput') : t('routineRuns.showOutput')}
       </button>
       <Show when={open()}>
         <pre class="max-h-64 min-w-0 select-text select-children overflow-auto rounded-lg border border-edge-frame bg-control px-3 py-2 font-mono text-xs leading-relaxed text-ink">
@@ -157,7 +174,7 @@ function RunStep(props: {
             <CallList calls={step().calls} />
             <Show when={step().callsTruncated}>
               <span class="text-xs text-ink-muted">
-                More calls ran than are shown.
+                {t('routineRuns.moreCalls')}
               </span>
             </Show>
           </span>
@@ -180,7 +197,7 @@ function RunStep(props: {
             class="col-start-2 w-fit"
             onClick={() => open()()}
           >
-            Open conversation
+            {t('routineRuns.openConversation')}
             <ArrowUpRightIcon class="size-3.5" />
           </Button>
         )}
@@ -213,7 +230,7 @@ export function RunDetail(props: {
       : undefined;
   return (
     <section
-      aria-label="Run details"
+      aria-label={t('routineRuns.runDetails')}
       class="flex min-w-0 flex-col gap-5 px-7 py-5 touch:px-4"
     >
       <header class="flex min-w-0 flex-wrap items-start gap-3">
@@ -233,7 +250,7 @@ export function RunDetail(props: {
                       class="inline-flex items-center gap-0.5 text-ink-muted underline-offset-2 hover:text-ink hover:underline"
                       onClick={() => open()()}
                     >
-                      Open item
+                      {t('routineRuns.openItem')}
                       <ArrowUpRightIcon class="size-3" />
                     </button>
                   )}
@@ -250,13 +267,13 @@ export function RunDetail(props: {
         >
           {(open) => (
             <Button variant="secondary" size="sm" onClick={() => open()()}>
-              Open conversation
+              {t('routineRuns.openConversation')}
               <ArrowUpRightIcon class="size-3.5" />
             </Button>
           )}
         </Show>
       </header>
-      <ol aria-label="Steps" class="flex flex-col">
+      <ol aria-label={t('routineRuns.steps')} class="flex flex-col">
         <For each={steps()}>
           {(step, index) => (
             <RunStep
@@ -313,11 +330,21 @@ export function RunDetail(props: {
 }
 
 const STATUS_LABEL: Record<CallStatus, string> = {
-  completed: 'Done',
-  failed: 'Failed',
-  skipped: 'Would do',
-  refused: 'Not allowed',
-  unknown: 'Unknown',
+  get completed() {
+    return t('routineRuns.done');
+  },
+  get failed() {
+    return t('routineRuns.failed');
+  },
+  get skipped() {
+    return t('routineRuns.wouldDo');
+  },
+  get refused() {
+    return t('routineRuns.notAllowed');
+  },
+  get unknown() {
+    return t('routineRuns.unknown');
+  },
 };
 
 function duration(ms: number | undefined): string {

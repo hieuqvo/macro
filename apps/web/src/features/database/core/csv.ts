@@ -1,4 +1,4 @@
-import { t } from '@app/lib/i18n';
+import { inEnglish, t } from '@app/lib/i18n';
 import type { DatabaseSchemaErrorCode } from '@service-storage/databases';
 import { err, ok, type Result } from 'neverthrow';
 import Papa from 'papaparse';
@@ -150,5 +150,6 @@ export function exportedValue(
     return value;
   if (column.dataType === 'NUMBER' && typeof value === 'number')
     return String(value);
-  return formatCellValue(column, value);
+  // In English, which importing the file reads.
+  return inEnglish(() => formatCellValue(column, value));
 }

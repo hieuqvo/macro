@@ -1,3 +1,4 @@
+import { t } from '@app/lib/i18n';
 import { fireAndForget } from '@core/util/fireAndForget';
 import { thrownResultErrorHasCode } from '@core/util/result';
 import { Telemetry } from '@macro-inc/observability';
@@ -126,10 +127,12 @@ export function createRoutineDetailSource(
   });
   const update = useUpdateScheduleMutation();
   const run = useRunScheduleNowMutation({
-    onError: (error) => callbacks.onError('Failed to start run', error),
+    onError: (error) =>
+      callbacks.onError(t('routineProblems.startFailed'), error),
   });
   const activate = useSetScheduleEnabledMutation({
-    onError: (error) => callbacks.onError('Failed to update routine', error),
+    onError: (error) =>
+      callbacks.onError(t('routineProblems.routineUpdateFailed'), error),
   });
   const duplicate = useCreateScheduleMutation(
     {
@@ -137,7 +140,7 @@ export function createRoutineDetailSource(
         if (created.id) callbacks.onDuplicated(created.id);
       },
       onError: (error) =>
-        callbacks.onError('Failed to duplicate routine', error),
+        callbacks.onError(t('routineProblems.duplicateFailed'), error),
     },
     'duplicate'
   );
@@ -181,7 +184,8 @@ export function createRoutineDetailSource(
     return found?.id ? { id: found.id, name: found.name } : undefined;
   });
   const keep = useDetachScheduleMutation({
-    onError: (error) => callbacks.onError('Failed to keep the routine', error),
+    onError: (error) =>
+      callbacks.onError(t('routineProblems.keepFailed'), error),
   });
   const [approving, setApproving] = createSignal(false);
   const save = async (draft: ScheduleDraft) => {
@@ -250,7 +254,7 @@ export function createRoutineDetailSource(
         activate.mutate({ scheduleId: id(), enabled: true });
         await upgrades.refetch();
       } catch (error) {
-        callbacks.onError('Failed to update the routine’s code', error);
+        callbacks.onError(t('routineProblems.codeFailed'), error);
       } finally {
         setApproving(false);
       }

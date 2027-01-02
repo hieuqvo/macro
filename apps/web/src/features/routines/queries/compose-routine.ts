@@ -1,4 +1,5 @@
 import { handleAiUsageLimitError } from '@app/features/paywall/ai-usage-limit-handling';
+import { t } from '@app/lib/i18n';
 import { isAiUsageLimitError } from '@app/lib/service-clients/ai-usage-limit';
 import { appsByIntegration } from '@core/connectors/integration-id';
 import type { ResultError } from '@core/util/result';
@@ -30,13 +31,10 @@ export type ComposerContext = {
   codeSteps: boolean;
 };
 
-export const COMPOSE_FAILED = 'Couldn’t draft that routine. Please try again.';
-const TOO_LARGE =
-  'This routine is too large for AI to draft. Shorten it and try again.';
-const TIMED_OUT =
-  'Drafting took too long. Try again, or describe the routine more simply.';
-const CONNECTION_LOST =
-  'Lost the connection while drafting. Check your connection and try again.';
+export const composeFailed = () => t('routineProblems.draftFailed');
+const tooLarge = () => t('routineProblems.tooLarge');
+const timedOut = () => t('routineProblems.tooLong');
+const connectionLost = () => t('routineProblems.lostConnection');
 /** How long to wait before sending a draft again after its request went unanswered. */
 export const RETRY_DELAY_MS = 1_000;
 
@@ -72,10 +70,10 @@ export function requestFailure(
   const usageLimit = errors.find(isAiUsageLimitError);
   if (usageLimit) return usageLimit.message;
   if (errors.some((error) => error.code === 'PAYLOAD_TOO_LARGE')) {
-    return TOO_LARGE;
+    return tooLarge();
   }
-  if (errors.some((error) => error.code === 'TIMEOUT')) return TIMED_OUT;
-  if (unanswered(errors)) return CONNECTION_LOST;
+  if (errors.some((error) => error.code === 'TIMEOUT')) return timedOut();
+  if (unanswered(errors)) return connectionLost();
   return failure;
 }
 
@@ -131,7 +129,7 @@ export function draftFromRoutine(
   defaultModel: string
 ): ScheduleDraft | string {
   const steps = stepsFromWire(routine.steps);
-  if (!steps) return 'The draft used steps Macro can’t run. Try rephrasing.';
+  if (!steps) return t('routineProblems.cannotRun');
   const drafted = steps.map((step, index) => {
     // A sub-routine's problems are on its own steps, not the routine's.
     const problems = routine.problems.find(
@@ -194,11 +192,11 @@ export async function composeRoutine(
   const drafted = await requestDraft(
     { type: 'routine', description },
     context,
-    COMPOSE_FAILED,
+    composeFailed(),
     left
   );
   if (typeof drafted === 'string') return drafted;
   return drafted.outcome === 'routine'
     ? draftFromRoutine(drafted, context.defaultModel)
-    : COMPOSE_FAILED;
+    : composeFailed();
 }

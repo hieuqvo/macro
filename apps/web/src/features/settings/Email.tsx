@@ -332,7 +332,6 @@ export function EmailCard(props: { class?: string } = {}) {
       <TurnOffCalendarDialog
         target={turnOffCalendarTarget()}
         onClose={() => setTurnOffCalendarTarget(null)}
-        english
       />
 
       <Dialog
@@ -412,7 +411,6 @@ async function outlookAvailable(): Promise<boolean> {
   }
 }
 
-// The Email settings card is not translated yet, so its text stays English.
 const PROVIDER_RETRY_FORMAT = () =>
   new Intl.DateTimeFormat(formatLocale(), {
     dateStyle: 'medium',
